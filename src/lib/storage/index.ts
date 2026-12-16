@@ -1,0 +1,144 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import {
+  DeleteObjectCommand,
+  DeleteObjectsCommand,
+  GetObjectCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+export type StoredObject = { body: Buffer; contentType: string };
+
+export interface StorageDriver {
+  put(key: string, body: Buffer, contentType: string): Promise<void>;
+  get(key: string): Promise<StoredObject | null>;
+  delete(key: string): Promise<void>;
+  deletePrefix(prefix: string): Promise<void>;
+  /** A short-lived URL for direct download, or null if files must be streamed through the app. */
+  signedUrl(key: string, opts: { fileName?: string; inline?: boolean }): Promise<string | null>;
+}
+
+function assertSafeKey(key: string) {
+  if (!/^[A-Za-z0-9/_.-]+$/.test(key) || key.includes("..") || key.startsWith("/")) {
+    throw new Error(`Unsafe storage key: ${key}`);
+  }
+}
+
+class LocalStorage implements StorageDriver {
+  constructor(private root: string) {}
+  private file(key: string) {
+    assertSafeKey(key);
+    return path.join(this.root, key);
+  }
+  async put(key: string, body: Buffer, contentType: string) {
+    const f = this.file(key);
+    await fs.mkdir(path.dirname(f), { recursive: true });
+    await fs.writeFile(f, body);
+    await fs.writeFile(`${f}.meta`, JSON.stringify({ contentType }));
+  }
+  async get(key: string) {
+    const f = this.file(key);
+    try {
+      const [body, meta] = await Promise.all([fs.readFile(f), fs.readFile(`${f}.meta`, "utf8").catch(() => "{}")]);
+      return { body, contentType: (JSON.parse(meta).contentType as string) ?? "application/octet-stream" };
+    } catch {
+      return null;
+    }
+  }
+  async delete(key: string) {
+    const f = this.file(key);
+    await fs.rm(f, { force: true });
+    await fs.rm(`${f}.meta`, { force: true });
+  }
+  async deletePrefix(prefix: string) {
+    assertSafeKey(prefix);
+    await fs.rm(path.join(this.root, prefix), { recursive: true, force: true });
+  }
+  async signedUrl() {
+    return null;
+  }
+}
+
+class S3Storage implements StorageDriver {
+  private client: S3Client;
+  constructor(private bucket: string) {
+    this.client = new S3Client({
+      region: process.env.S3_REGION ?? "eu-central-2",
+      endpoint: process.env.S3_ENDPOINT || undefined,
+      forcePathStyle: process.env.S3_FORCE_PATH_STYLE === "true",
+      credentials:
+        process.env.S3_ACCESS_KEY_ID && process.env.S3_SECRET_ACCESS_KEY
+          ? { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY }
+          : undefined,
+    });
+  }
+  async put(key: string, body: Buffer, contentType: string) {
+    assertSafeKey(key);
+    await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: body, ContentType: contentType }));
+  }
+  async get(key: string) {
+    assertSafeKey(key);
+    try {
+      const res = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+      const bytes = await res.Body?.transformToByteArray();
+      if (!bytes) return null;
+      return { body: Buffer.from(bytes), contentType: res.ContentType ?? "application/octet-stream" };
+    } catch (err) {
+      if ((err as { name?: string }).name === "NoSuchKey") return null;
+      throw err;
+    }
+  }
+  async delete(key: string) {
+    assertSafeKey(key);
+    await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
+  }
+  async deletePrefix(prefix: string) {
+    assertSafeKey(prefix);
+    let token: string | undefined;
+    do {
+      const list = await this.client.send(
+        new ListObjectsV2Command({ Bucket: this.bucket, Prefix: prefix, ContinuationToken: token }),
+      );
+      const objects = (list.Contents ?? []).map((o) => ({ Key: o.Key! }));
+      if (objects.length) {
+        await this.client.send(new DeleteObjectsCommand({ Bucket: this.bucket, Delete: { Objects: objects } }));
+      }
+      token = list.IsTruncated ? list.NextContinuationToken : undefined;
+    } while (token);
+  }
+  async signedUrl(key: string, opts: { fileName?: string; inline?: boolean }) {
+    assertSafeKey(key);
+    const disposition = `${opts.inline ? "inline" : "attachment"}${
+      opts.fileName ? `; filename*=UTF-8''${encodeURIComponent(opts.fileName)}` : ""
+    }`;
+    return getSignedUrl(
+      this.client,
+      new GetObjectCommand({ Bucket: this.bucket, Key: key, ResponseContentDisposition: disposition }),
+      { expiresIn: 300 },
+    );
+  }
+}
+
+let driver: StorageDriver | undefined;
+
+export function storage(): StorageDriver {
+  if (!driver) {
+    driver =
+      process.env.STORAGE_DRIVER === "s3"
+        ? new S3Storage(process.env.S3_BUCKET ?? "fahrzeugausweis")
+        : new LocalStorage(path.resolve(/*turbopackIgnore: true*/ process.env.LOCAL_STORAGE_DIR ?? ".data/storage"));
+  }
+  return driver;
+}
+
+export function userPrefix(userId: string) {
+  return `users/${userId}/`;
+}
+
+export function safeFileName(name: string) {
+  const base = name.normalize("NFKD").replace(/[^\w.-]+/g, "_").replace(/_+/g, "_").slice(-80);
+  return base || "file";
+}

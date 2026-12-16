@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { requireUser } from "@/lib/session";
+import { PageTitle } from "@/components/app/page-title";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProfileForm, PreferencesForm, DeleteAccountForm } from "./forms";
+import { PasswordForm } from "./password-form";
+import { TwoFactorSection } from "./two-factor";
+import { buttonClasses } from "@/components/ui/button";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/app/settings">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "settings" });
+  return { title: t("title") };
+}
+
+export default async function SettingsPage({ params }: PageProps<"/[locale]/app/settings">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(locale);
+  const t = await getTranslations("settings");
+
+  return (
+    <div className="max-w-3xl space-y-6">
+      <PageTitle title={t("title")} />
+      <Card id="profile">
+        <CardHeader>
+          <CardTitle>{t("profile")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ProfileForm name={user.name} email={user.email} locale={user.locale} />
+        </CardContent>
+      </Card>
+
+      <Card id="security">
+        <CardHeader>
+          <CardTitle>{t("security")}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-8">
+          <PasswordForm />
+          <TwoFactorSection enabled={!!user.twoFactorEnabled} />
+        </CardContent>
+      </Card>
+
+      <Card id="preferences">
+        <CardHeader>
+          <CardTitle>
+            {t("notifications")} · {t("privacy")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <PreferencesForm
+            emailReminders={user.emailReminders}
+            pushReminders={user.pushReminders}
+            storeHolderData={user.storeHolderData}
+            keepScanImages={user.keepScanImages}
+          />
+        </CardContent>
+      </Card>
+
+      <Card id="data">
+        <CardHeader>
+          <CardTitle>{t("data")}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex flex-wrap gap-3">
+            <a href="/api/export" className={buttonClasses("outline", "md")} download>
+              {t("export")}
+            </a>
+            <a href="/api/export?format=csv" className={buttonClasses("outline", "md")} download>
+              {t("exportCsv")}
+            </a>
+          </div>
+          <DeleteAccountForm locale={locale} />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

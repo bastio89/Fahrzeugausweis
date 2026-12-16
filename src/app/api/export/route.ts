@@ -1,0 +1,87 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { eq, inArray } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
+import { getSession } from "@/lib/session";
+import { decrypt } from "@/lib/crypto";
+import { toCsv } from "@/lib/csv";
+import { todayIso } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request: NextRequest) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const userId = session.user.id;
+  const format = request.nextUrl.searchParams.get("format");
+
+  const vehicles = await db.select().from(schema.vehicle).where(eq(schema.vehicle.userId, userId));
+  const names = new Map(vehicles.map((v) => [v.id, v.nickname || v.makeModel || v.id]));
+  const [costs, fuel] = await Promise.all([
+    db.select().from(schema.costEntry).where(eq(schema.costEntry.userId, userId)),
+    db.select().from(schema.fuelEntry).where(eq(schema.fuelEntry.userId, userId)),
+  ]);
+
+  if (format === "csv") {
+    const rows = [
+      ...costs.map((c) => ({ type: "cost", vehicle: names.get(c.vehicleId), date: c.date, category: c.category, amount_chf: c.amountChf, quantity: "", unit: "", odometer_km: c.odometerKm, note: c.note })),
+      ...fuel.map((f) => ({ type: "fuel", vehicle: names.get(f.vehicleId), date: f.date, category: "fuel", amount_chf: f.totalChf, quantity: f.quantity, unit: f.unit, odometer_km: f.odometerKm, note: f.note })),
+    ].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const csv = toCsv(rows, ["type", "vehicle", "date", "category", "amount_chf", "quantity", "unit", "odometer_km", "note"]);
+    return new NextResponse(csv, {
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="kosten-${todayIso()}.csv"`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  const vehicleIds = vehicles.map((v) => v.id);
+  const [user] = await db.select().from(schema.user).where(eq(schema.user.id, userId));
+  const [reminders, documents, odometer, holders, sub] = await Promise.all([
+    db.select().from(schema.reminder).where(eq(schema.reminder.userId, userId)),
+    db.select().from(schema.document).where(eq(schema.document.userId, userId)),
+    db.select().from(schema.odometerEntry).where(eq(schema.odometerEntry.userId, userId)),
+    vehicleIds.length ? db.select().from(schema.holderData).where(inArray(schema.holderData.vehicleId, vehicleIds)) : Promise.resolve([]),
+    db.select().from(schema.subscription).where(eq(schema.subscription.userId, userId)),
+  ]);
+  const holderByVehicle = new Map(
+    holders.map((h) => {
+      try {
+        return [h.vehicleId, JSON.parse(decrypt(h.ciphertext))];
+      } catch {
+        return [h.vehicleId, null];
+      }
+    }),
+  );
+
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    account: {
+      name: user.name,
+      email: user.email,
+      locale: user.locale,
+      createdAt: user.createdAt,
+      settings: {
+        emailReminders: user.emailReminders,
+        pushReminders: user.pushReminders,
+        storeHolderData: user.storeHolderData,
+        keepScanImages: user.keepScanImages,
+      },
+    },
+    subscription: sub[0] ? { plan: sub[0].plan, status: sub[0].status, interval: sub[0].interval, currentPeriodEnd: sub[0].currentPeriodEnd } : null,
+    vehicles: vehicles.map((v) => ({ ...v, userId: undefined, holderData: holderByVehicle.get(v.id) ?? undefined })),
+    reminders: reminders.map((r) => ({ ...r, userId: undefined })),
+    documents: documents.map((d) => ({ ...d, userId: undefined, fileKey: undefined })),
+    costs: costs.map((c) => ({ ...c, userId: undefined })),
+    fuel: fuel.map((f) => ({ ...f, userId: undefined })),
+    odometer: odometer.map((o) => ({ ...o, userId: undefined })),
+  };
+  return new NextResponse(JSON.stringify(payload, null, 2), {
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Disposition": `attachment; filename="fahrzeugausweis-export-${todayIso()}.json"`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
