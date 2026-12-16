@@ -165,7 +165,8 @@
     "current": "Aktueller Plan",
     "paymentMethods": "Bezahlen mit TWINT, Kreditkarte, Apple Pay oder Google Pay.",
     "billedYearly": "{price} jährlich abgerechnet",
-    "faqTitle": "Fragen zu Abo und Zahlung"
+    "faqTitle": "Fragen zu Abo und Zahlung",
+    "perMonthShort": "/ Mt."
   },
   "guide": {
     "title": "Fahrzeugausweis erklärt: Was steht wo?",

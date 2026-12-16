@@ -14,7 +14,7 @@ export type SampleField = {
 };
 
 /** Wide fields span two columns in the vehicle grid. */
-const WIDE = new Set(["01-06", "21", "23", "15", "39", "38", "19"]);
+const WIDE = new Set(["01-06", "21", "23", "19", "39", "38"]);
 
 export function SampleDocument({
   fields,
@@ -47,22 +47,22 @@ export function SampleDocument({
     const active = f.nr === selected;
     const content = (
       <>
-        <span
-          className={cn(
-            "absolute left-1.5 top-1 font-mono text-[10px] font-semibold",
-            active ? "text-white/80" : "text-brand-700",
-          )}
-        >
+        <span className={cn("block font-mono text-[10px] font-semibold", active ? "text-white/80" : "text-brand-700")}>
           {f.nr}
         </span>
-        <span className={cn("block whitespace-pre-line pt-3 font-mono text-[11px] leading-tight sm:text-xs", active ? "text-white" : "text-ink-800")}>
+        <span
+          className={cn(
+            "mt-0.5 block whitespace-pre-line break-words font-mono text-[11px] leading-tight sm:text-xs",
+            active ? "text-white" : "text-ink-800",
+          )}
+        >
           {f.value}
           {f.unit && f.value !== "—" ? ` ${f.unit}` : ""}
         </span>
       </>
     );
     const cls = cn(
-      "relative min-h-12 rounded-md border px-1.5 pb-1.5 text-left transition-colors",
+      "min-h-11 min-w-0 rounded-md border px-1.5 py-1 text-left transition-colors",
       WIDE.has(f.nr) && "col-span-2",
       active ? "border-brand-700 bg-brand-700" : "border-ink-300/70 bg-white/70",
       interactive && !active && "hover:border-brand-500 hover:bg-brand-50",
@@ -90,7 +90,7 @@ export function SampleDocument({
       <div className="relative overflow-hidden rounded-2xl border border-ink-300 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm sm:p-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center text-6xl font-black tracking-widest text-red-500/15 select-none sm:text-8xl"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center text-5xl font-black tracking-widest text-red-500/15 select-none sm:text-7xl"
           style={{ transform: "rotate(-18deg)" }}
         >
           {watermark}
@@ -98,11 +98,11 @@ export function SampleDocument({
         <div className="relative grid gap-3 md:grid-cols-[1fr_1.6fr]">
           <section aria-label={holderTitle}>
             <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-500">{holderTitle}</h3>
-            <div className="grid grid-cols-2 gap-1.5">{holder.map((f) => box({ ...f }))}</div>
+            <div className="grid grid-cols-2 gap-1.5">{holder.map((f) => box(f))}</div>
           </section>
           <section aria-label={vehicleTitle}>
             <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-500">{vehicleTitle}</h3>
-            <div className="grid grid-cols-4 gap-1.5">{vehicle.map((f) => box(f))}</div>
+            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">{vehicle.map((f) => box(f))}</div>
           </section>
         </div>
       </div>

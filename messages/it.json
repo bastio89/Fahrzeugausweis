@@ -165,7 +165,8 @@
     "current": "Piano attuale",
     "paymentMethods": "Paga con TWINT, carta di credito, Apple Pay o Google Pay.",
     "billedYearly": "{price} fatturati annualmente",
-    "faqTitle": "Domande su abbonamento e pagamento"
+    "faqTitle": "Domande su abbonamento e pagamento",
+    "perMonthShort": "/ mese"
   },
   "guide": {
     "title": "La licenza di circolazione spiegata: cosa si trova dove?",

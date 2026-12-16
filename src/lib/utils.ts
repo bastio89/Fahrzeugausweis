@@ -45,7 +45,8 @@ export function formatBytes(bytes: number, locale: string) {
     v /= 1024;
     i++;
   }
-  return `${formatNumber(v, locale, i === 0 ? 0 : 1)} ${units[i]}`;
+  const n = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: i === 0 ? 0 : 1 }).format(v);
+  return `${n} ${units[i]}`;
 }
 
 /** ISO date (YYYY-MM-DD) for "today" in Swiss time. */

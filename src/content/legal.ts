@@ -1,0 +1,300 @@
+/**
+ * Rechtstexte als VORLAGEN. Sie müssen vor dem Launch von einer Fachperson
+ * geprüft und mit den echten Angaben (Firma, Dienstleister) ergänzt werden.
+ * Platzhalter stehen in eckigen Klammern.
+ */
+import type { Localized } from "@/lib/registration/fields";
+
+export type LegalSection = { heading: Localized; paragraphs: Localized[]; list?: Localized[] };
+export type LegalDoc = { title: Localized; updated: string; sections: LegalSection[] };
+
+const L = (de: string, fr: string, it: string): Localized => ({ de, fr, it });
+
+export const PRIVACY: LegalDoc = {
+  title: L("Datenschutzerklärung", "Déclaration de protection des données", "Informativa sulla protezione dei dati"),
+  updated: "2026-12-16",
+  sections: [
+    {
+      heading: L("1. Verantwortliche Stelle", "1. Responsable du traitement", "1. Titolare del trattamento"),
+      paragraphs: [
+        L(
+          "Verantwortlich für die Bearbeitung deiner Personendaten ist die im Impressum genannte Betreiberin dieser App. Bei Fragen zum Datenschutz erreichst du uns unter der dort angegebenen E-Mail-Adresse.",
+          "Le responsable du traitement de vos données personnelles est l'exploitant de cette app indiqué dans les mentions légales. Pour toute question relative à la protection des données, vous pouvez nous joindre à l'adresse e-mail qui y figure.",
+          "Il titolare del trattamento dei tuoi dati personali è il gestore di questa app indicato nell'impressum. Per domande sulla protezione dei dati puoi contattarci all'indirizzo e-mail ivi indicato.",
+        ),
+        L(
+          "Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Soweit die Datenschutz-Grundverordnung der EU (DSGVO) anwendbar ist, gelten die Ausführungen sinngemäss.",
+          "Cette déclaration est fondée sur la loi suisse sur la protection des données (LPD). Dans la mesure où le règlement général sur la protection des données de l'UE (RGPD) est applicable, les explications s'appliquent par analogie.",
+          "La presente informativa si basa sulla legge svizzera sulla protezione dei dati (LPD). Nella misura in cui sia applicabile il regolamento generale sulla protezione dei dati dell'UE (RGPD), le spiegazioni valgono per analogia.",
+        ),
+      ],
+    },
+    {
+      heading: L("2. Welche Daten wir bearbeiten", "2. Données traitées", "2. Dati trattati"),
+      paragraphs: [
+        L(
+          "Wir bearbeiten nur Daten, die für die Nutzung der App nötig sind oder die du freiwillig angibst:",
+          "Nous ne traitons que les données nécessaires à l'utilisation de l'app ou que vous fournissez volontairement :",
+          "Trattiamo solo i dati necessari per l'uso dell'app o che fornisci volontariamente:",
+        ),
+      ],
+      list: [
+        L(
+          "Kontodaten: Name, E-Mail-Adresse, Passwort (nur als sicherer Hash gespeichert), Spracheinstellung, optional Zwei-Faktor-Schlüssel.",
+          "Données de compte : nom, adresse e-mail, mot de passe (enregistré uniquement sous forme de hachage sécurisé), langue, éventuellement clé d'authentification à deux facteurs.",
+          "Dati dell'account: nome, indirizzo e-mail, password (salvata solo come hash sicuro), lingua, eventualmente chiave di autenticazione a due fattori.",
+        ),
+        L(
+          "Fahrzeugdaten aus dem Fahrzeugausweis (rechte Seite), z. B. Kontrollschild, Stammnummer, Fahrgestellnummer, Marke und Typ, Gewichte und Prüfdaten.",
+          "Données du véhicule issues du permis de circulation (page de droite), p. ex. plaques, numéro matricule, numéro de châssis, marque et type, poids et dates d'expertise.",
+          "Dati del veicolo dalla licenza di circolazione (pagina destra), ad es. targa, numero di matricola, numero di telaio, marca e tipo, pesi e date di collaudo.",
+        ),
+        L(
+          "Halterdaten (Name, Adresse, Geburtsdatum) nur, wenn du die entsprechende Einstellung aktivierst. Sie werden dann verschlüsselt gespeichert.",
+          "Données du détenteur (nom, adresse, date de naissance) uniquement si vous activez le paramètre correspondant. Elles sont alors enregistrées de manière chiffrée.",
+          "Dati del detentore (nome, indirizzo, data di nascita) solo se attivi l'impostazione corrispondente. Vengono allora salvati in forma cifrata.",
+        ),
+        L(
+          "Inhalte, die du erfasst: Dokumente, Kosten, Tankfüllungen, Kilometerstände, Erinnerungen und Notizen.",
+          "Contenus que vous saisissez : documents, coûts, pleins, kilométrages, rappels et remarques.",
+          "Contenuti che inserisci: documenti, costi, rifornimenti, chilometraggi, promemoria e note.",
+        ),
+        L(
+          "Technische Daten: IP-Adresse und Browserangaben in Sitzungs- und Server-Logs, zur Sicherheit und Fehlersuche.",
+          "Données techniques : adresse IP et informations du navigateur dans les journaux de session et de serveur, pour la sécurité et le dépannage.",
+          "Dati tecnici: indirizzo IP e informazioni sul browser nei log di sessione e del server, per sicurezza e risoluzione dei problemi.",
+        ),
+        L(
+          "Zahlungsdaten werden direkt vom Zahlungsdienstleister bearbeitet; wir erhalten keine vollständigen Karten- oder TWINT-Daten.",
+          "Les données de paiement sont traitées directement par le prestataire de paiement ; nous ne recevons pas les données complètes de carte ou TWINT.",
+          "I dati di pagamento sono trattati direttamente dal fornitore di servizi di pagamento; non riceviamo i dati completi della carta o di TWINT.",
+        ),
+      ],
+    },
+    {
+      heading: L("3. Zwecke", "3. Finalités", "3. Finalità"),
+      paragraphs: [
+        L(
+          "Wir verwenden die Daten, um die App bereitzustellen (Konto, Fahrzeugverwaltung, Texterkennung, Erinnerungen per E-Mail und Push), Abos abzurechnen, Anfragen zu beantworten, Missbrauch zu verhindern und die Erkennungsqualität zu messen (nur anhand von Korrekturstatistiken, ohne Inhalte weiterzugeben). Wir verkaufen keine Daten und verwenden keine Werbe-Tracker.",
+          "Nous utilisons les données pour fournir l'app (compte, gestion des véhicules, reconnaissance du texte, rappels par e-mail et push), facturer les abonnements, répondre aux demandes, prévenir les abus et mesurer la qualité de la reconnaissance (uniquement à partir de statistiques de corrections, sans transmettre de contenus). Nous ne vendons pas de données et n'utilisons pas de traceurs publicitaires.",
+          "Utilizziamo i dati per fornire l'app (account, gestione dei veicoli, riconoscimento del testo, promemoria via e-mail e push), fatturare gli abbonamenti, rispondere alle richieste, prevenire abusi e misurare la qualità del riconoscimento (solo tramite statistiche sulle correzioni, senza trasmettere contenuti). Non vendiamo dati e non utilizziamo tracker pubblicitari.",
+        ),
+      ],
+    },
+    {
+      heading: L("4. Ausweis-Scan", "4. Scan du permis", "4. Scansione della licenza"),
+      paragraphs: [
+        L(
+          "Für die automatische Erkennung wird das Foto im Browser verkleinert und von Metadaten (z. B. Standort) befreit. Optional kannst du die linke Hälfte vor dem Hochladen schwärzen. Das Bild wird verschlüsselt an den unten genannten KI-Dienstleister übermittelt, der die Felder ausliest. Nach dem Speichern löschen wir das Bild, sofern du nicht ausdrücklich gewählt hast, es aufzubewahren. Nicht bestätigte Scans werden spätestens nach 24 Stunden gelöscht.",
+          "Pour la reconnaissance automatique, la photo est réduite dans le navigateur et débarrassée de ses métadonnées (p. ex. localisation). Vous pouvez masquer la moitié gauche avant l'envoi. L'image est transmise de manière chiffrée au prestataire d'IA mentionné ci-dessous, qui lit les champs. Après l'enregistrement, nous supprimons l'image, sauf si vous avez expressément choisi de la conserver. Les scans non confirmés sont supprimés au plus tard après 24 heures.",
+          "Per il riconoscimento automatico la foto viene ridotta nel browser e privata dei metadati (ad es. posizione). Puoi oscurare la metà sinistra prima del caricamento. L'immagine viene trasmessa in forma cifrata al fornitore di IA indicato di seguito, che legge i campi. Dopo il salvataggio eliminiamo l'immagine, a meno che tu non abbia scelto espressamente di conservarla. Le scansioni non confermate vengono eliminate al più tardi dopo 24 ore.",
+        ),
+      ],
+    },
+    {
+      heading: L("5. Dienstleister und Speicherort", "5. Prestataires et lieu de stockage", "5. Fornitori e luogo di archiviazione"),
+      paragraphs: [
+        L(
+          "Wir setzen sorgfältig ausgewählte Dienstleister ein, die Daten nur in unserem Auftrag bearbeiten:",
+          "Nous faisons appel à des prestataires soigneusement sélectionnés qui ne traitent les données que sur notre mandat :",
+          "Ci avvaliamo di fornitori accuratamente selezionati che trattano i dati solo su nostro incarico:",
+        ),
+      ],
+      list: [
+        L(
+          "Datenbank und Dateispeicher: Supabase, Rechenzentrum Zürich (Schweiz).",
+          "Base de données et stockage de fichiers : Supabase, centre de données de Zurich (Suisse).",
+          "Database e archiviazione dei file: Supabase, centro dati di Zurigo (Svizzera).",
+        ),
+        L(
+          "Webhosting: Vercel, Serverregion Frankfurt (EU).",
+          "Hébergement web : Vercel, région de serveurs Francfort (UE).",
+          "Hosting web: Vercel, regione server Francoforte (UE).",
+        ),
+        L(
+          "Texterkennung: [Name und Standort des KI-Anbieters]. Daten werden nicht für das Training verwendet [vertraglich bestätigen].",
+          "Reconnaissance du texte : [nom et lieu du fournisseur d'IA]. Les données ne sont pas utilisées pour l'entraînement [à confirmer contractuellement].",
+          "Riconoscimento del testo: [nome e sede del fornitore di IA]. I dati non vengono utilizzati per l'addestramento [da confermare contrattualmente].",
+        ),
+        L("E-Mail-Versand: [Name und Standort des E-Mail-Dienstes].", "Envoi d'e-mails : [nom et lieu du service e-mail].", "Invio di e-mail: [nome e sede del servizio e-mail]."),
+        L(
+          "Zahlungen: Stripe (inkl. TWINT); Stripe ist für Zahlungsdaten eigenständig verantwortlich.",
+          "Paiements : Stripe (y c. TWINT) ; Stripe est responsable de manière indépendante des données de paiement.",
+          "Pagamenti: Stripe (incl. TWINT); Stripe è responsabile in modo autonomo dei dati di pagamento.",
+        ),
+      ],
+    },
+    {
+      heading: L("6. Bekanntgabe ins Ausland", "6. Communication à l'étranger", "6. Comunicazione all'estero"),
+      paragraphs: [
+        L(
+          "Daten können in Staaten der EU bzw. des EWR bearbeitet werden, die gemäss Bundesrat einen angemessenen Datenschutz bieten. Bei einer Übermittlung in andere Staaten (z. B. die USA) stützen wir uns auf die Standardvertragsklauseln der EU-Kommission mit Schweizer Ergänzungen oder auf eine Zertifizierung nach dem Swiss-U.S. Data Privacy Framework.",
+          "Les données peuvent être traitées dans des États de l'UE ou de l'EEE qui, selon le Conseil fédéral, offrent une protection adéquate. En cas de transfert vers d'autres États (p. ex. les États-Unis), nous nous fondons sur les clauses contractuelles types de la Commission européenne avec compléments suisses ou sur une certification selon le Swiss-U.S. Data Privacy Framework.",
+          "I dati possono essere trattati in Stati dell'UE o del SEE che secondo il Consiglio federale offrono una protezione adeguata. In caso di trasferimento verso altri Stati (ad es. gli USA) ci basiamo sulle clausole contrattuali tipo della Commissione europea con integrazioni svizzere o su una certificazione secondo lo Swiss-U.S. Data Privacy Framework.",
+        ),
+      ],
+    },
+    {
+      heading: L("7. Cookies und Analyse", "7. Cookies et analyse", "7. Cookie e analisi"),
+      paragraphs: [
+        L(
+          "Wir verwenden nur technisch notwendige Cookies, insbesondere für die Anmeldung. Falls wir eine Reichweitenmessung einsetzen, ist sie cookielos und speichert keine persönlichen Profile.",
+          "Nous n'utilisons que des cookies techniquement nécessaires, notamment pour la connexion. Si nous mesurons l'audience, cette mesure se fait sans cookies et sans profils personnels.",
+          "Utilizziamo solo cookie tecnicamente necessari, in particolare per l'accesso. Se misuriamo l'audience, lo facciamo senza cookie e senza profili personali.",
+        ),
+      ],
+    },
+    {
+      heading: L("8. Aufbewahrung", "8. Conservation", "8. Conservazione"),
+      paragraphs: [
+        L(
+          "Wir speichern deine Daten, solange dein Konto besteht. Beim Löschen des Kontos werden alle Daten inklusive Dateien gelöscht. Buchhaltungsrelevante Belege bewahren wir gemäss gesetzlicher Pflicht 10 Jahre auf. Server-Logs werden nach spätestens 30 Tagen gelöscht.",
+          "Nous conservons vos données tant que votre compte existe. Lors de la suppression du compte, toutes les données, fichiers compris, sont supprimées. Les pièces comptables sont conservées 10 ans conformément à l'obligation légale. Les journaux de serveur sont supprimés au plus tard après 30 jours.",
+          "Conserviamo i tuoi dati finché esiste il tuo account. Con l'eliminazione dell'account vengono eliminati tutti i dati, file compresi. I documenti contabili vengono conservati per 10 anni secondo l'obbligo di legge. I log del server vengono eliminati al più tardi dopo 30 giorni.",
+        ),
+      ],
+    },
+    {
+      heading: L("9. Deine Rechte", "9. Vos droits", "9. I tuoi diritti"),
+      paragraphs: [
+        L(
+          "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Herausgabe deiner Daten. Vieles kannst du direkt in der App erledigen (Export und Kontolöschung in den Einstellungen). Du kannst dich zudem beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.",
+          "Vous avez le droit d'accéder à vos données, de les faire rectifier, effacer et remettre. Vous pouvez faire une grande partie directement dans l'app (export et suppression du compte dans les paramètres). Vous pouvez en outre déposer une plainte auprès du Préposé fédéral à la protection des données et à la transparence (PFPDT).",
+          "Hai il diritto di accesso, rettifica, cancellazione e consegna dei tuoi dati. Molto puoi farlo direttamente nell'app (esportazione ed eliminazione dell'account nelle impostazioni). Puoi inoltre presentare reclamo all'Incaricato federale della protezione dei dati e della trasparenza (IFPDT).",
+        ),
+      ],
+    },
+    {
+      heading: L("10. Sicherheit", "10. Sécurité", "10. Sicurezza"),
+      paragraphs: [
+        L(
+          "Alle Verbindungen sind verschlüsselt (TLS). Halterdaten werden zusätzlich auf Feldebene verschlüsselt. Passwörter werden nur als Hash gespeichert, und du kannst eine Zwei-Faktor-Authentifizierung aktivieren.",
+          "Toutes les connexions sont chiffrées (TLS). Les données du détenteur sont en outre chiffrées au niveau des champs. Les mots de passe ne sont enregistrés que sous forme de hachage, et vous pouvez activer l'authentification à deux facteurs.",
+          "Tutte le connessioni sono cifrate (TLS). I dati del detentore sono inoltre cifrati a livello di campo. Le password vengono salvate solo come hash e puoi attivare l'autenticazione a due fattori.",
+        ),
+      ],
+    },
+    {
+      heading: L("11. Änderungen", "11. Modifications", "11. Modifiche"),
+      paragraphs: [
+        L(
+          "Wir können diese Erklärung anpassen. Es gilt die jeweils hier veröffentlichte Fassung. Über wesentliche Änderungen informieren wir per E-Mail.",
+          "Nous pouvons adapter cette déclaration. La version publiée ici fait foi. Nous informons par e-mail des modifications importantes.",
+          "Possiamo modificare la presente informativa. Fa fede la versione pubblicata qui. Informiamo via e-mail sulle modifiche sostanziali.",
+        ),
+      ],
+    },
+  ],
+};
+
+export const TERMS: LegalDoc = {
+  title: L("Allgemeine Geschäftsbedingungen", "Conditions générales", "Condizioni generali"),
+  updated: "2026-12-16",
+  sections: [
+    {
+      heading: L("1. Geltungsbereich", "1. Champ d'application", "1. Campo d'applicazione"),
+      paragraphs: [
+        L(
+          "Diese AGB regeln die Nutzung der App zwischen der im Impressum genannten Betreiberin und den Nutzerinnen und Nutzern. Mit der Registrierung akzeptierst du diese AGB.",
+          "Les présentes CG régissent l'utilisation de l'app entre l'exploitant indiqué dans les mentions légales et les utilisatrices et utilisateurs. En vous inscrivant, vous acceptez ces CG.",
+          "Le presenti CG disciplinano l'uso dell'app tra il gestore indicato nell'impressum e le utenti e gli utenti. Con la registrazione accetti queste CG.",
+        ),
+      ],
+    },
+    {
+      heading: L("2. Leistungen", "2. Prestations", "2. Prestazioni"),
+      paragraphs: [
+        L(
+          "Die App hilft bei der Verwaltung von Fahrzeugdaten, Dokumenten, Kosten und Terminen. Sie ist keine amtliche Anwendung und ersetzt weder den Fahrzeugausweis noch Mitteilungen von Behörden (z. B. das MFK-Aufgebot). Berechnete Termine sind Schätzungen. Die automatische Texterkennung kann Fehler enthalten; du bist dafür verantwortlich, die Daten vor dem Speichern zu prüfen.",
+          "L'app aide à gérer les données de véhicules, documents, coûts et échéances. Elle n'est pas une application officielle et ne remplace ni le permis de circulation ni les communications des autorités (p. ex. la convocation à l'expertise). Les dates calculées sont des estimations. La reconnaissance automatique du texte peut comporter des erreurs ; il vous incombe de vérifier les données avant de les enregistrer.",
+          "L'app aiuta a gestire dati dei veicoli, documenti, costi e scadenze. Non è un'applicazione ufficiale e non sostituisce né la licenza di circolazione né le comunicazioni delle autorità (ad es. la convocazione al collaudo). Le date calcolate sono stime. Il riconoscimento automatico del testo può contenere errori; sei responsabile di verificare i dati prima del salvataggio.",
+        ),
+      ],
+    },
+    {
+      heading: L("3. Konto", "3. Compte", "3. Account"),
+      paragraphs: [
+        L(
+          "Du musst bei der Registrierung wahre Angaben machen und deine Zugangsdaten geheim halten. Pro Person ist ein Gratis-Konto erlaubt. Du darfst nur Fahrzeugausweise erfassen, zu deren Bearbeitung du berechtigt bist.",
+          "Vous devez fournir des informations exactes lors de l'inscription et garder vos identifiants secrets. Un compte gratuit par personne est autorisé. Vous ne pouvez saisir que des permis de circulation que vous êtes autorisé à traiter.",
+          "Devi fornire dati veritieri al momento della registrazione e mantenere segrete le tue credenziali. È consentito un account gratuito per persona. Puoi registrare solo licenze di circolazione che sei autorizzato a trattare.",
+        ),
+      ],
+    },
+    {
+      heading: L("4. Pläne, Preise und Zahlung", "4. Plans, prix et paiement", "4. Piani, prezzi e pagamento"),
+      paragraphs: [
+        L(
+          "Der Gratis-Plan ist kostenlos. Die Preise der kostenpflichtigen Pläne sind auf der Preisseite in CHF inklusive MWST angegeben. Abos werden im Voraus monatlich oder jährlich belastet und verlängern sich automatisch um die gewählte Periode, bis sie gekündigt werden.",
+          "Le plan gratuit est sans frais. Les prix des plans payants figurent sur la page des prix en CHF, TVA incluse. Les abonnements sont débités à l'avance mensuellement ou annuellement et se renouvellent automatiquement pour la période choisie jusqu'à leur résiliation.",
+          "Il piano gratuito non ha costi. I prezzi dei piani a pagamento sono indicati nella pagina dei prezzi in CHF IVA inclusa. Gli abbonamenti vengono addebitati in anticipo mensilmente o annualmente e si rinnovano automaticamente per il periodo scelto fino alla disdetta.",
+        ),
+        L(
+          "Preisänderungen kündigen wir mindestens 30 Tage im Voraus an; sie gelten ab der nächsten Verlängerung.",
+          "Nous annonçons les modifications de prix au moins 30 jours à l'avance ; elles s'appliquent dès le prochain renouvellement.",
+          "Annunciamo le modifiche di prezzo almeno 30 giorni prima; si applicano dal rinnovo successivo.",
+        ),
+      ],
+    },
+    {
+      heading: L("5. Kündigung", "5. Résiliation", "5. Disdetta"),
+      paragraphs: [
+        L(
+          "Du kannst ein Abo jederzeit auf Ende der laufenden Periode kündigen. Bereits bezahlte Beträge werden nicht anteilig zurückerstattet, ausser das Gesetz verlangt es. Danach gilt der Gratis-Plan; bestehende Daten bleiben erhalten. Du kannst dein Konto jederzeit löschen.",
+          "Vous pouvez résilier un abonnement à tout moment pour la fin de la période en cours. Les montants déjà payés ne sont pas remboursés au prorata, sauf si la loi l'exige. Le plan gratuit s'applique ensuite ; les données existantes sont conservées. Vous pouvez supprimer votre compte à tout moment.",
+          "Puoi disdire un abbonamento in qualsiasi momento per la fine del periodo in corso. Gli importi già pagati non vengono rimborsati pro rata, salvo che la legge lo richieda. In seguito si applica il piano gratuito; i dati esistenti restano conservati. Puoi eliminare il tuo account in qualsiasi momento.",
+        ),
+      ],
+    },
+    {
+      heading: L("6. Verfügbarkeit", "6. Disponibilité", "6. Disponibilità"),
+      paragraphs: [
+        L(
+          "Wir bemühen uns um eine hohe Verfügbarkeit, können aber keinen unterbrechungsfreien Betrieb garantieren. Wartungsarbeiten führen wir wenn möglich zu Randzeiten durch.",
+          "Nous nous efforçons d'assurer une haute disponibilité, mais ne pouvons garantir un fonctionnement ininterrompu. Les travaux de maintenance sont effectués si possible en dehors des heures de pointe.",
+          "Ci impegniamo a garantire un'elevata disponibilità, ma non possiamo garantire un funzionamento ininterrotto. Le manutenzioni vengono eseguite se possibile in orari marginali.",
+        ),
+      ],
+    },
+    {
+      heading: L("7. Haftung", "7. Responsabilité", "7. Responsabilità"),
+      paragraphs: [
+        L(
+          "Wir haften für Schäden nur bei Vorsatz oder grober Fahrlässigkeit. Insbesondere haften wir nicht für verpasste Termine, Bussen oder Folgen falsch erkannter oder falsch erfasster Daten. Zwingende gesetzliche Haftungsbestimmungen bleiben vorbehalten.",
+          "Nous ne répondons des dommages qu'en cas d'intention ou de négligence grave. Nous ne répondons notamment pas des échéances manquées, des amendes ou des conséquences de données mal reconnues ou mal saisies. Les dispositions légales impératives en matière de responsabilité demeurent réservées.",
+          "Rispondiamo dei danni solo in caso di dolo o colpa grave. In particolare non rispondiamo di scadenze mancate, multe o conseguenze di dati riconosciuti o inseriti in modo errato. Sono fatte salve le disposizioni legali imperative in materia di responsabilità.",
+        ),
+      ],
+    },
+    {
+      heading: L("8. Deine Inhalte", "8. Vos contenus", "8. I tuoi contenuti"),
+      paragraphs: [
+        L(
+          "Deine Daten und Dokumente gehören dir. Du räumst uns nur die Rechte ein, die nötig sind, um die App zu betreiben. Du darfst keine rechtswidrigen Inhalte hochladen.",
+          "Vos données et documents vous appartiennent. Vous ne nous accordez que les droits nécessaires à l'exploitation de l'app. Vous ne pouvez pas télécharger de contenus illicites.",
+          "I tuoi dati e documenti ti appartengono. Ci concedi solo i diritti necessari per gestire l'app. Non puoi caricare contenuti illeciti.",
+        ),
+      ],
+    },
+    {
+      heading: L("9. Änderungen der AGB", "9. Modification des CG", "9. Modifica delle CG"),
+      paragraphs: [
+        L(
+          "Wir können diese AGB ändern. Wesentliche Änderungen teilen wir mindestens 30 Tage im Voraus per E-Mail mit. Bist du nicht einverstanden, kannst du vor Inkrafttreten kündigen.",
+          "Nous pouvons modifier ces CG. Nous communiquons les modifications importantes au moins 30 jours à l'avance par e-mail. Si vous n'êtes pas d'accord, vous pouvez résilier avant leur entrée en vigueur.",
+          "Possiamo modificare queste CG. Comunichiamo le modifiche sostanziali almeno 30 giorni prima via e-mail. Se non sei d'accordo, puoi disdire prima della loro entrata in vigore.",
+        ),
+      ],
+    },
+    {
+      heading: L("10. Recht und Gerichtsstand", "10. Droit applicable et for", "10. Diritto applicabile e foro"),
+      paragraphs: [
+        L(
+          "Es gilt Schweizer Recht. Gerichtsstand ist [Sitz der Betreiberin], vorbehalten bleiben zwingende Gerichtsstände für Konsumentinnen und Konsumenten.",
+          "Le droit suisse est applicable. Le for est à [siège de l'exploitant], sous réserve des fors impératifs pour les consommateurs.",
+          "Si applica il diritto svizzero. Il foro è [sede del gestore], fatti salvi i fori imperativi per i consumatori.",
+        ),
+      ],
+    },
+  ],
+};

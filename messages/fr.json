@@ -165,7 +165,8 @@
     "current": "Plan actuel",
     "paymentMethods": "Paiement par TWINT, carte de crédit, Apple Pay ou Google Pay.",
     "billedYearly": "{price} facturés annuellement",
-    "faqTitle": "Questions sur l'abonnement et le paiement"
+    "faqTitle": "Questions sur l'abonnement et le paiement",
+    "perMonthShort": "/ mois"
   },
   "guide": {
     "title": "Le permis de circulation expliqué : où trouver quoi ?",

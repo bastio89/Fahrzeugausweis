@@ -90,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
           </div>
-          <div className="relative">
+          <div className="relative pb-12">
             <SampleDocument
               fields={sampleFields(locale)}
               watermark={g("sample").split(" ")[0]}
@@ -101,7 +101,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               selectLabel={g("selectField")}
               interactive={false}
             />
-            <div className="absolute -bottom-6 left-4 right-4 rounded-xl border border-ink-200 bg-white p-4 shadow-lg sm:left-auto sm:w-72">
+            <div className="absolute bottom-0 left-4 right-4 rounded-xl border border-ink-200 bg-white p-4 shadow-lg sm:left-auto sm:w-72">
               <div className="flex items-start gap-3">
                 <span className="rounded-lg bg-amber-100 p-2 text-amber-700">
                   <CalendarClock className="h-5 w-5" aria-hidden="true" />
