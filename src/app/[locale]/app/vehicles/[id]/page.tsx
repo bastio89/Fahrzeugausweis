@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { eq } from "drizzle-orm";
-import { CircleHelp, Pencil, Trash2 } from "lucide-react";
+import { CircleHelp, Pencil, ScanLine, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { db, schema } from "@/lib/db";
@@ -36,6 +36,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const c = await getTranslations("common");
   const it = await getTranslations("issues");
   const ft = await getTranslations("fuelTypes");
+  const s = await getTranslations("scan");
 
   const registration = rowToRegistration(v);
   const texts = toFieldTexts(registration);
@@ -87,12 +88,18 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
         </Card>
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
             <CardTitle>{t("registrationData")}</CardTitle>
-            <Link href={`/app/vehicles/${v.id}/edit`} className={buttonClasses("outline", "sm")}>
-              <Pencil className="h-4 w-4" aria-hidden="true" />
-              {c("edit")}
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href={`/app/scan?vehicle=${v.id}`} className={buttonClasses("ghost", "sm")}>
+                <ScanLine className="h-4 w-4" aria-hidden="true" />
+                {s("rescan")}
+              </Link>
+              <Link href={`/app/vehicles/${v.id}/edit`} className={buttonClasses("outline", "sm")}>
+                <Pencil className="h-4 w-4" aria-hidden="true" />
+                {c("edit")}
+              </Link>
+            </div>
           </CardHeader>
           <CardContent>
             <p className="mb-3 text-xs text-ink-500">

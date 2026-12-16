@@ -344,7 +344,8 @@
     "unnamed": "Fahrzeug ohne Namen",
     "invalidData": "Bitte prüfe die markierten Felder.",
     "mfkProjected": "geschätzt",
-    "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt."
+    "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt.",
+    "settingsLink": "Einstellungen ändern"
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -417,7 +418,29 @@
     "wrongType": "Bitte ein Bild (JPG, PNG, WebP oder HEIC) wählen.",
     "heicUnsupported": "Dein Browser kann dieses HEIC-Bild nicht lesen. Bitte als JPG speichern oder ein Foto direkt aufnehmen.",
     "mockNotice": "Testmodus: Es ist kein KI-Anbieter konfiguriert, die Daten sind Beispielwerte.",
-    "saved": "Fahrzeugdaten gespeichert."
+    "saved": "Fahrzeugdaten gespeichert.",
+    "remaining": "{used} von {limit} Scans in diesem Monat genutzt",
+    "rateLimited": "Zu viele Scans in kurzer Zeit. Bitte versuche es später nochmals.",
+    "invalidImage": "Das Bild konnte nicht gelesen werden. Bitte wähle ein anderes Foto.",
+    "imageAlt": "Foto des Fahrzeugausweises",
+    "openImage": "Foto in voller Grösse öffnen",
+    "documentTitle": "Fahrzeugausweis (Scan)",
+    "expired": "Dieser Scan ist nicht mehr verfügbar. Starte einen neuen Scan.",
+    "rescan": "Ausweis neu scannen",
+    "forVehicle": "Die erkannten Daten ersetzen die Ausweisdaten von «{name}».",
+    "stepPhoto": "Foto",
+    "stepReview": "Prüfen",
+    "stepSave": "Speichern",
+    "privacyTitle": "Datenschutz",
+    "privacyDefault": "Halterdaten werden nicht gespeichert, das Foto wird nach dem Speichern gelöscht. Das kannst du in den Einstellungen ändern.",
+    "privacyCustom": "Gemäss deinen Einstellungen: Halterdaten {holder}, Foto {image}.",
+    "holderOn": "werden verschlüsselt gespeichert",
+    "holderOff": "werden nicht gespeichert",
+    "imageOn": "wird als Dokument aufbewahrt",
+    "imageOff": "wird nach dem Speichern gelöscht",
+    "mismatchWarning": "Die Stammnummer oder VIN weicht vom gewählten Fahrzeug ab. Prüfe, ob du das richtige Fahrzeug gewählt hast.",
+    "quotaImage": "Das Foto konnte nicht aufbewahrt werden, weil dein Speicherplatz nicht reicht. Es wurde gelöscht.",
+    "aiNotice": "Die Daten werden von einer KI gelesen und können Fehler enthalten. Bitte prüfe jedes Feld."
   },
   "reminder": {
     "title": "Erinnerungen",

@@ -344,7 +344,8 @@
     "unnamed": "Véhicule sans nom",
     "invalidData": "Veuillez vérifier les champs signalés.",
     "mfkProjected": "estimation",
-    "mfkProjectedHint": "Estimation en supposant que tous les contrôles précédents ont eu lieu à temps. Indiquez le dernier contrôle (champ 39) pour obtenir une date exacte."
+    "mfkProjectedHint": "Estimation en supposant que tous les contrôles précédents ont eu lieu à temps. Indiquez le dernier contrôle (champ 39) pour obtenir une date exacte.",
+    "settingsLink": "Modifier les paramètres"
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -417,7 +418,29 @@
     "wrongType": "Veuillez choisir une image (JPG, PNG, WebP ou HEIC).",
     "heicUnsupported": "Votre navigateur ne peut pas lire cette image HEIC. Enregistrez-la en JPG ou prenez directement une photo.",
     "mockNotice": "Mode test : aucun fournisseur d'IA n'est configuré, les données sont des valeurs d'exemple.",
-    "saved": "Données du véhicule enregistrées."
+    "saved": "Données du véhicule enregistrées.",
+    "remaining": "{used} scans sur {limit} utilisés ce mois-ci",
+    "rateLimited": "Trop de scans en peu de temps. Veuillez réessayer plus tard.",
+    "invalidImage": "L'image n'a pas pu être lue. Veuillez choisir une autre photo.",
+    "imageAlt": "Photo du permis de circulation",
+    "openImage": "Ouvrir la photo en taille réelle",
+    "documentTitle": "Permis de circulation (scan)",
+    "expired": "Ce scan n'est plus disponible. Lancez un nouveau scan.",
+    "rescan": "Scanner à nouveau le permis",
+    "forVehicle": "Les données reconnues remplacent celles du permis de «{name}».",
+    "stepPhoto": "Photo",
+    "stepReview": "Vérifier",
+    "stepSave": "Enregistrer",
+    "privacyTitle": "Protection des données",
+    "privacyDefault": "Les données du détenteur ne sont pas enregistrées et la photo est supprimée après l'enregistrement. Vous pouvez modifier cela dans les paramètres.",
+    "privacyCustom": "Selon vos paramètres : données du détenteur {holder}, photo {image}.",
+    "holderOn": "enregistrées sous forme chiffrée",
+    "holderOff": "non enregistrées",
+    "imageOn": "conservée comme document",
+    "imageOff": "supprimée après l'enregistrement",
+    "mismatchWarning": "Le numéro matricule ou le VIN diffère du véhicule choisi. Vérifiez que vous avez sélectionné le bon véhicule.",
+    "quotaImage": "La photo n'a pas pu être conservée faute d'espace de stockage. Elle a été supprimée.",
+    "aiNotice": "Les données sont lues par une IA et peuvent contenir des erreurs. Veuillez vérifier chaque champ."
   },
   "reminder": {
     "title": "Rappels",

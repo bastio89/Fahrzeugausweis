@@ -1,4 +1,8 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { generateSamples } from "../../scripts/generate-samples";
 import { registerAndVerify } from "./helpers";
 
 /** Fails if the page is wider than the viewport (horizontal scrolling on phones). */
@@ -43,9 +47,22 @@ test.describe("Mobile Darstellung", () => {
     await page.getByRole("button", { name: "Speichern" }).click();
     await expect(page.getByTestId("vehicle-name")).toHaveText("Familienauto");
     const detail = page.url();
-    for (const path of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings"]) {
-      await page.goto(path);
+    for (const p of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan"]) {
+      await page.goto(p);
       await expectNoHorizontalOverflow(page);
     }
+  });
+
+  test("Scan-Ablauf läuft auf dem Handy nicht seitlich über", async ({ page }) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scan-mobile-"));
+    await generateSamples(dir);
+    await registerAndVerify(page);
+    await page.goto("/de/app/scan");
+    await page.getByTestId("scan-file").setInputFiles(path.join(dir, "muster-c-clean.jpg"));
+    await expect(page.getByTestId("scan-preview")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    await page.getByTestId("scan-analyze").click();
+    await expect(page.getByTestId("scan-image")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
   });
 });

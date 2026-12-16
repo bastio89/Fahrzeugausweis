@@ -47,3 +47,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 !.env.example
+
+# generated test images (npm run samples:generate)
+/eval/samples/

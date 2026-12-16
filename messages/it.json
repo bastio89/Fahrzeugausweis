@@ -344,7 +344,8 @@
     "unnamed": "Veicolo senza nome",
     "invalidData": "Controlla i campi evidenziati.",
     "mfkProjected": "stima",
-    "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa."
+    "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa.",
+    "settingsLink": "Modifica le impostazioni"
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -417,7 +418,29 @@
     "wrongType": "Scegli un'immagine (JPG, PNG, WebP o HEIC).",
     "heicUnsupported": "Il tuo browser non riesce a leggere questa immagine HEIC. Salvala come JPG o scatta direttamente una foto.",
     "mockNotice": "Modalità test: nessun fornitore di IA configurato, i dati sono valori di esempio.",
-    "saved": "Dati del veicolo salvati."
+    "saved": "Dati del veicolo salvati.",
+    "remaining": "{used} di {limit} scansioni utilizzate questo mese",
+    "rateLimited": "Troppe scansioni in poco tempo. Riprova più tardi.",
+    "invalidImage": "Non è stato possibile leggere l'immagine. Scegli un'altra foto.",
+    "imageAlt": "Foto della licenza di circolazione",
+    "openImage": "Apri la foto a grandezza naturale",
+    "documentTitle": "Licenza di circolazione (scansione)",
+    "expired": "Questa scansione non è più disponibile. Avvia una nuova scansione.",
+    "rescan": "Scansiona di nuovo la licenza",
+    "forVehicle": "I dati riconosciuti sostituiscono quelli della licenza di «{name}».",
+    "stepPhoto": "Foto",
+    "stepReview": "Verifica",
+    "stepSave": "Salva",
+    "privacyTitle": "Protezione dei dati",
+    "privacyDefault": "I dati del detentore non vengono salvati e la foto viene eliminata dopo il salvataggio. Puoi modificarlo nelle impostazioni.",
+    "privacyCustom": "Secondo le tue impostazioni: dati del detentore {holder}, foto {image}.",
+    "holderOn": "salvati in forma cifrata",
+    "holderOff": "non salvati",
+    "imageOn": "conservata come documento",
+    "imageOff": "eliminata dopo il salvataggio",
+    "mismatchWarning": "Il numero di matricola o il VIN non corrisponde al veicolo scelto. Verifica di aver selezionato il veicolo giusto.",
+    "quotaImage": "Non è stato possibile conservare la foto per mancanza di spazio di archiviazione. È stata eliminata.",
+    "aiNotice": "I dati vengono letti da un'IA e possono contenere errori. Verifica ogni campo."
   },
   "reminder": {
     "title": "Promemoria",

@@ -1,14 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { getSession } from "@/lib/session";
 import { canAddVehicle, hasStorageFor } from "@/lib/limits";
 import { parseRawFields, validateRegistration, type Issue } from "@/lib/registration/validation";
-import { readRawFields } from "@/lib/vehicles/form";
+import { readExtras, readRawFields } from "@/lib/vehicles/form";
 import { createVehicle, deleteVehicle, getVehicle, updateVehicle, type VehicleExtras } from "@/lib/vehicles/service";
-import { FUEL_TYPES, VEHICLE_TYPES } from "@/lib/vehicles/constants";
 import { storage, userPrefix } from "@/lib/storage";
 import { normalizeImage } from "@/lib/images";
 import { db, schema } from "@/lib/db";
@@ -21,44 +19,6 @@ export type VehicleFormState = {
   values?: Record<string, string>;
   extras?: Record<string, string>;
 };
-
-const isoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
-  .nullable();
-
-const extrasSchema = z.object({
-  nickname: z.string().trim().max(80).nullable(),
-  vehicleType: z.enum(VEHICLE_TYPES),
-  fuelType: z.enum(FUEL_TYPES).nullable(),
-  nextInspectionDate: isoDate,
-  insuranceCompany: z.string().trim().max(120).nullable(),
-  insuranceRenewalDate: isoDate,
-  insuranceNoticeMonths: z.coerce.number().int().min(0).max(24).nullable(),
-  leasingEndDate: isoDate,
-});
-
-const EXTRA_KEYS = [
-  "nickname",
-  "vehicleType",
-  "fuelType",
-  "nextInspectionDate",
-  "insuranceCompany",
-  "insuranceRenewalDate",
-  "insuranceNoticeMonths",
-  "leasingEndDate",
-] as const;
-
-function readExtras(formData: FormData) {
-  const raw: Record<string, string> = {};
-  const val: Record<string, string | null> = {};
-  for (const k of EXTRA_KEYS) {
-    const v = String(formData.get(k) ?? "").trim();
-    raw[k] = v;
-    val[k] = v === "" ? null : v;
-  }
-  return { raw, parsed: extrasSchema.safeParse(val) };
-}
 
 export async function saveVehicle(_prev: VehicleFormState, formData: FormData): Promise<VehicleFormState> {
   const session = await getSession();
