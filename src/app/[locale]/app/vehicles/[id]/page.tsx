@@ -10,11 +10,13 @@ import { getVehicle, latestOdometer, nextMfk, rowToRegistration, vehicleName } f
 import { VEHICLE_FIELDS, localized } from "@/lib/registration/fields";
 import { toFieldTexts, validateRegistration } from "@/lib/registration/validation";
 import { kwToPs } from "@/lib/registration/normalize";
-import { formatDate, formatNumber } from "@/lib/utils";
+import { formatChf, formatDate, formatNumber, todayIso } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
+import { OdometerForm } from "@/components/logbook/entry-forms";
+import { costsByVehicleInYear } from "@/lib/costs/service";
 import { deleteVehicleAction } from "../actions";
 import { deleteHolderData } from "./holder-actions";
 
@@ -43,7 +45,9 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const warnings = validateRegistration(registration);
   const mfk = nextMfk(v);
   const [holder] = await db.select({ id: schema.holderData.id }).from(schema.holderData).where(eq(schema.holderData.vehicleId, v.id)).limit(1);
-  const odometer = await latestOdometer(v.id);
+  const year = Number(todayIso().slice(0, 4));
+  const [odometer, costsYear] = await Promise.all([latestOdometer(v.id), costsByVehicleInYear(user.id, year)]);
+  const ct = await getTranslations("costs");
 
   const display = (nr: string) => {
     if (nr === "36") return formatDate(registration.firstRegistration, locale);
@@ -141,6 +145,30 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
       </div>
 
       <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("logbookTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <dl className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="text-xs text-ink-500">{t("lastOdometer")}</dt>
+                <dd className="mt-0.5 font-medium tabular-nums" data-testid="overview-km">
+                  {odometer ? `${formatNumber(odometer, locale)} km` : "–"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-500">{ct("totalYear", { year })}</dt>
+                <dd className="mt-0.5 font-medium tabular-nums" data-testid="overview-costs">
+                  <Link href={`/app/vehicles/${v.id}/costs`} className="hover:underline">
+                    {formatChf(costsYear.get(v.id) ?? 0, locale)}
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+            <OdometerForm vehicleId={v.id} />
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>

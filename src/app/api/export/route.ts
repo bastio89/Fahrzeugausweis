@@ -22,9 +22,12 @@ export async function GET(request: NextRequest) {
   ]);
 
   if (format === "csv") {
+    // Optional: only one vehicle (link on the costs tab)
+    const only = request.nextUrl.searchParams.get("vehicle");
+    const keep = (vehicleId: string) => !only || (vehicleId === only && names.has(only));
     const rows = [
-      ...costs.map((c) => ({ type: "cost", vehicle: names.get(c.vehicleId), date: c.date, category: c.category, amount_chf: c.amountChf, quantity: "", unit: "", odometer_km: c.odometerKm, note: c.note })),
-      ...fuel.map((f) => ({ type: "fuel", vehicle: names.get(f.vehicleId), date: f.date, category: "fuel", amount_chf: f.totalChf, quantity: f.quantity, unit: f.unit, odometer_km: f.odometerKm, note: f.note })),
+      ...costs.filter((c) => keep(c.vehicleId)).map((c) => ({ type: "cost", vehicle: names.get(c.vehicleId), date: c.date, category: c.category, amount_chf: c.amountChf, quantity: "", unit: "", odometer_km: c.odometerKm, note: c.note })),
+      ...fuel.filter((f) => keep(f.vehicleId)).map((f) => ({ type: "fuel", vehicle: names.get(f.vehicleId), date: f.date, category: "fuel", amount_chf: f.totalChf, quantity: f.quantity, unit: f.unit, odometer_km: f.odometerKm, note: f.note })),
     ].sort((a, b) => String(a.date).localeCompare(String(b.date)));
     const csv = toCsv(rows, ["type", "vehicle", "date", "category", "amount_chf", "quantity", "unit", "odometer_km", "note"]);
     return new NextResponse(csv, {

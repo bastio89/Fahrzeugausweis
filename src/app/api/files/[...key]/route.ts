@@ -30,13 +30,16 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/files/[.
   const obj = await storage().get(key);
   if (!obj) return NextResponse.json({ error: "not found" }, { status: 404 });
   const disposition = `${inline ? "inline" : "attachment"}${doc ? `; filename*=UTF-8''${encodeURIComponent(doc.fileName)}` : ""}`;
-  return new NextResponse(new Uint8Array(obj.body), {
-    headers: {
-      "Content-Type": obj.contentType,
-      "Content-Disposition": disposition,
-      "Cache-Control": "private, max-age=300",
-      "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
-    },
-  });
+  const headers: Record<string, string> = {
+    "Content-Type": obj.contentType,
+    "Content-Disposition": disposition,
+    "Cache-Control": "private, max-age=300",
+    "X-Content-Type-Options": "nosniff",
+  };
+  // Browsers' PDF viewers refuse to render under a sandbox CSP. Uploads are checked by
+  // content, so only PDFs and raster images are ever stored.
+  if (obj.contentType !== "application/pdf") {
+    headers["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox";
+  }
+  return new NextResponse(new Uint8Array(obj.body), { headers });
 }

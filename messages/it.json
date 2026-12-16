@@ -290,7 +290,8 @@
     "verifyEmailBanner": "Conferma il tuo indirizzo e-mail, così potremo inviarti i promemoria.",
     "planLabel": "Piano: {plan}",
     "vehiclesUsed": "{used} di {max} veicoli",
-    "storageUsed": "{used} di {max} di spazio"
+    "storageUsed": "{used} di {max} di spazio",
+    "costsHint": "Tutti i veicoli, registro carburante incluso."
   },
   "vehicle": {
     "listTitle": "Veicoli",
@@ -345,7 +346,8 @@
     "invalidData": "Controlla i campi evidenziati.",
     "mfkProjected": "stima",
     "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa.",
-    "settingsLink": "Modifica le impostazioni"
+    "settingsLink": "Modifica le impostazioni",
+    "logbookTitle": "Chilometri e costi"
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -517,7 +519,7 @@
   "documents": {
     "title": "Documenti",
     "upload": "Carica documento",
-    "file": "File (PDF, JPG, PNG, max. 15 MB)",
+    "file": "PDF, JPG, PNG o WebP, max. 15 MB",
     "titleField": "Titolo",
     "category": "Categoria",
     "documentDate": "Data del documento",
@@ -535,7 +537,14 @@
       "damage": "Danno",
       "registration": "Licenza di circolazione (copia)",
       "other": "Altro"
-    }
+    },
+    "chooseFile": "Scegli un file o trascinalo qui",
+    "invalidImage": "Non è stato possibile leggere l'immagine.",
+    "rateLimited": "Troppi caricamenti. Riprova più tardi.",
+    "uploading": "Caricamento …",
+    "uploadedOn": "caricato il {date}",
+    "storage": "{used} di {max} occupati",
+    "privacyNote": "Per le foto rimuoviamo i metadati come il luogo di scatto."
   },
   "costs": {
     "title": "Costi",
@@ -561,7 +570,20 @@
       "cleaning": "Pulizia",
       "financing": "Leasing / finanziamento",
       "other": "Altro"
-    }
+    },
+    "yearFilter": "Anno",
+    "exportCsv": "Esporta CSV",
+    "perKmBasis": "su {km} km",
+    "perKmMissing": "Servono i chilometraggi.",
+    "kmYear": "Percorsi nel {year}",
+    "allTimePerKm": "{value} al km",
+    "byMonthAria": "Costi mensili in CHF",
+    "month": "Mese",
+    "entries": "Registrazioni {year}",
+    "emptyYear": "Nessun costo registrato quest'anno.",
+    "fuelIncluded": "A questi si aggiungono {count, plural, one {# rifornimento} other {# rifornimenti}} per {total} dal registro carburante.",
+    "toFuel": "Al registro carburante",
+    "edit": "Modifica costi"
   },
   "fuel": {
     "title": "Registro carburante",
@@ -580,7 +602,27 @@
     "consumptionHint": "Il consumo viene calcolato tra due pieni completi.",
     "odometerTitle": "Chilometraggio",
     "addOdometer": "Registra chilometraggio",
-    "odometerError": "Il chilometraggio è inferiore a una voce precedente."
+    "odometerError": "Il chilometraggio è inferiore a una voce precedente.",
+    "units": {
+      "l": "l",
+      "kwh": "kWh",
+      "kg": "kg"
+    },
+    "lastKm": "Ultimo valore: {km} km",
+    "pricePerUnitValue": "= CHF {price} per {unit}",
+    "km": "Chilometraggio",
+    "per100Value": "{value} {unit}/100 km",
+    "per100Unit": "{unit}/100 km",
+    "needTwoFull": "Da due pieni completi.",
+    "costPer100": "Costo energia per 100 km",
+    "consumptionChart": "Consumo in {unit}",
+    "consumption": "Consumo",
+    "entries": "Rifornimenti",
+    "full": "Pieno",
+    "currentKm": "Attualmente {km} km.",
+    "odometerEmpty": "Nessun chilometraggio registrato.",
+    "odometerChartHint": "Da due valori qui vedi l'andamento.",
+    "edit": "Modifica rifornimento"
   },
   "settings": {
     "title": "Impostazioni",
@@ -681,5 +723,16 @@
     "home": "Alla pagina iniziale",
     "genericTitle": "Si è verificato un errore",
     "retry": "Riprova"
+  },
+  "form": {
+    "required": "Campo obbligatorio.",
+    "invalid": "Valore non valido.",
+    "range": "Il valore è fuori dall'intervallo consentito.",
+    "lower": "Il chilometraggio è inferiore a quello di una registrazione precedente.",
+    "higher": "Il chilometraggio è superiore a quello di una registrazione successiva.",
+    "invalidForm": "Controlla i campi evidenziati."
+  },
+  "charts": {
+    "showTable": "Mostra come tabella"
   }
 }

@@ -6,7 +6,8 @@ import { requireUser } from "@/lib/session";
 import { getLimits, scansThisMonth, storageUsed } from "@/lib/limits";
 import { listReminders } from "@/lib/reminders/service";
 import { listVehicles, nextMfk, plateText, vehicleName } from "@/lib/vehicles/service";
-import { formatBytes } from "@/lib/utils";
+import { formatBytes, formatChf, todayIso } from "@/lib/utils";
+import { costsByVehicleInYear } from "@/lib/costs/service";
 import { PageTitle } from "@/components/app/page-title";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,13 +43,16 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
   const r = await getTranslations("reminder");
   const s = await getTranslations("scan");
   const c = await getTranslations("common");
-  const [vehicles, reminders, { plan, limits }, storage, scans] = await Promise.all([
+  const year = Number(todayIso().slice(0, 4));
+  const [vehicles, reminders, { plan, limits }, storage, scans, costs] = await Promise.all([
     listVehicles(user.id),
     listReminders(user.id, { status: "open", limit: 5 }),
     getLimits(user.id),
     storageUsed(user.id),
     scansThisMonth(user.id),
+    costsByVehicleInYear(user.id, year),
   ]);
+  const costsTotal = [...costs.values()].reduce((n, x) => n + x, 0);
 
   const actions = (
     <>
@@ -110,13 +114,25 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
                         <Plate text={plateText(x)} className="shrink-0 text-xs" />
                       </div>
                       <MfkBadge result={nextMfk(x)} locale={locale} />
+                      {costs.has(x.id) && (
+                        <p className="mt-auto text-xs text-ink-500">
+                          {t("costsThisYear", { year })}: <span className="font-medium text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
+                        </p>
+                      )}
                     </Link>
                   </li>
                 ))}
               </ul>
             </section>
           </div>
-          <aside>
+          <aside className="space-y-6">
+            <Card data-testid="dashboard-costs">
+              <CardContent>
+                <p className="text-sm text-ink-500">{t("costsThisYear", { year })}</p>
+                <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{formatChf(costsTotal, locale)}</p>
+                <p className="mt-1 text-xs text-ink-500">{t("costsHint")}</p>
+              </CardContent>
+            </Card>
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">{t("planLabel", { plan: p(plan) })}</CardTitle>

@@ -19,6 +19,11 @@ export interface StorageDriver {
   deletePrefix(prefix: string): Promise<void>;
   /** A short-lived URL for direct download, or null if files must be streamed through the app. */
   signedUrl(key: string, opts: { fileName?: string; inline?: boolean }): Promise<string | null>;
+  /**
+   * A short-lived URL the browser can PUT a file of exactly this size and type to, or null
+   * if uploads must go through the app. Direct uploads avoid the 4.5 MB request limit on Vercel.
+   */
+  uploadUrl(key: string, opts: { contentType: string; size: number }): Promise<string | null>;
 }
 
 function assertSafeKey(key: string) {
@@ -58,6 +63,9 @@ class LocalStorage implements StorageDriver {
     await fs.rm(path.join(this.root, prefix), { recursive: true, force: true });
   }
   async signedUrl() {
+    return null;
+  }
+  async uploadUrl() {
     return null;
   }
 }
@@ -118,6 +126,14 @@ class S3Storage implements StorageDriver {
       this.client,
       new GetObjectCommand({ Bucket: this.bucket, Key: key, ResponseContentDisposition: disposition }),
       { expiresIn: 300 },
+    );
+  }
+  async uploadUrl(key: string, opts: { contentType: string; size: number }) {
+    assertSafeKey(key);
+    return getSignedUrl(
+      this.client,
+      new PutObjectCommand({ Bucket: this.bucket, Key: key, ContentType: opts.contentType, ContentLength: opts.size }),
+      { expiresIn: 600, signableHeaders: new Set(["content-type", "content-length"]) },
     );
   }
 }

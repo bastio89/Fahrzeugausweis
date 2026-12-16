@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { generateSamples } from "../../scripts/generate-samples";
-import { registerAndVerify } from "./helpers";
+import { registerAndVerify, sql } from "./helpers";
 
 /** Fails if the page is wider than the viewport (horizontal scrolling on phones). */
 async function expectNoHorizontalOverflow(page: Page) {
@@ -47,7 +47,16 @@ test.describe("Mobile Darstellung", () => {
     await page.getByRole("button", { name: "Speichern" }).click();
     await expect(page.getByTestId("vehicle-name")).toHaveText("Familienauto");
     const detail = page.url();
-    for (const p of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan", "/de/app/reminders", `${detail}/reminders`]) {
+    const vehicleId = detail.split("/").pop()!;
+    const [v] = await sql<{ user_id: string }[]>`select user_id from vehicle where id = ${vehicleId}`;
+    const year = new Date().getFullYear();
+    await sql`insert into cost_entry (user_id, vehicle_id, category, amount_chf, date, note) values
+      (${v.user_id}, ${vehicleId}, 'financing', 4321.95, ${`${year}-01-15`}, 'Leasingrate mit einer sehr langen Notiz zur Kontrolle des Umbruchs'),
+      (${v.user_id}, ${vehicleId}, 'insurance', 1180.40, ${`${year}-01-20`}, null)`;
+    await sql`insert into fuel_entry (user_id, vehicle_id, date, quantity, unit, total_chf, odometer_km, full_tank) values
+      (${v.user_id}, ${vehicleId}, ${`${year}-01-02`}, 40, 'l', 76, 100000, true),
+      (${v.user_id}, ${vehicleId}, ${`${year}-01-25`}, 38.5, 'l', 73.15, 100650, true)`;
+    for (const p of [detail, `${detail}/edit`, `${detail}/documents`, `${detail}/costs`, `${detail}/fuel`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan", "/de/app/reminders", `${detail}/reminders`]) {
       await page.goto(p);
       await expectNoHorizontalOverflow(page);
     }

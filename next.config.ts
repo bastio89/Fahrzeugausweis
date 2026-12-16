@@ -3,6 +3,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+/** Origin of the S3 endpoint, for direct uploads from the browser. */
+function storageOrigin(): string {
+  if (process.env.STORAGE_DRIVER !== "s3") return "";
+  const endpoint = process.env.S3_ENDPOINT;
+  try {
+    if (endpoint) return ` ${new URL(endpoint).origin}`;
+  } catch {
+    return "";
+  }
+  const region = process.env.S3_REGION ?? "eu-central-2";
+  return ` https://${process.env.S3_BUCKET ?? "fahrzeugausweis"}.s3.${region}.amazonaws.com https://s3.${region}.amazonaws.com`;
+}
+
 // Content-Security-Policy. Inline scripts are allowed because Next.js injects
 // bootstrap scripts; a nonce-based CSP is a later hardening step (see docs/DEPLOYMENT.md).
 const csp = [
@@ -11,7 +24,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self'" + (process.env.NODE_ENV === "development" ? " ws:" : ""),
+  "connect-src 'self'" + storageOrigin() + (process.env.NODE_ENV === "development" ? " ws:" : ""),
   "frame-src https://checkout.stripe.com https://billing.stripe.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
@@ -47,7 +60,9 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      // User files set their own, stricter CSP in the route (sandbox); a global header would replace it.
+      { source: "/((?!api/files/).*)", headers: securityHeaders },
+      { source: "/api/files/:path*", headers: securityHeaders.filter((h) => h.key !== "Content-Security-Policy") },
       {
         source: "/sw.js",
         headers: [

@@ -290,7 +290,8 @@
     "verifyEmailBanner": "Bitte bestätige deine E-Mail-Adresse, damit wir dir Erinnerungen senden können.",
     "planLabel": "Plan: {plan}",
     "vehiclesUsed": "{used} von {max} Fahrzeugen",
-    "storageUsed": "{used} von {max} Speicher"
+    "storageUsed": "{used} von {max} Speicher",
+    "costsHint": "Alle Fahrzeuge, inklusive Tankbuch."
   },
   "vehicle": {
     "listTitle": "Fahrzeuge",
@@ -345,7 +346,8 @@
     "invalidData": "Bitte prüfe die markierten Felder.",
     "mfkProjected": "geschätzt",
     "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt.",
-    "settingsLink": "Einstellungen ändern"
+    "settingsLink": "Einstellungen ändern",
+    "logbookTitle": "Kilometer und Kosten"
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -517,7 +519,7 @@
   "documents": {
     "title": "Dokumente",
     "upload": "Dokument hochladen",
-    "file": "Datei (PDF, JPG, PNG, max. 15 MB)",
+    "file": "PDF, JPG, PNG oder WebP, max. 15 MB",
     "titleField": "Titel",
     "category": "Kategorie",
     "documentDate": "Datum des Dokuments",
@@ -535,7 +537,14 @@
       "damage": "Schaden",
       "registration": "Fahrzeugausweis (Kopie)",
       "other": "Sonstiges"
-    }
+    },
+    "chooseFile": "Datei wählen oder hierher ziehen",
+    "invalidImage": "Das Bild konnte nicht gelesen werden.",
+    "rateLimited": "Zu viele Uploads. Bitte versuche es später nochmals.",
+    "uploading": "Wird hochgeladen …",
+    "uploadedOn": "hochgeladen am {date}",
+    "storage": "{used} von {max} belegt",
+    "privacyNote": "Bei Fotos entfernen wir Metadaten wie den Aufnahmeort."
   },
   "costs": {
     "title": "Kosten",
@@ -561,7 +570,20 @@
       "cleaning": "Reinigung",
       "financing": "Leasing / Finanzierung",
       "other": "Sonstiges"
-    }
+    },
+    "yearFilter": "Jahr",
+    "exportCsv": "CSV exportieren",
+    "perKmBasis": "auf {km} km",
+    "perKmMissing": "Dafür braucht es Kilometerstände.",
+    "kmYear": "Gefahren {year}",
+    "allTimePerKm": "{value} pro km",
+    "byMonthAria": "Kosten pro Monat in CHF",
+    "month": "Monat",
+    "entries": "Einträge {year}",
+    "emptyYear": "Keine Kosteneinträge in diesem Jahr.",
+    "fuelIncluded": "Dazu kommen {count, plural, one {# Tankfüllung} other {# Tankfüllungen}} für {total} aus dem Tankbuch.",
+    "toFuel": "Zum Tankbuch",
+    "edit": "Kosten bearbeiten"
   },
   "fuel": {
     "title": "Tankbuch",
@@ -580,7 +602,27 @@
     "consumptionHint": "Der Verbrauch wird zwischen zwei vollen Tankfüllungen berechnet.",
     "odometerTitle": "Kilometerstand",
     "addOdometer": "Kilometerstand erfassen",
-    "odometerError": "Der Kilometerstand ist kleiner als ein früherer Eintrag."
+    "odometerError": "Der Kilometerstand ist kleiner als ein früherer Eintrag.",
+    "units": {
+      "l": "l",
+      "kwh": "kWh",
+      "kg": "kg"
+    },
+    "lastKm": "Letzter Stand: {km} km",
+    "pricePerUnitValue": "= CHF {price} pro {unit}",
+    "km": "Kilometerstand",
+    "per100Value": "{value} {unit}/100 km",
+    "per100Unit": "{unit}/100 km",
+    "needTwoFull": "Ab zwei vollen Tankfüllungen.",
+    "costPer100": "Energiekosten pro 100 km",
+    "consumptionChart": "Verbrauch in {unit}",
+    "consumption": "Verbrauch",
+    "entries": "Tankfüllungen",
+    "full": "Voll",
+    "currentKm": "Aktuell {km} km.",
+    "odometerEmpty": "Noch kein Kilometerstand erfasst.",
+    "odometerChartHint": "Ab zwei Kilometerständen siehst du hier den Verlauf.",
+    "edit": "Tankfüllung bearbeiten"
   },
   "settings": {
     "title": "Einstellungen",
@@ -681,5 +723,16 @@
     "home": "Zur Startseite",
     "genericTitle": "Ein Fehler ist aufgetreten",
     "retry": "Nochmals versuchen"
+  },
+  "form": {
+    "required": "Pflichtfeld.",
+    "invalid": "Ungültige Eingabe.",
+    "range": "Der Wert liegt ausserhalb des erlaubten Bereichs.",
+    "lower": "Der Kilometerstand ist kleiner als bei einem früheren Eintrag.",
+    "higher": "Der Kilometerstand ist grösser als bei einem späteren Eintrag.",
+    "invalidForm": "Bitte prüfe die markierten Felder."
+  },
+  "charts": {
+    "showTable": "Als Tabelle anzeigen"
   }
 }
