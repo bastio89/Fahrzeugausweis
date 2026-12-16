@@ -1,7 +1,7 @@
 # Fahrzeugausweis-App Schweiz – Produkt- und Umsetzungsplan
 
-> Arbeitstitel: **«Fahrzeugausweis»** (Name und Domain sind noch offen, siehe Abschnitt 14).
-> Stand: 16.12.2026 · Status: **Entwurf zur Freigabe, noch nichts umgesetzt**
+> Arbeitstitel: **«Fahrzeugausweis»** (Name, Logo und Farben zentral konfigurierbar, finaler Name vor dem Launch).
+> Stand: 16.12.2026 · Status: **Grundsatzentscheide getroffen (Abschnitt 14), Umsetzung noch nicht gestartet**
 
 ---
 
@@ -52,7 +52,7 @@ Vorbild ist fahrzeugschein.de. Wir übernehmen die **Idee und das Geschäftsmode
 |---|---|---|
 | Dokument | Zulassungsbescheinigung Teil I | **Fahrzeugausweis** / permis de circulation / licenza di circolazione; Beschriftung in DE/FR/IT/RM |
 | Feldsystem | Buchstaben- und Zifferncodes (E, P.2, 2.1 …) | **Nummerierte Felder 01–78** (amtliche ASTRA-Wegleitung, siehe 2.1) |
-| Fahrzeug-ID | FIN, HSN/TSN | **Stammnummer** (Feld 18, meist `123.456.789`), **Fahrgestellnummer/VIN** (23), **Typengenehmigung** (24, z. B. `1AB123` oder `IVI`/`IVIX`) |
+| Fahrzeug-ID | FIN, HSN/TSN | **Stammnummer** (Feld 18, meist `123.456.789`), **Fahrgestellnummer/VIN** (23), **Typengenehmigung** (24, z. B. `3AA2 32` oder `IVI`/`IVIX`) |
 | Prüfung | TÜV/HU alle 2 Jahre | **MFK** (periodische Prüfung nach Art. 33 VTS). Für Personenwagen laut kantonaler Übersicht **5-3-2-2** Jahre; der Kanton verschickt ein Aufgebot. |
 | Steuer | Bundeseinheitliche Kfz-Steuer | **Kantonale Motorfahrzeugsteuer**, 26 verschiedene Berechnungsgrundlagen (Hubraum, Gewicht, kW, CO₂ …). St. Gallen z. B. stellt 2026 auf Gesamtgewicht und Leistung um. |
 | Autobahn | Keine Vignette | **Vignette** CHF 40, als E-Vignette an das Kontrollschild gebunden, gültig vom 1.12. des Vorjahres bis 31.1. des Folgejahres |
@@ -124,6 +124,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 
 | Bereich | Inhalt |
 |---|---|
+| **Sprachen** | **Deutsch, Französisch und Italienisch zum Launch** (Website, App, E-Mails, Rechtstexte). Englisch folgt in V1. Vor dem Launch lesen Muttersprachler FR und IT gegen. |
 | **Öffentliche Website** | Landingpage, Funktionen, Preise, FAQ, Ratgeber «Fahrzeugausweis: Was steht wo?» (interaktiv, alle Felder erklärt), Kontakt, Impressum, Datenschutz, AGB |
 | **Gratis-Tools (SEO)** | MFK-Rechner («Wann ist meine nächste MFK?»), kW↔PS-Rechner, Feld-Erklärer |
 | **Konto** | Registrierung mit E-Mail und Passwort oder Magic Link, E-Mail-Bestätigung, Passwort zurücksetzen, optional 2FA (TOTP), Konto löschen, Datenexport (JSON/CSV) |
@@ -137,7 +138,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 | **Betrieb** | Monitoring, Fehlertracking, Backups, Logs, Rate-Limits, Health-Check |
 
 ### V1 (nach dem Launch)
-- **FR und IT vollständig** (ab dem MVP vorbereitet, Übersetzungen professionell prüfen lassen), dazu EN.
+- **Englisch** als vierte Sprache (für Expats und Zugezogene).
 - **Beleg-OCR:** Tankquittungen und Werkstattrechnungen werden automatisch zu Kosteneinträgen.
 - **Anreicherung über die Typengenehmigung** (Feld 24) mit ASTRA-Open-Data: Treibstoff, Abmessungen, Verbrauch, CO₂ und Reifen, soweit vorhanden.
 - **Motorfahrzeugsteuer-Rechner pro Kanton:** zuerst die grossen Kantone (ZH, BE, VD, AG, SG, GE, LU, TI), dann alle 26. Regeln als versionierte Datentabellen.
@@ -155,7 +156,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 
 ---
 
-## 5. Preismodell (Vorschlag, Entscheid bei dir)
+## 5. Preismodell (entschieden)
 
 | Plan | Preis | Inhalt |
 |---|---|---|
@@ -164,7 +165,9 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 | **Pro** | CHF 9.90/Monat oder CHF 99/Jahr | bis 30 Fahrzeuge, 25 GB, mehrere Benutzer (ab V2), priorisierter Support |
 | **Business/API** (V2) | ab CHF 49/Monat plus pro Scan gestaffelt | API, Webhooks, Organisationen |
 
-**Kosten pro Scan (Schätzung):** Mit Claude Opus 5.5 kostet ein Bild höchstens etwa 4'800 Tokens. Mit Prompt und Antwort ergibt das ungefähr **USD 0.03–0.08 pro Scan** nach Listenpreis. Das ist eine Schätzung; den echten Wert messen wir mit dem Eval-Set (7.5). Selbst im Gratis-Plan ist das tragbar, weil ein Ausweis nur einmal pro Fahrzeug gescannt wird. Rate-Limits verhindern Missbrauch.
+Gratis, Plus und Pro sind so beschlossen. Die Preise liegen in Stripe und bleiben jederzeit änderbar. Die Plan-Limits (Fahrzeuge, Speicher) stehen zentral in einer Konfiguration.
+
+**Kosten pro Scan:** Sie hängen von deinem KI-Anbieter und Modell ab. Die App liest bei jedem Scan den Token-Verbrauch aus der Antwort und rechnet ihn mit einem konfigurierbaren Preis um. Die Kosten pro Scan stehen dann im Admin-Bereich. Weil ein Ausweis nur einmal pro Fahrzeug gescannt wird, bleibt das auch im Gratis-Plan tragbar. Rate-Limits verhindern Missbrauch.
 
 ---
 
@@ -197,22 +200,27 @@ User ─┬─ Session / Account (Auth)
 
 ### 7.1 Ablauf
 1. **Browser:** Kamera (`<input capture>` bzw. getUserMedia) mit Rahmen-Overlay und Hinweisen («flach hinlegen, ohne Plastikhülle, kein Blitz»).
-2. **Browser:** HEIC wird zu JPEG umgewandelt, EXIF-Daten (inkl. GPS) entfernt, das Bild auf ≤ 2576 px lange Kante verkleinert (Bildgrenze des Modells) und optional zugeschnitten.
+2. **Browser:** HEIC wird zu JPEG umgewandelt, EXIF-Daten (inkl. GPS) entfernt, das Bild auf eine konfigurierbare lange Kante verkleinert (Standard 2048 px) und optional zugeschnitten.
 3. **Upload** in einen privaten, verschlüsselten Speicher; ein `ScanJob` wird angelegt.
-4. **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema (Structured Outputs)**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
+4. **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
 5. **Validierung und Normalisierung:** Regeln pro Feld (7.3).
 6. **Prüfmaske:** Unsichere oder ungültige Felder werden gelb oder rot markiert, mit dem Bildausschnitt daneben. Gespeichert wird erst nach Bestätigung.
 7. **Aufräumen:** Das Originalbild wird gelöscht, sofern die Nutzerin oder der Nutzer nicht «Bild behalten» wählt. Halterfelder werden im Datenschutz-Modus verworfen.
 
-### 7.2 KI-Anbieter
-- **Standard: Claude (Anthropic API), Modell `claude-opus-5-5`.**
-  - Gutes Bildverständnis auch bei schrägen oder gefalteten Fotos und gemischtsprachiger Beschriftung.
-  - Kein Training mit eigenen Ausweisen nötig; Structured Outputs garantieren gültiges JSON.
-- **Schnittstelle `ExtractionProvider`** im Code. So lässt sich der Anbieter wechseln oder ein **Mock-Provider** für Entwicklung und Tests einsetzen; ohne API-Key läuft die App trotzdem.
-- **Datenstandort (wichtig, Entscheid bei dir):**
-  - Über die Anthropic API läuft die Verarbeitung «global» oder in den USA. Eine EU- oder CH-Option gibt es dort nicht.
-  - Soll die Verarbeitung in der EU bleiben, nutzen wir Claude über **Google Vertex AI (Region «eu»)** oder **Amazon Bedrock (EU)**. Die EU gilt nach revDSG als Land mit angemessenem Datenschutz.
-  - Variante USA: Anbieter-Zertifizierung (Swiss-US Data Privacy Framework) bzw. Standardvertragsklauseln, plus Offenlegung in der Datenschutzerklärung.
+### 7.2 KI-Anbieter (entschieden: eigener Anbieter, OpenAI-kompatibel)
+- **Anschluss:** Dein eigener Anbieter wird über eine **OpenAI-kompatible Schnittstelle** angebunden (Chat Completions mit Bildeingabe). Wir nutzen das offizielle `openai`-npm-Paket mit eigener Adresse (`baseURL`).
+- **Einstellungen** (Umgebungsvariablen, nichts fest im Code):
+  - `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`
+  - `AI_JSON_MODE` = `json_schema` (Standard) oder `json_object` (falls der Anbieter kein Schema unterstützt)
+  - `AI_MAX_IMAGE_EDGE` (Standard 2048 px), `AI_PRICE_INPUT_PER_1M` / `AI_PRICE_OUTPUT_PER_1M` (für die Kostenanzeige)
+- **Anfrage:** Das Bild geht als Base64-Daten-URL mit. Die Antwort wird über `response_format` als JSON nach unserem Schema angefordert. Unterstützt der Anbieter kein Schema, steht es im Prompt und wir verlangen nur gültiges JSON.
+- **Absicherung:** Jede Antwort wird serverseitig mit **Zod** gegen das Schema geprüft. Bei ungültigem JSON folgt ein einziger neuer Versuch, danach eine klare Fehlermeldung mit der Möglichkeit, die Daten von Hand einzugeben.
+- **Voraussetzungen an das Modell:** Es muss Bilder lesen und JSON ausgeben können. Ein JSON-Schema-Modus ist ideal, aber nicht Pflicht.
+- **Schnittstelle `ExtractionProvider`** im Code, mit zwei Umsetzungen: **OpenAI-kompatibel** und **Mock** (für Entwicklung und Tests, ohne API-Key). Weitere Anbieter lassen sich später ergänzen, ohne den Rest der App anzufassen.
+- **Datenstandort:** Er hängt von deinem Anbieter ab. Für die Datenschutzerklärung und den Auftragsbearbeitungsvertrag brauche ich vor dem Launch:
+  - Name des Anbieters und Serverstandort
+  - ob Daten gespeichert oder zum Training verwendet werden
+  - EU und Schweiz gelten nach revDSG als angemessen; bei anderen Ländern braucht es Garantien (z. B. Standardvertragsklauseln) und eine Offenlegung.
 - **Datensparsamkeit beim Scan:**
   - Standardmässig wird nur die Fahrzeugseite gescannt; ein Tipp in der App erklärt das.
   - Optional schwärzt der Browser den linken Bereich vor dem Upload.
@@ -233,12 +241,15 @@ User ─┬─ Session / Account (Auth)
 - **Anzeige** als «voraussichtlich fällig ab». Ein Hinweis erklärt, dass der Kanton ein Aufgebot schickt und das Datum aus dem Aufgebot eingetragen werden kann.
 
 ### 7.5 Qualitätssicherung (Eval)
-- Wir brauchen **30–50 echte Fahrzeugausweise** als Fotos, anonymisiert: verschiedene Kantone, alte und neue Drucke, Licht, Winkel, Hülle. **Dafür brauche ich Material von dir** (siehe Abschnitt 14).
+- **Ausgangslage:** Du lieferst **1 bis 5 echte Fotos**. Das reicht für Funktionstest und Prompt-Feinschliff, aber nicht für eine verlässliche Genauigkeitszahl. Deshalb drei Ebenen:
+  1. **Echte Fotos (1–5):** Wir erfassen die korrekten Werte von Hand als Referenz. Die Fotos kommen **nicht ins Git-Repo**, sondern in einen ignorierten Ordner (`eval/private/`).
+  2. **Muster-Ausweise:** Ich erzeuge klar als «MUSTER» markierte Fantasie-Beispiele mit erfundenen Daten. Dazu kommen automatische Varianten (gedreht, unscharf, Spiegelung, schlechtes Licht). Sie dienen nur dem Testen und sind kein echtes Dokument.
+  3. **Live-Messung nach dem Launch:** Die Korrekturquote pro Feld aus der Prüfmaske ist die laufende Qualitätskennzahl im Admin-Bereich.
+- **Optional (V1):** Nutzerinnen und Nutzer können einen Scan freiwillig zur Qualitätsverbesserung freigeben, mit ausdrücklicher Einwilligung, standardmässig aus.
 - **Eval-Skript:**
   - Misst die Genauigkeit pro Feld und pro Dokument, die Kosten und die Dauer.
-  - Läuft bei jeder Prompt- oder Modelländerung als Regressionstest.
-- **Zielwerte MVP:** ≥ 97 % korrekte Felder bei guten Fotos; ≥ 99 % bei Stammnummer, VIN und Typengenehmigung nach der Prüfmaske.
-- **Live-Messung:** Die Korrekturquote aus der Prüfmaske dient als laufende Qualitätskennzahl im Admin-Bereich.
+  - Läuft bei jeder Prompt-, Modell- oder Anbieteränderung als Regressionstest.
+- **Zielwerte:** ≥ 97 % korrekte Felder bei guten Fotos; ≥ 99 % bei Stammnummer, VIN und Typengenehmigung nach der Prüfmaske. Ob das erreicht ist, zeigt erst die Live-Messung.
 
 ### 7.6 ASTRA-Typengenehmigungsdaten (V1)
 - ASTRA veröffentlicht Typengenehmigungsdaten als Open Data:
@@ -257,31 +268,28 @@ User ─┬─ Session / Account (Auth)
 | UI | **Tailwind CSS + shadcn/ui**, Lucide-Icons | Schnell, zugänglich und gut anpassbar für eine eigene Marke |
 | PWA | Manifest, Service Worker, Web-Push | Installierbar, Kamera und Push ohne App Store |
 | i18n | **next-intl**, Routen `/de` `/fr` `/it` `/en`, `hreflang` | Mehrsprachiges SEO von Anfang an |
-| Datenbank | **PostgreSQL + Prisma** | Ausgereift, mit Migrationen, überall hostbar |
+| Datenbank | **PostgreSQL + Prisma** (produktiv: Supabase Zürich) | Ausgereift, mit Migrationen, überall hostbar |
 | Auth | **Better Auth** (E-Mail/Passwort, Magic Link, 2FA, später Passkeys) | Daten in der eigenen DB, kein Vendor-Lock-in |
-| Dateien | **S3-kompatibler Speicher** (lokal MinIO), signierte URLs, serverseitige Verschlüsselung | Anbieter frei wählbar, auch in der Schweiz |
-| Jobs/Cron | **pg-boss** (Queue in Postgres) + täglicher Cron für Erinnerungen | Kein zusätzlicher Redis nötig |
+| Dateien | **S3-kompatibler Speicher** (produktiv: Supabase Storage Zürich, lokal MinIO), private Buckets, signierte URLs | Gleicher Code lokal und produktiv |
+| Jobs/Cron | **Vercel Cron** ruft täglich einen geschützten Endpunkt auf; Versandstatus in einer Tabelle in Postgres | Passt zu Vercel, kein zusätzlicher Dienst nötig |
 | E-Mail | Transaktionaler Anbieter über SMTP/API + **React Email**-Vorlagen DE/FR/IT | Lokal mit Mailpit testbar |
 | Zahlung | **Stripe Billing** (Checkout, Kundenportal, Webhooks), CHF, TWINT aktiviert | Standard, unterstützt TWINT für Abos |
-| KI | **Anthropic SDK** (`@anthropic-ai/sdk`), `claude-opus-5-5`, Structured Outputs | Siehe Abschnitt 7 |
+| KI | **Eigener Anbieter über OpenAI-kompatible API** (`openai`-npm-Paket mit `baseURL`), Antwort per JSON-Schema, Prüfung mit Zod | Siehe Abschnitt 7.2 |
 | Analytics | **Plausible oder Umami** (ohne Cookies) | Kein Cookie-Banner nötig, datenschutzfreundlich |
 | Fehler/Monitoring | Sentry (EU-Region) oder selbst gehostetes GlitchTip, strukturierte Logs | |
 | Tests | **Vitest** (Logik), **Playwright** (End-to-End), Eval-Skript (Scan) | |
 | CI | GitHub Actions: Lint, Typecheck, Tests, Build | |
 | Lokal | **docker-compose**: Postgres, MinIO, Mailpit; Mock-KI | Läuft komplett ohne externe Konten |
 
-### 8.1 Hosting-Varianten (Entscheid bei dir)
+### 8.1 Hosting (entschieden: Vercel + Supabase Zürich)
 
-**A) Schnellstart: Vercel + Supabase (Region Zürich)**
-- Datenbank und Dateien liegen in Zürich, die App-Server in Frankfurt (EU).
-- Beide Konten sind bei dir schon verbunden; schnellster Weg live.
-- Aussage auf der Website: «Daten in der Schweiz gespeichert».
-
-**B) Komplett Schweiz: Docker bei einem Schweizer Anbieter** (z. B. Infomaniak oder Exoscale in Zürich/Genf)
-- Managed Postgres und Object Storage beim selben Anbieter.
-- Ermöglicht die Aussage «Gehostet in der Schweiz». Etwas mehr Betriebsaufwand.
-
-Der Code bleibt **in beiden Varianten portabel**: Standard-Postgres, S3-API und ein Docker-Image. Ein späterer Wechsel ist möglich.
+- **Vercel:** Next.js-App, Funktionen in der Region Frankfurt (`fra1`), tägliche Vercel-Cron-Jobs für Erinnerungen. Für ein kommerzielles Angebot ist bei Vercel der **Pro-Plan** nötig; der Hobby-Plan ist nur für private Nutzung gedacht.
+- **Supabase, Projekt in der Region Zürich (`eu-central-2`):**
+  - **Postgres** über den Verbindungs-Pooler, Migrationen mit Prisma.
+  - **Storage** mit privaten Buckets über die S3-kompatible Schnittstelle, derselbe Code wie lokal mit MinIO.
+  - **Supabase Auth nutzen wir bewusst nicht.** Better Auth läuft in der eigenen Datenbank, damit ein späterer Umzug einfach bleibt.
+- **Aussage auf der Website:** «Daten in der Schweiz gespeichert». Nicht «gehostet in der Schweiz», weil die App-Server in Frankfurt laufen und die KI-Verarbeitung beim Anbieter stattfindet.
+- **Portabel:** Standard-Postgres, S3-API und ein Docker-Image. Ein Umzug zu einem Schweizer Anbieter (z. B. Infomaniak oder Exoscale) bleibt möglich.
 
 ### 8.2 Sicherheit
 - **Verschlüsselung:**
@@ -369,17 +377,17 @@ Jeder Meilenstein endet mit lauffähigem, getestetem Stand und einem Commit/Push
 
 | # | Meilenstein | Ergebnis |
 |---|---|---|
-| **M0** | Grundgerüst | Next.js-Projekt, TypeScript strict, Tailwind/shadcn, ESLint/Prettier, next-intl (DE aktiv, FR/IT/EN vorbereitet), Prisma + Postgres, docker-compose (Postgres, MinIO, Mailpit), CI |
+| **M0** | Grundgerüst | Next.js-Projekt, TypeScript strict, Tailwind/shadcn, ESLint/Prettier, next-intl (DE/FR/IT aktiv, EN vorbereitet), Prisma + Postgres, docker-compose (Postgres, MinIO, Mailpit), CI |
 | **M1** | Website | Landingpage, Funktionen, Preise, FAQ, Ratgeber mit interaktivem Muster-Ausweis, Feldseiten, MFK- und kW/PS-Rechner, Rechtstexte (Vorlage), SEO (Sitemap, hreflang, strukturierte Daten, OG-Bilder) |
 | **M2** | Konto | Registrierung, Login, Magic Link, E-Mail-Bestätigung, Passwort-Reset, 2FA, Einstellungen, Konto löschen, Datenexport |
 | **M3** | Garage | Fahrzeug-CRUD, Ausweisfeld-Modell mit Validierung, Fahrzeugprofil mit Erklärungen, Fahrzeugfoto |
-| **M4** | Scan | Kamera/Upload, Bildaufbereitung, Provider-Schnittstelle (Claude + Mock), Structured Outputs, Validierung, Prüfmaske, Datenschutz-Modus, Eval-Skript |
+| **M4** | Scan | Kamera/Upload, Bildaufbereitung, Provider-Schnittstelle (OpenAI-kompatibel + Mock), JSON-Schema mit Zod-Prüfung, Validierung, Prüfmaske, Datenschutz-Modus, Muster-Ausweise, Eval-Skript |
 | **M5** | Erinnerungen | MFK-Berechnung, Vignette, Versicherung, Service, Reifen, eigene; Cron/Queue; E-Mail-Vorlagen; Web-Push |
 | **M6** | Dokumente und Kosten | Dokumentenablage mit Kategorien und Kontingent, Kosten, Tankbuch, Kilometer, Diagramme |
 | **M7** | Abo | Stripe-Produkte/Preise in CHF, Checkout (TWINT), Webhooks, Kundenportal, Plan-Limits durchgesetzt |
 | **M8** | Admin und Betrieb | Admin-Dashboard, Monitoring, Rate-Limits, Security-Härtung, Backups, E2E-Tests der Kernabläufe, Deployment-Anleitung |
-| → | **MVP-Beta** | Live auf gewähltem Hosting, mit Testnutzern |
-| **V1** | FR/IT/EN, Beleg-OCR, ASTRA-Anreicherung, Steuerrechner, Teilen-Link, PDF-Dossier, Reifen, CSV | |
+| → | **MVP-Beta** | Live auf Vercel + Supabase Zürich, in DE/FR/IT, mit Testnutzern |
+| **V1** | EN, Beleg-OCR, ASTRA-Anreicherung, Steuerrechner, Teilen-Link, PDF-Dossier, Reifen, CSV | |
 | **V2** | B2B-API, Teams, Flotten, native Apps, Partner | |
 
 **Definition of Done für das MVP:**
@@ -400,6 +408,9 @@ Jeder Meilenstein endet mit lauffähigem, getestetem Stand und einem Commit/Push
 | ASTRA führt einen amtlichen digitalen Ausweis ein | Positionierung als Verwaltungs- und Erinnerungs-App, die den Ausweis ergänzt, wie das Vorbild neben i-Kfz |
 | Kantonale Vielfalt (Steuer, MFK-Aufgebot) | Regeln als Daten statt Code, schrittweise Abdeckung, «voraussichtlich» kommunizieren |
 | Abhängigkeit von einem KI-Anbieter | Provider-Schnittstelle, Eval-Set erlaubt einen schnellen Wechsel |
+| Anbieter liefert kein sauberes JSON oder liest Bilder schlecht | Zod-Prüfung, ein neuer Versuch, Fallback auf Handeingabe; Eval zeigt Probleme vor dem Launch |
+| Wenige echte Testfotos | Muster-Ausweise mit Varianten, Live-Korrekturquote, optionale Freigabe durch Nutzer (V1) |
+| Übersetzungsqualität FR/IT | Gegenlesen durch Muttersprachler vor dem Launch, Fachbegriffe aus den amtlichen Ausweis-Beschriftungen übernehmen |
 | TWINT-Onboarding bei Stripe dauert | Früh beantragen; Karte, Apple Pay und Google Pay funktionieren sofort |
 
 ---
@@ -414,24 +425,37 @@ Nach deiner Freigabe: **M0 bis M8**, also das komplette MVP als lauffähigen Cod
 - README mit Setup- und Deployment-Anleitung, `.env.example`.
 
 **Ohne deine Zugangsdaten nicht möglich:**
-- Echte KI-Scans (Anthropic-API-Key) und echte Zahlungen (Stripe-Konto).
-- Live-Deployment (Hosting-Konto) und eine eigene Domain.
+- Echte KI-Scans (Adresse, API-Key und Modellname deines Anbieters).
+- Echte Zahlungen (Stripe-Konto) und E-Mail-Versand (Anbieter noch offen).
+- Live-Deployment auf Vercel und Supabase (Konten sind verbunden; vor dem ersten Deployment frage ich dich) und eine eigene Domain.
 
 Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 
 ---
 
-## 14. Offene Entscheidungen (bitte beantworten)
+## 14. Entscheide und offene Punkte
 
-1. **Name und Domain:** Arbeitstitel «Fahrzeugausweis». Hast du schon einen Namen oder eine Domain (z. B. eine .ch-Domain)?
-2. **Fokus:** B2C-App zuerst und B2B-API später (Empfehlung)? Oder B2B-Scanner-API von Anfang an?
-3. **Hosting:** A) Vercel + Supabase Zürich (schnell, Konten vorhanden) oder B) komplett Schweizer Hosting?
-4. **KI-Datenstandort:** Anthropic API (einfachster Start, Verarbeitung global/USA) oder Claude über Vertex AI bzw. Bedrock in der EU (Daten bleiben in Europa)?
-5. **Sprachen zum Launch:** nur DE (FR/IT vorbereitet) oder DE/FR/IT gleichzeitig?
-6. **Preise:** Vorschlag aus Abschnitt 5 übernehmen oder anpassen?
-7. **Testmaterial:** Kannst du Fotos von 5–50 echten Fahrzeugausweisen liefern (eigene, Familie, Bekannte; Halterseite darf abgedeckt sein)? Ohne sie kann ich die Genauigkeit nicht seriös messen.
+### Entschieden am 16.12.2026
 
----
+| Thema | Entscheid |
+|---|---|
+| Fokus | **App für Privatpersonen zuerst**; Firmen-API in V2. Der Scan-Teil wird intern so gebaut, dass die API später ein kleiner Schritt ist. |
+| Hosting | **Vercel (Frankfurt) + Supabase (Zürich)** |
+| KI | **Eigener Anbieter über OpenAI-kompatible API** (API-Key), dazu ein Mock-Anbieter für Entwicklung und Tests |
+| Sprachen | **Deutsch, Französisch und Italienisch zum Launch**, Englisch in V1 |
+| Name | Arbeitstitel **«Fahrzeugausweis»** vorerst behalten; Name, Logo und Farben zentral konfigurierbar |
+| Preise | **Gratis** (3 Fahrzeuge) · **Plus** CHF 3.90/Monat oder 39/Jahr · **Pro** CHF 9.90/Monat oder 99/Jahr |
+| Testfotos | **1 bis 5 echte Fotos** von dir, ergänzt durch Muster-Ausweise und Live-Messung |
+
+### Noch offen (blockiert den Start nicht, muss aber vor dem Launch geklärt sein)
+
+1. **KI-Anbieter im Detail:** Name, Modell, Serverstandort, Datenaufbewahrung und Training. Das braucht es für Datenschutzerklärung und Auftragsbearbeitungsvertrag.
+2. **Testfotos:** Übergabe der 1–5 Fotos, sobald der Scan steht (M4). Die Fotos kommen nicht ins Git-Repo.
+3. **Gegenlesen FR/IT:** Wer liest die Übersetzungen vor dem Launch?
+4. **Impressum:** Firmenname, Adresse und Kontakt-E-Mail.
+5. **E-Mail-Anbieter** für den Versand (Bestätigungen, Erinnerungen).
+6. **Finaler Name und Domain**, inkl. Markenprüfung (z. B. Swissreg).
+7. **Rechtstexte** von einer Fachperson prüfen lassen.
 
 ## 15. Quellen
 
