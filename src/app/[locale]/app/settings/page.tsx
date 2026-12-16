@@ -9,6 +9,7 @@ import { TwoFactorSection } from "./two-factor";
 import { buttonClasses } from "@/components/ui/button";
 import { PushToggle } from "@/components/reminders/push-toggle";
 import { isPushConfigured } from "@/lib/push";
+import { BillingSection, billingParams } from "./billing-section";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/settings">): Promise<Metadata> {
   const { locale } = await params;
@@ -16,8 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/app/sett
   return { title: t("title") };
 }
 
-export default async function SettingsPage({ params }: PageProps<"/[locale]/app/settings">) {
+export default async function SettingsPage({ params, searchParams }: PageProps<"/[locale]/app/settings">) {
   const { locale } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const user = await requireUser(locale);
   const t = await getTranslations("settings");
@@ -43,6 +45,8 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/app/
           <TwoFactorSection enabled={!!user.twoFactorEnabled} />
         </CardContent>
       </Card>
+
+      <BillingSection userId={user.id} locale={locale} params={billingParams(sp)} />
 
       <Card id="preferences">
         <CardHeader>

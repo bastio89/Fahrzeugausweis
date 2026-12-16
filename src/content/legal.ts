@@ -225,9 +225,9 @@ export const TERMS: LegalDoc = {
       heading: L("4. Pläne, Preise und Zahlung", "4. Plans, prix et paiement", "4. Piani, prezzi e pagamento"),
       paragraphs: [
         L(
-          "Der Gratis-Plan ist kostenlos. Die Preise der kostenpflichtigen Pläne sind auf der Preisseite in CHF inklusive MWST angegeben. Abos werden im Voraus monatlich oder jährlich belastet und verlängern sich automatisch um die gewählte Periode, bis sie gekündigt werden.",
-          "Le plan gratuit est sans frais. Les prix des plans payants figurent sur la page des prix en CHF, TVA incluse. Les abonnements sont débités à l'avance mensuellement ou annuellement et se renouvellent automatiquement pour la période choisie jusqu'à leur résiliation.",
-          "Il piano gratuito non ha costi. I prezzi dei piani a pagamento sono indicati nella pagina dei prezzi in CHF IVA inclusa. Gli abbonamenti vengono addebitati in anticipo mensilmente o annualmente e si rinnovano automaticamente per il periodo scelto fino alla disdetta.",
+          "Der Gratis-Plan ist kostenlos. Die Preise der kostenpflichtigen Pläne sind auf der Preisseite in CHF angegeben; es sind Endpreise. [falls MWST-pflichtig: «inklusive MWST» ergänzen] Abos werden im Voraus monatlich oder jährlich belastet und verlängern sich automatisch um die gewählte Periode, bis sie gekündigt werden.",
+          "Le plan gratuit est sans frais. Les prix des plans payants figurent sur la page des prix en CHF ; il s'agit de prix finaux [si assujetti à la TVA : ajouter « TVA incluse »]. Les abonnements sont débités à l'avance mensuellement ou annuellement et se renouvellent automatiquement pour la période choisie jusqu'à leur résiliation.",
+          "Il piano gratuito non ha costi. I prezzi dei piani a pagamento sono indicati nella pagina dei prezzi in CHF; si tratta di prezzi finali [se assoggettati all'IVA: aggiungere «IVA inclusa»]. Gli abbonamenti vengono addebitati in anticipo mensilmente o annualmente e si rinnovano automaticamente per il periodo scelto fino alla disdetta.",
         ),
         L(
           "Preisänderungen kündigen wir mindestens 30 Tage im Voraus an; sie gelten ab der nächsten Verlängerung.",

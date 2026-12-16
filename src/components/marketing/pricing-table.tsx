@@ -10,15 +10,27 @@ import { Button, buttonClasses } from "@/components/ui/button";
 
 export function PricingTable({
   currentPlan,
+  currentInterval,
   checkoutAction,
+  initialInterval = "year",
+  highlight,
+  compact = false,
 }: {
   currentPlan?: PlanId;
+  /** Billing interval of the running subscription; the same plan with the other interval can be switched to. */
+  currentInterval?: BillingInterval | null;
+  initialInterval?: BillingInterval;
+  /** Smaller cards for narrow containers such as the settings page. */
+  compact?: boolean;
+  /** Plan to emphasise, e.g. after "Plus wählen" on the public pricing page. */
+  highlight?: PlanId;
   /** In the app: server action that starts checkout (receives plan + interval). */
   checkoutAction?: (formData: FormData) => void | Promise<void>;
 }) {
   const t = useTranslations("pricing");
   const locale = useLocale();
-  const [interval, setInterval] = useState<BillingInterval>("year");
+  const [interval, setInterval] = useState<BillingInterval>(initialInterval);
+  const PlanHeading = compact ? "h3" : "h2";
 
   return (
     <div>
@@ -47,10 +59,10 @@ export function PricingTable({
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      <div className={cn("grid", compact ? "mt-6 gap-4 md:grid-cols-3" : "mt-10 gap-6 lg:grid-cols-3")}>
         {PLAN_IDS.map((id) => {
           const plan = PLANS[id];
-          const popular = id === "plus";
+          const popular = highlight ? id === highlight : id === "plus";
           const price = interval === "month" ? plan.priceMonthly : plan.priceYearly / 12;
           const features = [
             t("vehicles", { count: plan.limits.vehicles }),
@@ -63,12 +75,14 @@ export function PricingTable({
             ...(plan.limits.shareLinks ? [t("shareLinks")] : []),
             ...(plan.limits.prioritySupport ? [t("prioritySupport")] : []),
           ];
-          const isCurrent = currentPlan === id;
+          const samePlan = currentPlan === id;
+          const isCurrent = samePlan && (id === "free" || !currentInterval || currentInterval === interval);
           return (
             <div
               key={id}
               className={cn(
-                "relative flex flex-col rounded-2xl border bg-white p-6 shadow-sm",
+                "relative flex flex-col rounded-2xl border bg-white shadow-sm",
+                compact ? "p-4" : "p-6",
                 popular ? "border-brand-600 ring-2 ring-brand-600/20" : "border-ink-200",
               )}
               data-testid={`plan-${id}`}
@@ -78,16 +92,16 @@ export function PricingTable({
                   {t("popular")}
                 </span>
               )}
-              <h2 className="text-lg font-semibold">{t(id)}</h2>
+              <PlanHeading className={cn("font-semibold", compact ? "text-base" : "text-lg")}>{t(id)}</PlanHeading>
               <p className="mt-1 text-sm text-ink-500">{t(`${id}Description`)}</p>
-              <p className="mt-6 flex items-baseline gap-1">
-                <span className="text-4xl font-bold tracking-tight">{formatChf(price, locale)}</span>
+              <p className={cn("flex flex-wrap items-baseline gap-x-1", compact ? "mt-4" : "mt-6")}>
+                <span className={cn("font-bold tracking-tight", compact ? "text-2xl" : "text-4xl")}>{formatChf(price, locale)}</span>
                 {id !== "free" && <span className="text-sm text-ink-500">{t("perMonthShort")}</span>}
               </p>
               <p className="mt-1 h-5 text-xs text-ink-500">
                 {id !== "free" && interval === "year" ? t("billedYearly", { price: formatChf(plan.priceYearly, locale) }) : ""}
               </p>
-              <ul className="mt-6 flex-1 space-y-2.5">
+              <ul className={cn("flex-1", compact ? "mt-4 space-y-2" : "mt-6 space-y-2.5")}>
                 {features.map((f) => (
                   <li key={f} className="flex gap-2 text-sm text-ink-700">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
@@ -95,16 +109,17 @@ export function PricingTable({
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
+              <div className={compact ? "mt-5" : "mt-8"}>
                 {isCurrent ? (
                   <span className={buttonClasses("secondary", "md", "w-full cursor-default")}>{t("current")}</span>
                 ) : checkoutAction ? (
                   id === "free" ? null : (
                     <form action={checkoutAction}>
+                      <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="plan" value={id} />
                       <input type="hidden" name="interval" value={interval} />
-                      <Button type="submit" variant={popular ? "primary" : "outline"} className="w-full">
-                        {t("ctaPaid", { plan: t(id) })}
+                      <Button type="submit" variant={popular ? "primary" : "outline"} className="h-auto min-h-10 w-full whitespace-normal py-2">
+                        {samePlan ? (interval === "year" ? t("switchToYearly") : t("switchToMonthly")) : t("ctaPaid", { plan: t(id) })}
                       </Button>
                     </form>
                   )
@@ -121,7 +136,7 @@ export function PricingTable({
           );
         })}
       </div>
-      <p className="mt-6 text-center text-sm text-ink-500">{t("paymentMethods")}</p>
+      <p className={cn("text-center text-sm text-ink-500", compact ? "mt-4" : "mt-6")}>{t("paymentMethods")}</p>
     </div>
   );
 }

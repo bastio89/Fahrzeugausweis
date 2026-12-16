@@ -14,10 +14,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/register
 export default async function RegisterPage({ params, searchParams }: PageProps<"/[locale]/register">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (await getSession()) redirect({ href: "/app", locale });
   const sp = await searchParams;
   const plan = typeof sp.plan === "string" && isPlanId(sp.plan) && sp.plan !== "free" ? sp.plan : null;
   const interval = sp.interval === "month" ? "month" : "year";
-  const callbackURL = plan ? `/${locale}/app/settings?upgrade=${plan}&interval=${interval}` : `/${locale}/app`;
+  const target = plan ? `/app/settings?upgrade=${plan}&interval=${interval}#billing` : "/app";
+  // Already signed in (e.g. "Plus wählen" on the pricing page): straight to the plan choice.
+  if (await getSession()) redirect({ href: target, locale });
+  const callbackURL = `/${locale}${target}`;
   return <RegisterForm callbackURL={callbackURL} />;
 }
