@@ -17,7 +17,9 @@ describe("MFK", () => {
   });
 
   it("first check 5 years after first registration", () => {
-    expect(calculateNextMfk({ vehicleType: "pw", firstRegistration: "2019-03-15", lastInspectionDate: null })).toEqual({
+    expect(
+      calculateNextMfk({ vehicleType: "pw", firstRegistration: "2019-03-15", lastInspectionDate: null }, "2023-01-01"),
+    ).toEqual({
       source: "calculated",
       dueDate: "2024-03-15",
       basis: "firstRegistration",
@@ -25,8 +27,23 @@ describe("MFK", () => {
   });
 
   it("treats an inspection right at registration as initial approval", () => {
-    const r = calculateNextMfk({ vehicleType: "pw", firstRegistration: "2019-03-15", lastInspectionDate: "2019-03-10" });
+    const r = calculateNextMfk(
+      { vehicleType: "pw", firstRegistration: "2019-03-15", lastInspectionDate: "2019-03-10" },
+      "2023-01-01",
+    );
     expect(r).toMatchObject({ dueDate: "2024-03-15" });
+  });
+
+  it("projects forward when the first check is already past and no check is known", () => {
+    const input = { vehicleType: "pw", firstRegistration: "2019-03-15", lastInspectionDate: null };
+    // 5 years -> 2024, +3 -> 2027
+    expect(calculateNextMfk(input, "2026-12-16")).toEqual({ source: "calculated", dueDate: "2027-03-15", basis: "projected" });
+    // +2 -> 2029
+    expect(calculateNextMfk(input, "2027-03-16")).toMatchObject({ dueDate: "2029-03-15", basis: "projected" });
+    // A known last inspection is never projected, even when overdue
+    expect(
+      calculateNextMfk({ ...input, lastInspectionDate: "2020-06-01", firstRegistration: "2010-01-01" }, "2026-12-16"),
+    ).toMatchObject({ dueDate: "2022-06-01", basis: "lastInspection" });
   });
 
   it("second check 3 years after the first, then every 2 years", () => {

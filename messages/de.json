@@ -47,6 +47,7 @@
     "contact": "Kontakt",
     "login": "Anmelden",
     "register": "Gratis starten",
+    "registerShort": "Gratis starten",
     "openApp": "Zur App",
     "logout": "Abmelden",
     "dashboard": "Übersicht",
@@ -200,7 +201,8 @@
     "unsupported": "Für diese Fahrzeugart berechnen wir das Datum nicht automatisch. Trag in der App das Datum aus dem Aufgebot ein.",
     "missingDates": "Bitte gib mindestens die 1. Inverkehrsetzung oder die letzte Prüfung an.",
     "appCta": "Automatisch erinnern lassen",
-    "overdue": "Dieses Datum liegt in der Vergangenheit. Falls du noch kein Aufgebot erhalten hast, frag beim Strassenverkehrsamt nach."
+    "overdue": "Dieses Datum liegt in der Vergangenheit. Falls du noch kein Aufgebot erhalten hast, frag beim Strassenverkehrsamt nach.",
+    "projectedNote": "Ohne Datum der letzten Prüfung gehen wir davon aus, dass alle bisherigen Prüfungen pünktlich waren. Mit Feld 39 wird die Berechnung genauer."
   },
   "kwps": {
     "title": "kW in PS umrechnen (und umgekehrt)",
@@ -340,7 +342,9 @@
     "holderDelete": "Halterdaten löschen",
     "created": "Fahrzeug gespeichert.",
     "unnamed": "Fahrzeug ohne Namen",
-    "invalidData": "Bitte prüfe die markierten Felder."
+    "invalidData": "Bitte prüfe die markierten Felder.",
+    "mfkProjected": "geschätzt",
+    "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt."
   },
   "vehicleTypes": {
     "pw": "Personenwagen",

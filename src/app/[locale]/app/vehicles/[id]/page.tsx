@@ -1,0 +1,187 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { eq } from "drizzle-orm";
+import { CircleHelp, Pencil, Trash2 } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { requireUser } from "@/lib/session";
+import { db, schema } from "@/lib/db";
+import { getVehicle, latestOdometer, nextMfk, rowToRegistration, vehicleName } from "@/lib/vehicles/service";
+import { VEHICLE_FIELDS, localized } from "@/lib/registration/fields";
+import { toFieldTexts, validateRegistration } from "@/lib/registration/validation";
+import { kwToPs } from "@/lib/registration/normalize";
+import { formatDate, formatNumber } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button, buttonClasses } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { MfkBadge } from "@/components/vehicles/mfk-badge";
+import { deleteVehicleAction } from "../actions";
+import { deleteHolderData } from "./holder-actions";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]">): Promise<Metadata> {
+  const { locale, id } = await params;
+  const user = await requireUser(locale);
+  const v = await getVehicle(user.id, id);
+  const t = await getTranslations({ locale, namespace: "vehicle" });
+  return { title: v ? vehicleName(v, t("unnamed")) : t("listTitle") };
+}
+
+export default async function VehicleOverviewPage({ params }: PageProps<"/[locale]/app/vehicles/[id]">) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(locale);
+  const v = await getVehicle(user.id, id);
+  if (!v) notFound();
+  const t = await getTranslations("vehicle");
+  const c = await getTranslations("common");
+  const it = await getTranslations("issues");
+  const ft = await getTranslations("fuelTypes");
+
+  const registration = rowToRegistration(v);
+  const texts = toFieldTexts(registration);
+  const warnings = validateRegistration(registration);
+  const mfk = nextMfk(v);
+  const [holder] = await db.select({ id: schema.holderData.id }).from(schema.holderData).where(eq(schema.holderData.vehicleId, v.id)).limit(1);
+  const odometer = await latestOdometer(v.id);
+
+  const display = (nr: string) => {
+    if (nr === "36") return formatDate(registration.firstRegistration, locale);
+    if (nr === "38") return [registration.issueCanton, registration.issueDate && formatDate(registration.issueDate, locale)].filter(Boolean).join(" ");
+    if (nr === "39")
+      return [registration.lastInspectionCanton, registration.lastInspectionDate && formatDate(registration.lastInspectionDate, locale)].filter(Boolean).join(" ");
+    if (nr === "76" && registration.powerKw)
+      return t("powerValue", { kw: formatNumber(registration.powerKw, locale, 0), ps: formatNumber(kwToPs(registration.powerKw), locale, 0) });
+    return texts[nr];
+  };
+
+  const facts = [
+    { label: t("firstRegistration"), value: formatDate(v.firstRegistration, locale) },
+    {
+      label: t("power"),
+      value: registration.powerKw
+        ? t("powerValue", { kw: formatNumber(registration.powerKw, locale, 0), ps: formatNumber(kwToPs(registration.powerKw), locale, 0) })
+        : "–",
+    },
+    { label: t("fuelType"), value: v.fuelType ? ft(v.fuelType) : "–" },
+    { label: t("lastOdometer"), value: odometer ? `${formatNumber(odometer, locale)} km` : "–" },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="space-y-6">
+        <Card>
+          <CardContent className="space-y-4">
+            <MfkBadge result={mfk} locale={locale} />
+            {mfk.source === "calculated" && mfk.basis === "projected" && (
+              <p className="text-xs text-ink-500">{t("mfkProjectedHint")}</p>
+            )}
+            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-xs text-ink-500">{f.label}</dt>
+                  <dd className="mt-0.5 font-medium">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex-row items-center justify-between">
+            <CardTitle>{t("registrationData")}</CardTitle>
+            <Link href={`/app/vehicles/${v.id}/edit`} className={buttonClasses("outline", "sm")}>
+              <Pencil className="h-4 w-4" aria-hidden="true" />
+              {c("edit")}
+            </Link>
+          </CardHeader>
+          <CardContent>
+            <p className="mb-3 text-xs text-ink-500">
+              {t("source")}:{" "}
+              {v.registrationSource === "scan" && v.registrationVerifiedAt
+                ? t("sourceScan", { date: formatDate(v.registrationVerifiedAt, locale) })
+                : t("sourceManual")}
+            </p>
+            <ul className="divide-y divide-ink-100" data-testid="registration-list">
+              {VEHICLE_FIELDS.map((f) => {
+                const value = display(f.nr);
+                const warn = warnings.find((w) => w.field === f.nr);
+                return (
+                  <li key={f.nr}>
+                    <details className="group py-2.5">
+                      <summary className="flex cursor-pointer list-none items-baseline gap-3 [&::-webkit-details-marker]:hidden">
+                        <span className="w-7 shrink-0 font-mono text-xs text-brand-700">{f.nr}</span>
+                        <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
+                          <span className="block text-sm text-ink-600 sm:w-44 sm:shrink-0">{localized(f.label, locale)}</span>
+                          <span className="block min-w-0 break-words font-medium text-ink-900 sm:flex-1">
+                            {value || <span className="font-normal text-ink-400">–</span>}
+                            {value && f.unit && !["76"].includes(f.nr) ? ` ${f.unit}` : ""}
+                          </span>
+                        </span>
+                        {warn && <Badge tone="warning">{it(warn.code)}</Badge>}
+                        <span className="shrink-0 self-center text-xs text-ink-400 group-open:text-brand-700">
+                          <span className="hidden sm:inline group-open:sm:hidden">{t("explain")}</span>
+                          <CircleHelp className="h-4 w-4 sm:hidden" aria-label={t("explain")} />
+                        </span>
+                      </summary>
+                      <p className="mt-2 ml-10 text-sm text-ink-600">{localized(f.explanation, locale)}</p>
+                    </details>
+                  </li>
+                );
+              })}
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("datesTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <dl className="space-y-3 text-sm">
+              {[
+                [t("nextInspectionDate"), formatDate(v.nextInspectionDate, locale)],
+                [t("insuranceCompany"), v.insuranceCompany ?? "–"],
+                [t("insuranceRenewalDate"), formatDate(v.insuranceRenewalDate, locale)],
+                [t("insuranceNoticeMonths"), v.insuranceNoticeMonths ?? "–"],
+                [t("leasingEndDate"), formatDate(v.leasingEndDate, locale)],
+              ].map(([k, val]) => (
+                <div key={String(k)} className="flex justify-between gap-4">
+                  <dt className="text-ink-500">{k}</dt>
+                  <dd className="text-right font-medium">{val}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
+        {holder && (
+          <Card>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-ink-700">{t("holderStored")}</p>
+              <form action={deleteHolderData}>
+                <input type="hidden" name="id" value={v.id} />
+                <input type="hidden" name="locale" value={locale} />
+                <Button type="submit" variant="outline" size="sm">
+                  {t("holderDelete")}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        )}
+        <form action={deleteVehicleAction}>
+          <input type="hidden" name="id" value={v.id} />
+          <input type="hidden" name="locale" value={locale} />
+          <details className="rounded-xl border border-red-200 bg-white p-4">
+            <summary className="cursor-pointer text-sm font-medium text-red-700">{t("deleteVehicle")}</summary>
+            <p className="mt-2 text-sm text-ink-600">{t("deleteConfirm")}</p>
+            <Button type="submit" variant="danger" size="sm" className="mt-3">
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              {c("delete")}
+            </Button>
+          </details>
+        </form>
+      </div>
+    </div>
+  );
+}

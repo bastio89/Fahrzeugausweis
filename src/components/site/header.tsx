@@ -38,7 +38,8 @@ export async function SiteHeader() {
             {t("login")}
           </Link>
           <Link href="/register" className={buttonClasses("primary", "sm")}>
-            {t("register")}
+            <span className="sm:hidden">{t("registerShort")}</span>
+            <span className="hidden sm:inline">{t("register")}</span>
           </Link>
           <MobileMenu
             links={[...links, { href: "/tools/mfk", label: t("mfkCalculator") }, { href: "/login", label: t("login") }]}

@@ -140,6 +140,12 @@ export function parseRawFields(raw: RawFieldTexts): { data: RegistrationData; is
   data.powerKw = parseDecimal(raw["76"]);
   data.powerToWeight = parseDecimal(raw["78"]);
 
+  // Any other non-empty field that could not be parsed into a value
+  for (const [nr, keys] of Object.entries(FIELD_KEYS)) {
+    if (!cleanText(raw[nr]) || issues.some((i) => i.field === nr)) continue;
+    if (keys.every((k) => data[k] === null)) issues.push({ field: nr, level: "warning", code: "unparsed" });
+  }
+
   return { data, issues };
 }
 

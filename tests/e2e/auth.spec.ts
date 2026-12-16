@@ -109,7 +109,3 @@ test.describe("Konto", () => {
     await expect(page).toHaveURL(/\/it\/app$/);
   });
 });
-
-test.afterAll(async () => {
-  await sql.end();
-});

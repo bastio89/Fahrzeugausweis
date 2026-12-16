@@ -47,6 +47,7 @@
     "contact": "Contatto",
     "login": "Accedi",
     "register": "Inizia gratis",
+    "registerShort": "Inizia gratis",
     "openApp": "Apri l'app",
     "logout": "Esci",
     "dashboard": "Panoramica",
@@ -200,7 +201,8 @@
     "unsupported": "Per questo tipo di veicolo non calcoliamo la data automaticamente. Inserisci nell'app la data della convocazione.",
     "missingDates": "Indica almeno la 1a messa in circolazione o l'ultimo collaudo.",
     "appCta": "Ricevi un promemoria automatico",
-    "overdue": "Questa data è già passata. Se non hai ancora ricevuto una convocazione, informati presso l'ufficio della circolazione."
+    "overdue": "Questa data è già passata. Se non hai ancora ricevuto una convocazione, informati presso l'ufficio della circolazione.",
+    "projectedNote": "Senza la data dell'ultimo collaudo presumiamo che tutti i collaudi precedenti siano avvenuti puntualmente. Con il campo 39 il calcolo è più preciso."
   },
   "kwps": {
     "title": "Convertire kW in CV (e viceversa)",
@@ -340,7 +342,9 @@
     "holderDelete": "Elimina i dati del detentore",
     "created": "Veicolo salvato.",
     "unnamed": "Veicolo senza nome",
-    "invalidData": "Controlla i campi evidenziati."
+    "invalidData": "Controlla i campi evidenziati.",
+    "mfkProjected": "stima",
+    "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa."
   },
   "vehicleTypes": {
     "pw": "Automobile",

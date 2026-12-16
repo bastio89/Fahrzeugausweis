@@ -5,7 +5,9 @@ import { expect, type Page } from "@playwright/test";
 
 loadEnvConfig(process.cwd());
 
-export const sql = postgres(process.env.DATABASE_URL!, { max: 2, prepare: false, onnotice: () => {} });
+// Shared by all spec files of a worker – never call sql.end() in a spec. The idle
+// timeout closes the connections so workers can exit.
+export const sql = postgres(process.env.DATABASE_URL!, { max: 2, prepare: false, idle_timeout: 2, onnotice: () => {} });
 
 export function uniqueEmail(prefix = "e2e") {
   return `${prefix}-${randomUUID().slice(0, 8)}@example.ch`;

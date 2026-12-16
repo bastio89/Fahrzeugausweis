@@ -84,7 +84,7 @@ export default async function FieldPage({ params }: PageProps<"/[locale]/guide/f
       </div>
       <p className="mt-4 text-sm text-ink-500">{t("notDocumentNote")}</p>
       <div className="mt-10 rounded-2xl bg-brand-50 p-6">
-        <Link href="/register" className={buttonClasses("primary", "md")}>
+        <Link href="/register" className={buttonClasses("primary", "md", "h-auto min-h-10 whitespace-normal py-2 text-center")}>
           {t("scanCta")}
         </Link>
       </div>

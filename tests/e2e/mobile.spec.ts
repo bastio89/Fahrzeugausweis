@@ -1,0 +1,51 @@
+import { expect, test, type Page } from "@playwright/test";
+import { registerAndVerify } from "./helpers";
+
+/** Fails if the page is wider than the viewport (horizontal scrolling on phones). */
+async function expectNoHorizontalOverflow(page: Page) {
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth, `${page.url()} overflows horizontally`).toBeLessThanOrEqual(clientWidth);
+}
+
+test.describe("Mobile Darstellung", () => {
+  test("öffentliche Seiten laufen nicht seitlich über", async ({ page }) => {
+    for (const path of [
+      "/de",
+      "/fr/features",
+      "/it/pricing",
+      "/de/faq",
+      "/fr/guide",
+      "/de/guide/field/18",
+      "/de/tools/mfk",
+      "/de/tools/kw-ps",
+      "/de/contact",
+      "/de/privacy",
+    ]) {
+      await page.goto(path);
+      await expectNoHorizontalOverflow(page);
+    }
+  });
+
+  test("App-Seiten laufen nicht seitlich über und haben eine Navigation unten", async ({ page }) => {
+    await registerAndVerify(page);
+    await expect(page.getByRole("navigation", { name: "App" }).last()).toBeVisible();
+    await page.goto("/de/app/vehicles/new");
+    await expectNoHorizontalOverflow(page);
+    await page.locator("#nickname").fill("Familienauto");
+    await page.locator("#f_15").fill("ZH 123456");
+    await page.locator("#f_18").fill("123.456.789");
+    await page.locator("#f_21").fill("Volkswagen Golf Variant 1.5 eTSI Life DSG");
+    await page.locator("#f_23").fill("WVWZZZ1KZAW000000");
+    await page.locator("#f_36").fill("15.03.2019");
+    await page.getByRole("button", { name: "Speichern" }).click();
+    await expect(page.getByTestId("vehicle-name")).toHaveText("Familienauto");
+    const detail = page.url();
+    for (const path of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings"]) {
+      await page.goto(path);
+      await expectNoHorizontalOverflow(page);
+    }
+  });
+});

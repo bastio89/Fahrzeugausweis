@@ -1,4 +1,4 @@
-import { addYears } from "./utils";
+import { addYears, todayIso } from "./utils";
 
 /**
  * Periodische Prüfung (MFK) nach Art. 33 VTS.
@@ -25,10 +25,16 @@ export type MfkInput = {
 
 export type MfkResult =
   | { source: "aufgebot"; dueDate: string }
-  | { source: "calculated"; dueDate: string; basis: "firstRegistration" | "lastInspection" }
+  | { source: "calculated"; dueDate: string; basis: "firstRegistration" | "lastInspection" | "projected" }
   | { source: "unknown"; reason: "unsupportedType" | "missingDates" };
 
-export function calculateNextMfk(input: MfkInput): MfkResult {
+/**
+ * `today` matters only without a known periodic check: if the first check after the
+ * first registration is already in the past, we assume all checks so far were done on
+ * schedule and project forward (basis "projected") instead of reporting an overdue date
+ * that is most likely wrong. A known last inspection is never projected.
+ */
+export function calculateNextMfk(input: MfkInput, today: string = todayIso()): MfkResult {
   if (input.nextInspectionDate) {
     return { source: "aufgebot", dueDate: input.nextInspectionDate };
   }
@@ -45,8 +51,12 @@ export function calculateNextMfk(input: MfkInput): MfkResult {
   const lastIsPeriodic = !!last && (!fr || last > addYears(fr, 1));
 
   if (!lastIsPeriodic) {
-    const due = addYears(fr as string, first);
-    return { source: "calculated", dueDate: due, basis: "firstRegistration" };
+    const firstReg = fr as string;
+    const due = addYears(firstReg, first);
+    if (due >= today) return { source: "calculated", dueDate: due, basis: "firstRegistration" };
+    let years = first + second;
+    while (addYears(firstReg, years) < today) years += regular;
+    return { source: "calculated", dueDate: addYears(firstReg, years), basis: "projected" };
   }
 
   const lastDate = last as string;

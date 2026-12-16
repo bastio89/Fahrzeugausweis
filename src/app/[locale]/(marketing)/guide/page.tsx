@@ -63,7 +63,7 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guide">
         </div>
         <p className="text-sm text-ink-500">{t("notDocumentNote")}</p>
         <div className="text-center">
-          <Link href="/register" className={buttonClasses("primary", "lg")}>
+          <Link href="/register" className={buttonClasses("primary", "lg", "h-auto min-h-12 whitespace-normal py-3 text-center")}>
             {t("scanCta")}
           </Link>
         </div>

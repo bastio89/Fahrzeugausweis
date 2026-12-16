@@ -74,6 +74,7 @@ export function MfkCalculator() {
               {formatDate(result.dueDate, locale)}
             </p>
             <p className="mt-3 text-sm text-brand-100">{t("resultNote")}</p>
+            {result.basis === "projected" && <p className="mt-2 text-sm text-brand-100">{t("projectedNote")}</p>}
           </div>
         )}
         {result?.source === "calculated" && result.dueDate < todayIso() && <Alert tone="warning">{t("overdue")}</Alert>}

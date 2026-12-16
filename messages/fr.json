@@ -47,6 +47,7 @@
     "contact": "Contact",
     "login": "Se connecter",
     "register": "Commencer gratuitement",
+    "registerShort": "S'inscrire",
     "openApp": "Ouvrir l'app",
     "logout": "Se déconnecter",
     "dashboard": "Aperçu",
@@ -200,7 +201,8 @@
     "unsupported": "Pour ce type de véhicule, nous ne calculons pas la date automatiquement. Saisissez dans l'app la date figurant sur la convocation.",
     "missingDates": "Veuillez indiquer au moins la 1re mise en circulation ou la dernière expertise.",
     "appCta": "Recevoir un rappel automatique",
-    "overdue": "Cette date est passée. Si vous n'avez pas encore reçu de convocation, renseignez-vous auprès de l'office de la circulation routière."
+    "overdue": "Cette date est passée. Si vous n'avez pas encore reçu de convocation, renseignez-vous auprès de l'office de la circulation routière.",
+    "projectedNote": "Sans date du dernier contrôle, nous supposons que tous les contrôles précédents ont eu lieu à temps. Avec le champ 39, le calcul est plus précis."
   },
   "kwps": {
     "title": "Convertir des kW en ch (et inversement)",
@@ -340,7 +342,9 @@
     "holderDelete": "Supprimer les données du détenteur",
     "created": "Véhicule enregistré.",
     "unnamed": "Véhicule sans nom",
-    "invalidData": "Veuillez vérifier les champs signalés."
+    "invalidData": "Veuillez vérifier les champs signalés.",
+    "mfkProjected": "estimation",
+    "mfkProjectedHint": "Estimation en supposant que tous les contrôles précédents ont eu lieu à temps. Indiquez le dernier contrôle (champ 39) pour obtenir une date exacte."
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",

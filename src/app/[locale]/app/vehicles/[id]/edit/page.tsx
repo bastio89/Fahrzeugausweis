@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { requireUser } from "@/lib/session";
+import { getVehicle, rowToRegistration } from "@/lib/vehicles/service";
+import { toFieldTexts } from "@/lib/registration/validation";
+import { VehicleForm } from "@/components/vehicles/vehicle-form";
+import { vehicleFieldDefs } from "@/components/vehicles/field-defs";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/edit">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "vehicle" });
+  return { title: t("editTitle") };
+}
+
+export default async function EditVehiclePage({ params }: PageProps<"/[locale]/app/vehicles/[id]/edit">) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(locale);
+  const v = await getVehicle(user.id, id);
+  if (!v) notFound();
+  const s = (x: string | number | null) => (x === null ? "" : String(x));
+  return (
+    <div className="max-w-4xl">
+      <VehicleForm
+        fields={vehicleFieldDefs(locale)}
+        cancelHref={`/app/vehicles/${v.id}`}
+        initial={{
+          id: v.id,
+          values: toFieldTexts(rowToRegistration(v)),
+          extras: {
+            nickname: s(v.nickname),
+            vehicleType: v.vehicleType,
+            fuelType: s(v.fuelType),
+            nextInspectionDate: s(v.nextInspectionDate),
+            insuranceCompany: s(v.insuranceCompany),
+            insuranceRenewalDate: s(v.insuranceRenewalDate),
+            insuranceNoticeMonths: s(v.insuranceNoticeMonths),
+            leasingEndDate: s(v.leasingEndDate),
+          },
+        }}
+      />
+    </div>
+  );
+}
