@@ -16,15 +16,24 @@ function storageOrigin(): string {
   return ` https://${process.env.S3_BUCKET ?? "fahrzeugausweis"}.s3.${region}.amazonaws.com https://s3.${region}.amazonaws.com`;
 }
 
+/** Origin of an optional cookieless analytics script (Plausible/Umami); it loads the script and posts events there. */
+function analyticsOrigin(): string {
+  try {
+    return process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT ? ` ${new URL(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT).origin}` : "";
+  } catch {
+    return "";
+  }
+}
+
 // Content-Security-Policy. Inline scripts are allowed because Next.js injects
 // bootstrap scripts; a nonce-based CSP is a later hardening step (see docs/DEPLOYMENT.md).
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  "script-src 'self' 'unsafe-inline'" + analyticsOrigin() + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self'" + storageOrigin() + (process.env.NODE_ENV === "development" ? " ws:" : ""),
+  "connect-src 'self'" + storageOrigin() + analyticsOrigin() + (process.env.NODE_ENV === "development" ? " ws:" : ""),
   "frame-src https://checkout.stripe.com https://billing.stripe.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
@@ -40,6 +49,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(self)" },
 ];
 

@@ -28,7 +28,10 @@ export function pageMetadata(opts: {
       siteName: brand.name,
       locale: `${opts.locale}_CH`,
       type: "website",
+      // A page-level openGraph object replaces the inherited one, so the image is set here.
+      images: [{ url: `/${opts.locale}/opengraph-image`, width: 1200, height: 630, alt: brand.name }],
     },
+    twitter: { card: "summary_large_image" },
     robots: opts.noindex ? { index: false, follow: false } : undefined,
   };
 }

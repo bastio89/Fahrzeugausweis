@@ -8,7 +8,7 @@ import { routing } from "@/i18n/routing";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { storage, userPrefix } from "@/lib/storage";
+import { storage, UPLOADS_PREFIX, userPrefix } from "@/lib/storage";
 import { sendEmail } from "@/lib/email";
 import { accountDeletedEmail } from "@/lib/email/templates";
 import { cancelBillingForUser } from "@/lib/billing";
@@ -69,6 +69,7 @@ export async function deleteAccount(_prev: ActionState, formData: FormData): Pro
 
   await cancelBillingForUser(userId);
   await storage().deletePrefix(userPrefix(userId));
+  await storage().deletePrefix(`${UPLOADS_PREFIX}${userId}/`);
   await auth.api.signOut({ headers: await headers() }).catch(() => undefined);
   await db.delete(schema.user).where(eq(schema.user.id, userId)); // cascades to all user data
   await audit({ userId: null, action: "account.deleted", meta: { userId } });

@@ -26,8 +26,10 @@ export const requireUser = cache(async (locale: string): Promise<AppUser> => {
   return row;
 });
 
-export function isAdmin(user: Pick<AppUser, "email" | "role">): boolean {
+/** Admin by role, or by ADMIN_EMAILS once the address is confirmed. */
+export function isAdmin(user: Pick<AppUser, "email" | "role" | "emailVerified">): boolean {
   if (user.role === "admin") return true;
+  if (!user.emailVerified) return false;
   const list = (process.env.ADMIN_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())

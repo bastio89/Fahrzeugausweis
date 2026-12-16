@@ -49,7 +49,30 @@ test("Dokument direkt in den Objektspeicher hochladen", async ({ page }) => {
 
   // A key from another user's area is refused
   const foreign = await api.post(`${s3App}/api/documents`, {
-    data: { vehicleId, uploadKey: "users/someone-else/uploads/00000000-0000-0000-0000-000000000000", fileName: "x.pdf", category: "other" },
+    data: { vehicleId, uploadKey: "uploads/someone-else/00000000-0000-0000-0000-000000000000", fileName: "x.pdf", category: "other" },
   });
   expect(foreign.status()).toBe(400);
+});
+
+test("Scheitert der Direkt-Upload (z. B. CORS), laufen kleine Dateien über die App", async ({ page }) => {
+  await registerAndVerify(page);
+  await page.goto(`${s3App}/de/app/vehicles/new`);
+  await page.locator("#nickname").fill("CORS-Auto");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByTestId("vehicle-name")).toBeVisible();
+  const vehicleId = page.url().split("/").pop()!;
+
+  // Block the direct PUT (as a missing CORS rule would). Depending on the build's CSP the
+  // browser may already refuse it before the request reaches the network.
+  await page.route(
+    (url) => url.searchParams.has("X-Amz-Signature"),
+    (route) => route.abort("failed"),
+  );
+  const warnings: string[] = [];
+  page.on("console", (m) => m.type() === "warning" && warnings.push(m.text()));
+  await page.goto(`${s3App}/de/app/vehicles/${vehicleId}/documents`);
+  await page.getByTestId("document-file").setInputFiles({ name: "Fallback.pdf", mimeType: "application/pdf", buffer: PDF });
+  await page.getByTestId("document-submit").click();
+  await expect(page.getByTestId("document-title")).toHaveText("Fallback");
+  expect(warnings.some((w) => w.includes("direct upload failed"))).toBe(true);
 });

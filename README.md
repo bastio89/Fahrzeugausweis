@@ -1,5 +1,83 @@
 # Fahrzeugausweis (Arbeitstitel)
 
-Web-App für den Schweizer Markt: Fahrzeugausweis scannen, digitale Garage, Erinnerungen für MFK, Vignette und Versicherung, Kosten und Dokumente.
+Web-App für Fahrzeughalterinnen und -halter in der Schweiz: Fahrzeugausweis fotografieren, erkannte Felder prüfen, digitale Garage, Erinnerungen für MFK, Vignette, Reifen und Versicherung, Dokumente, Kosten und Tankbuch. Freemium mit Stripe-Abo. Sprachen: Deutsch, Französisch, Italienisch.
 
-Aktueller Stand: **Planung**. Der vollständige Produkt- und Umsetzungsplan steht in [`docs/PLAN.md`](docs/PLAN.md).
+> Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden.
+
+- Produkt- und Umsetzungsplan: [`docs/PLAN.md`](docs/PLAN.md), mit Umsetzungsstand und Abweichungen in Abschnitt 16
+- Betrieb und Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- Erkennungsqualität messen: [`eval/README.md`](eval/README.md)
+
+## Schnellstart (lokal, ohne externe Konten)
+
+Voraussetzungen: Node.js 22, PostgreSQL 16 (oder Docker).
+
+```bash
+docker compose up -d          # Postgres, MinIO (S3) und Mailpit; alternativ eigenes Postgres
+cp .env.example .env.local    # Standard: Mock-KI, lokaler Dateispeicher, E-Mails in der Konsole, Abo ohne Zahlung
+npm install
+npm run db:migrate
+npm run db:seed               # optional: Demo-Konto demo@example.ch / demo-Passwort-2026
+npm run dev                   # http://localhost:3000
+```
+
+In `.env.local` müssen mindestens `BETTER_AUTH_SECRET` und `DATA_ENCRYPTION_KEY` gesetzt sein (je `openssl rand -base64 32`).
+
+Ohne Konfiguration läuft alles im Testmodus:
+
+| Bereich | Testmodus | Produktiv |
+|---|---|---|
+| Texterkennung | `AI_PROVIDER=mock`: liefert immer die Werte von Muster «a» | `openai` + `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (eigener OpenAI-kompatibler Anbieter) |
+| Dateien | `STORAGE_DRIVER=local` (`.data/storage`) | `s3` (Supabase Storage Zürich, MinIO, AWS) |
+| E-Mail | `EMAIL_DRIVER=console`: Tabelle `email_outbox` und Log | `smtp` |
+| Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `stripe` (siehe `npm run stripe:setup`) |
+| Web-Push | aus | `npm run vapid:generate` |
+
+E-Mails im Testmodus: `select subject, text from email_outbox order by created_at desc;` (enthält z. B. den Bestätigungslink).
+
+## Befehle
+
+| Befehl | Zweck |
+|---|---|
+| `npm run dev` / `build` / `start` | Entwicklung, Produktions-Build, Produktionsserver |
+| `npm run lint` / `typecheck` | ESLint, `next typegen` + TypeScript |
+| `npm test` | Unit-Tests (Vitest) |
+| `npm run test:e2e` | End-to-End-Tests (Playwright; braucht `npm run build` und eine migrierte DB) |
+| `npm run db:generate` / `db:migrate` | Migration aus `src/lib/db/schema.ts` erzeugen bzw. anwenden |
+| `npm run db:seed` | Demo-Daten (nur gegen lokale Datenbanken; `-- --reset` legt das Konto neu an) |
+| `npm run samples:generate` / `eval` | Muster-Ausweise erzeugen, Erkennung messen |
+| `npm run stripe:setup` | Produkte, CHF-Preise, Kundenportal und Webhook in Stripe anlegen |
+| `npm run vapid:generate` | Schlüssel für Web-Push |
+| `npm run icons:generate` | App-Icons und Favicon aus dem Logo-Zeichen |
+
+## Aufbau
+
+```
+src/
+  app/[locale]/            Website (Start, Funktionen, Preise, Ratgeber, Tools, FAQ, Rechtliches)
+  app/[locale]/(auth)/     Registrierung, Anmeldung (Passwort oder Magic Link), 2FA, Passwort, E-Mail-Bestätigung
+  app/[locale]/app/        App: Übersicht, Fahrzeuge (Ausweis, Dokumente, Kosten, Tankbuch, Erinnerungen),
+                           Scan, Erinnerungen, Einstellungen (inkl. Abo), Admin
+  app/api/                 Auth, Dateien, Dokument-Upload, Export, Push, Stripe-Webhook, Cron, Health
+  lib/                     Fachlogik: registration (Felder, Validierung), scan, reminders, mfk, costs, fuel,
+                           documents, billing, storage, email, admin, cleanup
+  config/brand.ts          Name, Kontakt, Impressum: vor dem Launch ausfüllen
+messages/{de,fr,it}.json   Alle Texte
+drizzle/                   SQL-Migrationen
+tests/unit, tests/e2e      Vitest und Playwright
+scripts/                   Migration, Seed, Muster-Ausweise, Eval, Stripe-Setup, VAPID, Icons
+```
+
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl, Drizzle ORM mit PostgreSQL, Better Auth (Passwort, Magic Link, 2FA), Stripe, S3-kompatibler Speicher, OpenAI-kompatible KI-Schnittstelle, Vitest, Playwright.
+
+## Tests
+
+- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung.
+- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
+- **Optional gegen Ersatzdienste:** `billing-stripe.spec.ts` gegen [stripe-mock](https://github.com/stripe/stripe-mock) (läuft in der CI), `s3-upload.spec.ts` gegen MinIO oder moto. Die Kommentare am Anfang der Dateien beschreiben den Aufruf.
+
+Die CI (`.github/workflows/ci.yml`) führt Lint, Typecheck, Unit-Tests, Build, alle E2E-Tests und den Stripe-Ablauf gegen stripe-mock aus.
+
+## Rechtliches
+
+Datenschutzerklärung, AGB und Impressum (`src/content/legal.ts`, `src/config/brand.ts`) sind **Vorlagen** mit Platzhaltern in eckigen Klammern. Sie müssen vor dem Launch ergänzt und fachlich geprüft werden. Die Übersetzungen FR und IT brauchen ein Gegenlesen durch Muttersprachler.

@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { and, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { hasStorageFor } from "@/lib/limits";
-import { safeFileName, storage, userPrefix } from "@/lib/storage";
+import { safeFileName, storage, UPLOADS_PREFIX, userPrefix } from "@/lib/storage";
 import { DOCUMENT_CATEGORIES, type DocumentCategory } from "./categories";
 
 export { DOCUMENT_CATEGORIES, type DocumentCategory };
@@ -94,11 +94,11 @@ export async function storeDocument(userId: string, vehicleId: string, input: { 
 
 /** Temporary key for a direct browser upload; only valid inside the user's own prefix. */
 export function uploadKey(userId: string) {
-  return `${userPrefix(userId)}uploads/${randomUUID()}`;
+  return `${UPLOADS_PREFIX}${userId}/${randomUUID()}`;
 }
 
 export function isOwnUploadKey(userId: string, key: string) {
-  const prefix = `${userPrefix(userId)}uploads/`;
+  const prefix = `${UPLOADS_PREFIX}${userId}/`;
   return key.startsWith(prefix) && /^[0-9a-f-]{36}$/.test(key.slice(prefix.length));
 }
 

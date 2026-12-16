@@ -198,7 +198,9 @@ describe("documents", () => {
     expect(isOwnUploadKey("user1", key)).toBe(true);
     expect(isOwnUploadKey("user2", key)).toBe(false);
     expect(isOwnUploadKey("user1", "users/user1/vehicles/x/documents/a.pdf")).toBe(false);
+    expect(key).toMatch(/^uploads\/user1\/[0-9a-f-]{36}$/);
     expect(isOwnUploadKey("user1", `${key}/../../user2/x`)).toBe(false);
+    expect(isOwnUploadKey("user1", "uploads/user10/00000000-0000-0000-0000-000000000000")).toBe(false);
   });
 });
 

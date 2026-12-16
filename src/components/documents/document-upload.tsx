@@ -15,6 +15,9 @@ const TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
 type ErrorCode = "tooLarge" | "wrongType" | "quotaExceeded" | "invalidImage" | "rateLimited" | "failed";
 
 /** Sends a request with upload progress (fetch has none). */
+/** Request body limit of serverless functions (Vercel: 4.5 MB) minus multipart overhead. */
+const APP_UPLOAD_LIMIT = 4 * 1024 * 1024;
+
 function send(method: string, url: string, body: XMLHttpRequestBodyInit, headers: Record<string, string>, onProgress: (p: number) => void) {
   return new Promise<{ status: number; body: Record<string, unknown> }>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
@@ -89,16 +92,29 @@ export function DocumentUpload({ vehicleId, defaultCategory = "other" }: { vehic
       const plan = (await prep.json().catch(() => ({}))) as { mode?: string; url?: string; key?: string; error?: ErrorCode };
       if (!prep.ok) throw plan.error ?? "failed";
 
-      let res;
-      if (plan.mode === "direct" && plan.url && plan.key) {
-        const put = await send("PUT", plan.url, file, { "Content-Type": file.type }, (p) => setProgress(p * 0.95));
-        if (put.status < 200 || put.status >= 300) throw "failed";
-        res = await send("POST", "/api/documents", JSON.stringify({ ...meta, uploadKey: plan.key, fileName: file.name }), { "Content-Type": "application/json" }, () => undefined);
-      } else {
+      const viaApp = () => {
         const form = new FormData();
         for (const [k, v] of Object.entries(meta)) form.set(k, v);
         form.set("file", file);
-        res = await send("POST", "/api/documents", form, {}, (p) => setProgress(p * 0.95));
+        return send("POST", "/api/documents", form, {}, (p) => setProgress(p * 0.95));
+      };
+
+      let res;
+      if (plan.mode === "direct" && plan.url && plan.key) {
+        let put: { status: number } | null = null;
+        try {
+          put = await send("PUT", plan.url, file, { "Content-Type": file.type }, (p) => setProgress(p * 0.95));
+        } catch (err) {
+          // Usually CORS on the storage bucket. Small files can still go through the app.
+          console.warn("direct upload failed, check the bucket's CORS rules", err);
+          if (file.size > APP_UPLOAD_LIMIT) throw "failed";
+        }
+        if (put && (put.status < 200 || put.status >= 300)) throw "failed";
+        res = put
+          ? await send("POST", "/api/documents", JSON.stringify({ ...meta, uploadKey: plan.key, fileName: file.name }), { "Content-Type": "application/json" }, () => undefined)
+          : await viaApp();
+      } else {
+        res = await viaApp();
       }
       if (res.status !== 201) throw (res.body.error as ErrorCode) ?? "failed";
       setProgress(1);

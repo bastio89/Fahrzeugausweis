@@ -148,9 +148,9 @@ export const PRIVACY: LegalDoc = {
       heading: L("8. Aufbewahrung", "8. Conservation", "8. Conservazione"),
       paragraphs: [
         L(
-          "Wir speichern deine Daten, solange dein Konto besteht. Beim Löschen des Kontos werden alle Daten inklusive Dateien gelöscht. Buchhaltungsrelevante Belege bewahren wir gemäss gesetzlicher Pflicht 10 Jahre auf. Server-Logs werden nach spätestens 30 Tagen gelöscht.",
-          "Nous conservons vos données tant que votre compte existe. Lors de la suppression du compte, toutes les données, fichiers compris, sont supprimées. Les pièces comptables sont conservées 10 ans conformément à l'obligation légale. Les journaux de serveur sont supprimés au plus tard après 30 jours.",
-          "Conserviamo i tuoi dati finché esiste il tuo account. Con l'eliminazione dell'account vengono eliminati tutti i dati, file compresi. I documenti contabili vengono conservati per 10 anni secondo l'obbligo di legge. I log del server vengono eliminati al più tardi dopo 30 giorni.",
+          "Wir speichern deine Daten, solange dein Konto besteht. Beim Löschen des Kontos werden alle Daten inklusive Dateien gelöscht. Buchhaltungsrelevante Belege bewahren wir gemäss gesetzlicher Pflicht 10 Jahre auf. Server-Logs und IP-Adressen in Sicherheitsprotokollen werden nach spätestens 30 Tagen gelöscht, die Sicherheitsprotokolle selbst nach 12 Monaten. Nicht bestätigte Scans (Foto und Halterdaten) löschen wir nach 24 Stunden, Kontaktanfragen nach 12 Monaten.",
+          "Nous conservons vos données tant que votre compte existe. Lors de la suppression du compte, toutes les données, fichiers compris, sont supprimées. Les pièces comptables sont conservées 10 ans conformément à l'obligation légale. Les journaux de serveur et les adresses IP des journaux de sécurité sont supprimés au plus tard après 30 jours, les journaux de sécurité eux-mêmes après 12 mois. Les scans non confirmés (photo et données du détenteur) sont supprimés après 24 heures, les demandes de contact après 12 mois.",
+          "Conserviamo i tuoi dati finché esiste il tuo account. Con l'eliminazione dell'account vengono eliminati tutti i dati, file compresi. I documenti contabili vengono conservati per 10 anni secondo l'obbligo di legge. I log del server e gli indirizzi IP nei registri di sicurezza vengono eliminati al più tardi dopo 30 giorni, i registri di sicurezza stessi dopo 12 mesi. Le scansioni non confermate (foto e dati del detentore) vengono eliminate dopo 24 ore, le richieste di contatto dopo 12 mesi.",
         ),
       ],
     },

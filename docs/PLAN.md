@@ -468,3 +468,66 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 - [Kanton St. Gallen: Neue Motorfahrzeugabgabe ab 2026](https://www.sg.ch/verkehr/strassenverkehr/rechnung_gebuehren/neue-motorfahrzeugabgabe-ab-2026.html)
 - [Stripe: TWINT](https://docs.stripe.com/payments/twint), [Stripe: TWINT für Abos](https://docs.stripe.com/billing/subscriptions/twint)
 - [Supabase: Verfügbare Regionen](https://supabase.com/docs/guides/platform/regions)
+
+---
+
+## 16. Umsetzungsstand und Abweichungen
+
+Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen im [README](../README.md), der Weg in die Produktion in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+### Meilensteine
+
+| # | Stand | Inhalt |
+|---|---|---|
+| M0 | ✅ | Next.js 16, TypeScript strict, Tailwind 4, next-intl (DE/FR/IT), Drizzle-Schema, docker-compose, CI |
+| M1 | ✅ | Website, Ratgeber mit allen Feldern, MFK- und kW/PS-Rechner, Rechtstexte (Vorlage), Sitemap, hreflang, strukturierte Daten, Vorschaubilder pro Sprache |
+| M2 | ✅ | Registrierung, Passwort oder Magic Link, E-Mail-Bestätigung, Passwort zurücksetzen, 2FA (TOTP), Konto löschen, Datenexport (JSON/CSV) |
+| M3 | ✅ | Fahrzeuge mit allen Ausweisfeldern und Prüfregeln, Fahrzeugfoto, Fahrzeugtypen |
+| M4 | ✅ | Scan mit Bildaufbereitung und Schwärzen im Browser, OpenAI-kompatibler Anbieter und Mock, Prüfmaske, Datenschutz-Modus, Muster-Ausweise, Eval-Skript |
+| M5 | ✅ | MFK, Vignette, Versicherung, Service, Reifen, Leasing, eigene Erinnerungen; täglicher Cron, E-Mail-Sammelmeldung, Web-Push |
+| M6 | ✅ | Dokumente mit Kategorien und Kontingent, Kosten, Tankbuch mit Verbrauch, Kilometerstand, Diagramme |
+| M7 | ✅ | Stripe-Produkte und CHF-Preise per Skript, Checkout, Webhooks, Kundenportal, Planlimits, Mock-Abrechnung |
+| M8 | ✅ | Admin-Dashboard, Health-Check, Aufräum-Cron mit Löschfristen, Fehlermeldungen per Webhook, Seed-Daten, Test des Gesamtablaufs, Deployment-Anleitung |
+| MVP-Beta | ⏳ | Noch nicht deployt. Wartet auf deine Freigabe und die Zugangsdaten (KI-Anbieter, Stripe, SMTP, Domain). |
+
+### Definition of Done
+
+| Kriterium | Stand |
+|---|---|
+| Registrieren, Ausweis scannen, Felder prüfen und speichern | ✅ `tests/e2e/journey.spec.ts` (mit Mock-KI) |
+| MFK-Erinnerung per E-Mail | ✅ Der Cron erzeugt die E-Mail. Im Test wird sie im Ausgang (`email_outbox`) geprüft, nicht über einen echten Versand. |
+| Dokument hochladen, Tankfüllung erfassen | ✅ im selben Test |
+| Plus-Abo abschliessen | ✅ Im Gesamtablauf über die Mock-Abrechnung. Der Stripe-Ablauf (Checkout, Rücksprung, Webhook, Portal) wird separat gegen stripe-mock getestet, in der CI automatisch. ⏳ Ein Kauf im echten Stripe-Testmodus mit TWINT und Karte braucht ein Stripe-Konto. |
+| Ganzer Ablauf als Playwright-Test | ✅ |
+| Lokal ohne externe Konten | ✅ Mit Mock-KI, lokalem Speicher, E-Mail in der Konsole und Mock-Abrechnung. Es sind drei Befehle statt einer: `docker compose up -d`, `npm run db:migrate`, `npm run dev`. |
+
+### Abweichungen vom Plan
+
+| Plan | Umsetzung | Grund |
+|---|---|---|
+| Prisma | **Drizzle ORM** mit postgres.js | SQL-nah, keine Engine-Binärdatei, kurze Kaltstarts auf Vercel; funktioniert mit dem Supabase-Pooler (`prepare: false`) |
+| shadcn/ui | **Eigene kleine Tailwind-Komponenten** (`src/components/ui`), Lucide-Icons | Wenige Bausteine nötig; kein zusätzlicher Generator und keine Radix-Abhängigkeiten |
+| React Email | **HTML- und Textvorlagen** in `src/lib/email/templates.ts` | Wenige, einfache Vorlagen in DE/FR/IT; eine Abhängigkeit weniger |
+| Sentry/GlitchTip | **`onRequestError`** in `src/instrumentation.ts` meldet Serverfehler an `ERROR_WEBHOOK_URL`; dazu die Vercel-Logs | Kein weiterer Datenempfänger nötig. Sentry lässt sich später ergänzen. |
+| Feature-Flags im Admin | **Schalter über Umgebungsvariablen**. Der Admin-Bereich zeigt nur an, welche Dienste aktiv sind. | Einfacher und ohne Risiko, Einstellungen im Betrieb zu verstellen |
+| ESLint/Prettier | **Nur ESLint** | Prettier lässt sich später ohne Codeänderung ergänzen |
+| Scan auch aus PDF | **Scan nur aus Fotos** (JPG, PNG, WebP, HEIC). PDFs gehören in die Dokumentenablage. | Die Bildaufbereitung (Drehen, Verkleinern, Schwärzen) läuft im Browser. PDF-Seiten zu rendern bräuchte eine zusätzliche Bibliothek. |
+| Übersetzte URL-Pfade | **Englische Pfade mit Sprachpräfix** (`/de/pricing`, `/fr/guide/field/24`), mit hreflang und Canonical | Übersichtlicher Code. Übersetzte Pfade lassen sich mit `pathnames` von next-intl nachrüsten. |
+| Englisch vorbereitet | **Drei Sprachen aktiv.** Englisch kommt mit `messages/en.json` und einem Eintrag in `src/i18n/routing.ts` dazu. | Wie geplant für V1 |
+| Dateien über signierte URLs | **Direkt-Upload** in den Bucket. Scheitert er, z. B. wegen CORS, gehen Dateien bis 4 MB über die App. | Vercel begrenzt Anfragen an Funktionen auf rund 4.5 MB |
+| Backups 30 Tage | **Supabase Pro hält 7 Tage**, Dateien im Storage sind nicht enthalten. Längere Aufbewahrung und Datei-Backup sind in DEPLOYMENT.md, Abschnitt 7, beschrieben. | Leistungsumfang von Supabase |
+| Queue für Erinnerungen | **Vercel Cron ohne Queue.** Der Versandstatus steht beim Termin. So wird derselbe Termin nicht mehrfach gemeldet. | Wie in Abschnitt 8 vorgesehen, ohne zusätzlichen Dienst |
+| Admin-Rechte | **`ADMIN_EMAILS` gilt erst nach bestätigter Adresse**, zusätzlich zur Rolle `admin` | Absicherung |
+
+### Was nicht automatisch getestet ist
+
+Ohne echte Konten konnten diese Punkte nur mit Mocks oder Emulatoren geprüft werden:
+- echter KI-Anbieter
+- Web-Push-Zustellung auf Geräten
+- echtes Stripe inkl. TWINT
+- Supabase Storage (Signaturen und CORS)
+- SMTP-Versand
+- Vercel Cron und Laufzeitumgebung
+- Zustellung des Fehler-Webhooks
+
+Die [Checkliste in DEPLOYMENT.md](DEPLOYMENT.md#8-checkliste-vor-dem-launch) führt diese Punkte für das erste echte Deployment auf. Die offenen Entscheide aus Abschnitt 14 gelten weiter.

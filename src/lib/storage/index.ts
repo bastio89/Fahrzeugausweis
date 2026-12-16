@@ -11,12 +11,15 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export type StoredObject = { body: Buffer; contentType: string };
+export type ListedObject = { key: string; lastModified: Date };
 
 export interface StorageDriver {
   put(key: string, body: Buffer, contentType: string): Promise<void>;
   get(key: string): Promise<StoredObject | null>;
   delete(key: string): Promise<void>;
   deletePrefix(prefix: string): Promise<void>;
+  /** All objects below a prefix (for maintenance jobs, not for request paths). */
+  list(prefix: string): AsyncIterable<ListedObject>;
   /** A short-lived URL for direct download, or null if files must be streamed through the app. */
   signedUrl(key: string, opts: { fileName?: string; inline?: boolean }): Promise<string | null>;
   /**
@@ -61,6 +64,22 @@ class LocalStorage implements StorageDriver {
   async deletePrefix(prefix: string) {
     assertSafeKey(prefix);
     await fs.rm(path.join(this.root, prefix), { recursive: true, force: true });
+  }
+  async *list(prefix: string): AsyncIterable<ListedObject> {
+    assertSafeKey(prefix);
+    const dir = path.join(this.root, prefix);
+    let entries;
+    try {
+      entries = await fs.readdir(dir, { recursive: true, withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (!e.isFile() || e.name.endsWith(".meta")) continue;
+      const full = path.join(e.parentPath, e.name);
+      const stat = await fs.stat(full);
+      yield { key: path.relative(this.root, full).split(path.sep).join("/"), lastModified: stat.mtime };
+    }
   }
   async signedUrl() {
     return null;
@@ -117,6 +136,19 @@ class S3Storage implements StorageDriver {
       token = list.IsTruncated ? list.NextContinuationToken : undefined;
     } while (token);
   }
+  async *list(prefix: string): AsyncIterable<ListedObject> {
+    assertSafeKey(prefix);
+    let token: string | undefined;
+    do {
+      const list = await this.client.send(
+        new ListObjectsV2Command({ Bucket: this.bucket, Prefix: prefix, ContinuationToken: token }),
+      );
+      for (const o of list.Contents ?? []) {
+        if (o.Key) yield { key: o.Key, lastModified: o.LastModified ?? new Date(0) };
+      }
+      token = list.IsTruncated ? list.NextContinuationToken : undefined;
+    } while (token);
+  }
   async signedUrl(key: string, opts: { fileName?: string; inline?: boolean }) {
     assertSafeKey(key);
     const disposition = `${opts.inline ? "inline" : "attachment"}${
@@ -149,6 +181,12 @@ export function storage(): StorageDriver {
   }
   return driver;
 }
+
+/**
+ * Temporary objects of direct uploads live under one top-level prefix, so the cleanup cron
+ * finds leftovers without listing every user's files.
+ */
+export const UPLOADS_PREFIX = "uploads/";
 
 export function userPrefix(userId: string) {
   return `users/${userId}/`;

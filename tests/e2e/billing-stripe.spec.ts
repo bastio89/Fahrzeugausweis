@@ -6,17 +6,24 @@ import { registerAndVerify, sql } from "./helpers";
  * Stripe flow against stripe-mock (https://github.com/stripe/stripe-mock). Needs a second app
  * server with BILLING_MODE=stripe, STRIPE_API_BASE=http://localhost:12111, STRIPE_SECRET_KEY=sk_test_123,
  * STRIPE_WEBHOOK_SECRET=$STRIPE_E2E_WEBHOOK_SECRET and STRIPE_PRICE_PLUS_MONTHLY set to the
- * price of stripe-mock's subscription fixture; skipped otherwise.
+ * price of stripe-mock's subscription fixture "sub_123" (see .github/workflows/ci.yml); skipped otherwise.
  * STRIPE_E2E_URL=http://localhost:3001 npx playwright test billing-stripe
  */
 const app = process.env.STRIPE_E2E_URL;
+const stripeMock = process.env.STRIPE_E2E_API ?? "http://localhost:12111";
 const webhookSecret = process.env.STRIPE_E2E_WEBHOOK_SECRET ?? "whsec_e2e";
 test.skip(!app, "STRIPE_E2E_URL not set");
 test.use({ baseURL: app });
 
-// Fixture values of stripe-mock's subscription "sub_123"
-const FIXTURE_CUSTOMER = "cus_QXg1o8vcGmoR32";
 const FIXTURE_SUBSCRIPTION = "sub_123";
+let FIXTURE_CUSTOMER = "";
+
+test.beforeAll(async () => {
+  // Read the fixture instead of hard-coding it: its IDs differ between stripe-mock versions.
+  const res = await fetch(`${stripeMock}/v1/subscriptions/${FIXTURE_SUBSCRIPTION}`, { headers: { authorization: "Bearer sk_test_123" } });
+  const sub = (await res.json()) as { customer: string };
+  FIXTURE_CUSTOMER = sub.customer;
+});
 
 function signed(payload: string) {
   return Stripe.webhooks.generateTestHeaderString({ payload, secret: webhookSecret });
