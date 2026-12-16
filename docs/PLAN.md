@@ -1,0 +1,446 @@
+# Fahrzeugausweis-App Schweiz – Produkt- und Umsetzungsplan
+
+> Arbeitstitel: **«Fahrzeugausweis»** (Name und Domain sind noch offen, siehe Abschnitt 14).
+> Stand: 16.12.2026 · Status: **Entwurf zur Freigabe, noch nichts umgesetzt**
+
+---
+
+## 0. Zusammenfassung
+
+Wir bauen eine Web-App (installierbar als PWA) für Fahrzeughalterinnen und -halter in der Schweiz:
+
+1. **Fahrzeugausweis fotografieren.** Eine KI liest die Felder des Schweizer Fahrzeugausweises aus (Stammnummer, Fahrgestellnummer, Typengenehmigung, Gewichte, Hubraum, Leistung, 1. Inverkehrsetzung, letzte MFK …).
+2. **Digitale Garage.** Alle Fahrzeuge mit Ausweisdaten, Erklärungen zu jedem Feld, Dokumenten, Kosten und Tankbuch.
+3. **Erinnerungen.** MFK, Vignette, Versicherung, Service, Reifenwechsel per E-Mail und Push.
+4. **Freemium-Modell.** Gratis bis 3 Fahrzeuge, bezahlte Abos in CHF (Karte, TWINT, Apple Pay, Google Pay).
+
+Vorbild ist fahrzeugschein.de. Wir übernehmen die **Idee und das Geschäftsmodell, aber keine Texte, Bilder, Marken oder das Design**. Auf den Schweizer Markt angepasst wird alles, was dort anders ist: das Dokument, die MFK statt TÜV, die kantonalen Steuern, die Vignette, DE/FR/IT, CHF/MWST, TWINT und das revDSG.
+
+---
+
+## 1. Analyse des Vorbilds fahrzeugschein.de
+
+**Was es ist:** Eine Auto-App für Privatpersonen (iOS, Android, Web) von der Autosiastik Software GmbH. Kern ist ein Kamera-Scan der deutschen Zulassungsbescheinigung Teil I (laut Website «über 30 Datenfelder»). Darum herum gibt es eine Fahrzeugverwaltung.
+
+**Funktionen (laut Website):**
+- Scan des Fahrzeugscheins mit Prüfmaske; der Tipp dort lautet, nur die zweite Seite zu scannen, dann fehlen Name und Adresse.
+- Mehrere Fahrzeuge (gratis bis 3), Fahrzeugprofile, Dokumentenablage in 9 Kategorien, Fotogalerie.
+- Kosten/TCO (Kosten pro km, 6 Kategorien), Tankbuch (L/100 km, kWh/100 km), CSV-Import und -Export.
+- Beleg-OCR für Tankquittungen und Werkstattrechnungen.
+- Erinnerungen: TÜV, Inspektion, Versicherungswechsel, Leasingende, eigene Erinnerungen.
+- Reifenverwaltung (DOT, Profiltiefe), Teilefinder, Teilen per Link oder QR-Code, Restwert, Unfallhilfe.
+- Rückrufe, Kfz-Steuer, Gebrauchtwagen-Check (nur für Deutschland).
+
+**Geschäftsmodell:**
+- Abos: Gratis (3 Fahrzeuge) · EUR 2.99 (10 Fahrzeuge) · EUR 7.99 (30 Fahrzeuge) · EUR 19.99 (unbegrenzt), jeweils pro Monat; Jahresabo bis −19 %.
+- Dazu einzeln bezahlte Reports (Fahrzeughistorie EUR 24.99, Marktwert EUR 14.99) und Pakete.
+- Kauf auf dem Web lohnt sich, weil dort die App-Store-Gebühren wegfallen.
+
+**Was wir übernehmen:** Freemium mit Fahrzeuglimit, Scan → Prüfen → Speichern in 3 Schritten, Dokumente, Kosten, Erinnerungen und Teilen-Link.
+
+**Was wir besser machen:**
+- **Nur belegbare Aussagen.** Das Vorbild verspricht «Ende-zu-Ende-Verschlüsselung» und «nur deutsche Server». Laut eigener Datenschutzerklärung nutzt es aber Azure über Microsoft Ireland sowie Google Analytics und Facebook Pixel. Bei uns gibt es keine erfundenen Nutzerzahlen, Bewertungen oder Testimonials.
+- **Echte Datensparsamkeit.** Halterdaten werden standardmässig nicht gespeichert, das Originalbild wird nach der Bestätigung gelöscht, Analytics laufen ohne Cookies.
+- **Dreisprachig von Anfang an** (DE/FR/IT, dazu EN). Das Vorbild ist nur deutsch.
+- **Später eine B2B-Scanner-API** für Garagen, Versicherer, Leasing und Flotten. Das Vorbild hat dafür eine separate Website, die nicht im Detail analysiert wurde.
+
+---
+
+## 2. Was in der Schweiz anders ist
+
+| Thema | Deutschland (Vorbild) | Schweiz (unsere App) |
+|---|---|---|
+| Dokument | Zulassungsbescheinigung Teil I | **Fahrzeugausweis** / permis de circulation / licenza di circolazione; Beschriftung in DE/FR/IT/RM |
+| Feldsystem | Buchstaben- und Zifferncodes (E, P.2, 2.1 …) | **Nummerierte Felder 01–78** (amtliche ASTRA-Wegleitung, siehe 2.1) |
+| Fahrzeug-ID | FIN, HSN/TSN | **Stammnummer** (Feld 18, meist `123.456.789`), **Fahrgestellnummer/VIN** (23), **Typengenehmigung** (24, z. B. `1AB123` oder `IVI`/`IVIX`) |
+| Prüfung | TÜV/HU alle 2 Jahre | **MFK** (periodische Prüfung nach Art. 33 VTS). Für Personenwagen laut kantonaler Übersicht **5-3-2-2** Jahre; der Kanton verschickt ein Aufgebot. |
+| Steuer | Bundeseinheitliche Kfz-Steuer | **Kantonale Motorfahrzeugsteuer**, 26 verschiedene Berechnungsgrundlagen (Hubraum, Gewicht, kW, CO₂ …). St. Gallen z. B. stellt 2026 auf Gesamtgewicht und Leistung um. |
+| Autobahn | Keine Vignette | **Vignette** CHF 40, als E-Vignette an das Kontrollschild gebunden, gültig vom 1.12. des Vorjahres bis 31.1. des Folgejahres |
+| Digitaler Ausweis | i-Kfz-App (amtlich) | Es gibt **noch keinen digitalen Fahrzeugausweis** (Stand Nov. 2026). Das Original muss weiter mitgeführt werden. ASTRA digitalisiert seit 2026 die Zulassungsdaten (eCoC/IVZ), aber nicht das Dokument. |
+| Offene Daten | KBA | **ASTRA Open Data:** Typengenehmigungsdaten (TARGA/TAS) ermöglichen die Anreicherung über Feld 24 (prüfen, siehe 7.6) |
+| Sprachen | DE | **DE, FR, IT** (dazu EN) |
+| Geld | EUR, 19 % USt. | **CHF, MWST 8.1 %**. Steuerpflicht erst ab CHF 100'000 Umsatz. |
+| Zahlung | SEPA, PayPal, Karte | **TWINT** (Pflicht in CH), Karte, Apple Pay, Google Pay, PostFinance. Stripe unterstützt TWINT inzwischen auch für Abos. |
+| Datenschutz | DSGVO | **revDSG** (seit 1.9.2023) plus DSGVO für EU-Nutzer; Aufsicht durch den EDÖB |
+
+### 2.1 Felder des Schweizer Fahrzeugausweises
+
+Die folgende Liste wurde mit der amtlichen **ASTRA-Wegleitung zu den Prüfungsberichten 13.20 A/B** abgeglichen; der Ausweis verwendet dieselbe Nummerierung. Gedruckt sind nur ausgewählte Felder.
+
+**Linke Seite (Halter, standardmässig nicht speichern):**
+01–06 Name/Firma und Adresse · 07 Geburtsdatum · 08 Heimatstaat · 09 Versicherung · 13 Kantonale Vermerke · 14 Verfügungen der Behörde (Auflagen und Codes)
+
+**Rechte Seite (Fahrzeug, Kern des Scans):**
+
+| Feld | Bezeichnung | Format / Beispiel |
+|---|---|---|
+| 15 | Kontrollschild | Kantonskürzel + Nummer, z. B. `ZH 123456` |
+| 17 | Besondere Verwendung | Code, z. B. Veteranenfahrzeug |
+| 18 | Stammnummer | `123.456.789` (vor 1982 achtstellig; zwölfstellig angekündigt) |
+| 19 | Art des Fahrzeugs | z. B. «Personenwagen» |
+| 21 | Marke und Typ | z. B. «VW Golf 1.5 TSI» |
+| 23 | Fahrgestellnummer | meist 17-stellige VIN |
+| 24 | Typengenehmigung | z. B. `3AA2 32` oder `IVI`/`IVIX` |
+| 25 | Karosserie | z. B. «Limousine» |
+| 26 | Farbe | z. B. «grau» |
+| 27 | Plätze | total / davon vorne |
+| 30 | Leergewicht | kg |
+| 31 | Anhängelast | kg |
+| 32 | Nutz-/Sattellast | kg |
+| 33 | Gesamtgewicht | kg |
+| 35 | Gewicht des Zuges | kg |
+| 36 | 1. Inverkehrsetzung | Datum |
+| 37 | Hubraum | cm³ |
+| 38 | Ausstellung des Ausweises | Kanton, Datum |
+| 39 | Prüfungen (MFK) | Datum, Kanton |
+| 55 | Dachlast | kg |
+| 72 | Emissionscode | Code |
+| 76 | Leistung | kW (× 1.36 = PS) |
+| 78 | Leistung/Leergewicht | kW/kg, nur bei Motorrädern |
+
+Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis**. Wir lassen ihn die Nutzerin oder den Nutzer wählen oder holen ihn aus den Typengenehmigungsdaten.
+
+---
+
+## 3. Zielgruppen und Positionierung
+
+**Primär (B2C):** Privatpersonen und Haushalte mit 1–3 Fahrzeugen, auch Motorräder, Wohnmobile und Anhänger.
+- Probleme: Papierchaos, vergessene MFK oder Vignette, keine Kostenübersicht, Daten für Versicherung, Verkauf oder Garage nicht zur Hand.
+
+**Sekundär:** Kleinbetriebe und Familien mit mehreren Fahrzeugen, später Flotten.
+
+**Später (B2B, V2):** Garagen, Versicherer, Leasinggesellschaften und Occasionshändler. Sie brauchen eine **Scanner-API**, um Ausweisdaten automatisch zu erfassen, statt sie abzutippen.
+
+**Positionierungssatz (Entwurf):**
+> «Dein Fahrzeugausweis, digital und verständlich erklärt. Mit Erinnerungen für MFK, Vignette und Versicherung. Daten in der Schweiz gespeichert.»
+
+**Wichtig:** Die App ist **kein amtliches Dokument** und ersetzt den Ausweis nicht. Das kommunizieren wir klar, so wie das Vorbild gegenüber der i-Kfz-App.
+
+---
+
+## 4. Funktionsumfang nach Phasen
+
+### MVP (erste Version, die live gehen kann)
+
+| Bereich | Inhalt |
+|---|---|
+| **Öffentliche Website** | Landingpage, Funktionen, Preise, FAQ, Ratgeber «Fahrzeugausweis: Was steht wo?» (interaktiv, alle Felder erklärt), Kontakt, Impressum, Datenschutz, AGB |
+| **Gratis-Tools (SEO)** | MFK-Rechner («Wann ist meine nächste MFK?»), kW↔PS-Rechner, Feld-Erklärer |
+| **Konto** | Registrierung mit E-Mail und Passwort oder Magic Link, E-Mail-Bestätigung, Passwort zurücksetzen, optional 2FA (TOTP), Konto löschen, Datenexport (JSON/CSV) |
+| **Scan** | Foto mit der Kamera oder Upload (JPG/PNG/HEIC/PDF), Rahmen als Aufnahmehilfe, Komprimierung im Browser. KI liest die Felder aus; die **Prüfmaske** markiert unsichere Felder. Gespeichert wird erst nach Bestätigung. **Datenschutz-Modus** (Standard): Halterfelder werden verworfen, das Bild nach dem Speichern gelöscht. |
+| **Digitale Garage** | Fahrzeugliste, Fahrzeugprofil mit allen Ausweisfeldern und Erklärungen, manuelles Anlegen und Bearbeiten, Foto des Fahrzeugs, Fahrzeugtypen (PW, Motorrad, Wohnmobil, Anhänger, Lieferwagen) |
+| **Erinnerungen** | MFK (aus Feld 36/39 und dem Intervall berechnet, Datum aus dem Aufgebot eintragbar), Vignette (jährlich), Versicherungsablauf und Kündigungsfrist, Service, Reifenwechsel («von O bis O»: Oktober/Ostern), Leasingende, eigene Erinnerungen. Versand per **E-Mail** und **Web-Push**, Vorlaufzeit einstellbar. |
+| **Dokumente** | Upload (PDF/Bild) pro Fahrzeug, Kategorien: Versicherungspolice, MFK-Bericht, Rechnungen, Kaufvertrag, Leasing/Finanzierung, Service, Schaden, Sonstiges. Speicherkontingent je Abo. |
+| **Kosten und Tankbuch** | Kosteneinträge (Treibstoff/Strom, Service, Versicherung, Steuer, Vignette, Parkieren, Sonstiges), Tankbuch mit Verbrauch (L/100 km, kWh/100 km), Kilometerstand-Verlauf, Kosten pro km und Jahr, einfache Diagramme |
+| **Abo und Zahlung** | Stripe Checkout (Karte, TWINT, Apple Pay, Google Pay), Kundenportal (kündigen, Zahlungsmittel, Rechnungen), Limits nach Plan, Downgrade ohne Datenverlust |
+| **Admin** | Nutzerübersicht, Abos, Scan-Statistik (Anzahl, Korrekturquote pro Feld, Kosten), Feature-Flags |
+| **Betrieb** | Monitoring, Fehlertracking, Backups, Logs, Rate-Limits, Health-Check |
+
+### V1 (nach dem Launch)
+- **FR und IT vollständig** (ab dem MVP vorbereitet, Übersetzungen professionell prüfen lassen), dazu EN.
+- **Beleg-OCR:** Tankquittungen und Werkstattrechnungen werden automatisch zu Kosteneinträgen.
+- **Anreicherung über die Typengenehmigung** (Feld 24) mit ASTRA-Open-Data: Treibstoff, Abmessungen, Verbrauch, CO₂ und Reifen, soweit vorhanden.
+- **Motorfahrzeugsteuer-Rechner pro Kanton:** zuerst die grossen Kantone (ZH, BE, VD, AG, SG, GE, LU, TI), dann alle 26. Regeln als versionierte Datentabellen.
+- **Teilen-Link und QR-Code** mit Sichtbarkeitssteuerung (für Verkauf oder Garage) und **PDF-Fahrzeugdossier** (z. B. für den Occasionsverkauf).
+- **Reifenverwaltung** (Sommer/Winter, DOT-Alter, Profiltiefe, Einlagerungsort).
+- **CSV-Import und -Export** (Tankbuch).
+- **Code-Erklärer** für Feld 14 (Auflagen und Codes der Behörde). Dafür ist Recherche nötig.
+
+### V2 (Ausbau)
+- **B2B-Scanner-API:** REST-Endpoint `POST /v1/scans`, API-Keys, Webhooks, nutzungsbasierte Abrechnung, Organisationen mit Rollen, Sandbox und Dokumentation (OpenAPI).
+- **Familien- und Team-Konten** (mehrere Benutzer pro Garage).
+- **Flottenfunktionen** (Fahrerzuordnung, Exporte, Kostenstellen).
+- **Native Apps** mit Capacitor-Wrapper um die PWA, falls App-Store-Präsenz nötig ist.
+- **Partner-Integrationen** (Versicherungsvergleich, Occasionsbewertung, Garagenbuchung), nur mit echten Verträgen.
+
+---
+
+## 5. Preismodell (Vorschlag, Entscheid bei dir)
+
+| Plan | Preis | Inhalt |
+|---|---|---|
+| **Gratis** | CHF 0 | bis 3 Fahrzeuge, Ausweis-Scan pro Fahrzeug (Fair Use), alle Erinnerungen, 200 MB Dokumente, Kosten und Tankbuch |
+| **Plus** | CHF 3.90/Monat oder CHF 39/Jahr | bis 10 Fahrzeuge, 5 GB Dokumente, PDF-Dossier, Teilen-Links, CSV-Export, Beleg-OCR (ab V1) |
+| **Pro** | CHF 9.90/Monat oder CHF 99/Jahr | bis 30 Fahrzeuge, 25 GB, mehrere Benutzer (ab V2), priorisierter Support |
+| **Business/API** (V2) | ab CHF 49/Monat plus pro Scan gestaffelt | API, Webhooks, Organisationen |
+
+**Kosten pro Scan (Schätzung):** Mit Claude Opus 5.5 kostet ein Bild höchstens etwa 4'800 Tokens. Mit Prompt und Antwort ergibt das ungefähr **USD 0.03–0.08 pro Scan** nach Listenpreis. Das ist eine Schätzung; den echten Wert messen wir mit dem Eval-Set (7.5). Selbst im Gratis-Plan ist das tragbar, weil ein Ausweis nur einmal pro Fahrzeug gescannt wird. Rate-Limits verhindern Missbrauch.
+
+---
+
+## 6. Datenmodell (Kern)
+
+```
+User ─┬─ Session / Account (Auth)
+      ├─ Subscription (plan, status, stripe ids, current_period_end)
+      ├─ Vehicle ─┬─ RegistrationData (Ausweisfelder 15–78, Quelle: scan|manuell, geprüft_am)
+      │           ├─ HolderData (01–09, verschlüsselt, optional)
+      │           ├─ Reminder (typ, fällig_am, wiederholung, vorlauf_tage, status)
+      │           ├─ Document (kategorie, datei, grösse, datum)
+      │           ├─ CostEntry (kategorie, betrag_chf, datum, km)
+      │           ├─ FuelEntry (liter|kwh, preis, km_stand, voll_getankt)
+      │           ├─ OdometerEntry (km, datum)
+      │           └─ ShareLink (token, sichtbare_felder, ablauf) [V1]
+      ├─ ScanJob (status, bild_ref, roh_ergebnis, konfidenz_pro_feld, korrekturen, kosten, dauer)
+      ├─ NotificationPreference / PushSubscription
+      └─ AuditLog
+[V2] Organization, Membership, ApiKey, WebhookEndpoint, UsageRecord
+```
+
+- Die Ausweisfelder werden als **typisierte Spalten** gespeichert (Gewichte als Integer, Daten als Date), damit Erinnerungen und Steuerberechnung damit arbeiten können.
+- Pro Feld sichern wir den **Originaltext** (`raw`) und den **normalisierten Wert**.
+- Die **Korrekturen** aus der Prüfmaske werden pro Feld gespeichert. Daraus wird die Feldgenauigkeit gemessen, was für Qualität und Eval nötig ist.
+
+---
+
+## 7. Scan-Pipeline (das Herzstück)
+
+### 7.1 Ablauf
+1. **Browser:** Kamera (`<input capture>` bzw. getUserMedia) mit Rahmen-Overlay und Hinweisen («flach hinlegen, ohne Plastikhülle, kein Blitz»).
+2. **Browser:** HEIC wird zu JPEG umgewandelt, EXIF-Daten (inkl. GPS) entfernt, das Bild auf ≤ 2576 px lange Kante verkleinert (Bildgrenze des Modells) und optional zugeschnitten.
+3. **Upload** in einen privaten, verschlüsselten Speicher; ein `ScanJob` wird angelegt.
+4. **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema (Structured Outputs)**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
+5. **Validierung und Normalisierung:** Regeln pro Feld (7.3).
+6. **Prüfmaske:** Unsichere oder ungültige Felder werden gelb oder rot markiert, mit dem Bildausschnitt daneben. Gespeichert wird erst nach Bestätigung.
+7. **Aufräumen:** Das Originalbild wird gelöscht, sofern die Nutzerin oder der Nutzer nicht «Bild behalten» wählt. Halterfelder werden im Datenschutz-Modus verworfen.
+
+### 7.2 KI-Anbieter
+- **Standard: Claude (Anthropic API), Modell `claude-opus-5-5`.**
+  - Gutes Bildverständnis auch bei schrägen oder gefalteten Fotos und gemischtsprachiger Beschriftung.
+  - Kein Training mit eigenen Ausweisen nötig; Structured Outputs garantieren gültiges JSON.
+- **Schnittstelle `ExtractionProvider`** im Code. So lässt sich der Anbieter wechseln oder ein **Mock-Provider** für Entwicklung und Tests einsetzen; ohne API-Key läuft die App trotzdem.
+- **Datenstandort (wichtig, Entscheid bei dir):**
+  - Über die Anthropic API läuft die Verarbeitung «global» oder in den USA. Eine EU- oder CH-Option gibt es dort nicht.
+  - Soll die Verarbeitung in der EU bleiben, nutzen wir Claude über **Google Vertex AI (Region «eu»)** oder **Amazon Bedrock (EU)**. Die EU gilt nach revDSG als Land mit angemessenem Datenschutz.
+  - Variante USA: Anbieter-Zertifizierung (Swiss-US Data Privacy Framework) bzw. Standardvertragsklauseln, plus Offenlegung in der Datenschutzerklärung.
+- **Datensparsamkeit beim Scan:**
+  - Standardmässig wird nur die Fahrzeugseite gescannt; ein Tipp in der App erklärt das.
+  - Optional schwärzt der Browser den linken Bereich vor dem Upload.
+
+### 7.3 Validierungsregeln (Beispiele)
+- **Kontrollschild (15):** Kantonskürzel aus der Liste der 26 Kantone (plus Spezialschilder) und 1–6 Ziffern.
+- **Stammnummer (18):** `^\d{3}\.\d{3}\.\d{3}$`; 8-stellige Altformate und künftig 12-stellige Nummern werden toleriert.
+- **VIN (23):** 17 Zeichen ohne I, O, Q. Keine Prüfziffer-Pflicht, denn die gibt es nur in Nordamerika. Ältere oder Sonderfahrzeuge haben ein abweichendes Format, das als Warnung statt als Fehler markiert wird.
+- **Typengenehmigung (24):** Muster für Schweizer TG-Nummern oder `IVI`/`IVIX`; der Zusatz `M` (geändert) ist erlaubt.
+- **Plausibilität:**
+  - Gesamtgewicht (33) ≥ Leergewicht (30); Nutzlast (32) ≈ 33 − 30.
+  - Leistung (76) zwischen 1 und 1500 kW; Hubraum (37) zwischen 0 (E-Fahrzeug) und 10'000 cm³.
+  - Datum (36) ≤ Ausstellungsdatum (38) ≤ heute.
+
+### 7.4 MFK-Berechnung
+- **Basis:** letzte Prüfung (Feld 39) oder 1. Inverkehrsetzung (36). Darauf kommt das Intervall nach Fahrzeugart; für Personenwagen und Motorräder laut kantonaler Übersicht 5-3-2-2.
+- **Vor der Umsetzung gegen den aktuellen Wortlaut von Art. 33 VTS (fedlex) prüfen.** Die Intervalle hinterlegen wir als Konfiguration, nicht fest im Code.
+- **Anzeige** als «voraussichtlich fällig ab». Ein Hinweis erklärt, dass der Kanton ein Aufgebot schickt und das Datum aus dem Aufgebot eingetragen werden kann.
+
+### 7.5 Qualitätssicherung (Eval)
+- Wir brauchen **30–50 echte Fahrzeugausweise** als Fotos, anonymisiert: verschiedene Kantone, alte und neue Drucke, Licht, Winkel, Hülle. **Dafür brauche ich Material von dir** (siehe Abschnitt 14).
+- **Eval-Skript:**
+  - Misst die Genauigkeit pro Feld und pro Dokument, die Kosten und die Dauer.
+  - Läuft bei jeder Prompt- oder Modelländerung als Regressionstest.
+- **Zielwerte MVP:** ≥ 97 % korrekte Felder bei guten Fotos; ≥ 99 % bei Stammnummer, VIN und Typengenehmigung nach der Prüfmaske.
+- **Live-Messung:** Die Korrekturquote aus der Prüfmaske dient als laufende Qualitätskennzahl im Admin-Bereich.
+
+### 7.6 ASTRA-Typengenehmigungsdaten (V1)
+- ASTRA veröffentlicht Typengenehmigungsdaten als Open Data:
+  - TARGA: Basisdaten ab 1995.
+  - TAS: neuere Genehmigungen, CSV.
+- Die Verzeichnisse wurden 2026 umgebaut, und für manche Daten verlangt ASTRA eine Nutzungserklärung oder einen Vertrag. **Lizenz, Format und Aktualisierung vor V1 klären.**
+- Danach importieren wir die Daten in eine eigene Tabelle mit periodischem Update. Über Feld 24 werden die Fahrzeugdaten angereichert.
+
+---
+
+## 8. Technische Architektur
+
+| Schicht | Wahl | Begründung |
+|---|---|---|
+| Framework | **Next.js (App Router) + TypeScript** | Website, App und API in einem Projekt; SEO dank Server-Rendering |
+| UI | **Tailwind CSS + shadcn/ui**, Lucide-Icons | Schnell, zugänglich und gut anpassbar für eine eigene Marke |
+| PWA | Manifest, Service Worker, Web-Push | Installierbar, Kamera und Push ohne App Store |
+| i18n | **next-intl**, Routen `/de` `/fr` `/it` `/en`, `hreflang` | Mehrsprachiges SEO von Anfang an |
+| Datenbank | **PostgreSQL + Prisma** | Ausgereift, mit Migrationen, überall hostbar |
+| Auth | **Better Auth** (E-Mail/Passwort, Magic Link, 2FA, später Passkeys) | Daten in der eigenen DB, kein Vendor-Lock-in |
+| Dateien | **S3-kompatibler Speicher** (lokal MinIO), signierte URLs, serverseitige Verschlüsselung | Anbieter frei wählbar, auch in der Schweiz |
+| Jobs/Cron | **pg-boss** (Queue in Postgres) + täglicher Cron für Erinnerungen | Kein zusätzlicher Redis nötig |
+| E-Mail | Transaktionaler Anbieter über SMTP/API + **React Email**-Vorlagen DE/FR/IT | Lokal mit Mailpit testbar |
+| Zahlung | **Stripe Billing** (Checkout, Kundenportal, Webhooks), CHF, TWINT aktiviert | Standard, unterstützt TWINT für Abos |
+| KI | **Anthropic SDK** (`@anthropic-ai/sdk`), `claude-opus-5-5`, Structured Outputs | Siehe Abschnitt 7 |
+| Analytics | **Plausible oder Umami** (ohne Cookies) | Kein Cookie-Banner nötig, datenschutzfreundlich |
+| Fehler/Monitoring | Sentry (EU-Region) oder selbst gehostetes GlitchTip, strukturierte Logs | |
+| Tests | **Vitest** (Logik), **Playwright** (End-to-End), Eval-Skript (Scan) | |
+| CI | GitHub Actions: Lint, Typecheck, Tests, Build | |
+| Lokal | **docker-compose**: Postgres, MinIO, Mailpit; Mock-KI | Läuft komplett ohne externe Konten |
+
+### 8.1 Hosting-Varianten (Entscheid bei dir)
+
+**A) Schnellstart: Vercel + Supabase (Region Zürich)**
+- Datenbank und Dateien liegen in Zürich, die App-Server in Frankfurt (EU).
+- Beide Konten sind bei dir schon verbunden; schnellster Weg live.
+- Aussage auf der Website: «Daten in der Schweiz gespeichert».
+
+**B) Komplett Schweiz: Docker bei einem Schweizer Anbieter** (z. B. Infomaniak oder Exoscale in Zürich/Genf)
+- Managed Postgres und Object Storage beim selben Anbieter.
+- Ermöglicht die Aussage «Gehostet in der Schweiz». Etwas mehr Betriebsaufwand.
+
+Der Code bleibt **in beiden Varianten portabel**: Standard-Postgres, S3-API und ein Docker-Image. Ein späterer Wechsel ist möglich.
+
+### 8.2 Sicherheit
+- **Verschlüsselung:**
+  - TLS überall; Verschlüsselung der Datenbank und der Dateien im Ruhezustand.
+  - **Halterdaten zusätzlich auf Feldebene** mit AES-256-GCM verschlüsselt, Schlüssel ausserhalb der DB.
+- **Zugriff:** Autorisierung bei jedem Zugriff serverseitig (Besitzer-Check) und Tests dafür. Rate-Limits für Login, Scan und Upload.
+- **Web-Schutz:** CSP, sichere Cookies, CSRF-Schutz, Upload-Prüfung (Typ, Grösse, Bildinhalt).
+- **Nachvollziehbarkeit:** Audit-Log für sensible Aktionen; tägliche Backups mit 30 Tagen Aufbewahrung und Wiederherstellungstest.
+- **Betroffenenrechte:** Konto löschen (inkl. Dateien und Stripe-Kunde) und Datenexport, als Selbstbedienung umgesetzt.
+
+---
+
+## 9. Seitenstruktur
+
+**Öffentlich (mehrsprachig):**
+```
+/                        Landingpage
+/funktionen              Funktionsübersicht
+/preise                  Pläne, FAQ zu Abo/Zahlung
+/fahrzeugausweis         Ratgeber: interaktiver Muster-Ausweis, jedes Feld klickbar und erklärt
+/fahrzeugausweis/feld-18 … Einzelseiten pro Feld (SEO: «Was ist die Stammnummer?»)
+/mfk-rechner             Gratis-Tool
+/kw-ps-rechner           Gratis-Tool
+/faq  /kontakt  /impressum  /datenschutz  /agb
+(/blog, /motorfahrzeugsteuer/[kanton] in V1)
+```
+
+**Landingpage (Aufbau):**
+1. **Hero:** Nutzen in einem Satz, CTA «Gratis starten», Mockup des Scans.
+2. **Vertrauensleiste** nur mit wahren Aussagen: «Daten in der Schweiz gespeichert», «revDSG-konform», «DE · FR · IT», «Gratis bis 3 Fahrzeuge».
+3. **So funktioniert's:** Fotografieren → Prüfen → Fertig.
+4. **Funktionen:** Kacheln.
+5. **Fahrzeugausweis erklärt:** Ausschnitt des interaktiven Ratgebers.
+6. **Erinnerungen:** MFK, Vignette, Versicherung.
+7. **Preise**, **FAQ** (inkl. «Ersetzt die App den Ausweis? Nein.»), **Schluss-CTA**, **Footer**.
+
+**App (nach Login):**
+```
+/app                     Dashboard: nächste Fälligkeiten, Fahrzeuge, Kosten dieses Jahr
+/app/scan                Scan-Assistent
+/app/fahrzeuge           Liste
+/app/fahrzeuge/[id]      Tabs: Übersicht · Ausweisdaten · Dokumente · Kosten · Tankbuch · Erinnerungen
+/app/erinnerungen        Alle Fälligkeiten
+/app/einstellungen       Profil · Sicherheit (2FA) · Benachrichtigungen · Abo · Datenexport · Konto löschen
+/admin                   Nur für Admins
+```
+
+**Design:**
+- **Eigene Marke**, ruhig, vertrauenswürdig und modern: z. B. Anthrazit/Dunkelblau mit einer Akzentfarbe; Mobile-first; WCAG 2.1 AA.
+- **Kein Schweizer Wappen.** Das Schweizerkreuz verwenden wir nur, wenn die Swissness-Kriterien des Wappenschutzgesetzes erfüllt sind.
+- **Nichts vom Vorbild übernommen:** weder Logo noch Texte noch Bilder.
+
+---
+
+## 10. Recht und Compliance (Schweiz)
+
+**Impressum:** Pflichtangaben für Online-Angebote (UWG Art. 3 Abs. 1 lit. s): Name, Adresse, E-Mail.
+
+**Datenschutzerklärung nach revDSG und DSGVO:**
+- Zwecke, Kategorien von Daten, Empfänger und Auftragsbearbeiter (Hosting, KI, Stripe, E-Mail).
+- **Bekanntgabe ins Ausland** mit Länderangabe, Aufbewahrungsdauer, Rechte der Betroffenen.
+
+**Weitere Pflichten:**
+- **Auftragsbearbeitungsverträge** mit allen Anbietern.
+- Verzeichnis der Bearbeitungstätigkeiten (empfohlen, auch wenn es für kleine Firmen nicht zwingend ist).
+- Ablauf für die Meldung von Datenschutzverletzungen an den EDÖB.
+
+**AGB:**
+- Abo-Bedingungen, automatische Verlängerung transparent, Kündigung jederzeit auf Ende der Periode.
+- Haftungsausschluss für KI-Erkennung: Die Daten müssen geprüft werden.
+
+**Abgrenzung:** Wir treten nicht als Behörde auf und ahmen weder ASTRA noch Strassenverkehrsämter nach.
+
+**Weitere Klärungen:**
+- **MWST** ab CHF 100'000 Umsatz.
+- **Markenrecherche:** «Fahrzeugausweis» ist beschreibend und daher schwer schützbar. Ein unterscheidungskräftiger Markenname ist ratsam.
+
+**Empfehlung:** Die rechtlichen Texte entwerfe ich als Vorlage. **Vor dem Launch sollte eine Fachperson sie prüfen.**
+
+---
+
+## 11. Umsetzungsplan (Meilensteine)
+
+Jeder Meilenstein endet mit lauffähigem, getestetem Stand und einem Commit/Push auf `claude/loving-allen-tzga7d`.
+
+| # | Meilenstein | Ergebnis |
+|---|---|---|
+| **M0** | Grundgerüst | Next.js-Projekt, TypeScript strict, Tailwind/shadcn, ESLint/Prettier, next-intl (DE aktiv, FR/IT/EN vorbereitet), Prisma + Postgres, docker-compose (Postgres, MinIO, Mailpit), CI |
+| **M1** | Website | Landingpage, Funktionen, Preise, FAQ, Ratgeber mit interaktivem Muster-Ausweis, Feldseiten, MFK- und kW/PS-Rechner, Rechtstexte (Vorlage), SEO (Sitemap, hreflang, strukturierte Daten, OG-Bilder) |
+| **M2** | Konto | Registrierung, Login, Magic Link, E-Mail-Bestätigung, Passwort-Reset, 2FA, Einstellungen, Konto löschen, Datenexport |
+| **M3** | Garage | Fahrzeug-CRUD, Ausweisfeld-Modell mit Validierung, Fahrzeugprofil mit Erklärungen, Fahrzeugfoto |
+| **M4** | Scan | Kamera/Upload, Bildaufbereitung, Provider-Schnittstelle (Claude + Mock), Structured Outputs, Validierung, Prüfmaske, Datenschutz-Modus, Eval-Skript |
+| **M5** | Erinnerungen | MFK-Berechnung, Vignette, Versicherung, Service, Reifen, eigene; Cron/Queue; E-Mail-Vorlagen; Web-Push |
+| **M6** | Dokumente und Kosten | Dokumentenablage mit Kategorien und Kontingent, Kosten, Tankbuch, Kilometer, Diagramme |
+| **M7** | Abo | Stripe-Produkte/Preise in CHF, Checkout (TWINT), Webhooks, Kundenportal, Plan-Limits durchgesetzt |
+| **M8** | Admin und Betrieb | Admin-Dashboard, Monitoring, Rate-Limits, Security-Härtung, Backups, E2E-Tests der Kernabläufe, Deployment-Anleitung |
+| → | **MVP-Beta** | Live auf gewähltem Hosting, mit Testnutzern |
+| **V1** | FR/IT/EN, Beleg-OCR, ASTRA-Anreicherung, Steuerrechner, Teilen-Link, PDF-Dossier, Reifen, CSV | |
+| **V2** | B2B-API, Teams, Flotten, native Apps, Partner | |
+
+**Definition of Done für das MVP:**
+- Ein neuer Nutzer kann sich registrieren, einen Ausweis scannen und die Felder prüfen und speichern.
+- Er erhält eine MFK-Erinnerung per E-Mail, lädt ein Dokument hoch, erfasst eine Tankfüllung und schliesst im Stripe-Testmodus ein Plus-Abo mit TWINT oder Karte ab.
+- Der ganze Ablauf ist durch einen Playwright-Test abgedeckt.
+- Lokal startet alles mit einem Befehl, ohne externe Konten (Mock-KI).
+
+---
+
+## 12. Risiken und Gegenmassnahmen
+
+| Risiko | Massnahme |
+|---|---|
+| Erkennungsfehler bei schlechten Fotos (Hülle, Spiegelung, Falz) | Aufnahmehilfe, Prüfmaske mit Konfidenz, Eval-Set, Korrekturquote überwachen |
+| Datenschutz-Bedenken (Ausweis = persönliche Daten) | Datenschutz-Modus als Standard, Bild löschen, Speicherung in CH, transparente Datenschutzerklärung, nur wahre Versprechen |
+| Geringe Zahlungsbereitschaft | Starkes Gratis-Angebot, SEO-Tools als Kundengewinnung, Jahresabo, später B2B-Umsatz |
+| ASTRA führt einen amtlichen digitalen Ausweis ein | Positionierung als Verwaltungs- und Erinnerungs-App, die den Ausweis ergänzt, wie das Vorbild neben i-Kfz |
+| Kantonale Vielfalt (Steuer, MFK-Aufgebot) | Regeln als Daten statt Code, schrittweise Abdeckung, «voraussichtlich» kommunizieren |
+| Abhängigkeit von einem KI-Anbieter | Provider-Schnittstelle, Eval-Set erlaubt einen schnellen Wechsel |
+| TWINT-Onboarding bei Stripe dauert | Früh beantragen; Karte, Apple Pay und Google Pay funktionieren sofort |
+
+---
+
+## 13. Was ich in dieser Session konkret umsetzen würde
+
+Nach deiner Freigabe: **M0 bis M8**, also das komplette MVP als lauffähigen Code in diesem Repo.
+
+**Mit dabei:**
+- Tests, docker-compose und Mock-KI.
+- Seed-Daten (Demo-Fahrzeuge).
+- README mit Setup- und Deployment-Anleitung, `.env.example`.
+
+**Ohne deine Zugangsdaten nicht möglich:**
+- Echte KI-Scans (Anthropic-API-Key) und echte Zahlungen (Stripe-Konto).
+- Live-Deployment (Hosting-Konto) und eine eigene Domain.
+
+Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
+
+---
+
+## 14. Offene Entscheidungen (bitte beantworten)
+
+1. **Name und Domain:** Arbeitstitel «Fahrzeugausweis». Hast du schon einen Namen oder eine Domain (z. B. eine .ch-Domain)?
+2. **Fokus:** B2C-App zuerst und B2B-API später (Empfehlung)? Oder B2B-Scanner-API von Anfang an?
+3. **Hosting:** A) Vercel + Supabase Zürich (schnell, Konten vorhanden) oder B) komplett Schweizer Hosting?
+4. **KI-Datenstandort:** Anthropic API (einfachster Start, Verarbeitung global/USA) oder Claude über Vertex AI bzw. Bedrock in der EU (Daten bleiben in Europa)?
+5. **Sprachen zum Launch:** nur DE (FR/IT vorbereitet) oder DE/FR/IT gleichzeitig?
+6. **Preise:** Vorschlag aus Abschnitt 5 übernehmen oder anpassen?
+7. **Testmaterial:** Kannst du Fotos von 5–50 echten Fahrzeugausweisen liefern (eigene, Familie, Bekannte; Halterseite darf abgedeckt sein)? Ohne sie kann ich die Genauigkeit nicht seriös messen.
+
+---
+
+## 15. Quellen
+
+- fahrzeugschein.de (Startseite, Preise, App-Seite, AI-Info, Datenschutz), abgerufen 16.12.2026
+- [ASTRA: Wegleitung Prüfungsberichte 13.20 A/B (Feldnummern)](https://www.kapomuck.ch/wp-content/uploads/2011/02/080901_Anhang_I_WPB1320_Wegleitung-1.pdf) (Kopie der amtlichen ASTRA-Wegleitung, Stand 01.09.2008)
+- [typenscheine.com: Fahrzeugausweis-Felder erklärt](https://typenscheine.com/ratgeber/fahrzeugausweis-felder) (Layout, Stand digitaler Ausweis)
+- [ASTRA: Infoblatt Fahrzeugausweis IVI](https://www.astra.admin.ch/dam/astra/de/dokumente/abteilung_strassenverkehrallgemein/infoblatt-fahrzeugausweis-ivi.pdf.download.pdf/Infoblatt%20Fahrzeugausweis%20IVI.pdf)
+- [ASTRA Open Data: TARGA-Dokumentation](https://opendata.astra.admin.ch/ivzod/2000-Typengenehmigungen_TG_TARGA/2100-Dokumentation_und_Uebersichtstabelle/%5b711584087%5d%20Dokumentation%20TARGA%20Daten.pdf), [ASTRA Fahrzeugdaten](https://www.astra.admin.ch/fahrzeugdaten), [Newsletter Fahrzeugdaten 2/2026](https://www.astra.admin.ch/dam/de/sd-web/YZ5OtKJr5yXO/Newsletter_Fahrzeugdaten_2_2026_DE.pdf)
+- [Kanton Basel-Landschaft: Prüfintervalle nach Fahrzeugart](https://www.baselland.ch/politik-und-behorden/direktionen/sicherheitsdirektion/motorfahrzeugkontrolle/fahrzeugzulassung/vorfuehren-von-fahrzeugen/intervalle-der-verschiedenen-fahrzeugarten), [TCS: Amtliche Nachprüfung MFK](https://www.tcs.ch/de/auto-zweirad/kontrollen-unterhalt/amtliche-nachpruefung-mfk/)
+- [Kanton St. Gallen: Neue Motorfahrzeugabgabe ab 2026](https://www.sg.ch/verkehr/strassenverkehr/rechnung_gebuehren/neue-motorfahrzeugabgabe-ab-2026.html)
+- [Stripe: TWINT](https://docs.stripe.com/payments/twint), [Stripe: TWINT für Abos](https://docs.stripe.com/billing/subscriptions/twint)
+- [Supabase: Verfügbare Regionen](https://supabase.com/docs/guides/platform/regions)
