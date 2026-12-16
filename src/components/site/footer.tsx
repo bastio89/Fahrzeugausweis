@@ -1,0 +1,71 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { brand } from "@/config/brand";
+import { Logo } from "./logo";
+
+export async function SiteFooter() {
+  const t = await getTranslations("footer");
+  const nav = await getTranslations("nav");
+  const year = new Date().getFullYear();
+  const cols = [
+    {
+      title: t("product"),
+      links: [
+        { href: "/features", label: nav("features") },
+        { href: "/pricing", label: nav("pricing") },
+        { href: "/register", label: nav("register") },
+        { href: "/login", label: nav("login") },
+      ],
+    },
+    {
+      title: t("knowledge"),
+      links: [
+        { href: "/guide", label: nav("guide") },
+        { href: "/tools/mfk", label: nav("mfkCalculator") },
+        { href: "/tools/kw-ps", label: nav("kwPsCalculator") },
+        { href: "/faq", label: nav("faq") },
+      ],
+    },
+    {
+      title: t("legal"),
+      links: [
+        { href: "/imprint", label: t("imprint") },
+        { href: "/privacy", label: t("privacy") },
+        { href: "/terms", label: t("terms") },
+        { href: "/contact", label: nav("contact") },
+      ],
+    },
+  ];
+  return (
+    <footer className="mt-24 border-t border-ink-200 bg-white no-print">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+        <div className="space-y-3">
+          <Logo />
+          <p className="text-sm text-ink-500">{t("dataLocation")}</p>
+        </div>
+        {cols.map((c) => (
+          <div key={c.title}>
+            <h2 className="text-sm font-semibold text-ink-900">{c.title}</h2>
+            <ul className="mt-3 space-y-2">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-ink-600 hover:text-ink-900">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-ink-100">
+        <div className="mx-auto max-w-6xl space-y-2 px-4 py-6 text-xs text-ink-500">
+          <p>{t("disclaimer")}</p>
+          <p>
+            © {year} {brand.company.name}. {t("rights")}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,391 @@
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  bigint,
+} from "drizzle-orm/pg-core";
+
+/* ------------------------------------------------------------------ */
+/* Better Auth tables (property names must match Better Auth's model)  */
+/* ------------------------------------------------------------------ */
+
+export const user = pgTable("user", {
+  id: text().primaryKey(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  emailVerified: boolean().notNull().default(false),
+  image: text(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  twoFactorEnabled: boolean().default(false),
+  // App-specific profile fields (Better Auth additionalFields)
+  locale: text().notNull().default("de"),
+  role: text().notNull().default("user"),
+  keepScanImages: boolean().notNull().default(false),
+  storeHolderData: boolean().notNull().default(false),
+  emailReminders: boolean().notNull().default(true),
+  pushReminders: boolean().notNull().default(true),
+});
+
+export const session = pgTable(
+  "session",
+  {
+    id: text().primaryKey(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    token: text().notNull().unique(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    ipAddress: text(),
+    userAgent: text(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+export const account = pgTable(
+  "account",
+  {
+    id: text().primaryKey(),
+    accountId: text().notNull(),
+    providerId: text().notNull(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: timestamp({ withTimezone: true }),
+    refreshTokenExpiresAt: timestamp({ withTimezone: true }),
+    scope: text(),
+    password: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+export const verification = pgTable(
+  "verification",
+  {
+    id: text().primaryKey(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.identifier)],
+);
+
+export const twoFactor = pgTable(
+  "two_factor",
+  {
+    id: text().primaryKey(),
+    secret: text().notNull(),
+    backupCodes: text().notNull(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    verified: boolean().default(true),
+    failedVerificationCount: integer().default(0),
+    lockedUntil: timestamp({ withTimezone: true }),
+  },
+  (t) => [index().on(t.userId), index().on(t.secret)],
+);
+
+export const rateLimit = pgTable("rate_limit", {
+  id: text().primaryKey(),
+  key: text().notNull().unique(),
+  count: integer().notNull(),
+  lastRequest: bigint({ mode: "number" }).notNull(),
+});
+
+/* ------------------------------------------------------------------ */
+/* App tables                                                          */
+/* ------------------------------------------------------------------ */
+
+export const subscription = pgTable("subscription", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: text()
+    .notNull()
+    .unique()
+    .references(() => user.id, { onDelete: "cascade" }),
+  plan: text().notNull().default("free"), // free | plus | pro
+  status: text().notNull().default("active"), // active | trialing | past_due | canceled | incomplete
+  interval: text(), // month | year
+  stripeCustomerId: text().unique(),
+  stripeSubscriptionId: text().unique(),
+  currentPeriodEnd: timestamp({ withTimezone: true }),
+  cancelAtPeriodEnd: boolean().notNull().default(false),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const vehicle = pgTable(
+  "vehicle",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    nickname: text(),
+    vehicleType: text().notNull().default("pw"),
+    fuelType: text(),
+    photoKey: text(),
+    photoSizeBytes: integer().notNull().default(0),
+
+    // Fahrzeugausweis fields (numbers refer to the official field numbers)
+    plateCanton: text(), // 15
+    plateNumber: text(), // 15
+    specialUse: text(), // 17
+    stammnummer: text(), // 18
+    vehicleCategory: text(), // 19
+    makeModel: text(), // 21
+    vin: text(), // 23
+    typeApproval: text(), // 24
+    bodyType: text(), // 25
+    color: text(), // 26
+    seatsTotal: integer(), // 27
+    seatsFront: integer(), // 27
+    curbWeightKg: integer(), // 30
+    trailerLoadKg: integer(), // 31
+    payloadKg: integer(), // 32
+    grossWeightKg: integer(), // 33
+    trainWeightKg: integer(), // 35
+    firstRegistration: date(), // 36
+    displacementCcm: integer(), // 37
+    issueCanton: text(), // 38
+    issueDate: date(), // 38
+    lastInspectionDate: date(), // 39
+    lastInspectionCanton: text(), // 39
+    roofLoadKg: integer(), // 55
+    emissionCode: text(), // 72
+    powerKw: numeric({ precision: 7, scale: 1 }), // 76
+    powerToWeight: numeric({ precision: 6, scale: 3 }), // 78
+
+    registrationSource: text().notNull().default("manual"), // manual | scan
+    registrationVerifiedAt: timestamp({ withTimezone: true }),
+    rawFields: jsonb().$type<Record<string, string>>(),
+
+    // Dates for reminders
+    nextInspectionDate: date(), // from the canton's Aufgebot (overrides calculation)
+    insuranceRenewalDate: date(),
+    insuranceNoticeMonths: integer(),
+    leasingEndDate: date(),
+    insuranceCompany: text(),
+
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+export const holderData = pgTable("holder_data", {
+  id: uuid().primaryKey().defaultRandom(),
+  vehicleId: uuid()
+    .notNull()
+    .unique()
+    .references(() => vehicle.id, { onDelete: "cascade" }),
+  ciphertext: text().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const reminder = pgTable(
+  "reminder",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid().references(() => vehicle.id, { onDelete: "cascade" }),
+    type: text().notNull(), // mfk | vignette | insurance | service | tires | leasing | custom
+    title: text(),
+    dueDate: date().notNull(),
+    leadDays: integer().notNull().default(14),
+    repeat: text().notNull().default("none"), // none | yearly | semiannual
+    notes: text(),
+    autoManaged: boolean().notNull().default(false),
+    status: text().notNull().default("open"), // open | done
+    notifiedForDueDate: date(),
+    lastNotifiedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId), index().on(t.vehicleId), index().on(t.dueDate)],
+);
+
+export const document = pgTable(
+  "document",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    category: text().notNull(),
+    title: text().notNull(),
+    fileKey: text().notNull(),
+    fileName: text().notNull(),
+    mimeType: text().notNull(),
+    sizeBytes: integer().notNull(),
+    documentDate: date(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId), index().on(t.vehicleId)],
+);
+
+export const costEntry = pgTable(
+  "cost_entry",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    category: text().notNull(),
+    amountChf: numeric({ precision: 10, scale: 2 }).notNull(),
+    date: date().notNull(),
+    odometerKm: integer(),
+    note: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId)],
+);
+
+export const fuelEntry = pgTable(
+  "fuel_entry",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    date: date().notNull(),
+    quantity: numeric({ precision: 8, scale: 2 }).notNull(),
+    unit: text().notNull().default("l"), // l | kwh
+    totalChf: numeric({ precision: 10, scale: 2 }).notNull(),
+    odometerKm: integer().notNull(),
+    fullTank: boolean().notNull().default(true),
+    note: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId)],
+);
+
+export const odometerEntry = pgTable(
+  "odometer_entry",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    date: date().notNull(),
+    km: integer().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId)],
+);
+
+export const scanJob = pgTable(
+  "scan_job",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid().references(() => vehicle.id, { onDelete: "set null" }),
+    status: text().notNull().default("processing"), // processing | done | failed | confirmed | discarded
+    imageKey: text(),
+    provider: text().notNull(),
+    model: text(),
+    result: jsonb().$type<Record<string, unknown>>(),
+    confidence: jsonb().$type<Record<string, number>>(),
+    issues: jsonb().$type<Array<{ field: string; level: string; code: string }>>(),
+    corrections: jsonb().$type<string[]>(),
+    holderDetected: boolean().notNull().default(false),
+    inputTokens: integer(),
+    outputTokens: integer(),
+    costUsd: numeric({ precision: 10, scale: 5 }),
+    durationMs: integer(),
+    error: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId), index().on(t.createdAt)],
+);
+
+export const pushSubscription = pgTable("push_subscription", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: text()
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  endpoint: text().notNull().unique(),
+  p256dh: text().notNull(),
+  auth: text().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const emailOutbox = pgTable("email_outbox", {
+  id: uuid().primaryKey().defaultRandom(),
+  to: text().notNull(),
+  subject: text().notNull(),
+  html: text().notNull(),
+  text: text().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const appRateLimit = pgTable("app_rate_limit", {
+  key: text().primaryKey(),
+  count: integer().notNull(),
+  windowStart: timestamp({ withTimezone: true }).notNull(),
+});
+
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text(),
+    action: text().notNull(),
+    meta: jsonb().$type<Record<string, unknown>>(),
+    ip: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId), index().on(t.createdAt)],
+);
+
+export const contactMessage = pgTable("contact_message", {
+  id: uuid().primaryKey().defaultRandom(),
+  name: text().notNull(),
+  email: text().notNull(),
+  message: text().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export type User = typeof user.$inferSelect;
+export type Vehicle = typeof vehicle.$inferSelect;
+export type NewVehicle = typeof vehicle.$inferInsert;
+export type Reminder = typeof reminder.$inferSelect;
+export type DocumentRow = typeof document.$inferSelect;
+export type CostEntry = typeof costEntry.$inferSelect;
+export type FuelEntry = typeof fuelEntry.$inferSelect;
+export type ScanJob = typeof scanJob.$inferSelect;
+export type Subscription = typeof subscription.$inferSelect;
