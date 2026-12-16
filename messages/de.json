@@ -496,7 +496,23 @@
       "tiresWinter": "Winterreifen montieren",
       "tiresSummer": "Sommerreifen montieren"
     },
-    "setupDefaults": "Vignette- und Reifenwechsel-Erinnerungen anlegen"
+    "setupDefaults": "Vignette- und Reifenwechsel-Erinnerungen anlegen",
+    "pushDigestTitle": "{count} Erinnerungen fällig",
+    "edit": "Erinnerung bearbeiten",
+    "titleHint": "Optional – leer lassen für den Standardtitel.",
+    "titleRequired": "Bitte gib einen Titel ein.",
+    "inspectionDate": "Datum der Prüfung",
+    "autoEditHint": "Art und Datum werden aus den Fahrzeugdaten berechnet. Ändere sie im Fahrzeugprofil.",
+    "dueOn": "fällig am {date}",
+    "setupHint": "Autobahnvignette (31. Januar) und Reifenwechsel (Mitte April und Mitte Oktober), jährlich wiederkehrend.",
+    "invalid": "Bitte prüfe die markierten Felder.",
+    "fieldInvalid": "Ungültiger Wert.",
+    "emailOn": "E-Mail-Erinnerungen gehen an {email}.",
+    "emailOff": "E-Mail-Erinnerungen sind ausgeschaltet.",
+    "pushDisable": "Push-Nachrichten auf diesem Gerät ausschalten",
+    "leadInfo": "Erinnerung {days} Tage vorher",
+    "openCount": "{count} offen",
+    "vehicleEmpty": "Für dieses Fahrzeug gibt es noch keine Erinnerungen."
   },
   "documents": {
     "title": "Dokumente",
@@ -646,12 +662,14 @@
     "magicText": "Klicke auf den Button, um dich anzumelden. Der Link ist 10 Minuten gültig.",
     "magicButton": "Anmelden",
     "reminderSubject": "Erinnerung: {title}",
-    "reminderText": "{title} – fällig am {date}.",
-    "reminderVehicle": "Fahrzeug: {vehicle}",
     "reminderButton": "In der App ansehen",
     "contactSubject": "Neue Kontaktanfrage von {name}",
     "deletedSubject": "Dein Konto wurde gelöscht",
-    "deletedText": "Dein Konto und alle zugehörigen Daten wurden gelöscht. Schade, dass du gehst!"
+    "deletedText": "Dein Konto und alle zugehörigen Daten wurden gelöscht. Schade, dass du gehst!",
+    "reminderIntro": "Diese Termine stehen bei deinen Fahrzeugen an:",
+    "reminderLine": "• {title} – fällig am {date}",
+    "reminderLineVehicle": "• {title} – fällig am {date} ({vehicle})",
+    "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge"
   },
   "pwa": {
     "install": "App installieren",

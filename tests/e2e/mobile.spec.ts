@@ -47,10 +47,15 @@ test.describe("Mobile Darstellung", () => {
     await page.getByRole("button", { name: "Speichern" }).click();
     await expect(page.getByTestId("vehicle-name")).toHaveText("Familienauto");
     const detail = page.url();
-    for (const p of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan"]) {
+    for (const p of [detail, `${detail}/edit`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan", "/de/app/reminders", `${detail}/reminders`]) {
       await page.goto(p);
       await expectNoHorizontalOverflow(page);
     }
+    // Open the add form and the MFK "passed" form, which widen the list items
+    await page.goto("/de/app/reminders");
+    await page.getByTestId("new-reminder").locator("summary").click();
+    await page.locator('[data-testid="reminder"][data-type="mfk"]').getByText("MFK bestanden").click();
+    await expectNoHorizontalOverflow(page);
   });
 
   test("Scan-Ablauf läuft auf dem Handy nicht seitlich über", async ({ page }) => {

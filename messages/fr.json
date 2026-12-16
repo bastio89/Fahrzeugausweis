@@ -496,7 +496,23 @@
       "tiresWinter": "Monter les pneus d'hiver",
       "tiresSummer": "Monter les pneus d'été"
     },
-    "setupDefaults": "Créer les rappels de vignette et de changement de pneus"
+    "setupDefaults": "Créer les rappels de vignette et de changement de pneus",
+    "pushDigestTitle": "{count} rappels arrivent à échéance",
+    "edit": "Modifier le rappel",
+    "titleHint": "Facultatif – laissez vide pour le titre standard.",
+    "titleRequired": "Veuillez saisir un titre.",
+    "inspectionDate": "Date du contrôle",
+    "autoEditHint": "Le type et la date sont calculés à partir des données du véhicule. Modifiez-les dans le profil du véhicule.",
+    "dueOn": "échéance le {date}",
+    "setupHint": "Vignette autoroutière (31 janvier) et changement de pneus (mi-avril et mi-octobre), chaque année.",
+    "invalid": "Veuillez vérifier les champs marqués.",
+    "fieldInvalid": "Valeur non valide.",
+    "emailOn": "Les rappels par e-mail sont envoyés à {email}.",
+    "emailOff": "Les rappels par e-mail sont désactivés.",
+    "pushDisable": "Désactiver les notifications push sur cet appareil",
+    "leadInfo": "Rappel {days} jours avant",
+    "openCount": "{count} en cours",
+    "vehicleEmpty": "Aucun rappel pour ce véhicule pour l'instant."
   },
   "documents": {
     "title": "Documents",
@@ -646,12 +662,14 @@
     "magicText": "Cliquez sur le bouton pour vous connecter. Le lien est valable 10 minutes.",
     "magicButton": "Se connecter",
     "reminderSubject": "Rappel : {title}",
-    "reminderText": "{title} – échéance le {date}.",
-    "reminderVehicle": "Véhicule : {vehicle}",
     "reminderButton": "Voir dans l'app",
     "contactSubject": "Nouvelle demande de contact de {name}",
     "deletedSubject": "Votre compte a été supprimé",
-    "deletedText": "Votre compte et toutes les données associées ont été supprimés. Dommage de vous voir partir !"
+    "deletedText": "Votre compte et toutes les données associées ont été supprimés. Dommage de vous voir partir !",
+    "reminderIntro": "Ces échéances concernent vos véhicules :",
+    "reminderLine": "• {title} – échéance le {date}",
+    "reminderLineVehicle": "• {title} – échéance le {date} ({vehicle})",
+    "reminderDigestSubject": "{count} rappels pour vos véhicules"
   },
   "pwa": {
     "install": "Installer l'app",

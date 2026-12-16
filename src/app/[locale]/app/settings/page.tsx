@@ -7,6 +7,8 @@ import { ProfileForm, PreferencesForm, DeleteAccountForm } from "./forms";
 import { PasswordForm } from "./password-form";
 import { TwoFactorSection } from "./two-factor";
 import { buttonClasses } from "@/components/ui/button";
+import { PushToggle } from "@/components/reminders/push-toggle";
+import { isPushConfigured } from "@/lib/push";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/settings">): Promise<Metadata> {
   const { locale } = await params;
@@ -48,13 +50,16 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/app/
             {t("notifications")} · {t("privacy")}
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-5">
           <PreferencesForm
             emailReminders={user.emailReminders}
             pushReminders={user.pushReminders}
             storeHolderData={user.storeHolderData}
             keepScanImages={user.keepScanImages}
           />
+          <div className="border-t border-ink-100 pt-4">
+            <PushToggle publicKey={isPushConfigured() ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY! : null} />
+          </div>
         </CardContent>
       </Card>
 

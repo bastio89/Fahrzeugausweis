@@ -496,7 +496,23 @@
       "tiresWinter": "Montare i pneumatici invernali",
       "tiresSummer": "Montare i pneumatici estivi"
     },
-    "setupDefaults": "Crea promemoria per vignetta e cambio pneumatici"
+    "setupDefaults": "Crea promemoria per vignetta e cambio pneumatici",
+    "pushDigestTitle": "{count} promemoria in scadenza",
+    "edit": "Modifica promemoria",
+    "titleHint": "Facoltativo – lascia vuoto per il titolo standard.",
+    "titleRequired": "Inserisci un titolo.",
+    "inspectionDate": "Data del collaudo",
+    "autoEditHint": "Tipo e data vengono calcolati dai dati del veicolo. Modificali nel profilo del veicolo.",
+    "dueOn": "scadenza il {date}",
+    "setupHint": "Vignetta autostradale (31 gennaio) e cambio gomme (metà aprile e metà ottobre), ogni anno.",
+    "invalid": "Verifica i campi evidenziati.",
+    "fieldInvalid": "Valore non valido.",
+    "emailOn": "I promemoria via e-mail vengono inviati a {email}.",
+    "emailOff": "I promemoria via e-mail sono disattivati.",
+    "pushDisable": "Disattiva le notifiche push su questo dispositivo",
+    "leadInfo": "Promemoria {days} giorni prima",
+    "openCount": "{count} aperti",
+    "vehicleEmpty": "Per questo veicolo non ci sono ancora promemoria."
   },
   "documents": {
     "title": "Documenti",
@@ -646,12 +662,14 @@
     "magicText": "Clicca sul pulsante per accedere. Il link è valido 10 minuti.",
     "magicButton": "Accedi",
     "reminderSubject": "Promemoria: {title}",
-    "reminderText": "{title} – scadenza il {date}.",
-    "reminderVehicle": "Veicolo: {vehicle}",
     "reminderButton": "Vedi nell'app",
     "contactSubject": "Nuova richiesta di contatto da {name}",
     "deletedSubject": "Il tuo account è stato eliminato",
-    "deletedText": "Il tuo account e tutti i dati associati sono stati eliminati. Peccato vederti andare via!"
+    "deletedText": "Il tuo account e tutti i dati associati sono stati eliminati. Peccato vederti andare via!",
+    "reminderIntro": "Queste scadenze riguardano i tuoi veicoli:",
+    "reminderLine": "• {title} – scadenza il {date}",
+    "reminderLineVehicle": "• {title} – scadenza il {date} ({vehicle})",
+    "reminderDigestSubject": "{count} promemoria per i tuoi veicoli"
   },
   "pwa": {
     "install": "Installa l'app",

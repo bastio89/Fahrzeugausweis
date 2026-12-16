@@ -75,20 +75,19 @@ export async function magicLinkEmail(p: { url: string; locale?: string | null })
 
 export async function reminderEmail(p: {
   name: string;
-  title: string;
-  date: string;
-  vehicle?: string | null;
+  items: { title: string; date: string; vehicle?: string | null }[];
   url: string;
   locale?: string | null;
 }) {
   const tr = await t(p.locale);
-  const lines = [tr("reminderText", { title: p.title, date: p.date })];
-  if (p.vehicle) lines.push(tr("reminderVehicle", { vehicle: p.vehicle }));
+  const lines = p.items.map((i) =>
+    i.vehicle ? tr("reminderLineVehicle", { title: i.title, date: i.date, vehicle: i.vehicle }) : tr("reminderLine", { title: i.title, date: i.date }),
+  );
   return {
-    subject: tr("reminderSubject", { title: p.title }),
+    subject: p.items.length === 1 ? tr("reminderSubject", { title: p.items[0].title }) : tr("reminderDigestSubject", { count: p.items.length }),
     ...layout({
       greeting: tr("greeting", { name: p.name }),
-      lines,
+      lines: [tr("reminderIntro"), ...lines],
       button: { label: tr("reminderButton"), url: p.url },
       footer: tr("footer", { brand: brand.name }),
     }),
