@@ -41,7 +41,13 @@ export async function GET(request: NextRequest) {
   const back = (path: string, locale: string) => NextResponse.redirect(new URL(`/${locale}${path}`, request.url), { status: 303, headers: NO_STORE });
 
   const session = await getSession();
-  if (!session) return back("/login", isLocale(requested) ? requested : routing.defaultLocale);
+  if (!session) {
+    // E-mail links: after the login, continue on the hand-off page of this vehicle.
+    const l = isLocale(requested) ? requested : routing.defaultLocale;
+    const vehicle = q.get("vehicle") ?? "";
+    const next = /^[0-9a-f-]{36}$/i.test(vehicle) ? `?next=${encodeURIComponent(`/${l}/app/offers/${vehicle}?placement=${placement}`)}` : "";
+    return back(`/login${next}`, l);
+  }
   const [user] = await db
     .select({ id: schema.user.id, locale: schema.user.locale, sharing: schema.user.offersDataSharing })
     .from(schema.user)

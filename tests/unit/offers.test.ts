@@ -5,6 +5,8 @@ import { buildPartnerUrl } from "@/lib/offers/network";
 import { activePartner, partnerById, supportsPrefill } from "@/lib/offers/partners";
 import { sign, verify } from "@/lib/offers/signing";
 
+vi.mock("@/lib/db", () => ({ db: {}, schema: {} }));
+
 afterEach(() => vi.unstubAllEnvs());
 
 const policy = { insuranceCompany: "Muster", insuranceRenewalDate: "2027-01-01", insuranceNoticeMonths: 3 };
@@ -166,5 +168,17 @@ describe("signed links", () => {
     expect(verify("unsubscribe", "u1:v1", s)).toBe(false);
     expect(verify("handoff", "u1:v1", null)).toBe(false);
     expect(verify("handoff", "u1:v1", "x")).toBe(false);
+  });
+
+  it("signs the unsubscribe link of the offer e-mails per user", async () => {
+    vi.stubEnv("OFFERS_SIGNING_SECRET", "test-secret");
+    vi.stubEnv("APP_URL", "https://app.example.ch");
+    const { unsubscribeUrl } = await import("@/lib/offers/email");
+    const url = new URL(unsubscribeUrl("user-1", "fr"));
+    expect(url.origin + url.pathname).toBe("https://app.example.ch/api/offers/unsubscribe");
+    expect(url.searchParams.get("u")).toBe("user-1");
+    expect(url.searchParams.get("locale")).toBe("fr");
+    expect(verify("unsubscribe", "user-1", url.searchParams.get("s"))).toBe(true);
+    expect(verify("unsubscribe", "user-2", url.searchParams.get("s"))).toBe(false);
   });
 });

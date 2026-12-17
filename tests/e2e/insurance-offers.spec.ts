@@ -340,7 +340,8 @@ test.describe("Partnerangebote: Platzierungen und Absprung", () => {
     const anon = await browser.newContext();
     const anonRes = await anon.request.get(`http://localhost:${process.env.E2E_PORT ?? 3000}/api/offers/go?vehicle=${id}&locale=it`, { maxRedirects: 0 });
     expect(anonRes.status()).toBe(303);
-    expect(anonRes.headers().location).toMatch(/\/it\/login$/);
+    // after the login it continues on the hand-off page
+    expect(anonRes.headers().location).toMatch(new RegExp(`/it/login\\?next=${encodeURIComponent(`/it/app/offers/${id}?placement=vehicle_card`)}$`));
     await anon.close();
   });
 });
@@ -415,5 +416,68 @@ test.describe("Partnerangebote: Provisionen", () => {
     expect(click).toEqual({ user_id: null, vehicle_id: null });
     const [kept] = await sql<{ n: number }[]>`select count(*)::int as n from offer_conversion where click_id = ${subid}`;
     expect(kept.n).toBe(1);
+  });
+});
+
+test.describe("Partnerangebote: E-Mail", () => {
+  const runReminders = (request: import("@playwright/test").APIRequestContext) => request.get("/api/cron/reminders", { headers: cronHeaders });
+
+  test("Angebotsblock nur mit Einwilligung, Abmeldelink schaltet nur die Angebote ab", async ({ page, browser, request }) => {
+    // With consent: the reminder e-mail carries the marked offer
+    const { email } = await registerAndVerify(page, { offersEmail: true });
+    const id = await createVehicle(page);
+    await enterInsurance(page, id);
+    const impressions = async () =>
+      Number((await sql`select coalesce(sum(count), 0)::int as n from offer_impression_daily where partner_id = 'mock' and placement = 'email'`)[0].n);
+    const before = await impressions();
+    expect((await runReminders(request)).ok()).toBe(true);
+    const [mail] = await sql<{ text: string; html: string }[]>`
+      select text, html from email_outbox where "to" = ${email} and subject <> 'Bitte bestätige deine E-Mail-Adresse' order by created_at desc limit 1`;
+    expect(mail.text).toContain("— Partnerangebot —");
+    expect(mail.text).toContain("Bevor sich die Versicherung für Familienauto verlängert: Vergleiche die Prämien bei Muster-Vergleich.");
+    expect(mail.text).toContain("Wir erhalten eine Provision, wenn du über diesen Link abschliesst.");
+    const offerUrl = mail.text.match(/Prämien vergleichen: (\S+)/)![1];
+    expect(offerUrl).toMatch(new RegExp(`/api/offers/go\\?vehicle=${id}&placement=email&locale=de$`));
+    const unsubscribe = mail.text.match(/Keine Partnerangebote mehr per E-Mail: (\S+)/)![1];
+    expect(mail.html).toContain("Partnerangebot");
+    expect(mail.html).toContain(offerUrl.replaceAll("&", "&amp;"));
+    expect(await impressions()).toBeGreaterThan(before);
+
+    // The offer link from the e-mail, logged out: login first, then the hand-off page
+    const anon = await browser.newContext();
+    const res = await anon.request.get(offerUrl, { maxRedirects: 0 });
+    expect(res.headers().location).toContain(`/de/login?next=${encodeURIComponent(`/de/app/offers/${id}?placement=email`)}`);
+    await anon.close();
+
+    // A tampered link changes nothing
+    await page.goto(unsubscribe.replace(/s=[^&]+/, "s=falsch"));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Link ungültig");
+    expect((await consentOf(email)).offers_email).toBe(true);
+
+    // The real link: only the offers are off, the reminders stay
+    await page.context().clearCookies();
+    await page.goto(unsubscribe);
+    await expect(page).toHaveURL(/\/de\/offers\/unsubscribed$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Abgemeldet");
+    const after = await consentOf(email);
+    expect(after).toMatchObject({ offers_email: false, consent_at: null, in_app: true });
+    const [u] = await sql<{ email_reminders: boolean }[]>`select email_reminders from "user" where email = ${email}`;
+    expect(u.email_reminders).toBe(true);
+    const [log] = await sql<{ meta: { source: string; value: boolean } }[]>`
+      select a.meta from audit_log a join "user" u on u.id = a.user_id
+      where u.email = ${email} and a.action = 'offers.consent' order by a.created_at desc limit 1`;
+    expect(log.meta).toEqual({ source: "unsubscribe", value: false });
+  });
+
+  test("Ohne Einwilligung kein Angebot in der E-Mail", async ({ page, request }) => {
+    const { email } = await registerAndVerify(page);
+    const id = await createVehicle(page);
+    await enterInsurance(page, id);
+    await runReminders(request);
+    const [mail] = await sql<{ text: string; subject: string }[]>`
+      select text, subject from email_outbox where "to" = ${email} and subject <> 'Bitte bestätige deine E-Mail-Adresse' order by created_at desc limit 1`;
+    expect(mail.text).toContain("Letzter Tag für die Kündigung der Versicherung");
+    expect(mail.text).not.toContain("Partnerangebot");
+    expect(mail.text).not.toContain("/api/offers/");
   });
 });

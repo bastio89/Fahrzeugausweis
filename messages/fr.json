@@ -891,7 +891,12 @@
     "reminderLine": "• {title} – échéance le {date}",
     "reminderLineVehicle": "• {title} – échéance le {date} ({vehicle})",
     "reminderDigestSubject": "{count} rappels pour vos véhicules",
-    "verifyOffersConsent": "Vous avez accepté de recevoir par e-mail des offres de partenaires. Vous pouvez vous désabonner à tout moment dans les paramètres ou via le lien figurant dans chacun de ces e-mails."
+    "verifyOffersConsent": "Vous avez accepté de recevoir par e-mail des offres de partenaires. Vous pouvez vous désabonner à tout moment dans les paramètres ou via le lien figurant dans chacun de ces e-mails.",
+    "offerLabel": "Offre partenaire",
+    "offerText": "Avant le renouvellement de l'assurance de {vehicle} : comparez les primes chez {partner}. Dernier jour pour résilier : {date}.",
+    "offerLink": "Comparer les primes",
+    "offerDisclosure": "Nous recevons une commission si vous concluez via ce lien. Vous recevez ce message parce que vous avez accepté les offres de partenaires par e-mail.",
+    "offerUnsubscribe": "Ne plus recevoir d'offres de partenaires par e-mail"
   },
   "pwa": {
     "install": "Installer l'app",
@@ -959,7 +964,12 @@
     "switchText": "Mets alors les données à jour pour que le prochain rappel soit juste.",
     "switchYes": "Oui, mettre à jour",
     "switchNo": "Non",
-    "windowTextDate": "Dernier jour pour résilier : {date}. Compare les primes avant que ta police ne soit reconduite d'un an."
+    "windowTextDate": "Dernier jour pour résilier : {date}. Compare les primes avant que ta police ne soit reconduite d'un an.",
+    "unsubscribedTitle": "Désabonnement confirmé",
+    "unsubscribedText": "Tu ne recevras plus d'offres de partenaires par e-mail. Tu continues à recevoir tes rappels.",
+    "unsubscribeInvalidTitle": "Lien non valable",
+    "unsubscribeInvalidText": "Le lien de désabonnement est non valable ou incomplet. Tu peux aussi désactiver les offres de partenaires par e-mail dans les paramètres.",
+    "unsubscribedSettings": "Vers les paramètres"
   },
   "howWeEarn": {
     "title": "Comment nous nous finançons",

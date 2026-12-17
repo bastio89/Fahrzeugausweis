@@ -891,7 +891,12 @@
     "reminderLine": "• {title} – fällig am {date}",
     "reminderLineVehicle": "• {title} – fällig am {date} ({vehicle})",
     "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge",
-    "verifyOffersConsent": "Du hast zugestimmt, per E-Mail Hinweise auf Partnerangebote zu erhalten. Du kannst das jederzeit in den Einstellungen oder über den Link in jeder dieser E-Mails abbestellen."
+    "verifyOffersConsent": "Du hast zugestimmt, per E-Mail Hinweise auf Partnerangebote zu erhalten. Du kannst das jederzeit in den Einstellungen oder über den Link in jeder dieser E-Mails abbestellen.",
+    "offerLabel": "Partnerangebot",
+    "offerText": "Bevor sich die Versicherung für {vehicle} verlängert: Vergleiche die Prämien bei {partner}. Letzter Kündigungstag: {date}.",
+    "offerLink": "Prämien vergleichen",
+    "offerDisclosure": "Wir erhalten eine Provision, wenn du über diesen Link abschliesst. Du erhältst diesen Hinweis, weil du Partnerangebote per E-Mail erlaubt hast.",
+    "offerUnsubscribe": "Keine Partnerangebote mehr per E-Mail"
   },
   "pwa": {
     "install": "App installieren",
@@ -959,7 +964,12 @@
     "switchText": "Dann aktualisiere die Daten, damit die nächste Erinnerung stimmt.",
     "switchYes": "Ja, Daten aktualisieren",
     "switchNo": "Nein",
-    "windowTextDate": "Letzter Kündigungstag: {date}. Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert."
+    "windowTextDate": "Letzter Kündigungstag: {date}. Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert.",
+    "unsubscribedTitle": "Abgemeldet",
+    "unsubscribedText": "Du erhältst keine Partnerangebote mehr per E-Mail. Erinnerungen bekommst du weiterhin.",
+    "unsubscribeInvalidTitle": "Link ungültig",
+    "unsubscribeInvalidText": "Der Abmeldelink ist ungültig oder unvollständig. Partnerangebote per E-Mail kannst du auch in den Einstellungen abschalten.",
+    "unsubscribedSettings": "Zu den Einstellungen"
   },
   "howWeEarn": {
     "title": "So finanzieren wir uns",

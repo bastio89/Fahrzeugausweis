@@ -462,6 +462,11 @@ B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Test
   - Admin-Abschnitt «Partnerangebote», CSV unter `/api/admin/offers`, Statuszeile im System-Block.
   - Klicks im Datenexport. Aufräum-Cron: Personenbezug nach 13 Monaten entfernt, Provisionsdaten nach 10 Jahren gelöscht.
   - Abweichung vom Plan: Postbacks werden auch bei `OFFERS_ENABLED=false` angenommen, solange der Partner konfiguriert ist, damit keine Provision verloren geht.
+- B5 erledigt:
+  - Angebotsblock in der Sammelmeldung der Erinnerungen (P4), klar als «Partnerangebot» gekennzeichnet, mit Provisionshinweis und Abmeldelink. Er erscheint nur mit E-Mail-Einwilligung, bestätigter Adresse und einer Kündigungserinnerung für ein Fahrzeug im Wechselfenster. «Nicht jetzt» in der App gilt auch für die E-Mail. Höchstens ein Angebot pro E-Mail.
+  - Der Link führt über `/api/offers/go` (Platzierung `email`). Ohne Login geht es zuerst zur Anmeldung und danach auf die Zwischenseite.
+  - Abmeldelink `/api/offers/unsubscribe`, mit HMAC signiert und ohne Login. Er schaltet nur `offersEmail` ab, die Erinnerungen laufen weiter, und schreibt den Audit-Eintrag `offers.consent` mit Quelle `unsubscribe`. Danach folgt die Seite `/offers/unsubscribed` (bei ungültigem Link mit Hinweis auf die Einstellungen).
+  - Impressionen der E-Mail zählen als Platzierung `email` im Tageszähler.
 
 ---
 

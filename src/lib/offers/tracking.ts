@@ -10,19 +10,22 @@ import type { OfferPlacement } from "./eligibility";
  */
 export function countImpression(partnerId: string, placement: OfferPlacement) {
   const day = todayIso();
-  after(async () => {
-    try {
-      await db
-        .insert(schema.offerImpressionDaily)
-        .values({ day, partnerId, placement, count: 1 })
-        .onConflictDoUpdate({
-          target: [schema.offerImpressionDaily.day, schema.offerImpressionDaily.partnerId, schema.offerImpressionDaily.placement],
-          set: { count: sql`${schema.offerImpressionDaily.count} + 1` },
-        });
-    } catch (err) {
-      console.error("offer impression failed", err);
-    }
-  });
+  after(() => addImpressions(partnerId, placement, 1, day));
+}
+
+/** Adds to the daily counter right away (e-mails are sent outside of a page render). */
+export async function addImpressions(partnerId: string, placement: OfferPlacement, n = 1, day = todayIso()) {
+  try {
+    await db
+      .insert(schema.offerImpressionDaily)
+      .values({ day, partnerId, placement, count: n })
+      .onConflictDoUpdate({
+        target: [schema.offerImpressionDaily.day, schema.offerImpressionDaily.partnerId, schema.offerImpressionDaily.placement],
+        set: { count: sql`${schema.offerImpressionDaily.count} + ${n}` },
+      });
+  } catch (err) {
+    console.error("offer impression failed", err);
+  }
 }
 
 /** Repeated clicks on the same vehicle and partner within this time are one click. */

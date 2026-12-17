@@ -891,7 +891,12 @@
     "reminderLine": "• {title} – scadenza il {date}",
     "reminderLineVehicle": "• {title} – scadenza il {date} ({vehicle})",
     "reminderDigestSubject": "{count} promemoria per i tuoi veicoli",
-    "verifyOffersConsent": "Hai acconsentito a ricevere per e-mail offerte di partner. Puoi disdire in qualsiasi momento nelle impostazioni o tramite il link presente in ognuna di queste e-mail."
+    "verifyOffersConsent": "Hai acconsentito a ricevere per e-mail offerte di partner. Puoi disdire in qualsiasi momento nelle impostazioni o tramite il link presente in ognuna di queste e-mail.",
+    "offerLabel": "Offerta partner",
+    "offerText": "Prima che l'assicurazione di {vehicle} si rinnovi: confronta i premi su {partner}. Ultimo giorno utile per disdire: {date}.",
+    "offerLink": "Confronta i premi",
+    "offerDisclosure": "Riceviamo una provvigione se stipuli tramite questo link. Ricevi questo messaggio perché hai acconsentito alle offerte di partner per e-mail.",
+    "offerUnsubscribe": "Non ricevere più offerte di partner per e-mail"
   },
   "pwa": {
     "install": "Installa l'app",
@@ -959,7 +964,12 @@
     "switchText": "Aggiorna allora i dati, così il prossimo promemoria sarà corretto.",
     "switchYes": "Sì, aggiorna i dati",
     "switchNo": "No",
-    "windowTextDate": "Ultimo giorno utile per disdire: {date}. Confronta i premi prima che la tua polizza si rinnovi di un anno."
+    "windowTextDate": "Ultimo giorno utile per disdire: {date}. Confronta i premi prima che la tua polizza si rinnovi di un anno.",
+    "unsubscribedTitle": "Disiscrizione confermata",
+    "unsubscribedText": "Non riceverai più offerte di partner per e-mail. I promemoria continuerai a riceverli.",
+    "unsubscribeInvalidTitle": "Link non valido",
+    "unsubscribeInvalidText": "Il link di disiscrizione non è valido o è incompleto. Puoi disattivare le offerte di partner per e-mail anche nelle impostazioni.",
+    "unsubscribedSettings": "Alle impostazioni"
   },
   "howWeEarn": {
     "title": "Come ci finanziamo",
