@@ -89,13 +89,27 @@ class LocalStorage implements StorageDriver {
   }
 }
 
+/**
+ * Path-style URLs (endpoint/bucket/key) instead of bucket.endpoint/key. Supabase Storage
+ * only answers path-style: its certificate does not cover bucket subdomains, so without
+ * S3_FORCE_PATH_STYLE every upload failed. For a Supabase endpoint it is always on.
+ */
+export function pathStyleFor(flag: string | undefined, endpoint: string | undefined): boolean {
+  try {
+    if (endpoint && new URL(endpoint).hostname.endsWith(".supabase.co")) return true;
+  } catch {
+    // not a URL: fall back to the flag
+  }
+  return ["true", "1", "yes", "on"].includes(flag?.trim().toLowerCase() ?? "");
+}
+
 class S3Storage implements StorageDriver {
   private client: S3Client;
   constructor(private bucket: string) {
     this.client = new S3Client({
       region: process.env.S3_REGION ?? "eu-central-2",
       endpoint: process.env.S3_ENDPOINT || undefined,
-      forcePathStyle: process.env.S3_FORCE_PATH_STYLE === "true",
+      forcePathStyle: pathStyleFor(process.env.S3_FORCE_PATH_STYLE, process.env.S3_ENDPOINT),
       credentials:
         process.env.S3_ACCESS_KEY_ID && process.env.S3_SECRET_ACCESS_KEY
           ? { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY }

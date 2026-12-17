@@ -148,7 +148,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | **Nicht wechseln:** Alle Nutzer würden abgemeldet, und die eingerichtete 2FA (damit verschlüsselt) wäre nicht mehr nutzbar. Sicher aufbewahren. |
 | `DATA_ENCRYPTION_KEY` | `openssl rand -base64 32` | **Verschlüsselt die Halterdaten.** Geht er verloren, sind diese Daten nicht mehr lesbar. Zusätzlich sicher aufbewahren (Passwort-Manager). Es gibt noch keine Schlüsselrotation. |
 | `AI_PROVIDER`, `AI_*` | `openai` + Anbieterdaten, oder `none` (nur Texterkennung im Browser) | |
-| `STORAGE_DRIVER`, `S3_*` | `s3`, Supabase-Endpunkt, `S3_REGION=eu-central-2`, `S3_FORCE_PATH_STYLE=true` | Beim Build gesetzt (CSP) |
+| `STORAGE_DRIVER`, `S3_*` | `s3`, Supabase-Endpunkt, `S3_REGION` = Region des Supabase-Projekts, `S3_FORCE_PATH_STYLE=true` (bei Supabase-Endpunkten ohnehin aktiv) | Beim Build gesetzt (CSP) |
 | `EMAIL_DRIVER`, `EMAIL_FROM`, `SMTP_*` | `smtp` | |
 | `BILLING_MODE`, `STRIPE_*` | `stripe` | `STRIPE_API_BASE` **leer** lassen (nur für Tests; wird bei Live-Schlüsseln ignoriert) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_*` | aus `npm run vapid:generate` | Public-Key wird beim Build gesetzt |
