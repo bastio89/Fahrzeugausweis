@@ -41,17 +41,13 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
    DATABASE_URL="postgres://…:5432/postgres?sslmode=require" npm run db:migrate
    ```
    Vercel führt beim Build keine Migrationen aus. Migrationen deshalb **vor** dem Deployment des neuen Codes einspielen und rückwärtskompatibel halten (neue Spalten zuerst, Aufräumen später).
-4. **Data API abschalten.** Die App greift direkt über Postgres zu und braucht Supabase Auth und die REST-/GraphQL-API nicht.
-   - *Project Settings → Data API* deaktivieren, oder mindestens das Schema `public` aus den freigegebenen Schemas entfernen.
-   - Zusätzlich auf allen Tabellen Row Level Security ohne Policies einschalten. Die App verbindet sich als Tabellenbesitzer und ist davon nicht betroffen.
-   ```sql
-   do $$ declare t record; begin
-     for t in select tablename from pg_tables where schemaname = 'public' loop
-       execute format('alter table public.%I enable row level security', t.tablename);
-     end loop;
-   end $$;
-   ```
-   Nach jeder Migration mit neuen Tabellen erneut ausführen. Der *Security Advisor* im Dashboard zeigt fehlende Einträge an.
+4. **Tabellen für die Supabase-API sperren.** Die App greift direkt über Postgres zu und braucht Supabase Auth und die REST-/GraphQL-API nicht.
+   - `npm run db:migrate` erledigt das automatisch, sobald es eine Supabase-Datenbank erkennt (Rolle `anon` vorhanden):
+     - Row Level Security ohne Policies auf allen Tabellen in `public`
+     - Rechte von `anon` und `authenticated` entzogen
+   - Die App verbindet sich als Tabellenbesitzer `postgres`. Diese Rolle umgeht RLS, die App ist also nicht betroffen.
+   - Der *Security Advisor* meldet danach «RLS Enabled No Policy» (Stufe INFO). Das ist gewollt.
+   - Wer ganz sicher gehen will, schaltet zusätzlich *Project Settings → Data API* ab.
 5. **Storage:**
    - Einen **privaten** Bucket anlegen, z. B. `fahrzeugausweis`.
    - Unter *Storage → S3 Configuration* (bzw. *Settings*) S3-Zugangsschlüssel erzeugen und den Endpunkt notieren. Er hat die Form `https://<project-ref>.storage.supabase.co/storage/v1/s3`.
@@ -195,7 +191,7 @@ Deshalb zusätzlich:
 - [ ] Finaler Name, Domain und Markenprüfung (z. B. Swissreg). Name, Logo und Farben werden zentral in `src/config/brand.ts` geändert, die Icons mit `npm run icons:generate`.
 
 **Technik**
-- [ ] Supabase: Projekt in Zürich, Migrationen eingespielt, Data API aus bzw. RLS an, privater Bucket.
+- [ ] Supabase: Projekt in Zürich, Migrationen eingespielt (RLS an, keine Rechte für `anon`), privater Bucket.
 - [ ] Vercel: alle Variablen gesetzt, Domain verbunden, `APP_URL` stimmt, Cron-Jobs sichtbar.
 - [ ] Direkt-Upload eines Dokuments über 4 MB im Browser geprüft (CORS, siehe [2.6](#2-supabase-zürich)).
 - [ ] Ausweis-Scan mit dem echten KI-Anbieter: `npm run eval`, danach ein Scan in der App.

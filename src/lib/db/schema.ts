@@ -263,7 +263,7 @@ export const costEntry = pgTable(
     note: text(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId)],
 );
 
 export const fuelEntry = pgTable(
@@ -285,7 +285,7 @@ export const fuelEntry = pgTable(
     note: text(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId)],
 );
 
 export const odometerEntry = pgTable(
@@ -302,7 +302,7 @@ export const odometerEntry = pgTable(
     km: integer().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId)],
 );
 
 export const scanJob = pgTable(
@@ -330,7 +330,7 @@ export const scanJob = pgTable(
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.userId), index().on(t.createdAt)],
+  (t) => [index().on(t.userId), index().on(t.createdAt), index().on(t.vehicleId)],
 );
 
 export const pushSubscription = pgTable("push_subscription", {
@@ -342,7 +342,7 @@ export const pushSubscription = pgTable("push_subscription", {
   p256dh: text().notNull(),
   auth: text().notNull(),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-});
+}, (t) => [index().on(t.userId)]);
 
 export const emailOutbox = pgTable("email_outbox", {
   id: uuid().primaryKey().defaultRandom(),
