@@ -100,7 +100,7 @@
     "reminderInsurance": "Termine di disdetta assicurazione",
     "reminderTires": "Cambio pneumatici (da ottobre a Pasqua)",
     "privacyTitle": "Una protezione dei dati degna di questo nome",
-    "privacyText": "Per gestire i veicoli basta la pagina destra della licenza. Salviamo i dati del detentore solo se lo desideri e la foto viene eliminata dopo il salvataggio. Nessun tracker pubblicitario, nessuna vendita di dati.",
+    "privacyText": "Per gestire i veicoli basta la pagina destra della licenza. Viene prima letta direttamente sul tuo dispositivo – la foto viene caricata solo se non basta. Salviamo i dati del detentore solo se lo desideri e una foto caricata viene eliminata dopo il salvataggio. Nessun tracker pubblicitario, nessuna vendita di dati.",
     "pricingTitle": "Equo e trasparente",
     "pricingText": "Inizia gratis con fino a 3 veicoli. Per più veicoli e spazio ci sono Plus e Pro – disdicibili in qualsiasi momento.",
     "pricingCta": "Vedi i prezzi",
@@ -127,7 +127,7 @@
     "explainTitle": "Spiegato in modo semplice",
     "explainText": "Ogni campo della licenza con una breve spiegazione – dal numero di matricola al codice delle emissioni.",
     "privacyTitle": "Modalità privacy",
-    "privacyText": "I dati del detentore non vengono salvati di default, le foto delle scansioni vengono eliminate dopo il salvataggio.",
+    "privacyText": "La licenza viene prima letta sul tuo dispositivo. I dati del detentore non vengono salvati di default, le foto delle scansioni caricate vengono eliminate dopo il salvataggio.",
     "languagesTitle": "Trilingue",
     "languagesText": "Tutta l'app in tedesco, francese e italiano.",
     "exportTitle": "I tuoi dati ti appartengono",
@@ -436,7 +436,7 @@
     "stepReview": "Verifica",
     "stepSave": "Salva",
     "privacyTitle": "Protezione dei dati",
-    "privacyDefault": "I dati del detentore non vengono salvati e la foto viene eliminata dopo il salvataggio. Puoi modificarlo nelle impostazioni.",
+    "privacyDefault": "I dati vengono prima letti sul tuo dispositivo; la foto viene caricata solo se non basta. I dati del detentore non vengono salvati, una foto caricata viene eliminata dopo il salvataggio. Puoi modificarlo nelle impostazioni.",
     "privacyCustom": "Secondo le tue impostazioni: dati del detentore {holder}, foto {image}.",
     "holderOn": "salvati in forma cifrata",
     "holderOff": "non salvati",
@@ -444,7 +444,15 @@
     "imageOff": "eliminata dopo il salvataggio",
     "mismatchWarning": "Il numero di matricola o il VIN non corrisponde al veicolo scelto. Verifica di aver selezionato il veicolo giusto.",
     "quotaImage": "Non è stato possibile conservare la foto per mancanza di spazio di archiviazione. È stata eliminata.",
-    "aiNotice": "I dati vengono letti da un'IA e possono contenere errori. Verifica ogni campo."
+    "aiNotice": "I dati vengono letti da un'IA e possono contenere errori. Verifica ogni campo.",
+    "readingOnDevice": "Riconoscimento del testo sul tuo dispositivo …",
+    "readingShort": "Lettura …",
+    "aiUnavailable": "Il riconoscimento automatico non è disponibile al momento. Inserisci i dati a mano.",
+    "mockNoticeScan": "Modalità test: nessun fornitore di IA configurato. Se il riconoscimento sul tuo dispositivo non basta, l'IA di test fornisce valori di esempio.",
+    "ocrNotice": "I dati sono stati letti sul tuo dispositivo, senza IA. Il riconoscimento del testo può confondere dei caratteri – confronta ogni campo con la licenza.",
+    "ocrFallbackNotice": "Non è stato possibile leggere automaticamente tutti i campi. Completa i campi vuoti in base alla licenza.",
+    "imageNotUploaded": "La foto non ha lasciato il tuo dispositivo.",
+    "localImageMissing": "La foto è stata elaborata solo sul tuo dispositivo e dopo il ricaricamento non è più disponibile. Tieni a portata di mano la licenza per il confronto."
   },
   "reminder": {
     "title": "Promemoria",
@@ -760,7 +768,10 @@
     "no": "no",
     "messages": "Richieste di contatto",
     "messagesHint": "Le ultime 10 richieste. Risposta via e-mail; le richieste vengono eliminate dopo 12 mesi.",
-    "noData": "Ancora nessun dato."
+    "noData": "Ancora nessun dato.",
+    "withoutAi": "Letti senza IA",
+    "withoutAiHint": "{count} scansioni solo con il riconoscimento del testo sul dispositivo",
+    "aiNone": "nessuna (solo riconoscimento del testo sul dispositivo)"
   },
   "email": {
     "greeting": "Ciao {name}",

@@ -4,7 +4,7 @@ import { Lightbulb, PencilLine, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { getLimits, scansThisMonth } from "@/lib/limits";
-import { isMockScan } from "@/lib/scan";
+import { aiMode } from "@/lib/scan";
 import { getVehicle, vehicleName } from "@/lib/vehicles/service";
 import { PageTitle } from "@/components/app/page-title";
 import { Alert } from "@/components/ui/alert";
@@ -40,7 +40,7 @@ export default async function ScanPage({ params, searchParams }: PageProps<"/[lo
         <PageTitle title={t("title")} subtitle={t("subtitle")} />
         <ScanSteps current={1} />
         <div className="mt-6 space-y-4">
-          {isMockScan() && <Alert tone="info">{t("mockNotice")}</Alert>}
+          {aiMode() === "mock" && <Alert tone="info">{t("mockNoticeScan")}</Alert>}
           {vehicle && <Alert tone="info">{t("forVehicle", { name: vehicleName(vehicle, v("unnamed")) })}</Alert>}
           {limitReached ? (
             <Alert tone="warning">
@@ -50,7 +50,12 @@ export default async function ScanPage({ params, searchParams }: PageProps<"/[lo
               </Link>
             </Alert>
           ) : (
-            <ScanCapture vehicleId={vehicle?.id} maxEdge={maxEdge} scanLimit={limits.scansPerMonth} />
+            <ScanCapture
+              vehicleId={vehicle?.id}
+              maxEdge={maxEdge}
+              scanLimit={limits.scansPerMonth}
+              uploadImageAlways={user.keepScanImages || user.storeHolderData}
+            />
           )}
           <p className="text-xs text-ink-500" data-testid="scan-usage">
             {t("remaining", { used, limit: limits.scansPerMonth })}

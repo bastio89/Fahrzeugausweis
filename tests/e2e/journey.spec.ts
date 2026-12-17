@@ -27,7 +27,8 @@ test("Gesamtablauf: Registrierung bis Plus-Abo", async ({ page, request }) => {
   await page.goto("/de/app/scan");
   await page.getByTestId("scan-file").setInputFiles(path.join(dir, "muster-a-clean.jpg"));
   await page.getByTestId("scan-analyze").click();
-  await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/);
+  // Read on the device first (OCR), the AI only if that is not enough
+  await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
   await expect(page.locator("#f_18")).toHaveValue("123.456.789");
   await page.locator("#nickname").fill("Mein Auto");
   await page.getByTestId("scan-confirm").click();

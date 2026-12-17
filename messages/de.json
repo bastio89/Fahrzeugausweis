@@ -100,7 +100,7 @@
     "reminderInsurance": "Kündigungsfrist Versicherung",
     "reminderTires": "Reifenwechsel (von O bis O)",
     "privacyTitle": "Datenschutz, der den Namen verdient",
-    "privacyText": "Für die Fahrzeugverwaltung brauchst du nur die rechte Seite des Ausweises. Halterdaten speichern wir nur, wenn du das willst, und das Foto wird nach dem Speichern gelöscht. Keine Werbe-Tracker, kein Verkauf von Daten.",
+    "privacyText": "Für die Fahrzeugverwaltung brauchst du nur die rechte Seite des Ausweises. Er wird zuerst direkt auf deinem Gerät gelesen – das Foto wird nur hochgeladen, wenn das nicht reicht. Halterdaten speichern wir nur, wenn du das willst, und ein hochgeladenes Foto wird nach dem Speichern gelöscht. Keine Werbe-Tracker, kein Verkauf von Daten.",
     "pricingTitle": "Fair und transparent",
     "pricingText": "Starte gratis mit bis zu 3 Fahrzeugen. Für mehr Fahrzeuge und Speicher gibt es Plus und Pro – jederzeit kündbar.",
     "pricingCta": "Preise ansehen",
@@ -127,7 +127,7 @@
     "explainTitle": "Verständlich erklärt",
     "explainText": "Jedes Feld des Ausweises mit kurzer Erklärung – von der Stammnummer bis zum Emissionscode.",
     "privacyTitle": "Datenschutz-Modus",
-    "privacyText": "Halterdaten werden standardmässig nicht gespeichert, Scan-Fotos nach dem Speichern gelöscht.",
+    "privacyText": "Der Ausweis wird zuerst auf deinem Gerät gelesen. Halterdaten werden standardmässig nicht gespeichert, hochgeladene Scan-Fotos nach dem Speichern gelöscht.",
     "languagesTitle": "Dreisprachig",
     "languagesText": "Die ganze App auf Deutsch, Französisch und Italienisch.",
     "exportTitle": "Deine Daten gehören dir",
@@ -436,7 +436,7 @@
     "stepReview": "Prüfen",
     "stepSave": "Speichern",
     "privacyTitle": "Datenschutz",
-    "privacyDefault": "Halterdaten werden nicht gespeichert, das Foto wird nach dem Speichern gelöscht. Das kannst du in den Einstellungen ändern.",
+    "privacyDefault": "Die Daten werden zuerst auf deinem Gerät gelesen; das Foto wird nur hochgeladen, wenn das nicht reicht. Halterdaten werden nicht gespeichert, ein hochgeladenes Foto wird nach dem Speichern gelöscht. Das kannst du in den Einstellungen ändern.",
     "privacyCustom": "Gemäss deinen Einstellungen: Halterdaten {holder}, Foto {image}.",
     "holderOn": "werden verschlüsselt gespeichert",
     "holderOff": "werden nicht gespeichert",
@@ -444,7 +444,15 @@
     "imageOff": "wird nach dem Speichern gelöscht",
     "mismatchWarning": "Die Stammnummer oder VIN weicht vom gewählten Fahrzeug ab. Prüfe, ob du das richtige Fahrzeug gewählt hast.",
     "quotaImage": "Das Foto konnte nicht aufbewahrt werden, weil dein Speicherplatz nicht reicht. Es wurde gelöscht.",
-    "aiNotice": "Die Daten werden von einer KI gelesen und können Fehler enthalten. Bitte prüfe jedes Feld."
+    "aiNotice": "Die Daten werden von einer KI gelesen und können Fehler enthalten. Bitte prüfe jedes Feld.",
+    "readingOnDevice": "Text wird auf deinem Gerät erkannt …",
+    "readingShort": "Wird gelesen …",
+    "aiUnavailable": "Die automatische Erkennung ist gerade nicht verfügbar. Bitte erfasse die Daten von Hand.",
+    "mockNoticeScan": "Testmodus: Es ist kein KI-Anbieter konfiguriert. Reicht die Texterkennung auf deinem Gerät nicht, liefert die Test-KI Beispielwerte.",
+    "ocrNotice": "Die Daten wurden auf deinem Gerät gelesen, ohne KI. Die Texterkennung kann Zeichen verwechseln – bitte vergleiche jedes Feld mit dem Ausweis.",
+    "ocrFallbackNotice": "Nicht alle Felder konnten automatisch gelesen werden. Bitte ergänze die leeren Felder anhand des Ausweises.",
+    "imageNotUploaded": "Das Foto hat dein Gerät nicht verlassen.",
+    "localImageMissing": "Das Foto wurde nur auf deinem Gerät verarbeitet und ist nach dem Neuladen nicht mehr da. Halte den Ausweis zum Vergleichen bereit."
   },
   "reminder": {
     "title": "Erinnerungen",
@@ -760,7 +768,10 @@
     "no": "nein",
     "messages": "Kontaktanfragen",
     "messagesHint": "Die letzten 10 Anfragen. Antworten per E-Mail; Anfragen werden nach 12 Monaten gelöscht.",
-    "noData": "Noch keine Daten."
+    "noData": "Noch keine Daten.",
+    "withoutAi": "Ohne KI gelesen",
+    "withoutAiHint": "{count} Scans nur mit der Texterkennung auf dem Gerät",
+    "aiNone": "keine (nur Texterkennung auf dem Gerät)"
   },
   "email": {
     "greeting": "Hallo {name}",

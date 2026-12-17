@@ -127,9 +127,9 @@ export const FAQ: FaqItem[] = [
       it: "Dove vengono salvati i miei dati?",
     },
     a: {
-      de: "Datenbank und Dateien liegen in einem Rechenzentrum in der Schweiz, die Webserver in der EU. Für die Texterkennung wird das Foto verschlüsselt an einen KI-Dienstleister übermittelt und dort nicht dauerhaft gespeichert. Welche Dienstleister wir einsetzen, steht in der Datenschutzerklärung.",
-      fr: "La base de données et les fichiers se trouvent dans un centre de données en Suisse, les serveurs web dans l'UE. Pour la reconnaissance du texte, la photo est transmise de manière chiffrée à un prestataire d'IA, qui ne la conserve pas durablement. La déclaration de protection des données indique quels prestataires nous utilisons.",
-      it: "Database e file si trovano in un centro dati in Svizzera, i server web nell'UE. Per il riconoscimento del testo la foto viene trasmessa in forma cifrata a un fornitore di IA, che non la conserva in modo permanente. L'informativa sulla protezione dei dati indica quali fornitori utilizziamo.",
+      de: "Datenbank und Dateien liegen in einem Rechenzentrum in der Schweiz, die Webserver in der EU. Der Ausweis wird zuerst direkt auf deinem Gerät gelesen. Nur wenn das nicht reicht, wird das Foto verschlüsselt an einen KI-Dienstleister übermittelt und dort nicht dauerhaft gespeichert. Welche Dienstleister wir einsetzen, steht in der Datenschutzerklärung.",
+      fr: "La base de données et les fichiers se trouvent dans un centre de données en Suisse, les serveurs web dans l'UE. Le permis est d'abord lu directement sur votre appareil. Seulement si cela ne suffit pas, la photo est transmise de manière chiffrée à un prestataire d'IA, qui ne la conserve pas durablement. La déclaration de protection des données indique quels prestataires nous utilisons.",
+      it: "Database e file si trovano in un centro dati in Svizzera, i server web nell'UE. La licenza viene prima letta direttamente sul tuo dispositivo. Solo se non basta, la foto viene trasmessa in forma cifrata a un fornitore di IA, che non la conserva in modo permanente. L'informativa sulla protezione dei dati indica quali fornitori utilizziamo.",
     },
   },
   {

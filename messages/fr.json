@@ -100,7 +100,7 @@
     "reminderInsurance": "Délai de résiliation de l'assurance",
     "reminderTires": "Changement de pneus (d'octobre à Pâques)",
     "privacyTitle": "Une protection des données digne de ce nom",
-    "privacyText": "Pour gérer vos véhicules, seule la page de droite du permis est nécessaire. Nous n'enregistrons les données du détenteur que si vous le souhaitez, et la photo est supprimée après l'enregistrement. Pas de traceurs publicitaires, pas de vente de données.",
+    "privacyText": "Pour gérer vos véhicules, seule la page de droite du permis est nécessaire. Elle est d'abord lue directement sur votre appareil – la photo n'est envoyée que si cela ne suffit pas. Nous n'enregistrons les données du détenteur que si vous le souhaitez, et une photo envoyée est supprimée après l'enregistrement. Pas de traceurs publicitaires, pas de vente de données.",
     "pricingTitle": "Équitable et transparent",
     "pricingText": "Commencez gratuitement avec jusqu'à 3 véhicules. Pour plus de véhicules et de stockage, il y a Plus et Pro – résiliables à tout moment.",
     "pricingCta": "Voir les prix",
@@ -127,7 +127,7 @@
     "explainTitle": "Expliqué simplement",
     "explainText": "Chaque champ du permis avec une courte explication – du numéro matricule au code d'émissions.",
     "privacyTitle": "Mode confidentialité",
-    "privacyText": "Les données du détenteur ne sont pas enregistrées par défaut, les photos de scan sont supprimées après l'enregistrement.",
+    "privacyText": "Le permis est d'abord lu sur votre appareil. Les données du détenteur ne sont pas enregistrées par défaut, les photos de scan envoyées sont supprimées après l'enregistrement.",
     "languagesTitle": "Trilingue",
     "languagesText": "Toute l'app en allemand, français et italien.",
     "exportTitle": "Vos données vous appartiennent",
@@ -436,7 +436,7 @@
     "stepReview": "Vérifier",
     "stepSave": "Enregistrer",
     "privacyTitle": "Protection des données",
-    "privacyDefault": "Les données du détenteur ne sont pas enregistrées et la photo est supprimée après l'enregistrement. Vous pouvez modifier cela dans les paramètres.",
+    "privacyDefault": "Les données sont d'abord lues sur votre appareil ; la photo n'est envoyée que si cela ne suffit pas. Les données du détenteur ne sont pas enregistrées, une photo envoyée est supprimée après l'enregistrement. Vous pouvez modifier cela dans les paramètres.",
     "privacyCustom": "Selon vos paramètres : données du détenteur {holder}, photo {image}.",
     "holderOn": "enregistrées sous forme chiffrée",
     "holderOff": "non enregistrées",
@@ -444,7 +444,15 @@
     "imageOff": "supprimée après l'enregistrement",
     "mismatchWarning": "Le numéro matricule ou le VIN diffère du véhicule choisi. Vérifiez que vous avez sélectionné le bon véhicule.",
     "quotaImage": "La photo n'a pas pu être conservée faute d'espace de stockage. Elle a été supprimée.",
-    "aiNotice": "Les données sont lues par une IA et peuvent contenir des erreurs. Veuillez vérifier chaque champ."
+    "aiNotice": "Les données sont lues par une IA et peuvent contenir des erreurs. Veuillez vérifier chaque champ.",
+    "readingOnDevice": "Lecture du texte sur votre appareil …",
+    "readingShort": "Lecture …",
+    "aiUnavailable": "La reconnaissance automatique n'est pas disponible pour le moment. Veuillez saisir les données manuellement.",
+    "mockNoticeScan": "Mode test : aucun fournisseur d'IA n'est configuré. Si la lecture sur votre appareil ne suffit pas, l'IA de test fournit des valeurs d'exemple.",
+    "ocrNotice": "Les données ont été lues sur votre appareil, sans IA. La reconnaissance de texte peut confondre des caractères – comparez chaque champ avec le permis.",
+    "ocrFallbackNotice": "Tous les champs n'ont pas pu être lus automatiquement. Complétez les champs vides à l'aide du permis.",
+    "imageNotUploaded": "La photo n'a pas quitté votre appareil.",
+    "localImageMissing": "La photo a été traitée uniquement sur votre appareil et n'est plus disponible après le rechargement. Gardez le permis à portée de main pour comparer."
   },
   "reminder": {
     "title": "Rappels",
@@ -760,7 +768,10 @@
     "no": "non",
     "messages": "Demandes de contact",
     "messagesHint": "Les 10 dernières demandes. Réponse par e-mail ; les demandes sont supprimées après 12 mois.",
-    "noData": "Pas encore de données."
+    "noData": "Pas encore de données.",
+    "withoutAi": "Lus sans IA",
+    "withoutAiHint": "{count} scans uniquement avec la reconnaissance de texte sur l'appareil",
+    "aiNone": "aucune (reconnaissance de texte sur l'appareil uniquement)"
   },
   "email": {
     "greeting": "Bonjour {name}",

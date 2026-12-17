@@ -201,8 +201,8 @@ User ─┬─ Session / Account (Auth)
 ### 7.1 Ablauf
 1. **Browser:** Kamera (`<input capture>` bzw. getUserMedia) mit Rahmen-Overlay und Hinweisen («flach hinlegen, ohne Plastikhülle, kein Blitz»).
 2. **Browser:** HEIC wird zu JPEG umgewandelt, EXIF-Daten (inkl. GPS) entfernt, das Bild auf eine konfigurierbare lange Kante verkleinert (Standard 2048 px) und optional zugeschnitten.
-3. **Upload** in einen privaten, verschlüsselten Speicher; ein `ScanJob` wird angelegt.
-4. **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
+3. **Texterkennung auf dem Gerät (seit 17.12.2026):** Tesseract liest das Foto im Browser. `judgeOcr` prüft, ob Kontrollschild, Stammnummer, Marke, VIN und 1. Inverkehrsetzung gültig sind, mindestens 10 Felder erkannt wurden und keine Plausibilitätsfehler vorliegen. Reicht das, gehen nur die Feldwerte an den Server, kein Foto und kein KI-Aufruf (weiter mit Schritt 5). Details in 7.7.
+4. **Sonst Upload** in einen privaten, verschlüsselten Speicher und **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
 5. **Validierung und Normalisierung:** Regeln pro Feld (7.3).
 6. **Prüfmaske:** Unsichere oder ungültige Felder werden gelb oder rot markiert, mit dem Bildausschnitt daneben. Gespeichert wird erst nach Bestätigung.
 7. **Aufräumen:** Das Originalbild wird gelöscht, sofern die Nutzerin oder der Nutzer nicht «Bild behalten» wählt. Halterfelder werden im Datenschutz-Modus verworfen.
@@ -259,6 +259,14 @@ User ─┬─ Session / Account (Auth)
 - Danach importieren wir die Daten in eine eigene Tabelle mit periodischem Update. Über Feld 24 werden die Fahrzeugdaten angereichert.
 
 ---
+
+### 7.7 Texterkennung auf dem Gerät, KI als Rückfall (entschieden am 17.12.2026)
+
+- **Warum:** Kein Foto verlässt das Gerät, wenn die Erkennung dort reicht; keine KI-Kosten für diese Scans; Betrieb auch ganz ohne KI möglich (`AI_PROVIDER=none`).
+- **Wie:** Tesseract.js (WebAssembly) mit deutschen, französischen oder italienischen Sprachdaten je nach Oberflächensprache, selbst gehostet unter `/ocr`. Die Felder werden über die Feldnummern und ihre Position zugeordnet (`src/lib/scan/ocr.ts`), typische Verwechslungen pro Feldtyp korrigiert und Stammnummer und VIN notfalls im Gesamttext gesucht. Der Server prüft das Ergebnis nochmals und nimmt nur Fahrzeugfelder an.
+- **KI nur bei Bedarf:** wenn die Prüfregel nicht erfüllt ist, die Erkennung auf dem Gerät scheitert (alter Browser, Zeitlimit 60 s) oder Halterdaten gespeichert werden sollen. Fällt die KI aus oder ist keine konfiguriert, kommen die OCR-Werte mit Lücken in die Prüfmaske.
+- **Messung an den Muster-Ausweisen** (`npm run eval -- --engine ocr`, 26 Bilder): 92 % der Felder richtig, 23 von 26 Scans ohne KI, 0 falsch gelesene Werte, die die Prüfregel durchliess; fehlende Felder ergänzt der Nutzer. Die Muster sind idealisiert. Die Regel muss mit den echten Fotos in `eval/private/` nachgeschärft werden.
+- **Kontingent:** Jeder Scan zählt, auch ohne KI.
 
 ## 8. Technische Architektur
 
@@ -518,11 +526,13 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | Backups 30 Tage | **Supabase Pro hält 7 Tage**, Dateien im Storage sind nicht enthalten. Längere Aufbewahrung und Datei-Backup sind in DEPLOYMENT.md, Abschnitt 7, beschrieben. | Leistungsumfang von Supabase |
 | Queue für Erinnerungen | **Vercel Cron ohne Queue.** Der Versandstatus steht beim Termin. So wird derselbe Termin nicht mehrfach gemeldet. | Wie in Abschnitt 8 vorgesehen, ohne zusätzlichen Dienst |
 | Admin-Rechte | **`ADMIN_EMAILS` gilt erst nach bestätigter Adresse**, zusätzlich zur Rolle `admin` | Absicherung |
+| Scan nur über KI | **Zuerst Texterkennung im Browser (Tesseract), KI nur als Rückfall** (Abschnitt 7.7) | Datenschutz (Foto bleibt meist auf dem Gerät), Kosten, Betrieb ohne KI möglich |
 
 ### Was nicht automatisch getestet ist
 
 Ohne echte Konten konnten diese Punkte nur mit Mocks oder Emulatoren geprüft werden:
 - echter KI-Anbieter
+- Texterkennung mit echten Ausweisfotos und auf echten Handys (Dauer, Speicher); getestet sind die Muster-Ausweise in Chromium
 - Web-Push-Zustellung auf Geräten
 - echtes Stripe inkl. TWINT
 - Supabase Storage (Signaturen und CORS)

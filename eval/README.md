@@ -1,7 +1,8 @@
 # Eval: Erkennungsqualität messen
 
-Das Eval-Skript schickt Bilder an den konfigurierten KI-Anbieter (`AI_PROVIDER`, `AI_BASE_URL`,
-`AI_API_KEY`, `AI_MODEL` in `.env.local`) und vergleicht die erkannten Felder mit den richtigen Werten.
+Das Eval-Skript liest Bilder entweder mit dem konfigurierten KI-Anbieter (`AI_PROVIDER`, `AI_BASE_URL`,
+`AI_API_KEY`, `AI_MODEL` in `.env.local`) oder mit der Texterkennung, die in der App im Browser läuft
+(`--engine ocr`), und vergleicht die erkannten Felder mit den richtigen Werten.
 
 ```bash
 npm run samples:generate          # Muster-Ausweise erzeugen (eval/samples/, nicht im Git)
@@ -9,7 +10,15 @@ npm run eval                      # alle Bilder
 npm run eval -- --set samples     # nur Muster-Ausweise
 npm run eval -- --set private     # nur deine echten Fotos
 npm run eval -- --variant clean --limit 5
+npm run eval -- --engine ocr      # Tesseract wie im Browser, inkl. Prüfregel «OCR reicht»
+npm run eval -- --engine ocr --lang fra
+VERBOSE=1 npm run eval -- --engine ocr --set private   # zeigt die falschen Werte
 ```
+
+Mit `--engine ocr` kommt eine Zusammenfassung der Prüfregel dazu: wie viele Scans ohne KI auskommen,
+wie viele Felder leer bleiben (der Nutzer ergänzt sie) und wie viele **falsch gelesene Werte** die Regel
+durchgelassen hätte. Diese Zahl muss 0 bleiben; sonst die Regel in `src/lib/scan/ocr.ts` (`judgeOcr`)
+verschärfen.
 
 Ausgabe: Genauigkeit pro Feld, Anteil der Fehler, die die Prüfmaske markiert hätte (Konfidenz unter 0.8
 oder Plausibilitätswarnung), fehlerfreie Dokumente, Dauer und Kosten (wenn `AI_PRICE_INPUT_PER_1M` und

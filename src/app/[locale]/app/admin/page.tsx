@@ -99,9 +99,15 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
           <CardDescription>{t("scansHint")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             <StatTile testId="admin-scans" label={t("scans")} value={formatNumber(scans.total, locale)} hint={t("confirmedHint", { count: scans.confirmed })} />
             <StatTile label={t("scanSuccess")} value={pct(scans.successRate, locale)} hint={t("scanSuccessHint")} />
+            <StatTile
+              testId="admin-without-ai"
+              label={t("withoutAi")}
+              value={pct(scans.withoutAi.rate, locale)}
+              hint={t("withoutAiHint", { count: scans.withoutAi.count })}
+            />
             <StatTile
               testId="admin-corrections"
               label={t("avgCorrections")}
@@ -240,7 +246,11 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
           </CardHeader>
           <CardContent>
             <ul data-testid="admin-system">
-              <Flag ok={sys.ai !== "mock"} label={t("sys_ai")} value={sys.ai === "mock" ? t("mock") : sys.ai} />
+              <Flag
+                ok={sys.ai !== "mock"}
+                label={t("sys_ai")}
+                value={sys.ai === "mock" ? t("mock") : sys.ai === "none" ? t("aiNone") : sys.ai}
+              />
               <Flag ok={sys.aiPriced} label={t("sys_aiPriced")} value={sys.aiPriced ? t("active") : t("notSet")} />
               <Flag ok={sys.storage === "s3"} label={t("sys_storage")} value={sys.storage === "s3" ? "S3" : t("local")} />
               <Flag ok={sys.email === "smtp"} label={t("sys_email")} value={sys.email === "smtp" ? "SMTP" : t("console")} />

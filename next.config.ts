@@ -29,7 +29,8 @@ function analyticsOrigin(): string {
 // bootstrap scripts; a nonce-based CSP is a later hardening step (see docs/DEPLOYMENT.md).
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + analyticsOrigin() + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  // 'wasm-unsafe-eval': Texterkennung im Browser (Tesseract als WebAssembly), keine allgemeine eval-Freigabe
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + analyticsOrigin() + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
@@ -73,6 +74,8 @@ const nextConfig: NextConfig = {
       // User files set their own, stricter CSP in the route (sandbox); a global header would replace it.
       { source: "/((?!api/files/).*)", headers: securityHeaders },
       { source: "/api/files/:path*", headers: securityHeaders.filter((h) => h.key !== "Content-Security-Policy") },
+      // OCR-Dateien (public/ocr): ändern sich nur mit dem Paket, einen Tag cachen
+      { source: "/ocr/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       {
         source: "/sw.js",
         headers: [

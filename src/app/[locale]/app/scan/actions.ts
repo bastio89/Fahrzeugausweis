@@ -12,8 +12,15 @@ import { storage } from "@/lib/storage";
 import { parseRawFields, validateRegistration, type Issue } from "@/lib/registration/validation";
 import { readExtras, readRawFields } from "@/lib/vehicles/form";
 import { createVehicle, getVehicle, updateVehicle, type VehicleExtras } from "@/lib/vehicles/service";
-import { getScanJob, MAX_SCAN_UPLOAD_BYTES, runScan, type ScanJobResult, type ScanOutcome } from "@/lib/scan";
+import { getScanJob, MAX_SCAN_UPLOAD_BYTES, parseOcrPayload, runScan, type ScanJobResult, type ScanOutcome } from "@/lib/scan";
 import { correctedFields } from "@/lib/scan/review";
+
+/** What stays in the scan record after confirm/discard: no holder data. */
+function withoutSecrets(result: ScanJobResult): ScanJobResult {
+  const rest = { ...result };
+  delete rest.holderCiphertext;
+  return rest;
+}
 
 async function currentUser() {
   const session = await getSession();
@@ -22,15 +29,20 @@ async function currentUser() {
   return user ?? null;
 }
 
-/** Step 1: the browser sends the prepared image, the server reads the fields. */
+/**
+ * Step 1: the browser sends what it read on the device (OCR) and, when needed, the
+ * prepared image. The server decides whether the AI has to read the image.
+ */
 export async function analyzeScan(formData: FormData): Promise<ScanOutcome | { ok: false; error: "tooLarge" | "wrongType" }> {
   const user = await currentUser();
   if (!user) return { ok: false, error: "failed" };
   const file = formData.get("image");
-  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "invalidImage" };
-  if (file.size > MAX_SCAN_UPLOAD_BYTES) return { ok: false, error: "tooLarge" };
-  if (!file.type.startsWith("image/")) return { ok: false, error: "wrongType" };
-  const outcome = await runScan(user, Buffer.from(await file.arrayBuffer()));
+  const hasImage = file instanceof File && file.size > 0;
+  if (hasImage && file.size > MAX_SCAN_UPLOAD_BYTES) return { ok: false, error: "tooLarge" };
+  if (hasImage && !file.type.startsWith("image/")) return { ok: false, error: "wrongType" };
+  const ocr = parseOcrPayload(formData.get("ocr"));
+  if (!hasImage && !ocr) return { ok: false, error: "invalidImage" };
+  const outcome = await runScan(user, { image: hasImage ? Buffer.from(await file.arrayBuffer()) : null, ocr });
   if (outcome.ok) await audit({ userId: user.id, action: "scan.created", meta: { jobId: outcome.jobId } });
   return outcome;
 }
@@ -117,7 +129,7 @@ export async function confirmScan(_prev: ConfirmState, formData: FormData): Prom
       vehicleId,
       imageKey: null,
       corrections,
-      result: { raw: result.raw, values: result.values, attempts: result.attempts },
+      result: withoutSecrets(result),
       updatedAt: new Date(),
     })
     .where(eq(schema.scanJob.id, job.id));
@@ -142,7 +154,7 @@ export async function discardScan(formData: FormData) {
       .set({
         status: "discarded",
         imageKey: null,
-        result: { raw: result.raw, values: result.values, attempts: result.attempts },
+        result: withoutSecrets(result),
         updatedAt: new Date(),
       })
       .where(eq(schema.scanJob.id, job.id));

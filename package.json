@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/copy-ocr-assets.mjs && next dev",
+    "build": "node scripts/copy-ocr-assets.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -19,11 +19,15 @@
     "eval": "tsx scripts/eval.ts",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
     "vapid:generate": "tsx scripts/generate-vapid.ts",
-    "icons:generate": "tsx scripts/generate-icons.ts"
+    "icons:generate": "tsx scripts/generate-icons.ts",
+    "ocr:assets": "node scripts/copy-ocr-assets.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1191.0",
     "@aws-sdk/s3-request-presigner": "^3.1191.0",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
+    "@tesseract.js-data/ita": "^1.0.0",
     "better-auth": "^1.7.30",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
@@ -39,6 +43,7 @@
     "sharp": "^0.35.6",
     "stripe": "^23.3.0",
     "tailwind-merge": "^3.7.3",
+    "tesseract.js": "^7.0.0",
     "web-push": "^4.0.0",
     "zod": "^4.6.7"
   },

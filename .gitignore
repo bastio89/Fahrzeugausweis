@@ -50,3 +50,6 @@ next-env.d.ts
 
 # generated test images (npm run samples:generate)
 /eval/samples/
+
+# OCR-Dateien, beim Build aus node_modules kopiert (scripts/copy-ocr-assets.mjs)
+/public/ocr/

@@ -62,7 +62,7 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
 
 ## 3. Vercel
 
-1. **Projekt importieren** (Git-Repo verbinden). Das Framework wird automatisch erkannt. Build: `next build`. Node.js 22 (wie in der CI).
+1. **Projekt importieren** (Git-Repo verbinden). Das Framework wird automatisch erkannt. Build: `npm run build` (Standard von Vercel; kopiert zuerst die OCR-Dateien nach `public/ocr/`, dann `next build`). Einen eigenen Build-Befehl nur setzen, wenn er `npm run build` aufruft. Node.js 22 (wie in der CI).
 2. **Umgebungsvariablen** setzen (*Settings → Environment Variables*). Siehe [Abschnitt 6](#6-umgebungsvariablen) und `.env.example`.
 3. **Wichtig: Einige Werte werden beim Build eingebrannt.** Nach einer Änderung ist ein neues Deployment nötig, ein Neustart reicht nicht:
    - `STORAGE_DRIVER` und `S3_ENDPOINT` landen in der Content-Security-Policy (`connect-src` für den Direkt-Upload).
@@ -107,10 +107,12 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
 
 ## 5. Weitere Dienste
 
-- **KI-Anbieter:**
+- **Texterkennung und KI-Anbieter:**
+  - Der Ausweis wird zuerst im Browser gelesen (Tesseract.js, rund 5 MB beim ersten Scan, danach im Browser-Cache). Die Dateien liegen unter `/ocr` auf der eigenen Domain; die CSP erlaubt dafür `'wasm-unsafe-eval'`. Kein CDN, keine Daten an Dritte.
+  - Die KI liest das Foto nur, wenn die Texterkennung nicht reicht oder der Nutzer Halterdaten speichern will. `AI_PROVIDER=none` schaltet die KI ganz ab: Dann ergänzt der Nutzer fehlende Felder von Hand.
   - `AI_PROVIDER=openai`, `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`.
   - Unterstützt der Anbieter kein JSON-Schema: `AI_JSON_MODE=json_object`.
-  - Vor dem Launch die Erkennungsqualität messen: `npm run eval` mit den Muster-Ausweisen und den 1–5 echten Fotos in `eval/private/`. Diese Fotos kommen nicht ins Git.
+  - Vor dem Launch die Erkennungsqualität messen: `npm run eval -- --engine ocr` (Texterkennung) und `npm run eval` (KI) mit den Muster-Ausweisen und den 1–5 echten Fotos in `eval/private/`. Diese Fotos kommen nicht ins Git. Wichtigste Zahl bei der OCR: «falsch gelesene Werte, die durchgingen» muss 0 bleiben.
   - Für die Kostenanzeige im Admin-Bereich `AI_PRICE_INPUT_PER_1M` und `AI_PRICE_OUTPUT_PER_1M` setzen.
 - **E-Mail:**
   - `EMAIL_DRIVER=smtp` und `SMTP_*`.
@@ -145,7 +147,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `DATABASE_URL` | Transaction-Pooler, Port 6543, `?sslmode=require` | |
 | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | **Nicht wechseln:** Alle Nutzer würden abgemeldet, und die eingerichtete 2FA (damit verschlüsselt) wäre nicht mehr nutzbar. Sicher aufbewahren. |
 | `DATA_ENCRYPTION_KEY` | `openssl rand -base64 32` | **Verschlüsselt die Halterdaten.** Geht er verloren, sind diese Daten nicht mehr lesbar. Zusätzlich sicher aufbewahren (Passwort-Manager). Es gibt noch keine Schlüsselrotation. |
-| `AI_PROVIDER`, `AI_*` | `openai` + Anbieterdaten | |
+| `AI_PROVIDER`, `AI_*` | `openai` + Anbieterdaten, oder `none` (nur Texterkennung im Browser) | |
 | `STORAGE_DRIVER`, `S3_*` | `s3`, Supabase-Endpunkt, `S3_REGION=eu-central-2`, `S3_FORCE_PATH_STYLE=true` | Beim Build gesetzt (CSP) |
 | `EMAIL_DRIVER`, `EMAIL_FROM`, `SMTP_*` | `smtp` | |
 | `BILLING_MODE`, `STRIPE_*` | `stripe` | `STRIPE_API_BASE` **leer** lassen (nur für Tests; wird bei Live-Schlüsseln ignoriert) |

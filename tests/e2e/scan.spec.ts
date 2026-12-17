@@ -20,6 +20,11 @@ async function userId(email: string) {
   return u.id;
 }
 
+/** Makes the on-device OCR fail (files not loadable), so the photo goes to the (mock) AI. */
+async function blockDeviceOcr(page: Page) {
+  await page.route("**/ocr/**", (route) => route.abort());
+}
+
 async function uploadAndAnalyze(page: Page, file: string) {
   await page.goto("/de/app/scan");
   await page.getByTestId("scan-file").setInputFiles(sample(file));
@@ -33,17 +38,76 @@ async function latestJob(uid: string) {
   return job;
 }
 
+async function latestJobDetails(uid: string) {
+  const [job] = await sql<{ id: string; provider: string; model: string | null; image_key: string | null; result: Record<string, unknown> }[]>`
+    select id, provider, model, image_key, result from scan_job where user_id = ${uid} order by created_at desc limit 1`;
+  return job;
+}
+
 test.describe("Ausweis-Scan", () => {
-  test("scannen, prüfen, korrigieren und speichern im Datenschutz-Modus", async ({ page }) => {
+  test("Texterkennung auf dem Gerät: ohne KI und ohne Bild-Upload", async ({ page }) => {
     const { email } = await registerAndVerify(page);
     const uid = await userId(email);
+    const uploads: string[] = [];
+    // A photo is >100 kB; the OCR result alone is a few kB.
+    page.on("request", async (req) => {
+      if (req.method() === "POST" && Number((await req.allHeaders())["content-length"] ?? 0) > 50_000) uploads.push(req.url());
+    });
+
+    await uploadAndAnalyze(page, "muster-a-clean.jpg");
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
+    const job = await latestJobDetails(uid);
+    expect(job.provider).toBe("ocr");
+    expect(job.model).toBe("tesseract-deu");
+    expect(job.image_key).toBeNull();
+    expect(job.result.ocrReasons).toEqual([]);
+    expect(uploads).toEqual([]);
+    expect(fs.existsSync(path.join(process.cwd(), ".data", "storage", "users", uid, "scans"))).toBe(false);
+
+    // Review: the local photo, values read on the device, notice without AI
+    await expect(page.getByTestId("scan-image")).toHaveAttribute("data-source", "device");
+    await expect(page.getByTestId("scan-engine-notice")).toContainText("auf deinem Gerät gelesen, ohne KI");
+    await expect(page.getByText("Das Foto hat dein Gerät nicht verlassen.")).toBeVisible();
+    await expect(page.locator("#f_15")).toHaveValue("ZH 123456");
+    await expect(page.locator("#f_18")).toHaveValue("123.456.789");
+    await expect(page.locator("#f_23")).toHaveValue("WVWZZZ1KZAW000000");
+    await expect(page.locator("#f_36")).toHaveValue("15.03.2019");
+    await page.locator("#nickname").fill("OCR-Auto");
+    await page.getByTestId("scan-confirm").click();
+    await expect(page).toHaveURL(/\/de\/app\/vehicles\/[0-9a-f-]{36}$/);
+    await expect(page.getByTestId("registration-list")).toContainText("WVWZZZ1KZAW000000");
+
+    // After a reload the photo is gone (never uploaded); the review page says so.
+    await uploadAndAnalyze(page, "muster-b-clean.jpg");
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
+    await page.reload();
+    await expect(page.getByTestId("scan-image-missing")).toBeVisible();
+
+    // With "keep scan images" the photo is uploaded and stored, still without AI.
+    await sql`update "user" set keep_scan_images = true where id = ${uid}`;
+    await uploadAndAnalyze(page, "muster-e-clean.jpg");
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
+    const kept = await latestJobDetails(uid);
+    expect(kept.provider).toBe("ocr");
+    expect(kept.image_key).not.toBeNull();
+    expect(fs.existsSync(storageFile(kept.image_key!))).toBe(true);
+    await expect(page.getByTestId("scan-image")).toHaveAttribute("data-source", "server");
+    expect(uploads).toHaveLength(1);
+  });
+
+  test("KI-Rückfall: scannen, prüfen, korrigieren und speichern im Datenschutz-Modus", async ({ page }) => {
+    const { email } = await registerAndVerify(page);
+    const uid = await userId(email);
+    await blockDeviceOcr(page);
     await page.goto("/de/app/scan");
     await expect(page.getByText("Testmodus: Es ist kein KI-Anbieter konfiguriert")).toBeVisible();
     await expect(page.getByTestId("scan-usage")).toHaveText("0 von 10 Scans in diesem Monat genutzt");
 
     await uploadAndAnalyze(page, "muster-a-clean.jpg");
-    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/);
-    await expect(page.getByTestId("scan-image")).toBeVisible();
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+    await expect(page.getByTestId("scan-image")).toHaveAttribute("data-source", "server");
+    await expect(page.getByTestId("scan-engine-notice")).toContainText("von einer KI gelesen");
+    expect((await latestJobDetails(uid)).provider).toBe("mock");
     const job = await latestJob(uid);
     expect(job.status).toBe("done");
     expect(fs.existsSync(storageFile(job.image_key!))).toBe(true);
@@ -84,6 +148,7 @@ test.describe("Ausweis-Scan", () => {
     const uid = await userId(email);
     await sql`update "user" set store_holder_data = true, keep_scan_images = true where id = ${uid}`;
 
+    // Holder data wanted: the AI reads the photo even if the OCR on the device would be enough.
     await uploadAndAnalyze(page, "muster-a-both-pages.jpg");
     await expect(page.getByTestId("holder-notice")).toContainText("verschlüsselt gespeichert");
     await expect(page.getByText("Das Foto wird gemäss deinen Einstellungen aufbewahrt.")).toBeVisible();
@@ -110,26 +175,29 @@ test.describe("Ausweis-Scan", () => {
   test("Halterdaten werden ohne Einstellung weder gelesen noch gespeichert", async ({ page }) => {
     const { email } = await registerAndVerify(page);
     const uid = await userId(email);
+    // Both pages, small print: the OCR on the device is not enough, the photo goes to the AI.
     await uploadAndAnalyze(page, "muster-a-both-pages.jpg");
-    await expect(page.getByTestId("holder-notice")).toContainText("Sie werden nicht gespeichert.");
-    const job = await latestJob(uid);
-    const [row] = await sql<{ result: Record<string, unknown> }[]>`select result from scan_job where id = ${job.id}`;
-    expect(row.result.holderCiphertext).toBeUndefined();
-    expect(JSON.stringify(row.result)).not.toContain("MUSTER ANNA");
+    await expect(page.getByTestId("holder-notice")).toContainText("Sie werden nicht gespeichert.", { timeout: 30_000 });
+    const job = await latestJobDetails(uid);
+    expect(job.provider).toBe("mock");
+    expect((job.result.ocrReasons as string[]).length).toBeGreaterThan(0);
+    expect(job.result.holderCiphertext).toBeUndefined();
+    expect(JSON.stringify(job.result)).not.toContain("MUSTER ANNA");
   });
 
   test("kein Ausweis erkannt, Verwerfen und Kontingent", async ({ page }) => {
     const { email } = await registerAndVerify(page);
     const uid = await userId(email);
+    await blockDeviceOcr(page);
 
     await uploadAndAnalyze(page, "tiny.jpg");
-    await expect(page.getByTestId("scan-error")).toContainText("kein Schweizer Fahrzeugausweis erkannt");
+    await expect(page.getByTestId("scan-error")).toContainText("kein Schweizer Fahrzeugausweis erkannt", { timeout: 30_000 });
     const failed = await latestJob(uid);
     expect(failed.status).toBe("failed");
     expect(failed.image_key).toBeNull();
 
     await uploadAndAnalyze(page, "muster-b-clean.jpg");
-    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/);
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 30_000 });
     const job = await latestJob(uid);
     await page.getByRole("button", { name: "Verwerfen" }).click();
     await expect(page).toHaveURL(/\/de\/app\/scan$/);
@@ -150,6 +218,7 @@ test.describe("Ausweis-Scan", () => {
   test("bestehendes Fahrzeug mit neuem Scan aktualisieren", async ({ page }) => {
     const { email } = await registerAndVerify(page);
     const uid = await userId(email);
+    await blockDeviceOcr(page);
     await page.goto("/de/app/vehicles/new");
     await page.locator("#nickname").fill("Golf");
     await page.locator("#f_18").fill("123.456.789");
@@ -160,7 +229,7 @@ test.describe("Ausweis-Scan", () => {
     await expect(page.getByText("Die erkannten Daten ersetzen die Ausweisdaten von «Golf».")).toBeVisible();
     await page.getByTestId("scan-file").setInputFiles(sample("muster-a-rotated.jpg"));
     await page.getByTestId("scan-analyze").click();
-    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}\?vehicle=/);
+    await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}\?vehicle=/, { timeout: 30_000 });
     await expect(page.locator("#target")).not.toHaveValue("new");
     await expect(page.locator("#nickname")).toHaveCount(0);
     await page.getByTestId("scan-confirm").click();

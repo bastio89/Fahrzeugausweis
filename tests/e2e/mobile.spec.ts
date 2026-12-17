@@ -76,7 +76,9 @@ test.describe("Mobile Darstellung", () => {
     await expect(page.getByTestId("scan-preview")).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await page.getByTestId("scan-analyze").click();
-    await expect(page.getByTestId("scan-image")).toBeVisible();
+    await expect(page.getByTestId("scan-status")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    await expect(page.getByTestId("scan-image")).toBeVisible({ timeout: 45_000 });
     await expectNoHorizontalOverflow(page);
   });
 });

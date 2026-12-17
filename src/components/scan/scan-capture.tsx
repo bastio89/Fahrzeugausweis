@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Camera, ImageUp, Loader2, RotateCcw, ScanLine } from "lucide-react";
 import { analyzeScan } from "@/app/[locale]/app/scan/actions";
 import { useRouter } from "@/i18n/navigation";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/form";
+import { judgeOcr } from "@/lib/scan/ocr";
+import { recognizeOnDevice, type DeviceOcrResult } from "./browser-ocr";
+import { rememberScanImage } from "./local-scan-image";
 import { prepareImage, PrepareImageError, type PreparedImage } from "./prepare-image";
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif";
@@ -19,12 +22,22 @@ type ErrorCode =
   | "invalidImage"
   | "notADocument"
   | "failed"
+  | "aiUnavailable"
   | "tooLarge"
   | "wrongType"
   | "heicUnsupported";
 
-export function ScanCapture({ vehicleId, maxEdge, scanLimit }: { vehicleId?: string; maxEdge: number; scanLimit: number }) {
+type ScanCaptureProps = {
+  vehicleId?: string;
+  maxEdge: number;
+  scanLimit: number;
+  /** Photo must reach the server anyway (kept as document / holder data read by the AI). */
+  uploadImageAlways: boolean;
+};
+
+export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways }: ScanCaptureProps) {
   const t = useTranslations("scan");
+  const locale = useLocale();
   const router = useRouter();
   const cameraRef = useRef<HTMLInputElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
@@ -35,6 +48,8 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit }: { vehicleId?: str
   const [error, setError] = useState<ErrorCode | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [phase, setPhase] = useState<"device" | "server">("device");
+  const [progress, setProgress] = useState(0);
 
   const previewRef = useRef<string | null>(null);
   const runRef = useRef(0);
@@ -101,13 +116,31 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit }: { vehicleId?: str
     setPreparing(false);
   }
 
+  /**
+   * 1. Read the document on the device (OCR). 2. Send the result; the photo only
+   * goes along if the OCR is not enough (the AI reads it) or the settings need it.
+   */
   function analyze() {
     if (!prepared) return;
-    const fd = new FormData();
-    fd.set("image", new File([prepared.blob], "scan.jpg", { type: "image/jpeg" }));
+    const image = prepared.blob;
     startTransition(async () => {
+      setPhase("device");
+      setProgress(0);
+      let ocr: DeviceOcrResult | null = null;
+      try {
+        ocr = await recognizeOnDevice(image, locale, setProgress);
+      } catch (err) {
+        // Old browser, blocked WebAssembly, timeout: the AI reads the photo instead.
+        console.warn("[scan] on-device OCR failed", err);
+      }
+      const enough = ocr ? judgeOcr(ocr).sufficient : false;
+      const fd = new FormData();
+      if (ocr) fd.set("ocr", JSON.stringify(ocr));
+      if (!enough || uploadImageAlways) fd.set("image", new File([image], "scan.jpg", { type: "image/jpeg" }));
+      setPhase("server");
       const res = await analyzeScan(fd);
       if (res.ok) {
+        rememberScanImage(res.jobId, image);
         router.push(vehicleId ? `/app/scan/${res.jobId}?vehicle=${vehicleId}` : `/app/scan/${res.jobId}`);
       } else {
         setError(res.error);
@@ -172,7 +205,7 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit }: { vehicleId?: str
           <div className="flex flex-wrap gap-3">
             <Button size="lg" onClick={analyze} disabled={busy || !prepared} data-testid="scan-analyze">
               {pending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <ScanLine className="h-5 w-5" aria-hidden="true" />}
-              {pending ? t("analyzing") : t("analyze")}
+              {pending ? (phase === "device" ? t("readingShort") : t("analyzing")) : t("analyze")}
             </Button>
             <Button size="lg" variant="ghost" onClick={reset} disabled={pending}>
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -180,9 +213,23 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit }: { vehicleId?: str
             </Button>
           </div>
           {pending && (
-            <p className="text-sm text-ink-500" role="status">
-              {t("analyzing")}
-            </p>
+            <div className="space-y-2" data-testid="scan-status" data-phase={phase}>
+              <p className="text-sm text-ink-500" role="status">
+                {phase === "device" ? t("readingOnDevice") : t("analyzing")}
+              </p>
+              {phase === "device" && (
+                <div
+                  className="h-1.5 overflow-hidden rounded-full bg-ink-100"
+                  role="progressbar"
+                  aria-label={t("readingOnDevice")}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress * 100)}
+                >
+                  <div className="h-full rounded-full bg-brand-600 transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+                </div>
+              )}
+            </div>
           )}
         </div>
       )}

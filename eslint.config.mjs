@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "eval/results/**",
+    // Copied from node_modules by scripts/copy-ocr-assets.mjs
+    "public/ocr/**",
   ]),
 ]);
 

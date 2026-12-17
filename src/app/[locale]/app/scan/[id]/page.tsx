@@ -12,6 +12,7 @@ import { PageTitle } from "@/components/app/page-title";
 import { Alert } from "@/components/ui/alert";
 import { buttonClasses } from "@/components/ui/button";
 import { ScanSteps } from "@/components/scan/scan-steps";
+import { LocalScanImage } from "@/components/scan/local-scan-image";
 import { ScanReviewForm } from "@/components/scan/scan-review-form";
 import { vehicleFieldDefs } from "@/components/vehicles/field-defs";
 
@@ -30,7 +31,7 @@ export default async function ScanReviewPage({ params, searchParams }: PageProps
   const job = await getScanJob(user.id, id);
   if (!job) notFound();
   if (job.status === "confirmed" && job.vehicleId) redirect({ href: `/app/vehicles/${job.vehicleId}`, locale });
-  if (job.status !== "done" || !job.imageKey) {
+  if (job.status !== "done") {
     return (
       <div className="max-w-3xl space-y-4">
         <PageTitle title={t("reviewTitle")} />
@@ -56,7 +57,8 @@ export default async function ScanReviewPage({ params, searchParams }: PageProps
     (x) => (values["18"] && x.stammnummer === values["18"]) || (values["23"] && x.vin === values["23"]),
   );
   const defaultTarget = requested?.id ?? matching?.id ?? "new";
-  const imageUrl = `/api/files/${job.imageKey}`;
+  const imageUrl = job.imageKey ? `/api/files/${job.imageKey}` : null;
+  const readOnDevice = job.provider === "ocr";
   const holderStored = !!result.holderCiphertext && user.storeHolderData;
 
   return (
@@ -65,17 +67,30 @@ export default async function ScanReviewPage({ params, searchParams }: PageProps
       <ScanSteps current={2} />
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-3 lg:sticky lg:top-20 lg:self-start">
-          <a href={imageUrl} target="_blank" rel="noopener" className="group block overflow-hidden rounded-2xl border border-ink-200 bg-ink-900/5">
-            {/* eslint-disable-next-line @next/next/no-img-element -- private file behind auth */}
-            <img src={imageUrl} alt={t("imageAlt")} className="mx-auto max-h-[75vh] w-full object-contain" data-testid="scan-image" />
-          </a>
-          <a href={imageUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-sm text-brand-700 underline">
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("openImage")}
-          </a>
+          {imageUrl ? (
+            <>
+              <a href={imageUrl} target="_blank" rel="noopener" className="group block overflow-hidden rounded-2xl border border-ink-200 bg-ink-900/5">
+                {/* eslint-disable-next-line @next/next/no-img-element -- private file behind auth */}
+                <img src={imageUrl} alt={t("imageAlt")} className="mx-auto max-h-[75vh] w-full object-contain" data-testid="scan-image" data-source="server" />
+              </a>
+              <a href={imageUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-sm text-brand-700 underline">
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("openImage")}
+              </a>
+            </>
+          ) : (
+            <LocalScanImage jobId={job.id} alt={t("imageAlt")} missingText={t("localImageMissing")} />
+          )}
           <div className="space-y-2">
             {job.provider === "mock" && <Alert tone="info">{t("mockNotice")}</Alert>}
-            <Alert tone="info">{t("aiNotice")}</Alert>
+            <Alert tone="info" data-testid="scan-engine-notice">
+              {readOnDevice ? t("ocrNotice") : t("aiNotice")}
+            </Alert>
+            {result.fallback && (
+              <Alert tone="warning" data-testid="scan-fallback-notice">
+                {t("ocrFallbackNotice")}
+              </Alert>
+            )}
             {job.holderDetected && (
               <Alert tone={holderStored ? "info" : "warning"} data-testid="holder-notice">
                 {holderStored ? t("holderDetectedStore") : t("holderDetected")}
@@ -83,7 +98,7 @@ export default async function ScanReviewPage({ params, searchParams }: PageProps
             )}
             <p className="flex items-start gap-2 text-sm text-ink-600">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-              {user.keepScanImages ? t("imageKept") : t("imageDeleted")}
+              {!imageUrl ? t("imageNotUploaded") : user.keepScanImages ? t("imageKept") : t("imageDeleted")}
             </p>
           </div>
         </div>

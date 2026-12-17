@@ -72,7 +72,8 @@ async function expireScans(now: Date): Promise<{ jobs: number; images: number }>
       error = case status when 'processing' then coalesce(error, 'timeout') when 'done' then coalesce(error, 'expired') else error end,
       image_key = null,
       result = case when result is null then null
-        else jsonb_strip_nulls(jsonb_build_object('raw', result->'raw', 'values', result->'values', 'attempts', result->'attempts')) end,
+        else jsonb_strip_nulls(jsonb_build_object('raw', result->'raw', 'values', result->'values', 'attempts', result->'attempts',
+          'engine', result->'engine', 'ocrReasons', result->'ocrReasons', 'fallback', result->'fallback')) end,
       updated_at = now()
     where id in (${sql.join(ids.map((id) => sql`${id}::uuid`), sql`, `)})`);
   return { jobs: count(updated), images };

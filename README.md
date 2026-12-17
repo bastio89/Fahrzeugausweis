@@ -27,7 +27,7 @@ Ohne Konfiguration läuft alles im Testmodus:
 
 | Bereich | Testmodus | Produktiv |
 |---|---|---|
-| Texterkennung | `AI_PROVIDER=mock`: liefert immer die Werte von Muster «a» | `openai` + `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (eigener OpenAI-kompatibler Anbieter) |
+| Texterkennung | Zuerst immer im Browser (Tesseract, ohne KI). Reicht das nicht: `AI_PROVIDER=mock` liefert die Werte von Muster «a» | `openai` + `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (eigener OpenAI-kompatibler Anbieter) oder `none` (ganz ohne KI) |
 | Dateien | `STORAGE_DRIVER=local` (`.data/storage`) | `s3` (Supabase Storage Zürich, MinIO, AWS) |
 | E-Mail | `EMAIL_DRIVER=console`: Tabelle `email_outbox` und Log | `smtp` |
 | Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `stripe` (siehe `npm run stripe:setup`) |
@@ -45,7 +45,8 @@ E-Mails im Testmodus: `select subject, text from email_outbox order by created_a
 | `npm run test:e2e` | End-to-End-Tests (Playwright; braucht `npm run build` und eine migrierte DB) |
 | `npm run db:generate` / `db:migrate` | Migration aus `src/lib/db/schema.ts` erzeugen bzw. anwenden |
 | `npm run db:seed` | Demo-Daten (nur gegen lokale Datenbanken; `-- --reset` legt das Konto neu an) |
-| `npm run samples:generate` / `eval` | Muster-Ausweise erzeugen, Erkennung messen |
+| `npm run samples:generate` / `eval` | Muster-Ausweise erzeugen, Erkennung messen (`-- --engine ocr` für die Texterkennung im Browser) |
+| `npm run ocr:assets` | OCR-Dateien nach `public/ocr/` kopieren (läuft automatisch vor `dev` und `build`) |
 | `npm run stripe:setup` | Produkte, CHF-Preise, Kundenportal und Webhook in Stripe anlegen |
 | `npm run vapid:generate` | Schlüssel für Web-Push |
 | `npm run icons:generate` | App-Icons und Favicon aus dem Logo-Zeichen |
@@ -59,7 +60,7 @@ src/
   app/[locale]/app/        App: Übersicht, Fahrzeuge (Ausweis, Dokumente, Kosten, Tankbuch, Erinnerungen),
                            Scan, Erinnerungen, Einstellungen (inkl. Abo), Admin
   app/api/                 Auth, Dateien, Dokument-Upload, Export, Push, Stripe-Webhook, Cron, Health
-  lib/                     Fachlogik: registration (Felder, Validierung), scan, reminders, mfk, costs, fuel,
+  lib/                     Fachlogik: registration (Felder, Validierung), scan (OCR-Auswertung, KI), reminders, mfk, costs, fuel,
                            documents, billing, storage, email, admin, cleanup
   config/brand.ts          Name, Kontakt, Impressum: vor dem Launch ausfüllen
 messages/{de,fr,it}.json   Alle Texte
@@ -68,12 +69,21 @@ tests/unit, tests/e2e      Vitest und Playwright
 scripts/                   Migration, Seed, Muster-Ausweise, Eval, Stripe-Setup, VAPID, Icons
 ```
 
-Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl, Drizzle ORM mit PostgreSQL, Better Auth (Passwort, Magic Link, 2FA), Stripe, S3-kompatibler Speicher, OpenAI-kompatible KI-Schnittstelle, Vitest, Playwright.
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl, Drizzle ORM mit PostgreSQL, Better Auth (Passwort, Magic Link, 2FA), Stripe, S3-kompatibler Speicher, Tesseract.js (Texterkennung im Browser), OpenAI-kompatible KI-Schnittstelle als Rückfall, Vitest, Playwright.
+
+### Scan: zuerst auf dem Gerät, KI nur bei Bedarf
+
+1. Der Browser verkleinert das Foto, entfernt Metadaten und liest es mit Tesseract (WebAssembly, Dateien selbst gehostet unter `/ocr`).
+2. `src/lib/scan/ocr.ts` ordnet die Wörter den Feldnummern zu, korrigiert typische Verwechslungen (O/0, I/1, S/5 …) und entscheidet mit `judgeOcr`, ob das Ergebnis reicht: Kontrollschild, Stammnummer, Marke, VIN und 1. Inverkehrsetzung gültig, mindestens 10 Felder, keine Plausibilitätsfehler.
+3. Reicht es, gehen nur die Feldwerte an den Server, das Foto bleibt auf dem Gerät (ausser «Scan-Fotos aufbewahren» ist an). Sonst geht das Foto mit, und die KI liest es. Der Server prüft die Entscheidung nochmals.
+4. Ohne KI (`AI_PROVIDER=none`) oder wenn die KI ausfällt, kommen die OCR-Werte mit Lücken in die Prüfmaske.
+
+Jeder Scan zählt fürs Monatskontingent, egal ob mit oder ohne KI.
 
 ## Tests
 
-- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung.
-- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
+- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, OCR-Auswertung und Scan-Weg, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung.
+- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Texterkennung im Browser (ohne Upload) und KI-Rückfall, Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
 - **Optional gegen Ersatzdienste:** `billing-stripe.spec.ts` gegen [stripe-mock](https://github.com/stripe/stripe-mock) (läuft in der CI), `s3-upload.spec.ts` gegen MinIO oder moto. Die Kommentare am Anfang der Dateien beschreiben den Aufruf.
 
 Die CI (`.github/workflows/ci.yml`) führt Lint, Typecheck, Unit-Tests, Build, alle E2E-Tests und den Stripe-Ablauf gegen stripe-mock aus.

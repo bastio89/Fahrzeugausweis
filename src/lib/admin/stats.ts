@@ -81,6 +81,8 @@ export type ScanStats = {
   perDay: { day: string; count: number }[];
   models: { provider: string; model: string | null; count: number }[];
   errors: { error: string; count: number }[];
+  /** Finished scans read on the device only (OCR), without AI; rate among finished scans. */
+  withoutAi: { count: number; rate: number | null };
 };
 
 export async function scanStats(days = 30, now = new Date()): Promise<ScanStats> {
@@ -122,6 +124,9 @@ export async function scanStats(days = 30, now = new Date()): Promise<ScanStats>
   const modelRows = await db.execute<{ provider: string; model: string | null; n: number }>(sql`
     select provider, model, count(*)::int as n from scan_job where created_at >= ${since}::timestamptz
     group by provider, model order by n desc limit 5`);
+  const [ocr] = await db.execute<{ n: number }>(sql`
+    select count(*)::int as n from scan_job
+    where created_at >= ${since}::timestamptz and provider = 'ocr' and status in ('done', 'confirmed', 'discarded')`);
   const errorRows = await db.execute<{ error: string; n: number }>(sql`
     select error, count(*)::int as n from scan_job
     where created_at >= ${since}::timestamptz and status = 'failed' and error is not null
@@ -147,6 +152,7 @@ export async function scanStats(days = 30, now = new Date()): Promise<ScanStats>
     perDay: dayRows.map((d) => ({ day: d.day, count: Number(d.n) })),
     models: modelRows.map((m) => ({ provider: m.provider, model: m.model, count: Number(m.n) })),
     errors: errorRows.map((e) => ({ error: e.error, count: Number(e.n) })),
+    withoutAi: { count: Number(ocr?.n ?? 0), rate: succeeded > 0 ? Number(ocr?.n ?? 0) / succeeded : null },
   };
 }
 
@@ -186,7 +192,12 @@ export async function latestContactMessages(limit = 10) {
 export function systemStatus() {
   const cron = process.env.CRON_SECRET;
   return {
-    ai: process.env.AI_PROVIDER === "openai" ? `openai-kompatibel · ${process.env.AI_MODEL || "?"}` : "mock",
+    ai:
+      process.env.AI_PROVIDER === "openai"
+        ? `openai-kompatibel · ${process.env.AI_MODEL || "?"}`
+        : process.env.AI_PROVIDER === "none"
+          ? "none"
+          : "mock",
     aiPriced: !!(Number(process.env.AI_PRICE_INPUT_PER_1M) || Number(process.env.AI_PRICE_OUTPUT_PER_1M)),
     storage: process.env.STORAGE_DRIVER === "s3" ? "s3" : "local",
     email: process.env.EMAIL_DRIVER === "smtp" ? "smtp" : "console",
