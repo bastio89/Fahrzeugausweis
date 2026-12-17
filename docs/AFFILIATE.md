@@ -1,6 +1,6 @@
 # Partnerangebote Autoversicherung (Affiliate): Umsetzungsplan
 
-> Stand: 17.12.2026 · Status: **Plan, noch nicht umgesetzt.** Ergänzt [PLAN.md](PLAN.md). Dort waren Partner-Integrationen für V2 vorgesehen. Dieser Plan zieht den Versicherungsvergleich vor.
+> Stand: 17.12.2026 · Status: **Plan, Entscheide vom 17.12.2026 in Abschnitt 10, noch nicht umgesetzt.** Ergänzt [PLAN.md](PLAN.md). Dort waren Partner-Integrationen für V2 vorgesehen. Dieser Plan zieht den Versicherungsvergleich vor.
 
 ---
 
@@ -13,6 +13,8 @@ Drei Entscheide prägen den Plan:
 1. **Wir vergleichen nicht selbst, wir verweisen weiter.** Eine Website mit Provisionsinteresse, die Versicherungen nach individuellen Angaben vergleicht oder rangiert, gilt in der Schweiz als Versicherungsvermittlerin (Art. 182a Abs. 2 AVO). Comparis wurde genau so eingestuft (BVGE 2024 IV/3). Die App zeigt deshalb keine Prämien, Ranglisten oder Empfehlungen für einzelne Versicherer. Sie leitet an ein Portal weiter, das selbst als Vermittler auftritt. Details und Prüfbedarf in Abschnitt 2.
 2. **Daten gehen nur mit Einwilligung weiter.** Ohne Zustimmung erfährt der Partner nichts über die Person, nur eine zufällige Klick-ID. Fahrzeugdaten zum Vorausfüllen gehen nur mit, wenn die Person das beim Absprung wählt.
 3. **Alles ist vorbereitet, der Partner kommt per Konfiguration.** UI, Datenmodell, Tracking und Auswertung werden mit einem Mock-Partner gebaut und getestet, wie heute Mock-KI und Mock-Abrechnung. Ein echter Partner wird über Umgebungsvariablen und einen Eintrag im Partnerregister aktiviert. UI und Datenmodell bleiben dabei unverändert.
+
+Wunschpartner ist **comparis.ch** (Abschnitt 6). Die Angebote erscheinen in allen Plänen, und die App geht bald live, damit die Anfrage an comparis mit einem echten Produkt läuft.
 
 ---
 
@@ -34,7 +36,7 @@ Drei Entscheide prägen den Plan:
 
 ## 2. Rechtlicher Rahmen
 
-> Das ist keine Rechtsberatung. Vor dem Go-live muss eine Fachperson für Versicherungsaufsichtsrecht, Lauterkeitsrecht und Datenschutz den Ablauf prüfen. Der Plan ist so gebaut, dass ihr Ergebnis nur Konfiguration oder Texte ändert.
+> Das ist keine Rechtsberatung. **Entscheid:** Die Einstufung der Weiterleitung klärst du zuerst mit comparis. Eine Fachperson für Versicherungsaufsichtsrecht, Lauterkeitsrecht und Datenschutz kommt bei Bedarf dazu. comparis kann sagen, wie sie die Weiterleitung einordnet. Die Verantwortung für die App bleibt aber bei dir, und comparis hat ein eigenes Interesse an der Partnerschaft. Spätestens bei Zweifeln und für die Rechtstexte, die ohnehin vor dem Launch geprüft werden müssen (DEPLOYMENT.md, Abschnitt 8), eine Fachperson beiziehen. Der Plan ist so gebaut, dass ihr Ergebnis nur Konfiguration oder Texte ändert.
 
 ### 2.1 Versicherungsvermittlung (VAG und AVO, Fassung seit 1.1.2024)
 
@@ -55,7 +57,8 @@ Drei Entscheide prägen den Plan:
 
 - Partnerangebote sind Werbung und werden überall so gekennzeichnet: Badge «Partnerangebot» und der Satz «Wir erhalten eine Provision, wenn du über diesen Link eine Offerte anforderst oder abschliesst.» Den Zusatz «Für dich ändert sich der Preis nicht» verwenden wir nur, wenn der Partner das schriftlich bestätigt.
 - Keine Aussagen, die wir nicht belegen können («bis zu 40 % sparen», «unabhängiger Vergleich»). Das entspricht dem Grundsatz «nur belegbare Aussagen» aus PLAN.md, Abschnitt 1.
-- Werbe-E-Mails brauchen eine Einwilligung (Art. 3 Abs. 1 lit. o UWG). Die Ausnahme für eigene ähnliche Produkte greift bei Partnerangeboten nicht. Darum kommt der Angebotsblock nur mit separatem Opt-in in E-Mails und nie in Push-Meldungen.
+- Werbe-E-Mails brauchen eine Einwilligung (Art. 3 Abs. 1 lit. o UWG). Die Ausnahme für eigene ähnliche Produkte greift bei Partnerangeboten nicht. Darum kommt der Angebotsblock nur mit eigener Einwilligung in E-Mails (bei der Registrierung oder in den Einstellungen, siehe 4.6) und nie in Push-Meldungen.
+- Die Einwilligung muss freiwillig und eindeutig sein: eine eigene Checkbox, nicht angekreuzt und nicht an die Zustimmung zu den AGB gekoppelt. Vorangekreuzte oder mit den AGB gekoppelte Einwilligungen sind nach der DSGVO unwirksam und auch nach dem UWG heikel.
 
 ### 2.3 Datenschutz (revDSG, DSGVO)
 
@@ -75,7 +78,7 @@ Drei Entscheide prägen den Plan:
 2. **Im richtigen Moment, nicht dauernd.** Hervorgehoben wird das Angebot nur im Wechselfenster. Sonst steht nur ein dezenter Link in der Versicherungskarte.
 3. **Höchstens ein Angebot pro Bildschirm.** «Nicht jetzt» blendet es bis zum nächsten Wechselfenster aus.
 4. **Jederzeit abschaltbar** in den Einstellungen, mit sofortiger Wirkung.
-5. **Gleiche Regeln in allen Plänen** (Empfehlung, Entscheid offen, siehe Abschnitt 10).
+5. **Gleiche Regeln in allen Plänen** (entschieden): Gratis, Plus und Pro sehen die Angebote gleich, alle können sie abschalten.
 
 ---
 
@@ -101,7 +104,7 @@ Nach dem Speichern erscheint der Hinweis «Wir erinnern dich vor dem letzten Kü
 - Das Wechselfenster läuft von `noticeDate − 60 Tage` bis `noticeDate`. Die Dauer ist konfigurierbar (`OFFERS_WINDOW_DAYS`).
 - Ausserhalb des Fensters gibt es nur den dezenten Link in der Versicherungskarte.
 - Fehlen die Versicherungsdaten, zeigt die App statt eines Angebots die Aufforderung «Versicherung erfassen». So kommen die Daten zusammen, die das Fenster braucht.
-- **Empfehlung, auch ohne Affiliate:** den Standard-Vorlauf der Erinnerung «Kündigungsfrist Versicherung» von 14 auf 30 Tage erhöhen (`DEFAULT_LEAD_DAYS.insurance`). 14 Tage reichen kaum, um Offerten einzuholen und zu kündigen.
+- **Entschieden:** 60 Tage als Wechselfenster. Der Standard-Vorlauf der Erinnerung «Kündigungsfrist Versicherung» steigt von 14 auf 30 Tage (`DEFAULT_LEAD_DAYS.insurance`). 14 Tage reichen kaum, um Offerten einzuholen und zu kündigen. Die Migration setzt bestehende automatische Versicherungs-Erinnerungen mit dem alten Standard von 14 Tagen auf 30 Tage. Andere, selbst gewählte Vorläufe bleiben.
 
 ### 4.3 Platzierungen
 
@@ -110,7 +113,7 @@ Nach dem Speichern erscheint der Hinweis «Wir erinnern dich vor dem letzten Kü
 | P1 | Fahrzeug-Übersicht, neue Karte «Versicherung» | immer, wenn eine Versicherung erfasst ist | Daten und dezenter Link «Prämien vergleichen»; im Fenster hervorgehoben mit «noch X Tage» | `src/app/[locale]/app/vehicles/[id]/page.tsx` |
 | P2 | Erinnerung «Kündigungsfrist Versicherung» | im Fenster | zweite Aktion neben «Erledigt»: «Angebote vergleichen» | `src/components/reminders/reminder-item.tsx` |
 | P3 | Übersicht (Dashboard) | im Fenster, höchstens eine Karte (das Fahrzeug mit der nächsten Frist) | Karte in der Seitenspalte | `src/app/[locale]/app/page.tsx` |
-| P4 | E-Mail-Sammelmeldung | nur mit Opt-in und nur, wenn die Kündigungs-Erinnerung in der E-Mail steht | ein gekennzeichneter Absatz mit Link | `src/lib/email/templates.ts`, `src/lib/reminders/notify.ts` |
+| P4 | E-Mail-Sammelmeldung | nur mit Einwilligung (4.6) und nur, wenn die Kündigungs-Erinnerung in der E-Mail steht | ein gekennzeichneter Absatz mit Link | `src/lib/email/templates.ts`, `src/lib/reminders/notify.ts` |
 | P5 | Öffentlicher Ratgeber «Autoversicherung wechseln» | immer | SEO-Seite mit Partnerlink, ohne Login | später |
 | – | Push-Meldungen | nie | – | – |
 
@@ -177,16 +180,35 @@ Der erste Klick auf ein Angebot öffnet eine Zwischenseite: als Sheet von unten 
 
 So bleiben die Daten aktuell und das nächste Wechselfenster stimmt. Ausserdem gibt es eine eigene, grobe Erfolgskennzahl, unabhängig vom Partner.
 
-### 4.6 Einstellungen
+### 4.6 Einwilligung für E-Mails bei der Registrierung
+
+Wie bei anderen Diensten üblich, fragt die Registrierung (`src/app/[locale]/(auth)/register/register-form.tsx`) die Einwilligung gleich mit ab: als zweite, freiwillige Checkbox unter der Pflicht-Checkbox für AGB und Datenschutz.
+
+```
+☐ Ich akzeptiere die AGB und die Datenschutzerklärung.      (Pflicht, wie heute)
+
+☐ Ja, ich möchte per E-Mail Hinweise auf Partnerangebote     (freiwillig)
+  erhalten, z. B. einen Prämienvergleich vor meiner
+  Kündigungsfrist. Abmelden jederzeit in den Einstellungen
+  oder über den Link in jeder E-Mail.
+```
+
+- **Eigene Checkbox, nicht angekreuzt.** Sie ist nicht Teil der AGB-Zustimmung, und die Registrierung funktioniert auch ohne sie (siehe 2.2).
+- **Speichern:** `offersEmail = true` und `offersEmailConsentAt` mit dem Zeitpunkt, dazu ein Audit-Eintrag `offers.consent` mit der Quelle `register`. Technisch kommt `offersEmail` als `additionalFields`-Feld mit `input: true` in `src/lib/auth.ts`. Den Zeitstempel setzt der Server im Better-Auth-Hook beim Anlegen des Kontos, nicht der Browser.
+- **Wirksam erst nach bestätigter E-Mail-Adresse.** Die Bestätigung gibt es schon heute. Die Bestätigungs-E-Mail erwähnt die Einwilligung in einem Satz, das dient auch als Nachweis.
+- **Abmelden:** Jede E-Mail mit Angebotsblock enthält einen Link, der nur die Partnerangebote abbestellt, ohne Login (signierter Link). Die Erinnerungen bleiben aktiv.
+- **Bestehende Konten:** einmaliger Hinweis in der App (Karte auf der Übersicht) mit derselben Checkbox. Per E-Mail fragen wir nicht nach, denn das wäre selbst schon Werbung.
+
+### 4.7 Einstellungen
 
 Neue Karte «Partnerangebote» in `/app/settings` (`src/app/[locale]/app/settings/page.tsx`):
 
 - Schalter «Partnerangebote in der App anzeigen» (Standard: an)
-- Schalter «Partnerangebote per E-Mail» (Standard: aus; Opt-in mit Zeitstempel)
+- Schalter «Partnerangebote per E-Mail» (Standard: aus, ausser bei Einwilligung bei der Registrierung; Zeitstempel bei jeder Änderung)
 - Auswahl «Fahrzeugdaten an Partner übergeben»: jedes Mal fragen (Standard) · immer · nie
 - Liste der aktiven Partner mit den Feldern, die übergeben werden können, und Link auf «So finanzieren wir uns»
 
-### 4.7 Texte
+### 4.8 Texte
 
 Neuer Namespace `offers` in `messages/{de,fr,it}.json`. Entwürfe auf Deutsch:
 
@@ -194,6 +216,7 @@ Neuer Namespace `offers` in `messages/{de,fr,it}.json`. Entwürfe auf Deutsch:
 - Karte im Fenster: «Noch {days} Tage bis zum letzten Kündigungstag. Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert.»
 - Hinweis: «Wir erhalten eine Provision, wenn du über diesen Link eine Offerte anforderst oder abschliesst.»
 - Ausserhalb des Fensters: «Prämien vergleichen»
+- Checkbox bei der Registrierung: siehe 4.6
 
 FR und IT werden wie die übrigen Texte vor dem Launch gegengelesen.
 
@@ -242,7 +265,7 @@ Klick auf «Prämien vergleichen»
 | `user` | `offersEmailConsentAt` | timestamptz | null | Nachweis der Einwilligung |
 | `user` | `offersDataSharing` | text (`ask` \| `always` \| `never`) | `ask` | Vorausfüllen |
 
-Die neuen `user`-Spalten müssen wie `emailReminders` auch in `additionalFields` in `src/lib/auth.ts` eingetragen werden (`input: false`).
+Die neuen `user`-Spalten müssen wie `emailReminders` auch in `additionalFields` in `src/lib/auth.ts` eingetragen werden: `offersEmail` mit `input: true` (Checkbox bei der Registrierung), die übrigen mit `input: false`.
 
 **Neue Tabellen**
 
@@ -287,6 +310,7 @@ Die neuen `user`-Spalten müssen wie `emailReminders` auch in `additionalFields`
 | `GET /api/offers/go` | Klick speichern und weiterleiten | Session, Besitzer-Check, Ziel nur aus der Partnerkonfiguration (kein offener Redirect), Rate-Limit; Doppelklicks innerhalb von 30 min werden zusammengefasst |
 | `POST /api/offers/postback/[network]` | Conversion vom Netzwerk | Signatur oder Geheimnis des Netzwerks, wenn möglich IP-Allowlist, idempotent, Rate-Limit |
 | `GET /api/cron/offers-sync` | täglicher Abgleich der Status (`pending` → `approved`/`rejected`) | `isCronAuthorized` aus `src/lib/cron.ts`, neuer Eintrag in `vercel.json` |
+| `GET /api/offers/unsubscribe` | Partnerangebote per E-Mail abbestellen, aus dem Link in der E-Mail | signierter Link (HMAC, `OFFERS_SIGNING_SECRET`), ohne Login; ändert nur `offersEmail` |
 | Server Actions | Einstellungen, «Nicht jetzt», «Gewechselt?» | wie die bestehenden Actions |
 | `GET /api/offers/mock-partner` | Mock-Partner für Entwicklung und Tests: zeigt die empfangenen Parameter, löst per Knopf einen Postback aus | nur bei `OFFERS_DRIVER=mock` |
 
@@ -317,6 +341,7 @@ Wie die Daten übergeben werden (URL-Parameter oder Schnittstelle) und in welche
 OFFERS_ENABLED=false              # Hauptschalter; aus: keine Platzierung, Endpunkte antworten 404
 OFFERS_DRIVER=mock                # mock | live
 OFFERS_WINDOW_DAYS=60             # Wechselfenster vor dem letzten Kündigungstag
+OFFERS_SIGNING_SECRET=…           # signiert die Abmeldelinks in E-Mails
 OFFERS_CAR_INSURANCE_PARTNER=mock # aktiver Partner für die Kategorie
 OFFER_<ID>_URL_DE / _FR / _IT     # Tracking-Link je Sprache, vom Netzwerk
 OFFER_<ID>_POSTBACK_SECRET        # zum Prüfen der Postbacks
@@ -356,7 +381,8 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 - Versicherung erfassen → im Fenster erscheint die gekennzeichnete Karte → Zwischenseite → «Ohne Daten weiter» → der Mock-Partner erhält nur die Sub-ID → Postback → der Admin zeigt die Conversion
 - «Mit Fahrzeugdaten weiter» → der Mock-Partner erhält genau die erlaubten Felder
 - Schalter aus: keine Platzierung. «Nicht jetzt»: weg bis zum nächsten Fenster
-- E-Mail: Angebotsblock nur mit Opt-in
+- Registrierung: zweite Checkbox ist nicht angekreuzt, Registrierung klappt ohne sie; mit Haken sind `offersEmail` und Zeitstempel gesetzt
+- E-Mail: Angebotsblock nur mit Einwilligung und bestätigter Adresse; der Abmeldelink schaltet nur die Partnerangebote ab
 - `OFFERS_ENABLED=false` (Standard): nichts sichtbar, Endpunkte antworten 404. Die bestehenden Tests bleiben unverändert grün.
 
 ---
@@ -369,7 +395,12 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 | Affiliate-Netzwerk | z. B. Awin; für die Schweiz wird Connects genannt | einheitliches Tracking, Auszahlung, Reports | das Netzwerk prüft die Website; Programme kommen und gehen |
 | Einzelner Versicherer | Programme einzelner Versicherer | einfach | kein Vergleich, wirkt wie Werbung für einen Anbieter |
 
-**Empfehlung:** ein Vergleichsportal als Hauptpartner, direkt oder über ein Netzwerk. Aktuelle Konditionen konnte ich nicht belastbar finden. Die Einträge in Verzeichnissen von Partnerprogrammen sind teils mehrere Jahre alt. Das muss direkt beim Portal oder Netzwerk erfragt werden.
+**Entschieden:** ein Vergleichsportal direkt als Hauptpartner, Wunschpartner **comparis.ch**.
+
+- Ein öffentliches Partnerprogramm von comparis.ch habe ich nicht gefunden (Stand 17.12.2026), weder auf der eigenen Website noch bei Awin. Die Zusammenarbeit muss also direkt bei comparis angefragt werden (Werbung oder Partnerschaften), mit den Fragen unten.
+- comparis wird nach Reichweite fragen (Nutzerzahlen, Fahrzeuge, Sprachregionen). Die Admin-Zahlen nach dem Launch helfen dabei.
+- Klappt es nicht oder dauert es, sind bonus.ch, FinanceScout24 oder ein Netzwerk die Ausweichmöglichkeiten. Der Partner ist per Konfiguration austauschbar.
+- Aktuelle Konditionen konnte ich für keinen Anbieter belastbar finden. Die Einträge in Verzeichnissen von Partnerprogrammen sind teils mehrere Jahre alt.
 
 **Fragen an den Partner:**
 
@@ -381,9 +412,9 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 6. **Werbemittel und Markenrichtlinien:** Logo, Pflichttexte
 7. **Erlaubte Kanäle:** in der App, E-Mail mit Opt-in, Ratgeberseite
 8. **Preis:** schriftliche Bestätigung, dass der Preis für Nutzer gleich bleibt
-9. **Vermittlerstatus:** ist der Partner im FINMA-Register eingetragen, und wie stuft er unsere Weiterleitung ein?
+9. **Vermittlerstatus:** ist der Partner im FINMA-Register eingetragen, und wie stuft er unsere Weiterleitung ein (inkl. Vorausfüllen der Fahrzeugdaten)? Die Antwort bitte schriftlich, sie ist die Grundlage für den Entscheid in Abschnitt 2.
 
-**Voraussetzung für die Anmeldung:** Netzwerke und Portale prüfen meist eine öffentlich erreichbare Website mit Impressum und Datenschutzerklärung. Die App ist noch nicht deployt (PLAN.md, Abschnitt 16). Das kommt also zuerst.
+**Voraussetzung für die Anfrage:** Portale und Netzwerke prüfen meist eine öffentlich erreichbare Website mit Impressum und Datenschutzerklärung. Die App ist noch nicht deployt (PLAN.md, Abschnitt 16). **Entschieden:** Die App geht bald live (Phase B0).
 
 ---
 
@@ -391,15 +422,16 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 
 | Phase | Inhalt | Partner nötig? | Umfang |
 |---|---|---|---|
+| **B0 Deployment** | App auf Vercel + Supabase live schalten nach [DEPLOYMENT.md](DEPLOYMENT.md), läuft parallel zu B1–B5 | nein, aber deine Zugangsdaten | je nach Zugangsdaten |
 | **B1 Versicherungsdaten** | Karte «Versicherung» im Formular und auf der Übersicht, Deckung, Prämie mit Vorschlag aus den Kosten, Migration, Vorlauf 30 Tage | nein | klein |
-| **B2 Einstellungen und Recht** | Karte «Partnerangebote» in den Einstellungen, Seite «So finanzieren wir uns», Entwürfe für Datenschutzerklärung und AGB in DE/FR/IT | nein | klein |
+| **B2 Einwilligung, Einstellungen und Recht** | Checkbox bei der Registrierung, Karte «Partnerangebote» in den Einstellungen, Hinweis für bestehende Konten, Seite «So finanzieren wir uns», Entwürfe für Datenschutzerklärung und AGB in DE/FR/IT | nein | klein |
 | **B3 Platzierungen und Absprung** | `eligibility`, P1–P3, Zwischenseite, `/api/offers/go`, `offer_click`, Mock-Partner, Hauptschalter (standardmässig aus) | nein (Mock) | mittel |
 | **B4 Conversions und Admin** | Postback, täglicher Abgleich, `offer_conversion`, Admin-Auswertung, CSV, Export, Löschung, Fristen | nein (Mock) | mittel |
-| **B5 E-Mail** | Angebotsblock in der Sammelmeldung, Opt-in | nein | klein |
+| **B5 E-Mail** | Angebotsblock in der Sammelmeldung, Abmeldelink | nein | klein |
 | **B6 Go-live mit Partner** | Netzwerk-Adapter, Konfiguration, Test-Conversion, rechtliche Prüfung, Hauptschalter an | **ja** | klein bis mittel, je nach Netzwerk |
 | später | Ratgeberseite «Autoversicherung wechseln» (SEO), Versicherer und Ablauf aus der hochgeladenen Police lesen, weitere Kategorien (Leasing, Reifen, Garagen), Textvarianten testen | – | – |
 
-B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Tests und einem Push. B6 wartet auf den Partner, die rechtliche Prüfung und das Deployment.
+B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Tests und einem Push. B6 wartet auf die Antwort von comparis, die Klärung der Einstufung und das Deployment (B0).
 
 ---
 
@@ -417,7 +449,8 @@ B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Test
 
 | Risiko | Massnahme |
 |---|---|
-| Einstufung als Versicherungsvermittler | Variante «Weiterleitung», kein Vergleich in der App, Vorausfüllen abschaltbar, Prüfung vor dem Go-live |
+| Einstufung als Versicherungsvermittler | Variante «Weiterleitung», kein Vergleich in der App, Vorausfüllen abschaltbar, schriftliche Einschätzung von comparis, Fachperson bei Zweifeln |
+| comparis bietet keine Partnerschaft an | Ausweichen auf bonus.ch, FinanceScout24 oder ein Netzwerk; Partner per Konfiguration austauschbar |
 | Die App wirkt werblich, Vertrauen sinkt | Wechselfenster, höchstens ein Angebot pro Bildschirm, Kennzeichnung, Opt-out, keine Push-Werbung |
 | Tracking geht verloren (Safari, Blocker, Gerätewechsel) | Server-zu-Server-Postback mit Sub-ID statt Cookies auf unserer Seite, dazu der tägliche Abgleich mit dem Report |
 | Partner beendet das Programm | Partner per Konfiguration austauschbar, Netzwerk-Schnittstelle |
@@ -426,16 +459,26 @@ B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Test
 
 ---
 
-## 10. Offene Entscheide (von dir)
+## 10. Entscheide und offene Punkte
 
-1. **Partner:** Hast du schon ein Portal oder Netzwerk im Blick, oder einen Vertrag? Davon hängen Tracking-Format und Vorausfüllen ab.
-2. **Rechtliche Prüfung:** Ist die Variante «Weiterleitung» ohne Vergleich in der App für dich in Ordnung? Wer prüft vor dem Go-live?
-3. **Pläne:** Sollen auch Plus- und Pro-Kunden die Angebote sehen? Empfehlung: ja, mit demselben Schalter zum Abschalten. «Ohne Partnerangebote» als Plus-Vorteil wäre die Alternative.
-4. **E-Mail:** Soll es das Opt-in für Angebote per E-Mail geben?
-5. **Vorausfüllen:** Fahrzeugdaten übergeben (mit Einwilligung), und sind die Felder in 5.5 richtig?
-6. **Wechselfenster:** Sind 60 Tage vor dem letzten Kündigungstag passend? Und der Vorlauf der Erinnerung von 14 auf 30 Tage?
-7. **Deployment und Domain:** Ohne öffentliche Website nimmt kaum ein Netzwerk die Anmeldung an.
-8. **Auszahlung:** UID und MWST-Status sowie Bankverbindung für die Provisionen (gibst du direkt beim Netzwerk an, nicht in der App).
+### Entschieden am 17.12.2026
+
+| Thema | Entscheid |
+|---|---|
+| Partner | Vergleichsportal direkt, Wunschpartner **comparis.ch**. Ob es ein Partnerprogramm gibt, fragst du direkt an (Fragen in Abschnitt 6). |
+| Live-Website | Die App geht **bald live** (Vercel + Supabase), damit die Anfrage mit einem echten Produkt läuft (Phase B0). |
+| Rechtliche Einordnung | Variante **«nur weiterleiten»**, kein Vergleich in der App. Die Einstufung klärst du zuerst mit comparis, eine Fachperson kommt bei Bedarf dazu. |
+| Pläne | Partnerangebote in **allen Plänen** (Gratis, Plus, Pro), für alle abschaltbar. |
+| E-Mail | Einwilligung **bei der Registrierung** als eigene, freiwillige Checkbox neben den AGB (nicht angekreuzt, nicht gekoppelt), dazu in den Einstellungen. |
+| Vorausfüllen | **Ja, mit Einwilligung** beim Absprung, Felder wie in 5.5. Aktiv nur, wenn comparis es unterstützt. |
+| Wechselfenster | **60 Tage** vor dem letzten Kündigungstag. |
+| Vorlauf der Erinnerung | **30 statt 14 Tage** vor dem letzten Kündigungstag. |
+
+### Noch offen
+
+1. **Antwort von comparis:** Partnerprogramm, Vergütung, Tracking, Deep Links, Vorausfüllen und die Einschätzung zum Vermittlerstatus (Abschnitt 6).
+2. **Zugangsdaten für das Deployment** (DEPLOYMENT.md, Abschnitt 8): Domain, E-Mail-Versand (SMTP), Stripe, KI-Anbieter, Freigabe für Vercel und Supabase.
+3. **Auszahlung:** UID und MWST-Status sowie Bankverbindung für die Provisionen. Das gibst du direkt bei comparis an, nicht in der App.
 
 ---
 
