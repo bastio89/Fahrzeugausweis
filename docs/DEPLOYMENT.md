@@ -34,7 +34,7 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
 
 1. **Projekt anlegen** in der Region *Central EU (Zurich)* `eu-central-2`. Plan: **Pro**, wegen der täglichen Backups (siehe [Abschnitt 7](#7-backups-und-wiederherstellung)).
 2. **Datenbank-URL** im Dashboard unter *Connect* holen:
-   - **App (`DATABASE_URL` bei Vercel):** den *Transaction pooler* (Port **6543**) verwenden und `?sslmode=require` anhängen. Der Code setzt bereits `prepare: false`, wie es der Pooler verlangt.
+   - **App (`DATABASE_URL` bei Vercel):** den *Transaction pooler* (Port **6543**) verwenden und `?sslmode=require` anhängen. Der Code setzt bereits `prepare: false`, wie es der Pooler verlangt. Bei Port 6543 schickt er zudem nur eine Abfrage gleichzeitig pro Verbindung (`max_pipeline: 1`), weil Supavisor bei mehreren gleichzeitig gesendeten Abfragen hängen bleibt, und bricht hängende Abfragen nach 30 Sekunden ab.
    - **Migrationen:** den *Session pooler* (Port 5432) verwenden, weil Migrationen in einer Sitzung laufen sollten.
 3. **Migrationen ausführen**, vom eigenen Rechner oder aus der CI:
    ```bash

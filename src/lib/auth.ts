@@ -26,6 +26,11 @@ const rateLimitDisabled = process.env.AUTH_RATE_LIMIT === "off";
 export const auth = betterAuth({
   appName: brand.name,
   baseURL: appUrl(),
+  // The deployment's own Vercel URLs (e.g. fahrzeugausweis-abc123-team.vercel.app),
+  // so signing in there works too, not only on APP_URL.
+  trustedOrigins: [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+    .filter((host): host is string => Boolean(host))
+    .map((host) => `https://${host}`),
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: "pg",

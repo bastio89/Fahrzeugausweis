@@ -11,8 +11,34 @@ function createClient() {
   if (!url) {
     throw new Error("DATABASE_URL ist nicht gesetzt.");
   }
-  // prepare: false keeps compatibility with transaction poolers (Supabase/pgbouncer)
-  return postgres(url, { prepare: false, max: process.env.VERCEL ? 1 : 10 });
+  return postgres(url, poolOptions(url, Boolean(process.env.VERCEL)));
+}
+
+/** Supabase's transaction pooler (Supavisor) listens on port 6543. */
+export function isTransactionPooler(url: string): boolean {
+  try {
+    return new URL(url).port === "6543";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Connection options. prepare: false keeps compatibility with transaction poolers.
+ * Supavisor hangs on pipelined queries in transaction mode (postgres.js README,
+ * "Supavisor before 2.10"): a page running several queries at once never got its
+ * answers. max_pipeline: 1 sends one query at a time per connection there, and
+ * query_timeout makes a pooler that stops answering fail fast instead of holding
+ * the function until the platform kills it.
+ */
+export function poolOptions(url: string, serverless: boolean) {
+  const pooler = isTransactionPooler(url);
+  return {
+    prepare: false,
+    max: serverless ? 1 : 10,
+    ...(pooler ? { max_pipeline: 1 } : {}),
+    ...(serverless || pooler ? { query_timeout: 30 } : {}),
+  } satisfies postgres.Options<Record<string, postgres.PostgresType>>;
 }
 
 function getClient() {
