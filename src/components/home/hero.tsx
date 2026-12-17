@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { useScrollProgress } from "./use-scroll-progress";
 
 /**
@@ -12,7 +12,16 @@ export function HeroFilm({ children, pauseLabel, playLabel }: { children: React.
   const video = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const [playing, setPlaying] = useState(true);
+  // Read the state from the video itself: browsers may refuse autoplay (e.g. iOS in Low Power Mode),
+  // and autoplay can start before hydration, so a guess in React state would show the wrong icon.
+  const subscribe = useCallback((onChange: () => void) => {
+    const v = video.current;
+    if (!v) return () => {};
+    const events = ["play", "playing", "pause", "ended"] as const;
+    events.forEach((e) => v.addEventListener(e, onChange));
+    return () => events.forEach((e) => v.removeEventListener(e, onChange));
+  }, []);
+  const playing = useSyncExternalStore(subscribe, () => (video.current ? !video.current.paused : true), () => true);
 
   const section = useScrollProgress<HTMLElement>((p, reduced) => {
     const f = frame.current;
@@ -42,7 +51,7 @@ export function HeroFilm({ children, pauseLabel, playLabel }: { children: React.
   const toggle = () => {
     const v = video.current;
     if (!v) return;
-    if (v.paused) void v.play();
+    if (v.paused) v.play().catch(() => {});
     else v.pause();
   };
 
@@ -65,8 +74,6 @@ export function HeroFilm({ children, pauseLabel, playLabel }: { children: React.
           poster="/media/hero-poster.webp"
           aria-hidden="true"
           tabIndex={-1}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
         >
           <source src="/media/hero-portrait.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)" />
           <source src="/media/hero.mp4" type="video/mp4" />
