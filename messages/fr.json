@@ -328,7 +328,8 @@
     "planLabel": "Plan : {plan}",
     "vehiclesUsed": "{used} sur {max} véhicules",
     "storageUsed": "{used} sur {max} d'espace",
-    "costsHint": "Tous les véhicules, carnet de carburant compris."
+    "costsHint": "Tous les véhicules, carnet de carburant compris.",
+    "offerFor": "Assurance {vehicle}"
   },
   "vehicle": {
     "listTitle": "Véhicules",
@@ -890,7 +891,42 @@
     "promptTitle": "Veux-tu un rappel avant ton délai de résiliation ?",
     "promptText": "Avant le délai de résiliation de ton assurance auto, nous pouvons te proposer par e-mail une comparaison de primes chez un partenaire. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>",
     "promptYes": "Oui, volontiers",
-    "promptNo": "Non, merci"
+    "promptNo": "Non, merci",
+    "label": "Offre partenaire",
+    "labelShort": "lien partenaire vers {partner}, nous recevons une commission",
+    "compareLink": "Comparer les primes",
+    "boxTitle": "{days, plural, =0 {C'est aujourd'hui le dernier jour pour résilier} one {Plus que # jour pour résilier} other {Plus que # jours pour résilier}}",
+    "windowText": "Compare les primes avant que ta police ne soit reconduite d'un an.",
+    "compare": "Comparer les primes",
+    "compareShort": "Comparer les offres",
+    "notNow": "Pas maintenant",
+    "disclosure": "Offre partenaire de {partner}. Nous recevons une commission si tu conclus via ce lien.",
+    "handoffMetaTitle": "Vers la comparaison de primes",
+    "handoffTitle": "Continuer vers {partner}",
+    "handoffText": "{partner} compare les primes et établit les offres. Nous recevons une commission si tu y conclus une assurance. Nous ne comparons pas nous-mêmes et ne recommandons aucune assurance.",
+    "handoffPrefillQuestion": "Préremplir le formulaire avec les données de ton véhicule ?",
+    "handoffNever": "Jamais transmis : nom, e-mail, plaques, numéro matricule, numéro de châssis et données du détenteur.",
+    "handoffWithData": "Continuer avec les données du véhicule",
+    "handoffWithoutData": "Continuer sans données",
+    "handoffContinue": "Continuer vers {partner}",
+    "handoffRemember": "Mémoriser mon choix",
+    "fields": {
+      "makeModel": "Marque et type",
+      "firstRegistration": "1re mise en circulation",
+      "typeApproval": "Réception par type",
+      "vehicleType": "Genre de véhicule",
+      "fuelType": "Carburant",
+      "powerKw": "Puissance",
+      "displacementCcm": "Cylindrée",
+      "insuranceCompany": "Assureur actuel",
+      "insuranceCoverage": "Couverture",
+      "insuranceRenewalDate": "Échéance de la police"
+    },
+    "switchTitle": "As-tu changé d'assurance ?",
+    "switchText": "Mets alors les données à jour pour que le prochain rappel soit juste.",
+    "switchYes": "Oui, mettre à jour",
+    "switchNo": "Non",
+    "windowTextDate": "Dernier jour pour résilier : {date}. Compare les primes avant que ta police ne soit reconduite d'un an."
   },
   "howWeEarn": {
     "title": "Comment nous nous finançons",

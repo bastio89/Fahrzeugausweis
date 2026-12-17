@@ -9,6 +9,7 @@ import { setupDefaultsAction } from "@/app/[locale]/app/reminders/actions";
 import { Button } from "@/components/ui/button";
 import { ReminderList } from "@/components/reminders/reminder-list";
 import { ReminderForm } from "@/components/reminders/reminder-form";
+import { loadOfferContext, windowOffers } from "@/lib/offers/service";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/reminders">): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +32,7 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
   const hasTires = [...open, ...done].some((r) => r.type === "tires");
   const hasVignette = [...open, ...done].some((r) => r.type === "vignette");
   const returnTo = `/app/vehicles/${v.id}/reminders`;
+  const offers = new Map([...windowOffers(await loadOfferContext(user), [v], "reminder", locale)].map(([vid, o]) => [vid, o.link]));
 
   return (
     <div className="max-w-4xl space-y-6">
@@ -45,7 +47,7 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
           </Button>
         </form>
       )}
-      <ReminderList open={open} done={done} locale={locale} showVehicle={false} returnTo={returnTo} emptyText={t("vehicleEmpty")} />
+      <ReminderList open={open} done={done} locale={locale} showVehicle={false} returnTo={returnTo} emptyText={t("vehicleEmpty")} offers={offers} />
       <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-reminder">
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
           <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />

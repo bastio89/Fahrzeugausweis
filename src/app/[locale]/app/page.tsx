@@ -18,6 +18,8 @@ import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
 import { EmptyState } from "@/components/app/empty-state";
 import { OffersConsentPrompt } from "@/components/offers/consent-prompt";
 import { offersEnabled } from "@/lib/offers/config";
+import { loadOfferContext, windowOffers } from "@/lib/offers/service";
+import { OfferBox } from "@/components/offers/offer-box";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app">): Promise<Metadata> {
   const { locale } = await params;
@@ -57,6 +59,13 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
     costsByVehicleInYear(user.id, year),
   ]);
   const costsTotal = [...costs.values()].reduce((n, x) => n + x, 0);
+  const offerCtx = await loadOfferContext(user);
+  const reminderOffers = windowOffers(offerCtx, vehicles, "reminder", locale);
+  // P3: at most one card, the vehicle with the nearest last day to give notice.
+  const [dashboardOffer] = [...windowOffers(offerCtx, vehicles, "dashboard", locale)].sort(
+    (a, b) => a[1].state.daysLeft - b[1].state.daysLeft,
+  );
+  const offerVehicle = dashboardOffer ? vehicles.find((x) => x.id === dashboardOffer[0]) : undefined;
 
   const actions = (
     <>
@@ -96,7 +105,13 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
                 ) : (
                   <ul className="-my-4 divide-y divide-ink-100" data-testid="dashboard-reminders">
                     {reminders.map((x) => (
-                      <ReminderItem key={x.id} r={x} locale={locale} returnTo="/app" />
+                      <ReminderItem
+                        key={x.id}
+                        r={x}
+                        locale={locale}
+                        returnTo="/app"
+                        offer={x.vehicle ? reminderOffers.get(x.vehicle.id)?.link : null}
+                      />
                     ))}
                   </ul>
                 )}
@@ -137,6 +152,26 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
             </section>
           </div>
           <aside className="space-y-6">
+            {dashboardOffer && offerVehicle && (
+              <Card data-testid="dashboard-offer">
+                <CardHeader>
+                  <CardTitle className="text-base">
+                    {t("offerFor", { vehicle: vehicleName(offerVehicle, v("unnamed")) })}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <OfferBox
+                    state={dashboardOffer[1].state}
+                    link={dashboardOffer[1].link}
+                    vehicleId={offerVehicle.id}
+                    placement="dashboard"
+                    locale={locale}
+                    variant="plain"
+                    showDate
+                  />
+                </CardContent>
+              </Card>
+            )}
             <div
               data-testid="dashboard-costs"
               className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#173a40,#0a1d21)] p-6 text-white shadow-lift"

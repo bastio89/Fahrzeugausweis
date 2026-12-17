@@ -161,3 +161,176 @@ test.describe("Partnerangebote: Einwilligung", () => {
     await expect(page.getByText(/Name, E-Mail, Kontrollschild, Stammnummer/)).toBeVisible();
   });
 });
+
+/** ISO date n days from today (UTC). */
+function isoInDays(n: number) {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Renewal date so that, with 3 months notice, the last day to give notice is about 20 days ahead. */
+function renewalForNoticeSoon() {
+  const notice = isoInDays(20);
+  const [y, m, d] = notice.split("-").map(Number);
+  const day = Math.min(d, 28);
+  const month = m + 3;
+  const year = y + Math.floor((month - 1) / 12);
+  const mm = ((month - 1) % 12) + 1;
+  return `${year}-${String(mm).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+async function enterInsurance(page: import("@playwright/test").Page, id: string) {
+  await page.goto(`/de/app/vehicles/${id}/edit#insurance`);
+  await page.locator("#insuranceCompany").fill("Muster Versicherung");
+  await page.locator("#insuranceCoverage").selectOption("partial");
+  await page.locator("#insuranceRenewalDate").fill(renewalForNoticeSoon());
+  await page.locator("#insuranceNoticeMonths").fill("3");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page).toHaveURL(new RegExp(`/de/app/vehicles/${id}$`));
+}
+
+/** Parameters the mock partner received. */
+async function partnerParams(popup: import("@playwright/test").Page) {
+  await popup.waitForLoadState();
+  expect(new URL(popup.url()).pathname).toBe("/api/offers/mock-partner");
+  const entries = await popup.locator("[data-param]").evaluateAll((els) => els.map((e) => [e.getAttribute("data-param"), e.textContent]));
+  return Object.fromEntries(entries) as Record<string, string>;
+}
+
+test.describe("Partnerangebote: Platzierungen und Absprung", () => {
+  test("Im Wechselfenster: Zwischenseite, Absprung ohne und mit Daten, Nicht jetzt", async ({ page }) => {
+    const { email } = await registerAndVerify(page);
+    const id = await createVehicle(page);
+
+    // Outside of any data: the card asks for the insurance, no offer
+    await expect(page.getByTestId("offer-box")).toHaveCount(0);
+    await enterInsurance(page, id);
+
+    // P1: highlighted, marked as partner offer with the commission disclosed
+    const box = page.getByTestId("insurance-card").getByTestId("offer-box");
+    await expect(box).toContainText("Partnerangebot");
+    await expect(box).toContainText(/Noch \d+ Tage bis zum letzten Kündigungstag/);
+    await expect(box).toContainText("Wir erhalten eine Provision, wenn du über diesen Link abschliesst.");
+
+    // First click: hand-off page with the choice
+    await box.getByTestId("offer-cta").click();
+    await expect(page).toHaveURL(new RegExp(`/de/app/offers/${id}\\?placement=vehicle_card$`));
+    const handoff = page.getByTestId("offer-handoff");
+    await expect(handoff).toContainText("Weiter zu Muster-Vergleich");
+    const fields = page.getByTestId("offer-prefill-fields");
+    await expect(fields).toContainText("VW Golf 1.5 TSI");
+    await expect(fields).toContainText("03.2021");
+    await expect(fields).toContainText("1VB123");
+    await expect(fields).not.toContainText("ZH");
+    await expect(handoff).toContainText("Nie übergeben: Name, E-Mail, Kontrollschild, Stammnummer");
+
+    // «Ohne Daten weiter»: the partner gets only the click id
+    const [popup1] = await Promise.all([page.waitForEvent("popup"), page.getByTestId("offer-go-without-data").click()]);
+    const p1 = await partnerParams(popup1);
+    expect(Object.keys(p1).sort()).toEqual(["lang", "subid"]);
+    const [click1] = await sql<{ id: string; data_shared: boolean; shared_fields: string[]; placement: string }[]>`
+      select c.id, c.data_shared, c.shared_fields, c.placement from offer_click c join "user" u on u.id = c.user_id where u.email = ${email}`;
+    expect(click1).toMatchObject({ id: p1.subid, data_shared: false, shared_fields: [], placement: "vehicle_card" });
+    await popup1.close();
+
+    // «Mit Fahrzeugdaten weiter» and remember: exactly the allowed fields, never plate or Stammnummer
+    await page.getByLabel("Meine Wahl merken").check();
+    const [popup2] = await Promise.all([page.waitForEvent("popup"), page.getByTestId("offer-go-with-data").click()]);
+    const p2 = await partnerParams(popup2);
+    expect(p2).toMatchObject({
+      subid: p1.subid, // a second click within 30 minutes is the same click
+      make_model: "VW Golf 1.5 TSI",
+      first_registration: "2021-03",
+      type_approval: "1VB123",
+      power_kw: "110",
+      current_insurer: "Muster Versicherung",
+      coverage: "partial",
+    });
+    expect(JSON.stringify(p2)).not.toMatch(/Familienauto|erika|example\.ch/i);
+    await popup2.close();
+    const clicks = await sql<{ data_shared: boolean; shared_fields: string[] }[]>`
+      select c.data_shared, c.shared_fields from offer_click c join "user" u on u.id = c.user_id where u.email = ${email}`;
+    expect(clicks).toHaveLength(1);
+    expect(clicks[0].data_shared).toBe(true);
+    expect(clicks[0].shared_fields).toEqual(expect.arrayContaining(["makeModel", "firstRegistration", "typeApproval"]));
+    expect((await consentOf(email)).sharing).toBe("always");
+
+    // With a remembered choice the button goes straight to the partner, in a new tab
+    await page.goto(`/de/app/vehicles/${id}`);
+    const cta = page.getByTestId("insurance-card").getByTestId("offer-cta");
+    await expect(cta).toHaveAttribute("target", "_blank");
+    await expect(cta).toHaveAttribute("rel", "sponsored noopener");
+    await expect(cta).toHaveAttribute("href", new RegExp(`^/api/offers/go\\?placement=vehicle_card&vehicle=${id}&locale=de$`));
+
+    // «Hast du gewechselt?» after a click; «Nein» hides it
+    const prompt = page.getByTestId("switch-prompt");
+    await expect(prompt).toContainText("Hast du die Versicherung gewechselt?");
+    await prompt.getByRole("button", { name: "Nein" }).click();
+    await expect(page.getByTestId("switch-prompt")).toHaveCount(0);
+
+    // P2 and P3 on the dashboard
+    await page.goto("/de/app");
+    await expect(page.getByTestId("dashboard-offer")).toContainText("Versicherung Familienauto");
+    await expect(page.locator('[data-testid="reminder"][data-type="insurance"]').getByTestId("reminder-offer")).toBeVisible();
+
+    // «Nicht jetzt»: gone until the next window, only the subtle link remains
+    await page.getByTestId("dashboard-offer").getByRole("button", { name: "Nicht jetzt" }).click();
+    await expect(page.getByTestId("dashboard-offer")).toHaveCount(0);
+    await expect(page.getByTestId("reminder-offer")).toHaveCount(0);
+    await page.goto(`/de/app/vehicles/${id}`);
+    await expect(page.getByTestId("offer-box")).toHaveCount(0);
+    await expect(page.getByTestId("offer-link")).toContainText("Prämien vergleichen");
+
+    // Impressions are counted per day without a personal reference
+    await expect
+      .poll(async () => {
+        const rows = await sql<{ placement: string }[]>`select placement from offer_impression_daily where partner_id = 'mock'`;
+        return rows.map((r) => r.placement).sort();
+      })
+      .toEqual(expect.arrayContaining(["dashboard", "reminder", "vehicle_card"]));
+  });
+
+  test("Ohne Angebote in der App: keine Platzierung", async ({ page }) => {
+    const { email } = await registerAndVerify(page);
+    const id = await createVehicle(page);
+    await enterInsurance(page, id);
+    await expect(page.getByTestId("offer-box")).toBeVisible();
+
+    await sql`update "user" set offers_in_app = false where email = ${email}`;
+    await page.reload();
+    await expect(page.getByTestId("offer-box")).toHaveCount(0);
+    await expect(page.getByTestId("offer-link")).toHaveCount(0);
+    await page.goto("/de/app");
+    await expect(page.getByTestId("dashboard-offer")).toHaveCount(0);
+    await expect(page.getByTestId("reminder-offer")).toHaveCount(0);
+  });
+
+  test("Weiterleitung: nur mit Login, nur eigene Fahrzeuge, ohne Wahl zur Zwischenseite", async ({ page, browser }) => {
+    await registerAndVerify(page);
+    const id = await createVehicle(page);
+
+    // Without a signed choice and with «ask», the redirect goes to the hand-off page
+    const res = await page.request.get(`/api/offers/go?vehicle=${id}&placement=reminder&locale=fr&share=1`, { maxRedirects: 0 });
+    expect(res.status()).toBe(303);
+    expect(res.headers().location).toMatch(new RegExp(`/fr/app/offers/${id}\\?placement=reminder$`));
+
+    // A forged token is ignored
+    const forged = await page.request.get(`/api/offers/go?vehicle=${id}&share=1&remember=1&token=abc`, { maxRedirects: 0 });
+    expect(forged.headers().location).toMatch(/\/app\/offers\//);
+
+    // Someone else's vehicle
+    const other = await browser.newPage();
+    await registerAndVerify(other);
+    const foreign = await other.request.get(`/api/offers/go?vehicle=${id}`, { maxRedirects: 0 });
+    expect(foreign.status()).toBe(404);
+    await other.close();
+
+    // Not logged in
+    const anon = await browser.newContext();
+    const anonRes = await anon.request.get(`http://localhost:${process.env.E2E_PORT ?? 3000}/api/offers/go?vehicle=${id}&locale=it`, { maxRedirects: 0 });
+    expect(anonRes.status()).toBe(303);
+    expect(anonRes.headers().location).toMatch(/\/it\/login$/);
+    await anon.close();
+  });
+});

@@ -328,7 +328,8 @@
     "planLabel": "Plan: {plan}",
     "vehiclesUsed": "{used} von {max} Fahrzeugen",
     "storageUsed": "{used} von {max} Speicher",
-    "costsHint": "Alle Fahrzeuge, inklusive Tankbuch."
+    "costsHint": "Alle Fahrzeuge, inklusive Tankbuch.",
+    "offerFor": "Versicherung {vehicle}"
   },
   "vehicle": {
     "listTitle": "Fahrzeuge",
@@ -890,7 +891,42 @@
     "promptTitle": "Sollen wir dich vor deiner Kündigungsfrist erinnern?",
     "promptText": "Wir können dir vor der Kündigungsfrist deiner Autoversicherung per E-Mail einen Prämienvergleich bei einem Partner vorschlagen. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>",
     "promptYes": "Ja, gerne",
-    "promptNo": "Nein, danke"
+    "promptNo": "Nein, danke",
+    "label": "Partnerangebot",
+    "labelShort": "Partnerlink zu {partner}, wir erhalten eine Provision",
+    "compareLink": "Prämien vergleichen",
+    "boxTitle": "{days, plural, =0 {Heute ist der letzte Kündigungstag} one {Noch # Tag bis zum letzten Kündigungstag} other {Noch # Tage bis zum letzten Kündigungstag}}",
+    "windowText": "Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert.",
+    "compare": "Prämien vergleichen",
+    "compareShort": "Angebote vergleichen",
+    "notNow": "Nicht jetzt",
+    "disclosure": "Partnerangebot von {partner}. Wir erhalten eine Provision, wenn du über diesen Link abschliesst.",
+    "handoffMetaTitle": "Weiter zum Prämienvergleich",
+    "handoffTitle": "Weiter zu {partner}",
+    "handoffText": "{partner} vergleicht die Prämien und erstellt die Offerten. Wir erhalten eine Provision, wenn du dort abschliesst. Wir selbst vergleichen nicht und empfehlen keine Versicherung.",
+    "handoffPrefillQuestion": "Formular mit deinen Fahrzeugdaten vorausfüllen?",
+    "handoffNever": "Nie übergeben: Name, E-Mail, Kontrollschild, Stammnummer, Fahrgestellnummer und Halterdaten.",
+    "handoffWithData": "Mit Fahrzeugdaten weiter",
+    "handoffWithoutData": "Ohne Daten weiter",
+    "handoffContinue": "Weiter zu {partner}",
+    "handoffRemember": "Meine Wahl merken",
+    "fields": {
+      "makeModel": "Marke und Typ",
+      "firstRegistration": "1. Inverkehrsetzung",
+      "typeApproval": "Typengenehmigung",
+      "vehicleType": "Fahrzeugart",
+      "fuelType": "Treibstoff",
+      "powerKw": "Leistung",
+      "displacementCcm": "Hubraum",
+      "insuranceCompany": "Aktueller Versicherer",
+      "insuranceCoverage": "Deckung",
+      "insuranceRenewalDate": "Policenablauf"
+    },
+    "switchTitle": "Hast du die Versicherung gewechselt?",
+    "switchText": "Dann aktualisiere die Daten, damit die nächste Erinnerung stimmt.",
+    "switchYes": "Ja, Daten aktualisieren",
+    "switchNo": "Nein",
+    "windowTextDate": "Letzter Kündigungstag: {date}. Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert."
   },
   "howWeEarn": {
     "title": "So finanzieren wir uns",

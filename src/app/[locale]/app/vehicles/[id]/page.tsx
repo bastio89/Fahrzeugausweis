@@ -17,6 +17,9 @@ import { Badge } from "@/components/ui/badge";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { OdometerForm } from "@/components/logbook/entry-forms";
 import { InsuranceCard } from "@/components/vehicles/insurance-card";
+import { OfferBox } from "@/components/offers/offer-box";
+import { SwitchPrompt } from "@/components/offers/switch-prompt";
+import { loadOfferContext, offerLink, switchPromptVisible, vehicleOffer } from "@/lib/offers/service";
 import { costsByVehicleInYear } from "@/lib/costs/service";
 import { deleteVehicleAction } from "../actions";
 import { deleteHolderData } from "./holder-actions";
@@ -49,6 +52,9 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const year = Number(todayIso().slice(0, 4));
   const [odometer, costsYear] = await Promise.all([latestOdometer(v.id), costsByVehicleInYear(user.id, year)]);
   const ct = await getTranslations("costs");
+  const offerCtx = await loadOfferContext(user);
+  const offer = vehicleOffer(offerCtx, v);
+  const askSwitch = offerCtx?.offersInApp ? await switchPromptVisible(user.id, v.id) : false;
 
   const display = (nr: string) => {
     if (nr === "36") return formatDate(registration.firstRegistration, locale);
@@ -75,6 +81,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="space-y-6">
+        {askSwitch && <SwitchPrompt vehicleId={v.id} locale={locale} />}
         <Card>
           <CardContent className="space-y-4">
             <MfkBadge result={mfk} locale={locale} />
@@ -171,7 +178,17 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             <OdometerForm vehicleId={v.id} />
           </CardContent>
         </Card>
-        <InsuranceCard v={v} locale={locale} />
+        <InsuranceCard v={v} locale={locale}>
+          {offerCtx && (offer.kind === "window" || offer.kind === "link") && (
+            <OfferBox
+              state={offer}
+              link={offerLink(offerCtx, v.id, "vehicle_card", locale)}
+              vehicleId={v.id}
+              placement="vehicle_card"
+              locale={locale}
+            />
+          )}
+        </InsuranceCard>
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>

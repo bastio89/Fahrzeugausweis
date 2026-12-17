@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { dueState } from "@/lib/reminders/schedule";
 import type { ReminderRow } from "@/lib/reminders/service";
+import type { OfferLink } from "@/lib/offers/service";
 import { ReminderItem } from "./reminder-item";
 
 export async function ReminderList({
@@ -10,6 +11,7 @@ export async function ReminderList({
   showVehicle = true,
   returnTo,
   emptyText,
+  offers,
 }: {
   open: ReminderRow[];
   done: ReminderRow[];
@@ -17,6 +19,8 @@ export async function ReminderList({
   showVehicle?: boolean;
   returnTo: string;
   emptyText?: string;
+  /** vehicleId → partner offer for vehicles in their window (P2) */
+  offers?: Map<string, OfferLink>;
 }) {
   const t = await getTranslations("reminder");
   const groups = (["overdue", "soon", "upcoming"] as const)
@@ -33,7 +37,14 @@ export async function ReminderList({
           </h2>
           <ul className="divide-y divide-ink-100">
             {g.items.map((r) => (
-              <ReminderItem key={r.id} r={r} locale={locale} showVehicle={showVehicle} returnTo={returnTo} />
+              <ReminderItem
+                key={r.id}
+                r={r}
+                locale={locale}
+                showVehicle={showVehicle}
+                returnTo={returnTo}
+                offer={r.vehicle ? offers?.get(r.vehicle.id) : null}
+              />
             ))}
           </ul>
         </section>

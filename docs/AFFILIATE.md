@@ -312,7 +312,7 @@ Die neuen `user`-Spalten müssen wie `emailReminders` auch in `additionalFields`
 | `GET /api/cron/offers-sync` | täglicher Abgleich der Status (`pending` → `approved`/`rejected`) | `isCronAuthorized` aus `src/lib/cron.ts`, neuer Eintrag in `vercel.json` |
 | `GET /api/offers/unsubscribe` | Partnerangebote per E-Mail abbestellen, aus dem Link in der E-Mail | signierter Link (HMAC, `OFFERS_SIGNING_SECRET`), ohne Login; ändert nur `offersEmail` |
 | Server Actions | Einstellungen, «Nicht jetzt», «Gewechselt?» | wie die bestehenden Actions |
-| `GET /api/offers/mock-partner` | Mock-Partner für Entwicklung und Tests: zeigt die empfangenen Parameter, löst per Knopf einen Postback aus | nur bei `OFFERS_DRIVER=mock` |
+| `GET /api/offers/mock-partner` | Mock-Partner für Entwicklung und Tests: zeigt die empfangenen Parameter, löst per Knopf einen Postback aus | nur bei `OFFERS_CAR_INSURANCE_PARTNER=mock` |
 
 Weitere technische Punkte:
 
@@ -339,11 +339,12 @@ Wie die Daten übergeben werden (URL-Parameter oder Schnittstelle) und in welche
 
 ```
 OFFERS_ENABLED=false              # Hauptschalter; aus: keine Platzierung, Endpunkte antworten 404
-OFFERS_DRIVER=mock                # mock | live
 OFFERS_WINDOW_DAYS=60             # Wechselfenster vor dem letzten Kündigungstag
-OFFERS_SIGNING_SECRET=…           # signiert die Abmeldelinks in E-Mails
-OFFERS_CAR_INSURANCE_PARTNER=mock # aktiver Partner für die Kategorie
-OFFER_<ID>_URL_DE / _FR / _IT     # Tracking-Link je Sprache, vom Netzwerk
+OFFERS_SIGNING_SECRET=…           # signiert Zwischenseite und Abmeldelinks (sonst von BETTER_AUTH_SECRET abgeleitet)
+OFFERS_CAR_INSURANCE_PARTNER=mock # aktiver Partner für die Kategorie; mock = Testpartner
+OFFER_<ID>_URL_DE / _FR / _IT     # Tracking-Link je Sprache, vom Netzwerk (nur https)
+OFFER_<ID>_NAME                   # Anzeigename, z. B. auf der Zwischenseite
+OFFER_<ID>_SUBID_PARAM            # Parameter für die Klick-ID, Standard subid
 OFFER_<ID>_POSTBACK_SECRET        # zum Prüfen der Postbacks
 OFFER_<ID>_REPORT_API_KEY         # optional, für den täglichen Abgleich
 ```
@@ -442,6 +443,16 @@ B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Test
   - Seite `/how-we-earn` («So finanzieren wir uns»).
   - Abschnitte in Datenschutzerklärung (6, 9) und AGB (9).
   - Die Einwilligung lässt sich nicht über den allgemeinen Endpunkt `/api/auth/update-user` setzen, nur über die Einstellungen, den Hinweis oder den Abmeldelink.
+- B3 erledigt:
+  - Module `partners`, `eligibility`, `handoff`, `network`, `signing`, `tracking` und `service` in `src/lib/offers/`.
+  - Platzierungen P1 (Karte «Versicherung»), P2 (Erinnerung) und P3 (Dashboard).
+  - Zwischenseite `/app/offers/[vehicleId]`, Weiterleitung `/api/offers/go` und Mock-Partner `/api/offers/mock-partner`.
+  - «Nicht jetzt», «Hast du gewechselt?» und Impressionen als Tageszähler.
+  - Abweichungen vom Plan:
+    - Die Zwischenseite nutzt Links statt eines Formulars, weil die CSP (`form-action`) eine Formular-Weiterleitung auf fremde Domains blockiert. Die Wahl ist darum mit HMAC signiert (`OFFERS_SIGNING_SECRET`, sonst abgeleitet von `BETTER_AUTH_SECRET`). Ein Link ohne gültige Signatur führt bei «Jedes Mal fragen» zur Zwischenseite und gibt nie Daten weiter.
+    - `OFFERS_DRIVER` entfällt. Der Testpartner wird mit `OFFERS_CAR_INSURANCE_PARTNER=mock` gewählt, ein echter Partner mit seiner ID und `OFFER_<ID>_URL_DE` (FR, IT optional), `OFFER_<ID>_NAME`, `OFFER_<ID>_SUBID_PARAM`.
+    - Echte Partner starten ohne Vorausfüllen. Die Zuordnung der Felder kommt erst mit der Dokumentation des Partners (B6).
+    - Impressionen zählen nur die hervorgehobene Platzierung im Wechselfenster, nicht den dezenten Link.
 
 ---
 

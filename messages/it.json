@@ -328,7 +328,8 @@
     "planLabel": "Piano: {plan}",
     "vehiclesUsed": "{used} di {max} veicoli",
     "storageUsed": "{used} di {max} di spazio",
-    "costsHint": "Tutti i veicoli, registro carburante incluso."
+    "costsHint": "Tutti i veicoli, registro carburante incluso.",
+    "offerFor": "Assicurazione {vehicle}"
   },
   "vehicle": {
     "listTitle": "Veicoli",
@@ -890,7 +891,42 @@
     "promptTitle": "Vuoi un promemoria prima del termine di disdetta?",
     "promptText": "Prima del termine di disdetta della tua assicurazione auto possiamo proporti per e-mail un confronto dei premi presso un partner. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>",
     "promptYes": "Sì, volentieri",
-    "promptNo": "No, grazie"
+    "promptNo": "No, grazie",
+    "label": "Offerta partner",
+    "labelShort": "link partner a {partner}, riceviamo una provvigione",
+    "compareLink": "Confronta i premi",
+    "boxTitle": "{days, plural, =0 {Oggi è l'ultimo giorno utile per disdire} one {Manca # giorno al termine di disdetta} other {Mancano # giorni al termine di disdetta}}",
+    "windowText": "Confronta i premi prima che la tua polizza si rinnovi di un anno.",
+    "compare": "Confronta i premi",
+    "compareShort": "Confronta le offerte",
+    "notNow": "Non ora",
+    "disclosure": "Offerta partner di {partner}. Riceviamo una provvigione se stipuli tramite questo link.",
+    "handoffMetaTitle": "Al confronto dei premi",
+    "handoffTitle": "Continua su {partner}",
+    "handoffText": "{partner} confronta i premi e allestisce le offerte. Riceviamo una provvigione se lì stipuli un'assicurazione. Non confrontiamo noi e non raccomandiamo alcuna assicurazione.",
+    "handoffPrefillQuestion": "Precompilare il modulo con i dati del tuo veicolo?",
+    "handoffNever": "Mai trasmessi: nome, e-mail, targa, numero di matricola, numero di telaio e dati del detentore.",
+    "handoffWithData": "Continua con i dati del veicolo",
+    "handoffWithoutData": "Continua senza dati",
+    "handoffContinue": "Continua su {partner}",
+    "handoffRemember": "Ricorda la mia scelta",
+    "fields": {
+      "makeModel": "Marca e tipo",
+      "firstRegistration": "1a messa in circolazione",
+      "typeApproval": "Approvazione del tipo",
+      "vehicleType": "Genere di veicolo",
+      "fuelType": "Carburante",
+      "powerKw": "Potenza",
+      "displacementCcm": "Cilindrata",
+      "insuranceCompany": "Assicuratore attuale",
+      "insuranceCoverage": "Copertura",
+      "insuranceRenewalDate": "Scadenza della polizza"
+    },
+    "switchTitle": "Hai cambiato assicurazione?",
+    "switchText": "Aggiorna allora i dati, così il prossimo promemoria sarà corretto.",
+    "switchYes": "Sì, aggiorna i dati",
+    "switchNo": "No",
+    "windowTextDate": "Ultimo giorno utile per disdire: {date}. Confronta i premi prima che la tua polizza si rinnovi di un anno."
   },
   "howWeEarn": {
     "title": "Come ci finanziamo",
