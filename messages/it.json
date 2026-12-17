@@ -382,7 +382,21 @@
     "mfkProjected": "stima",
     "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa.",
     "settingsLink": "Modifica le impostazioni",
-    "logbookTitle": "Chilometri e costi"
+    "logbookTitle": "Chilometri e costi",
+    "insuranceTitle": "Assicurazione",
+    "insuranceIntro": "Con la scadenza e il termine di disdetta ti ricordiamo per tempo l'ultimo giorno utile per disdire.",
+    "insuranceCoverage": "Copertura",
+    "insurancePremium": "Premio annuo (CHF)",
+    "insurancePremiumHint": "Si trova sulla polizza o sulla fattura del premio.",
+    "insurancePremiumSuggestion": "Nei costi degli ultimi 12 mesi: {amount}.",
+    "insurancePremiumApply": "Riprendi",
+    "insurancePremiumInvalid": "Inserisci un importo in CHF, p. es. 1'240.00.",
+    "insurancePremiumValue": "{amount} all'anno",
+    "insuranceEmpty": "Registra la tua assicurazione con scadenza e termine di disdetta. Ti ricorderemo per tempo l'ultimo giorno utile per disdire.",
+    "insuranceAdd": "Registra l'assicurazione",
+    "insuranceEdit": "Modifica l'assicurazione",
+    "insuranceNoticeInfo": "Ultimo giorno per la disdetta: {date}. Te lo ricordiamo per tempo.",
+    "insuranceNoticeMissing": "Con la scadenza della polizza e il termine di disdetta calcoliamo l'ultimo giorno per la disdetta."
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -849,5 +863,10 @@
   },
   "charts": {
     "showTable": "Mostra come tabella"
+  },
+  "insuranceCoverages": {
+    "liability": "Responsabilità civile",
+    "partial": "Casco parziale",
+    "full": "Casco totale"
   }
 }

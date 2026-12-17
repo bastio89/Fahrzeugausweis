@@ -14,6 +14,9 @@ export const FUEL_TYPES = [
 ] as const;
 export type FuelType = (typeof FUEL_TYPES)[number];
 
+export const INSURANCE_COVERAGES = ["liability", "partial", "full"] as const;
+export type InsuranceCoverage = (typeof INSURANCE_COVERAGES)[number];
+
 export const DOCUMENT_CATEGORIES = [
   "insurance",
   "inspection",

@@ -382,7 +382,21 @@
     "mfkProjected": "estimation",
     "mfkProjectedHint": "Estimation en supposant que tous les contrôles précédents ont eu lieu à temps. Indiquez le dernier contrôle (champ 39) pour obtenir une date exacte.",
     "settingsLink": "Modifier les paramètres",
-    "logbookTitle": "Kilomètres et coûts"
+    "logbookTitle": "Kilomètres et coûts",
+    "insuranceTitle": "Assurance",
+    "insuranceIntro": "Avec l'échéance et le délai de résiliation, nous te rappelons à temps le dernier jour pour résilier.",
+    "insuranceCoverage": "Couverture",
+    "insurancePremium": "Prime annuelle (CHF)",
+    "insurancePremiumHint": "Elle figure sur la police ou la facture de prime.",
+    "insurancePremiumSuggestion": "Dans les coûts des 12 derniers mois : {amount}.",
+    "insurancePremiumApply": "Reprendre",
+    "insurancePremiumInvalid": "Saisis un montant en CHF, p. ex. 1'240.00.",
+    "insurancePremiumValue": "{amount} par an",
+    "insuranceEmpty": "Saisis ton assurance avec l'échéance et le délai de résiliation. Nous te rappellerons à temps le dernier jour pour résilier.",
+    "insuranceAdd": "Saisir l'assurance",
+    "insuranceEdit": "Modifier l'assurance",
+    "insuranceNoticeInfo": "Dernier jour pour résilier : {date}. Nous te le rappelons à temps.",
+    "insuranceNoticeMissing": "Avec l'échéance de la police et le délai de résiliation, nous calculons le dernier jour pour résilier."
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -849,5 +863,10 @@
   },
   "charts": {
     "showTable": "Afficher sous forme de tableau"
+  },
+  "insuranceCoverages": {
+    "liability": "Responsabilité civile",
+    "partial": "Casco partielle",
+    "full": "Casco complète"
   }
 }

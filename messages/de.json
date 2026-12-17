@@ -382,7 +382,21 @@
     "mfkProjected": "geschätzt",
     "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt.",
     "settingsLink": "Einstellungen ändern",
-    "logbookTitle": "Kilometer und Kosten"
+    "logbookTitle": "Kilometer und Kosten",
+    "insuranceTitle": "Versicherung",
+    "insuranceIntro": "Mit Ablauf und Kündigungsfrist erinnern wir dich rechtzeitig vor dem letzten Kündigungstag.",
+    "insuranceCoverage": "Deckung",
+    "insurancePremium": "Jahresprämie (CHF)",
+    "insurancePremiumHint": "Steht auf der Police oder der Prämienrechnung.",
+    "insurancePremiumSuggestion": "In den Kosten der letzten 12 Monate: {amount}.",
+    "insurancePremiumApply": "Übernehmen",
+    "insurancePremiumInvalid": "Bitte einen Betrag in CHF eingeben, z. B. 1'240.00.",
+    "insurancePremiumValue": "{amount} pro Jahr",
+    "insuranceEmpty": "Erfasse deine Versicherung mit Ablauf und Kündigungsfrist. Dann erinnern wir dich rechtzeitig vor dem letzten Kündigungstag.",
+    "insuranceAdd": "Versicherung erfassen",
+    "insuranceEdit": "Versicherung bearbeiten",
+    "insuranceNoticeInfo": "Letzter Kündigungstag: {date}. Wir erinnern dich rechtzeitig davor.",
+    "insuranceNoticeMissing": "Mit Ablauf der Police und Kündigungsfrist berechnen wir den letzten Kündigungstag."
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -849,5 +863,10 @@
   },
   "charts": {
     "showTable": "Als Tabelle anzeigen"
+  },
+  "insuranceCoverages": {
+    "liability": "Haftpflicht",
+    "partial": "Teilkasko",
+    "full": "Vollkasko"
   }
 }

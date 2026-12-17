@@ -18,6 +18,8 @@ export type VehicleFormState = {
   issues?: Issue[];
   values?: Record<string, string>;
   extras?: Record<string, string>;
+  /** Names of the non-Ausweis fields that failed validation. */
+  extrasErrors?: string[];
 };
 
 export async function saveVehicle(_prev: VehicleFormState, formData: FormData): Promise<VehicleFormState> {
@@ -32,7 +34,8 @@ export async function saveVehicle(_prev: VehicleFormState, formData: FormData): 
   const { data, issues: parseIssues } = parseRawFields(values);
   const issues = [...parseIssues, ...validateRegistration(data)];
   if (!parsed.success || issues.some((i) => i.level === "error")) {
-    return { error: "invalid", issues, values, extras: extrasRaw };
+    const extrasErrors = parsed.success ? undefined : parsed.error.issues.map((i) => String(i.path[0]));
+    return { error: "invalid", issues, values, extras: extrasRaw, extrasErrors };
   }
   const extras = parsed.data as VehicleExtras;
 

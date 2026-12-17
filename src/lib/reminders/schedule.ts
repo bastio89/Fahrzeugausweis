@@ -10,7 +10,7 @@ export type RepeatOption = (typeof REPEAT_OPTIONS)[number];
 export const DEFAULT_LEAD_DAYS: Record<ReminderType, number> = {
   mfk: 30,
   vignette: 45,
-  insurance: 14,
+  insurance: 30,
   service: 14,
   tires: 10,
   leasing: 90,

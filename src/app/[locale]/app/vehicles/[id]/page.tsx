@@ -16,6 +16,7 @@ import { Button, buttonClasses } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { OdometerForm } from "@/components/logbook/entry-forms";
+import { InsuranceCard } from "@/components/vehicles/insurance-card";
 import { costsByVehicleInYear } from "@/lib/costs/service";
 import { deleteVehicleAction } from "../actions";
 import { deleteHolderData } from "./holder-actions";
@@ -170,6 +171,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             <OdometerForm vehicleId={v.id} />
           </CardContent>
         </Card>
+        <InsuranceCard v={v} locale={locale} />
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>
@@ -178,9 +180,6 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             <dl className="space-y-3 text-sm">
               {[
                 [t("nextInspectionDate"), formatDate(v.nextInspectionDate, locale)],
-                [t("insuranceCompany"), v.insuranceCompany ?? "–"],
-                [t("insuranceRenewalDate"), formatDate(v.insuranceRenewalDate, locale)],
-                [t("insuranceNoticeMonths"), v.insuranceNoticeMonths ?? "–"],
                 [t("leasingEndDate"), formatDate(v.leasingEndDate, locale)],
               ].map(([k, val]) => (
                 <div key={String(k)} className="flex justify-between gap-4">

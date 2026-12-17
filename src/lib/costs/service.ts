@@ -1,4 +1,5 @@
-import { and, asc, desc, eq, gte, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, lt, lte, sql } from "drizzle-orm";
+import { addYears } from "@/lib/utils";
 import { db, schema } from "@/lib/db";
 import type { FuelPoint, FuelUnit } from "@/lib/fuel/consumption";
 import type { Reading } from "./summary";
@@ -96,4 +97,22 @@ export async function costsByVehicleInYear(userId: string, year: number): Promis
   const out = new Map<string, number>();
   for (const r of [...costs, ...fuel]) out.set(r.vehicleId, Math.round(((out.get(r.vehicleId) ?? 0) + Number(r.n ?? 0)) * 100) / 100);
   return out;
+}
+
+/** Sum of the «Versicherung» cost entries of the last 12 months, or null if there are none. */
+export async function insuranceCostsLastYear(userId: string, vehicleId: string, today: string): Promise<number | null> {
+  const from = addYears(today, -1);
+  const [r] = await db
+    .select({ total: sql<string | null>`sum(${schema.costEntry.amountChf})` })
+    .from(schema.costEntry)
+    .where(
+      and(
+        eq(schema.costEntry.userId, userId),
+        eq(schema.costEntry.vehicleId, vehicleId),
+        eq(schema.costEntry.category, "insurance"),
+        gt(schema.costEntry.date, from),
+        lte(schema.costEntry.date, today),
+      ),
+    );
+  return r?.total === null || r?.total === undefined ? null : Number(r.total);
 }
