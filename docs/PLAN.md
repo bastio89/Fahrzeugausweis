@@ -462,6 +462,7 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 | Name | **Veholio** (Fahrzeug, véhicule, veicolo + Folio, also «Fahrzeugmappe»), immer mit Untertitel: DE «Dein Fahrzeugausweis, digital», FR «Votre permis de circulation, numérique», IT «La tua licenza di circolazione, digitale» |
 | Warum nicht «Fahrzeugausweis» | `fahrzeugausweis.ch` ist seit 2008 vergeben und leitet auf fahrzeugschein.de weiter; das Wort ist beschreibend und kaum als Marke schützbar, wirkt amtlich und ist nur deutsch. Als Suchbegriff bleibt es im Untertitel und in den Inhalten. |
 | Domain | **veholio.ch** (am 17.12.2026 frei, veholio.com ebenfalls). Noch zu registrieren, vorher Markenprüfung auf Swissreg. |
+| Hosting | **Umzug auf den eigenen Hetzner-Server** neben fascis.eu, danach nichts mehr bei Vercel oder Supabase; GitHub bleibt. Daten dann in Deutschland statt Zürich. Plan: [UMZUG-HETZNER.md](UMZUG-HETZNER.md). Ersetzt den Hosting-Entscheid vom 16.12.2026, sobald umgesetzt. |
 
 ### Noch offen (blockiert den Start nicht, muss aber vor dem Launch geklärt sein)
 
