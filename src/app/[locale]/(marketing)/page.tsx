@@ -10,7 +10,7 @@ import { LogoMark } from "@/components/site/logo";
 import { sampleFields } from "@/components/guide/sample-fields";
 import { HeroFilm } from "@/components/home/hero";
 import { ScanStory } from "@/components/home/scan-story";
-import { DriveScene } from "@/components/home/drive-scene";
+import { ParkScene } from "@/components/home/park-scene";
 import { PLANS, PLAN_IDS } from "@/lib/plans";
 import { brand } from "@/config/brand";
 import { appUrl, cn, formatChf } from "@/lib/utils";
@@ -156,14 +156,26 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         }}
       />
 
-      {/* 3 — The drive: digital garage */}
-      <DriveScene>
-        <div className="mx-auto max-w-3xl px-5 pt-24 text-center sm:pt-28">
-          <p className="text-eyebrow text-brand-800">{t("driveEyebrow")}</p>
-          <h2 className="text-headline mt-3 text-balance text-ink-950">{t("driveTitle")}</h2>
-          <p className="text-lead mx-auto mt-4 max-w-xl text-pretty text-ink-700">{t("driveText")}</p>
+      {/* 3 — The parked car: digital garage */}
+      <ParkScene
+        callouts={[
+          { kind: "plate", label: t("parkPlate"), value: "ZH 123456" },
+          { kind: "vignette", label: t("parkVignette"), value: t("parkVignetteValue") },
+          { kind: "mfk", label: t("storyNextMfk"), value: t("storyInDays") },
+          { kind: "tires", label: t("parkTires"), value: t("parkTiresValue") },
+          { kind: "insurance", label: t("parkInsurance"), value: t("parkInsuranceValue") },
+        ]}
+      >
+        <div className="mx-auto max-w-3xl px-5 pt-24 pb-4 text-center sm:pt-32 wide:max-w-7xl wide:pt-28 wide:text-left lg:px-8">
+          <div className="wide:max-w-md xl:wide:max-w-lg">
+            <p className="text-eyebrow text-brand-800">{t("driveEyebrow")}</p>
+            <h2 id="park-title" className="text-headline mt-3 text-balance text-ink-950">
+              {t("driveTitle")}
+            </h2>
+            <p className="text-lead mx-auto mt-4 max-w-xl text-pretty text-ink-700 wide:mx-0 wide:text-ink-800">{t("driveText")}</p>
+          </div>
         </div>
-      </DriveScene>
+      </ParkScene>
 
       {/* 4 — Features bento (slides over the end of the drive like a sheet) */}
       <section className="relative z-10 -mt-12 rounded-t-[2.5rem] bg-white py-24 shadow-[0_-20px_40px_-20px_rgb(15_18_22/0.18)] sm:py-32">

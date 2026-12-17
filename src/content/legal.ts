@@ -290,9 +290,9 @@ export const TERMS: LegalDoc = {
       heading: L("10. Recht und Gerichtsstand", "10. Droit applicable et for", "10. Diritto applicabile e foro"),
       paragraphs: [
         L(
-          "Es gilt Schweizer Recht. Gerichtsstand ist [Sitz der Betreiberin], vorbehalten bleiben zwingende Gerichtsstände für Konsumentinnen und Konsumenten.",
-          "Le droit suisse est applicable. Le for est à [siège de l'exploitant], sous réserve des fors impératifs pour les consommateurs.",
-          "Si applica il diritto svizzero. Il foro è [sede del gestore], fatti salvi i fori imperativi per i consumatori.",
+          "Es gilt Schweizer Recht. Gerichtsstand ist Menziken (Kanton Aargau), am Sitz der Betreiberin; vorbehalten bleiben zwingende Gerichtsstände für Konsumentinnen und Konsumenten.",
+          "Le droit suisse est applicable. Le for est à Menziken (canton d'Argovie), au siège de l'exploitant, sous réserve des fors impératifs pour les consommateurs.",
+          "Si applica il diritto svizzero. Il foro è Menziken (Cantone di Argovia), presso la sede del gestore, fatti salvi i fori imperativi per i consumatori.",
         ),
       ],
     },

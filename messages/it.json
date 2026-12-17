@@ -131,7 +131,14 @@
     "privacyPoint3": "Nessun tracker pubblicitario, nessuna vendita di dati",
     "pricingEyebrow": "Prezzi",
     "guideEyebrow": "Guida",
-    "scrollHint": "Scorri verso il basso"
+    "scrollHint": "Scorri verso il basso",
+    "parkPlate": "Targa",
+    "parkVignette": "Vignetta 2027",
+    "parkVignetteValue": "pagata",
+    "parkTires": "Pneumatici invernali",
+    "parkTiresValue": "da metà ottobre",
+    "parkInsurance": "Assicurazione",
+    "parkInsuranceValue": "Disdetta entro il 30.09."
   },
   "features": {
     "title": "Funzioni",

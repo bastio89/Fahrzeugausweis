@@ -131,7 +131,14 @@
     "privacyPoint3": "Keine Werbe-Tracker, kein Datenverkauf",
     "pricingEyebrow": "Preise",
     "guideEyebrow": "Ratgeber",
-    "scrollHint": "Weiter nach unten"
+    "scrollHint": "Weiter nach unten",
+    "parkPlate": "Kontrollschild",
+    "parkVignette": "Vignette 2027",
+    "parkVignetteValue": "bezahlt",
+    "parkTires": "Winterreifen",
+    "parkTiresValue": "ab Mitte Oktober",
+    "parkInsurance": "Versicherung",
+    "parkInsuranceValue": "Kündigung bis 30.09."
   },
   "features": {
     "title": "Funktionen",

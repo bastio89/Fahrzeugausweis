@@ -131,7 +131,14 @@
     "privacyPoint3": "Aucun traceur publicitaire, aucune vente de données",
     "pricingEyebrow": "Prix",
     "guideEyebrow": "Guide",
-    "scrollHint": "Faire défiler vers le bas"
+    "scrollHint": "Faire défiler vers le bas",
+    "parkPlate": "Plaques de contrôle",
+    "parkVignette": "Vignette 2027",
+    "parkVignetteValue": "payée",
+    "parkTires": "Pneus d'hiver",
+    "parkTiresValue": "dès mi-octobre",
+    "parkInsurance": "Assurance",
+    "parkInsuranceValue": "Résiliation d'ici au 30.09."
   },
   "features": {
     "title": "Fonctionnalités",

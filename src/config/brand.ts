@@ -6,16 +6,19 @@ export const brand = {
   name: "Fahrzeugausweis",
   shortName: "Fahrzeugausweis",
   domain: "fahrzeugausweis.example",
-  supportEmail: "hallo@example.ch",
+  supportEmail: "support@fascis.eu",
   themeColor: "#0a7565",
   company: {
-    // TODO vor Launch: echte Angaben für das Impressum eintragen
-    name: "[Firmenname]",
-    street: "[Strasse Nr.]",
-    city: "[PLZ Ort]",
-    country: "Schweiz",
-    email: "hallo@example.ch",
-    uid: "[CHE-xxx.xxx.xxx]",
-    representative: "[Vertretungsberechtigte Person]",
+    // Angaben wie im Impressum von fascis.eu (Stand 13.11.2026)
+    name: "Sebastian Oczachowski",
+    legalForm: { de: "Einzelfirma", fr: "entreprise individuelle", it: "ditta individuale" },
+    street: "Risistrasse 19",
+    city: "5737 Menziken",
+    country: { de: "Schweiz", fr: "Suisse", it: "Svizzera" },
+    email: "support@fascis.eu",
+    /** Keine UID angegeben; bei einem Eintrag im UID-Register hier ergänzen (CHE-xxx.xxx.xxx). */
+    uid: null as string | null,
+    representative: "Sebastian Oczachowski",
+    privacyContact: "Sebastian Oczachowski",
   },
 } as const;
