@@ -93,9 +93,9 @@ function Labels({ nr, prefix }: { nr: string; prefix?: string }) {
   const l = L[nr];
   return (
     <span className="flex min-w-0 items-center gap-[0.8cqw]">
-      <span className="w-[3.6cqw] shrink-0 text-[1.9cqw] text-[#2f2e27]">{nr}</span>
-      {prefix && <span className="shrink-0 text-[1.6cqw] text-[#2f2e27]">{prefix}</span>}
-      <span className="min-w-0 text-[1.45cqw] leading-[1.08] text-[#3a392f]">
+      <span className="w-[3cqw] shrink-0 text-[1.9cqw] text-[#2f2e27]">{nr}</span>
+      {prefix && <span className="shrink-0 text-[1.5cqw] text-[#2f2e27]">{prefix}</span>}
+      <span className={cn("min-w-0 leading-[1.08] tracking-[-0.01em] text-[#3a392f]", l?.some((x) => x.length > 21) ? "text-[1.15cqw]" : "text-[1.3cqw]")}>
         {l?.map((x) => (
           <span key={x} className="block truncate">
             {x}
@@ -113,16 +113,18 @@ function Row({ children, className }: { children: React.ReactNode; className?: s
   return <div className={cn("relative flex min-h-[7.4cqw] flex-1 border-b", line, className)}>{children}</div>;
 }
 
-function Full({ nr, ctx, showValue = true, extra }: { nr: string; ctx: Ctx; showValue?: boolean; extra?: React.ReactNode }) {
+function Full({ nr, ctx, extra, open }: { nr: string; ctx: Ctx; extra?: React.ReactNode; open?: boolean }) {
   return (
     <Row>
       <Cell nr={nr} ctx={ctx} className="flex-1 items-stretch">
-        <span className={cn("flex w-[25cqw] shrink-0 items-center border-r px-[0.8cqw]", line)}>
+        <span className={cn("flex w-[19.1cqw] shrink-0 items-center px-[0.8cqw]", !open && "border-r", line)}>
           <Labels nr={nr} />
         </span>
-        <span className="flex min-w-0 flex-1 items-center px-[2.4cqw]">{showValue && <span className={value}>{ctx.values[nr]}</span>}</span>
+        <span className="flex min-w-0 flex-1 items-center px-[2.4cqw]">
+          <span className={value}>{ctx.values[nr]}</span>
+        </span>
         {CODE[nr] && (
-          <span className={cn("flex w-[11cqw] shrink-0 flex-col items-center justify-center border-l", line)}>
+          <span className={cn("flex w-[11.6cqw] shrink-0 flex-col items-center justify-center border-l", line)}>
             <span className="text-[1.45cqw] text-[#3a392f]">Code</span>
             <span className={cn(value, "mt-[0.6cqw] text-[2.8cqw]")}>{CODE[nr]}</span>
           </span>
@@ -139,10 +141,10 @@ function Half({ nr, ctx, right }: { nr: string; ctx: Ctx; right?: boolean }) {
   const seats = nr === "27" ? /^(\d+)\s*\/\s*(\d+)$/.exec(v ?? "") : null;
   return (
     <>
-      <Cell nr={nr} ctx={ctx} className={cn("w-1/2 items-stretch", !right && cn("border-r", line))}>
-        <span className={cn("relative flex w-[23cqw] shrink-0 items-center border-r px-[0.8cqw]", line)}>
+      <Cell nr={nr} ctx={ctx} className={cn("items-stretch", right ? "flex-1" : cn("w-[54.45%] border-r", line))}>
+        <span className={cn("relative flex shrink-0 items-center border-r px-[0.8cqw]", right ? "w-[18.25cqw]" : "w-[19.1cqw]", line)}>
           <Labels nr={nr} prefix={nr === "78" ? "kW/kg" : undefined} />
-          {UNIT[nr] && <span className="absolute right-[0.8cqw] bottom-[1cqw] text-[1.5cqw] text-[#3a392f]">{UNIT[nr]}</span>}
+          {UNIT[nr] && <span className="absolute right-[0.6cqw] bottom-[1cqw] text-[1.3cqw] text-[#3a392f]">{UNIT[nr]}</span>}
         </span>
         <span className={cn("flex min-w-0 flex-1 items-center px-[1.8cqw]", UNIT[nr] ? "justify-end" : "justify-start")}>
           {seats ? (
@@ -220,8 +222,8 @@ function Watermark({ text }: { text: string }) {
 function VehiclePage(ctx: Ctx) {
   return (
     <Sheet label={ctx.vehicleTitle}>
-      <div className="absolute inset-y-[3cqw] right-[5cqw] left-[5cqw] flex flex-col border-t border-l border-r border-[#4b4a3f]/55 [font-family:Arial,Helvetica,sans-serif]">
-        <Full nr="15" ctx={ctx} extra={<span className={cn(value, "absolute top-1/2 right-[2.4cqw] -translate-y-1/2")}>weiss</span>} />
+      <div className="absolute inset-y-[5.8cqw] right-[5cqw] left-[5cqw] flex flex-col border-t border-l border-r border-[#4b4a3f]/55 [font-family:Arial,Helvetica,sans-serif]">
+        <Full nr="15" ctx={ctx} open extra={<span className={cn(value, "absolute top-1/2 right-[2.4cqw] -translate-y-1/2")}>weiss</span>} />
         <Full nr="17" ctx={ctx} />
         <Full nr="19" ctx={ctx} />
         <Full nr="21" ctx={ctx} />
@@ -236,14 +238,14 @@ function VehiclePage(ctx: Ctx) {
         <Pair a="78" b="55" ctx={ctx} />
         <Pair a="36" b="72" ctx={ctx} />
         <Row>
-          <Cell nr="38" ctx={ctx} className="flex-1 items-center px-[0.8cqw]">
-            <span className="w-[3.6cqw] shrink-0 text-[1.9cqw] text-[#2f2e27]">38</span>
-            <span className={cn(value, "ml-[0.8cqw]")}>{ctx.values["38"]}</span>
+          <Cell nr="38" ctx={ctx} className="flex-1 items-center pr-[0.8cqw] pl-[0.5cqw]">
+            <span className="w-[2.6cqw] shrink-0 self-end pb-[1cqw] text-[1.5cqw] text-[#2f2e27]">38</span>
+            <span className={cn(value, "ml-[1.6cqw]")}>{ctx.values["38"]}</span>
           </Cell>
         </Row>
-        <Row className="flex-[1.3]">
+        <Row className="flex-[1.66]">
           <Cell nr="39" ctx={ctx} className="flex-1 items-stretch">
-            <span className="flex w-[25cqw] shrink-0 items-center px-[0.8cqw]">
+            <span className="flex w-[19.1cqw] shrink-0 items-center px-[0.8cqw]">
               <Labels nr="39" />
             </span>
             <span className="flex min-w-0 flex-1 items-center px-[2.4cqw]">
@@ -261,7 +263,7 @@ function HolderPage(ctx: Ctx) {
   const holder = (ctx.values["01-06"] ?? "").split("\n");
   return (
     <Sheet label={ctx.holderTitle}>
-      <div className="absolute inset-y-[3cqw] right-[3cqw] left-[5cqw] flex flex-col [font-family:Arial,Helvetica,sans-serif]">
+      <div className="absolute inset-y-[5.8cqw] right-[3cqw] left-[5cqw] flex flex-col [font-family:Arial,Helvetica,sans-serif]">
         <div className={cn("flex h-[38cqw] border", line)}>
           <span aria-hidden="true" className="absolute top-[20cqw] -left-[4cqw] text-[2.3cqw] font-bold text-[#23221c]">
             C

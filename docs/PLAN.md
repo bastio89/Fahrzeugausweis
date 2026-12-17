@@ -263,9 +263,12 @@ User ─┬─ Session / Account (Auth)
 ### 7.7 Texterkennung auf dem Gerät, KI als Rückfall (entschieden am 17.12.2026)
 
 - **Warum:** Kein Foto verlässt das Gerät, wenn die Erkennung dort reicht; keine KI-Kosten für diese Scans; Betrieb auch ganz ohne KI möglich (`AI_PROVIDER=none`).
-- **Wie:** Tesseract.js (WebAssembly) mit deutschen, französischen oder italienischen Sprachdaten je nach Oberflächensprache, selbst gehostet unter `/ocr`. Die Felder werden über die Feldnummern und ihre Position zugeordnet (`src/lib/scan/ocr.ts`), typische Verwechslungen pro Feldtyp korrigiert und Stammnummer und VIN notfalls im Gesamttext gesucht. Der Server prüft das Ergebnis nochmals und nimmt nur Fahrzeugfelder an.
+- **Wie:** Tesseract.js (WebAssembly) mit deutschen, französischen oder italienischen Sprachdaten je nach Oberflächensprache, selbst gehostet unter `/ocr`. Gelesen wird mit einer Vorlage der echten Fahrzeugseite (`src/lib/scan/form/`), in zwei Durchgängen:
+  1. Tesseract liest die ganze Seite. Die gedruckten Feldbezeichnungen («Stammnummer», «Leergewicht» …) werden unscharf mit der Vorlage abgeglichen. Daraus ergibt sich die Lage der Seite im Foto, auch schräg, perspektivisch, quer oder auf dem Kopf (RANSAC, dann Homographie).
+  2. Jedes Wertfeld wird einzeln ausgeschnitten, gerade gerichtet und im Licht ausgeglichen. Linienreste und «**» werden entfernt. Dann wird das Feld als eine Zeile gelesen, mit den Zeichen, die dort vorkommen können.
+  Typische Verwechslungen werden pro Feldtyp korrigiert; Stammnummer und VIN werden notfalls im Gesamttext gesucht. Der Server prüft das Ergebnis nochmals und nimmt nur Fahrzeugfelder an.
 - **KI nur bei Bedarf:** wenn die Prüfregel nicht erfüllt ist, die Erkennung auf dem Gerät scheitert (alter Browser, Zeitlimit 60 s) oder Halterdaten gespeichert werden sollen. Fällt die KI aus oder ist keine konfiguriert, kommen die OCR-Werte mit Lücken in die Prüfmaske.
-- **Messung an den Muster-Ausweisen** (`npm run eval -- --engine ocr`, 26 Bilder): 92 % der Felder richtig, 23 von 26 Scans ohne KI, 0 falsch gelesene Werte, die die Prüfregel durchliess; fehlende Felder ergänzt der Nutzer. Die Muster sind idealisiert. Die Regel muss mit den echten Fotos in `eval/private/` nachgeschärft werden.
+- **Messung an echten Ausweisen** (17.12.2026, `npm run eval -- --engine ocr --set private`): 2 echte Fahrzeugseiten mit je 11 erschwerten Varianten (gedreht, quer, perspektivisch, klein, unscharf, dunkel, Schatten, JPEG, auf Holztisch). 97 % der Felder richtig, Ø 3,2 s pro Bild. Alle Varianten des Handyfotos gehen ohne KI durch; durchgerutscht ist nur ein fehlender Schlusspunkt bei der Farbe. Beim zweiten Ausweis ist das Kontrollschild im Bild unkenntlich gemacht, darum geht er richtigerweise an die KI. Die frei gestalteten Muster-Ausweise aus `scripts/generate-samples.ts` liest die Texterkennung nicht mehr; sie dienen nur noch der KI und dem Rückfall.
 - **Kontingent:** Jeder Scan zählt, auch ohne KI.
 
 ## 8. Technische Architektur
@@ -532,7 +535,7 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 
 Ohne echte Konten konnten diese Punkte nur mit Mocks oder Emulatoren geprüft werden:
 - echter KI-Anbieter
-- Texterkennung mit echten Ausweisfotos und auf echten Handys (Dauer, Speicher); getestet sind die Muster-Ausweise in Chromium
+- Texterkennung auf echten Handys (Dauer, Speicher); getestet sind echte Ausweisfotos in Node und in Chromium mit Handy-Bildschirm
 - Web-Push-Zustellung auf Geräten
 - echtes Stripe inkl. TWINT
 - Supabase Storage (Signaturen und CORS)

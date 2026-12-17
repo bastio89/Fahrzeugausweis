@@ -10,9 +10,16 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scan-e2e-"));
 const sample = (name: string) => path.join(dir, name);
 const storageFile = (key: string) => path.join(process.cwd(), ".data", "storage", key);
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ browser }) => {
   await generateSamples(dir);
   await sharp({ create: { width: 200, height: 200, channels: 3, background: "#888" } }).jpeg().toFile(sample("tiny.jpg"));
+  // The on-device OCR reads the layout of the real document. The sample on the guide page
+  // follows it, so a "photo" of it (screenshot, as JPEG like from a phone camera) is read.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 });
+  await page.goto("/de/guide");
+  const shot = await page.getByRole("region", { name: "Rechte Seite: Fahrzeug" }).screenshot();
+  await sharp(shot).jpeg({ quality: 85 }).toFile(sample("guide-vehicle.jpg"));
+  await page.close();
 });
 
 async function userId(email: string) {
@@ -54,7 +61,7 @@ test.describe("Ausweis-Scan", () => {
       if (req.method() === "POST" && Number((await req.allHeaders())["content-length"] ?? 0) > 50_000) uploads.push(req.url());
     });
 
-    await uploadAndAnalyze(page, "muster-a-clean.jpg");
+    await uploadAndAnalyze(page, "guide-vehicle.jpg");
     await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
     const job = await latestJobDetails(uid);
     expect(job.provider).toBe("ocr");
@@ -72,20 +79,24 @@ test.describe("Ausweis-Scan", () => {
     await expect(page.locator("#f_18")).toHaveValue("123.456.789");
     await expect(page.locator("#f_23")).toHaveValue("WVWZZZ1KZAW000000");
     await expect(page.locator("#f_36")).toHaveValue("15.03.2019");
+    await expect(page.locator("#f_30")).toHaveValue("1350");
+    await expect(page.locator("#f_33")).toHaveValue("1850");
+    await expect(page.locator("#f_72")).toHaveValue("EURO 6D");
+    await expect(page.locator("#f_17")).toHaveValue("");
     await page.locator("#nickname").fill("OCR-Auto");
     await page.getByTestId("scan-confirm").click();
     await expect(page).toHaveURL(/\/de\/app\/vehicles\/[0-9a-f-]{36}$/);
     await expect(page.getByTestId("registration-list")).toContainText("WVWZZZ1KZAW000000");
 
     // After a reload the photo is gone (never uploaded); the review page says so.
-    await uploadAndAnalyze(page, "muster-b-clean.jpg");
+    await uploadAndAnalyze(page, "guide-vehicle.jpg");
     await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
     await page.reload();
     await expect(page.getByTestId("scan-image-missing")).toBeVisible();
 
     // With "keep scan images" the photo is uploaded and stored, still without AI.
     await sql`update "user" set keep_scan_images = true where id = ${uid}`;
-    await uploadAndAnalyze(page, "muster-e-clean.jpg");
+    await uploadAndAnalyze(page, "guide-vehicle.jpg");
     await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 45_000 });
     const kept = await latestJobDetails(uid);
     expect(kept.provider).toBe("ocr");
