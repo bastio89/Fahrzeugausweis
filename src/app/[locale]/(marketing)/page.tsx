@@ -14,12 +14,13 @@ import { ParkScene } from "@/components/home/park-scene";
 import { PLANS, PLAN_IDS } from "@/lib/plans";
 import { brand } from "@/config/brand";
 import { appUrl, cn, formatChf } from "@/lib/utils";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { ...pageMetadata({ locale, path: "", title: t("title"), description: t("description") }), title: { absolute: t("title") } };
+  const title = brandTitle(t("tagline"));
+  return { ...pageMetadata({ locale, path: "", title, description: t("description") }), title: { absolute: title } };
 }
 
 const VEHICLES = ["pw", "motorrad", "wohnmobil", "lieferwagen", "anhaenger"] as const;

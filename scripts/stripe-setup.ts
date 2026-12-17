@@ -12,7 +12,9 @@
  */
 import Stripe from "stripe";
 import { PLANS, type BillingInterval } from "../src/lib/plans";
+import { brand } from "../src/config/brand";
 
+/** Internal ID in Stripe metadata and price lookup keys. Stays the same when the brand name changes. */
 const APP = "fahrzeugausweis";
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -36,7 +38,7 @@ const stripe = new Stripe(key, {
 
 const PAID = ["plus", "pro"] as const;
 type Paid = (typeof PAID)[number];
-const NAMES: Record<Paid, string> = { plus: "Fahrzeugausweis Plus", pro: "Fahrzeugausweis Pro" };
+const NAMES: Record<Paid, string> = { plus: `${brand.name} Plus`, pro: `${brand.name} Pro` };
 const ENV: Record<Paid, Record<BillingInterval, string>> = {
   plus: { month: "STRIPE_PRICE_PLUS_MONTHLY", year: "STRIPE_PRICE_PLUS_YEARLY" },
   pro: { month: "STRIPE_PRICE_PRO_MONTHLY", year: "STRIPE_PRICE_PRO_YEARLY" },
@@ -54,6 +56,11 @@ async function findProduct(plan: Paid): Promise<Stripe.Product | null> {
 
 async function ensureProduct(plan: Paid): Promise<Stripe.Product> {
   const existing = await findProduct(plan);
+  // Customers see the product name in Checkout and on invoices: follow a brand rename.
+  if (existing && existing.name !== NAMES[plan]) {
+    console.log(`~ Produkt ${existing.name} → ${NAMES[plan]}`);
+    return stripe.products.update(existing.id, { name: NAMES[plan] });
+  }
   if (existing) return existing;
   console.log(`+ Produkt ${NAMES[plan]}`);
   return stripe.products.create({ name: NAMES[plan], metadata: { app: APP, plan } });

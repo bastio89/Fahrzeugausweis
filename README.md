@@ -1,11 +1,12 @@
-# Fahrzeugausweis (Arbeitstitel)
+# Veholio – Dein Fahrzeugausweis, digital
 
 Web-App für Fahrzeughalterinnen und -halter in der Schweiz: Fahrzeugausweis fotografieren, erkannte Felder prüfen, digitale Garage, Erinnerungen für MFK, Vignette, Reifen und Versicherung, Dokumente, Kosten und Tankbuch. Freemium mit Stripe-Abo. Sprachen: Deutsch, Französisch, Italienisch.
 
 > Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden.
 
 - Produkt- und Umsetzungsplan: [`docs/PLAN.md`](docs/PLAN.md), mit Umsetzungsstand und Abweichungen in Abschnitt 16
-- Betrieb und Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- Betrieb und Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (heute Vercel + Supabase)
+- Geplanter Umzug auf den eigenen Hetzner-Server: [`docs/UMZUG-HETZNER.md`](docs/UMZUG-HETZNER.md)
 - Erkennungsqualität messen: [`eval/README.md`](eval/README.md)
 
 ## Schnellstart (lokal, ohne externe Konten)

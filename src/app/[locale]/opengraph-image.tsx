@@ -26,6 +26,7 @@ const mark = `data:image/svg+xml;base64,${Buffer.from(
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
+  const meta = await getTranslations({ locale, namespace: "meta" });
   return new ImageResponse(
     (
       <div
@@ -42,7 +43,10 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <img src={mark} width={88} height={88} alt="" />
-          <div style={{ fontSize: 44, fontWeight: 700 }}>{brand.name}</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ fontSize: 44, fontWeight: 700 }}>{brand.name}</div>
+            <div style={{ fontSize: 26, opacity: 0.8 }}>{meta("tagline")}</div>
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.15, maxWidth: 1000 }}>{t("heroTitle")}</div>

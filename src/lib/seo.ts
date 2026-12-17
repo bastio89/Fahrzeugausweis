@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 import { brand } from "@/config/brand";
 
+/** Name and subtitle as one line, e.g. "Veholio – Dein Fahrzeugausweis, digital" (title of the home page). */
+export function brandTitle(tagline: string): string {
+  return `${brand.name} – ${tagline}`;
+}
+
 /** Canonical URL and hreflang alternates for a path without locale prefix ("" for home). */
 export function alternatesFor(locale: string, path: string): Metadata["alternates"] {
   const languages: Record<string, string> = {};

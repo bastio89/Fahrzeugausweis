@@ -3,9 +3,10 @@
  * gepflegt und überall in der App verwendet. Vor dem Launch ausfüllen.
  */
 export const brand = {
-  name: "Fahrzeugausweis",
-  shortName: "Fahrzeugausweis",
-  domain: "fahrzeugausweis.example",
+  /** Markenname. Der Untertitel steht pro Sprache in messages/*.json unter meta.tagline. */
+  name: "Veholio",
+  shortName: "Veholio",
+  domain: "veholio.ch",
   supportEmail: "support@fascis.eu",
   themeColor: "#0a7565",
   company: {
