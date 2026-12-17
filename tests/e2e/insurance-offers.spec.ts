@@ -1,5 +1,15 @@
+import { createHmac } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { registerAndVerify, sql } from "./helpers";
+
+const ADMIN_EMAIL = (process.env.ADMIN_EMAILS ?? "admin@example.ch").split(",")[0].trim();
+const cronHeaders = { authorization: `Bearer ${process.env.CRON_SECRET}` };
+
+/** Postback secret of the mock partner, derived like src/lib/offers/signing.ts. */
+function mockPostbackSecret() {
+  const key = process.env.OFFERS_SIGNING_SECRET || process.env.BETTER_AUTH_SECRET!;
+  return createHmac("sha256", key).update("offers:postback:mock").digest("base64url");
+}
 
 /** Creates a vehicle by hand and returns its id (page ends on the vehicle overview). */
 async function createVehicle(page: import("@playwright/test").Page, nickname = "Familienauto") {
@@ -332,5 +342,78 @@ test.describe("Partnerangebote: Platzierungen und Absprung", () => {
     expect(anonRes.status()).toBe(303);
     expect(anonRes.headers().location).toMatch(/\/it\/login$/);
     await anon.close();
+  });
+});
+
+test.describe("Partnerangebote: Provisionen", () => {
+  test("Postback, Admin-Auswertung, CSV, Export und Fristen", async ({ page, browser, request }) => {
+    const { email } = await registerAndVerify(page);
+    const id = await createVehicle(page);
+    await enterInsurance(page, id);
+    await page.getByTestId("insurance-card").getByTestId("offer-cta").click();
+    const [partner] = await Promise.all([page.waitForEvent("popup"), page.getByTestId("offer-go-without-data").click()]);
+    const { subid } = await partnerParams(partner);
+
+    // The mock partner reports a sale to the real postback endpoint
+    await partner.getByLabel("Status").selectOption("pending");
+    await partner.getByRole("button", { name: "Postback senden" }).click();
+    await expect(partner.locator("#notice")).toHaveText("Postback gesendet: neue Conversion.");
+    await partner.close();
+    const txid = `MOCK-${subid.slice(0, 8)}`;
+
+    // Same transaction again: updated, not duplicated; «paid» is final
+    const post = (params: Record<string, string>, secret = mockPostbackSecret()) =>
+      request.post("/api/offers/postback/mock", { form: params, headers: { "x-postback-secret": secret } });
+    expect((await (await post({ subid, txid, status: "approved", commission: "45.00" })).json()).created).toBe(false);
+    await post({ subid, txid, status: "paid" });
+    await post({ subid, txid, status: "pending" });
+    const conv = await sql<{ status: string; commission_chf: string; click_id: string }[]>`
+      select status, commission_chf, click_id from offer_conversion where partner_id = 'mock' and external_id = ${txid}`;
+    expect(conv).toEqual([{ status: "paid", commission_chf: "45.00", click_id: subid }]);
+
+    // Wrong secret, unknown network, invalid data
+    expect((await post({ subid, txid: "X-1" }, "wrong")).status()).toBe(401);
+    expect((await request.post("/api/offers/postback/generic", { form: { txid: "X-2" } })).status()).toBe(404);
+    expect((await post({ txid: "" })).status()).toBe(400);
+    // A sale without a known click is kept for the books
+    const orphan = `ORPHAN-${subid.slice(0, 6)}`;
+    expect((await request.get(`/api/offers/postback/mock?txid=${orphan}&subid=${crypto.randomUUID()}&secret=${encodeURIComponent(mockPostbackSecret())}&commission=10`)).ok()).toBe(true);
+    const [o] = await sql<{ click_id: string | null }[]>`select click_id from offer_conversion where external_id = ${orphan}`;
+    expect(o.click_id).toBeNull();
+
+    // Data export of the person: the click, without values
+    const exp = await (await page.request.get("/api/export")).json();
+    expect(exp.offerClicks).toEqual([expect.objectContaining({ partner: "mock", placement: "vehicle_card", dataShared: false, sharedFields: [], vehicle: "Familienauto" })]);
+    expect(exp.account.settings).toMatchObject({ offersInApp: true, offersEmail: false, offersDataSharing: "ask" });
+
+    // Admin: statistics and CSV for the accounting
+    await sql`delete from "user" where email = ${ADMIN_EMAIL}`;
+    const admin = await browser.newPage();
+    await registerAndVerify(admin, { email: ADMIN_EMAIL, name: "Ada Admin" });
+    await admin.goto("/de/app/admin");
+    const section = admin.getByTestId("admin-offers");
+    await expect(section).toContainText("Partnerangebote (30 Tage)");
+    await expect(section.getByTestId("admin-offers-table")).toContainText("Fahrzeugkarte");
+    await expect(section.getByTestId("admin-offers-latest")).toContainText(/CHF.45\.00 · ausbezahlt/);
+    await expect(admin.getByTestId("admin-system")).toContainText("Partnerangebote");
+    const csv = await (await admin.request.get("/api/admin/offers")).text();
+    expect(csv).toContain(`mock,${txid},sale,paid,45.00`);
+    expect(csv).not.toContain(email);
+    expect((await page.request.get("/api/admin/offers")).status()).toBe(404); // not for normal users
+    await admin.close();
+
+    // Daily reconciliation: the mock partner has no report interface
+    const sync = await request.get("/api/cron/offers-sync", { headers: cronHeaders });
+    expect(await sync.json()).toEqual({ partner: "mock", skipped: "no_report_api" });
+    expect((await request.get("/api/cron/offers-sync")).status()).toBe(401);
+
+    // After 13 months the click loses its link to the person; the commission stays
+    await sql`update offer_click set created_at = now() - interval '14 months' where id = ${subid}`;
+    const cleanup = await (await request.get("/api/cron/cleanup", { headers: cronHeaders })).json();
+    expect(cleanup.offerClicksAnonymised).toBeGreaterThanOrEqual(1);
+    const [click] = await sql<{ user_id: string | null; vehicle_id: string | null }[]>`select user_id, vehicle_id from offer_click where id = ${subid}`;
+    expect(click).toEqual({ user_id: null, vehicle_id: null });
+    const [kept] = await sql<{ n: number }[]>`select count(*)::int as n from offer_conversion where click_id = ${subid}`;
+    expect(kept.n).toBe(1);
   });
 });

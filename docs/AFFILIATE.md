@@ -346,7 +346,8 @@ OFFER_<ID>_URL_DE / _FR / _IT     # Tracking-Link je Sprache, vom Netzwerk (nur 
 OFFER_<ID>_NAME                   # Anzeigename, z. B. auf der Zwischenseite
 OFFER_<ID>_SUBID_PARAM            # Parameter für die Klick-ID, Standard subid
 OFFER_<ID>_POSTBACK_SECRET        # zum Prüfen der Postbacks
-OFFER_<ID>_REPORT_API_KEY         # optional, für den täglichen Abgleich
+OFFER_<ID>_REPORT_URL             # optional, für den täglichen Abgleich (https, JSON)
+OFFER_<ID>_REPORT_API_KEY         # optional, Bearer-Token für den Report
 ```
 
 Dazu ein Eintrag in `.env.example`, in der Tabelle «Testmodus / Produktiv» im README und eine Statuszeile in `systemStatus()` im Admin.
@@ -453,6 +454,14 @@ B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Test
     - `OFFERS_DRIVER` entfällt. Der Testpartner wird mit `OFFERS_CAR_INSURANCE_PARTNER=mock` gewählt, ein echter Partner mit seiner ID und `OFFER_<ID>_URL_DE` (FR, IT optional), `OFFER_<ID>_NAME`, `OFFER_<ID>_SUBID_PARAM`.
     - Echte Partner starten ohne Vorausfüllen. Die Zuordnung der Felder kommt erst mit der Dokumentation des Partners (B6).
     - Impressionen zählen nur die hervorgehobene Platzierung im Wechselfenster, nicht den dezenten Link.
+- B4 erledigt:
+  - Postback `GET/POST /api/offers/postback/[network]` (`mock`, `generic`), geprüft mit `OFFER_<ID>_POSTBACK_SECRET` (Header `x-postback-secret` oder Parameter `secret`).
+  - Speichern ist idempotent pro Transaktion. «paid» ist endgültig. Conversions ohne bekannten Klick bleiben erhalten.
+  - Parameter: `subid`, `txid`, `type` (lead/sale), `status`, `commission`, `currency`, `occurred_at`. Gespeichert werden nur diese, nie Personendaten.
+  - Täglicher Abgleich `/api/cron/offers-sync` (05:15). Generisch: `OFFER_<ID>_REPORT_URL` und `OFFER_<ID>_REPORT_API_KEY`, JSON mit denselben Feldern. Ohne Report-Schnittstelle meldet er `no_report_api`.
+  - Admin-Abschnitt «Partnerangebote», CSV unter `/api/admin/offers`, Statuszeile im System-Block.
+  - Klicks im Datenexport. Aufräum-Cron: Personenbezug nach 13 Monaten entfernt, Provisionsdaten nach 10 Jahren gelöscht.
+  - Abweichung vom Plan: Postbacks werden auch bei `OFFERS_ENABLED=false` angenommen, solange der Partner konfiguriert ist, damit keine Provision verloren geht.
 
 ---
 

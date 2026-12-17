@@ -27,12 +27,13 @@ Diese Anleitung beschreibt den Weg vom Repo zum produktiven Betrieb. Grundlage s
 | Zahlung | Stripe Billing (CHF, TWINT, Karte, Apple Pay, Google Pay) | Checkout und Kundenportal von Stripe |
 | KI | Eigener Anbieter, OpenAI-kompatibel | Nur für den Ausweis-Scan |
 
-Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer <CRON_SECRET>`:
+Täglich laufen drei Cron-Jobs (`vercel.json`), alle mit `Authorization: Bearer <CRON_SECRET>`:
 
 | Pfad | Zeit (UTC) | Aufgabe |
 |---|---|---|
 | `/api/cron/reminders` | 06:00 | Fällige Erinnerungen per E-Mail und Push |
 | `/api/cron/cleanup` | 03:30 | Abgelaufene Scans und Uploads, Sitzungen, Rate-Limits und alte Protokolle löschen |
+| `/api/cron/offers-sync` | 05:15 | Status der Partner-Provisionen mit dem Report des Netzwerks abgleichen (ohne Report-Schnittstelle: nichts zu tun) |
 
 ---
 
@@ -77,7 +78,7 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
 5. **Preview-Deployments** nie mit der Produktionsdatenbank oder echten Stripe-Schlüsseln betreiben. Am einfachsten setzt man für *Preview* eigene Werte: `BILLING_MODE=mock`, `EMAIL_DRIVER=console`, `AI_PROVIDER=mock` und eine separate Datenbank. Sonst lässt man Previews ohne Datenbank laufen und nutzt sie nur für die öffentliche Website.
 6. **Cron:**
    - Vercel sendet `CRON_SECRET` automatisch als Bearer-Token, wenn die Variable gesetzt ist.
-   - Unter *Settings → Cron Jobs* prüfen, ob beide Jobs angelegt sind.
+   - Unter *Settings → Cron Jobs* prüfen, ob alle drei Jobs angelegt sind.
    - Ein Job lässt sich dort manuell auslösen.
 
 ---

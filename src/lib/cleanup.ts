@@ -20,6 +20,10 @@ export const RETENTION = {
   contactMs: 365 * DAY,
   /** Local email outbox (console driver only). */
   outboxMs: 30 * DAY,
+  /** Clicks on partner offers: the link to the person (user, vehicle) is removed after 13 months. */
+  offerClickPersonalMs: 395 * DAY,
+  /** Commission data (clicks without personal reference, conversions): business records, Art. 958f OR. */
+  offerRecordsMs: 3653 * DAY,
 };
 
 const MAX_UPLOAD_DELETES = 2000;
@@ -36,6 +40,8 @@ export type CleanupReport = {
   auditEvents: number;
   contactMessages: number;
   emailOutbox: number;
+  offerClicksAnonymised: number;
+  offerRecords: number;
 };
 
 function count(result: unknown): number {
@@ -105,6 +111,14 @@ export async function runCleanup(now = new Date()): Promise<CleanupReport> {
   const auditEvents = await db.execute(sql`delete from audit_log where created_at < ${ago(RETENTION.auditMs)}::timestamptz`);
   const contactMessages = await db.execute(sql`delete from contact_message where created_at < ${ago(RETENTION.contactMs)}::timestamptz`);
   const emailOutbox = await db.execute(sql`delete from email_outbox where created_at < ${ago(RETENTION.outboxMs)}::timestamptz`);
+  const offerClicksAnonymised = await db.execute(sql`
+    update offer_click set user_id = null, vehicle_id = null
+    where (user_id is not null or vehicle_id is not null) and created_at < ${ago(RETENTION.offerClickPersonalMs)}::timestamptz`);
+  const offerConversions = await db.execute(sql`delete from offer_conversion where occurred_at < ${ago(RETENTION.offerRecordsMs)}::timestamptz`);
+  const offerClicks = await db.execute(sql`delete from offer_click where created_at < ${ago(RETENTION.offerRecordsMs)}::timestamptz`);
+  await db.execute(sql`delete from offer_impression_daily where day < ${ago(RETENTION.offerRecordsMs).slice(0, 10)}::date`);
+  // «Nicht jetzt» and answered questions are only needed until their date.
+  await db.execute(sql`delete from offer_dismissal where until < ${ago(30 * DAY).slice(0, 10)}::date`);
 
   return {
     appRateLimits: true,
@@ -118,5 +132,7 @@ export async function runCleanup(now = new Date()): Promise<CleanupReport> {
     auditEvents: count(auditEvents),
     contactMessages: count(contactMessages),
     emailOutbox: count(emailOutbox),
+    offerClicksAnonymised: count(offerClicksAnonymised),
+    offerRecords: count(offerConversions) + count(offerClicks),
   };
 }

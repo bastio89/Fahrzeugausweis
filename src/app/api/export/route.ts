@@ -41,12 +41,13 @@ export async function GET(request: NextRequest) {
 
   const vehicleIds = vehicles.map((v) => v.id);
   const [user] = await db.select().from(schema.user).where(eq(schema.user.id, userId));
-  const [reminders, documents, odometer, holders, sub] = await Promise.all([
+  const [reminders, documents, odometer, holders, sub, clicks] = await Promise.all([
     db.select().from(schema.reminder).where(eq(schema.reminder.userId, userId)),
     db.select().from(schema.document).where(eq(schema.document.userId, userId)),
     db.select().from(schema.odometerEntry).where(eq(schema.odometerEntry.userId, userId)),
     vehicleIds.length ? db.select().from(schema.holderData).where(inArray(schema.holderData.vehicleId, vehicleIds)) : Promise.resolve([]),
     db.select().from(schema.subscription).where(eq(schema.subscription.userId, userId)),
+    db.select().from(schema.offerClick).where(eq(schema.offerClick.userId, userId)),
   ]);
   const holderByVehicle = new Map(
     holders.map((h) => {
@@ -70,6 +71,10 @@ export async function GET(request: NextRequest) {
         pushReminders: user.pushReminders,
         storeHolderData: user.storeHolderData,
         keepScanImages: user.keepScanImages,
+        offersInApp: user.offersInApp,
+        offersEmail: user.offersEmail,
+        offersEmailConsentAt: user.offersEmailConsentAt,
+        offersDataSharing: user.offersDataSharing,
       },
     },
     subscription: sub[0] ? { plan: sub[0].plan, status: sub[0].status, interval: sub[0].interval, currentPeriodEnd: sub[0].currentPeriodEnd } : null,
@@ -79,6 +84,15 @@ export async function GET(request: NextRequest) {
     costs: costs.map((c) => ({ ...c, userId: undefined })),
     fuel: fuel.map((f) => ({ ...f, userId: undefined })),
     odometer: odometer.map((o) => ({ ...o, userId: undefined })),
+    // Clicks on partner offers: date, partner and the names of the fields handed over (docs/AFFILIATE.md 5.8)
+    offerClicks: clicks.map((c) => ({
+      date: c.createdAt,
+      partner: c.partnerId,
+      placement: c.placement,
+      vehicle: c.vehicleId ? names.get(c.vehicleId) : undefined,
+      dataShared: c.dataShared,
+      sharedFields: c.sharedFields ?? [],
+    })),
   };
   return new NextResponse(JSON.stringify(payload, null, 2), {
     headers: {
