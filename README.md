@@ -5,6 +5,7 @@ Web-App für Fahrzeughalterinnen und -halter in der Schweiz: Fahrzeugausweis fot
 > Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden.
 
 - Produkt- und Umsetzungsplan: [`docs/PLAN.md`](docs/PLAN.md), mit Umsetzungsstand und Abweichungen in Abschnitt 16
+- Partnerangebote Autoversicherung (Affiliate), Plan: [`docs/AFFILIATE.md`](docs/AFFILIATE.md)
 - Betrieb und Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - Erkennungsqualität messen: [`eval/README.md`](eval/README.md)
 

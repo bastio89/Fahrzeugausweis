@@ -152,7 +152,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 - **Familien- und Team-Konten** (mehrere Benutzer pro Garage).
 - **Flottenfunktionen** (Fahrerzuordnung, Exporte, Kostenstellen).
 - **Native Apps** mit Capacitor-Wrapper um die PWA, falls App-Store-Präsenz nötig ist.
-- **Partner-Integrationen** (Versicherungsvergleich, Occasionsbewertung, Garagenbuchung), nur mit echten Verträgen.
+- **Partner-Integrationen** (Versicherungsvergleich, Occasionsbewertung, Garagenbuchung), nur mit echten Verträgen. Der Versicherungsvergleich wird vorgezogen: Plan in [AFFILIATE.md](AFFILIATE.md).
 
 ---
 
