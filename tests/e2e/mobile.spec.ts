@@ -33,6 +33,29 @@ test.describe("Mobile Darstellung", () => {
     }
   });
 
+  test("Menü öffnet sich als ganze Seite, auch nach dem Scrollen, und führt zur Seite", async ({ page }) => {
+    const menuButton = page.getByRole("button", { name: "Menü" });
+    const sheet = page.locator("#mobile-menu");
+    for (const scroll of [0, 900]) {
+      await page.goto("/de");
+      await page.evaluate((y) => window.scrollTo(0, y), scroll);
+      await menuButton.click();
+      await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+      await expect(sheet).toBeVisible();
+      // the sheet fills the screen below the bar (it once collapsed to a few pixels inside the header)
+      const box = await sheet.boundingBox();
+      const viewport = page.viewportSize();
+      expect(box && viewport && box.height).toBeGreaterThan((viewport?.height ?? 0) * 0.7);
+      await expect(sheet.getByRole("link", { name: "Kontakt" })).toBeInViewport();
+      await menuButton.click();
+      await expect(sheet).toBeHidden();
+    }
+    await menuButton.click();
+    await sheet.getByRole("link", { name: "Preise" }).click();
+    await expect(page).toHaveURL(/\/de\/pricing$/);
+    await expect(sheet).toBeHidden();
+  });
+
   test("App-Seiten laufen nicht seitlich über und haben eine Navigation unten", async ({ page }) => {
     await registerAndVerify(page);
     await expect(page.getByRole("navigation", { name: "App" }).last()).toBeVisible();

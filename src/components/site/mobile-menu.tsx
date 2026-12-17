@@ -1,12 +1,19 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 
-/** Full-height sheet that drops from the header (same path in and out). */
+const noop = () => () => {};
+
+/**
+ * Full-height sheet that drops from the header (same path in and out).
+ * The sheet is rendered into <body>: the header uses backdrop-filter, which would make it the
+ * containing block of anything position: fixed inside it and squeeze the sheet to the bar's height.
+ */
 export function MobileMenu({
   links,
   label,
@@ -20,6 +27,8 @@ export function MobileMenu({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const onClient = useSyncExternalStore(noop, () => true, () => false);
+  const sheet = useRef<HTMLDivElement>(null);
 
   // Close when the route changes
   const [lastPath, setLastPath] = useState(pathname);
@@ -35,6 +44,8 @@ export function MobileMenu({
     root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
+    // keyboard users land in the sheet, which lives at the end of the document
+    sheet.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     return () => {
       root.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
@@ -66,42 +77,47 @@ export function MobileMenu({
           />
         </span>
       </button>
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="glass-chrome fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink-900 motion-safe:animate-[sheet-in_320ms_var(--ease-out-soft)]"
-      >
-        <nav aria-label={label} className="flex flex-col pt-4">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="group flex items-center justify-between border-b border-ink-200/70 py-4 text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-900"
-            >
-              {l.label}
-              <ChevronRight className="h-5 w-5 text-ink-400 transition-transform group-active:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-8 grid grid-cols-2 gap-3">
-          <Link
-            href="/login"
-            onClick={() => setOpen(false)}
-            className="pressable inline-flex h-12 items-center justify-center rounded-full border border-ink-200 bg-white font-semibold text-ink-900"
+      {onClient &&
+        createPortal(
+          <div
+            ref={sheet}
+            id="mobile-menu"
+            hidden={!open}
+            className="glass-chrome fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto md:hidden px-5 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink-900 motion-safe:animate-[sheet-in_320ms_var(--ease-out-soft)]"
           >
-            {loginLabel}
-          </Link>
-          <Link
-            href="/register"
-            onClick={() => setOpen(false)}
-            className="pressable inline-flex h-12 items-center justify-center rounded-full bg-brand-700 font-semibold text-white"
-          >
-            {registerLabel}
-          </Link>
-        </div>
-        <LocaleSwitcher className="mt-8 justify-center" />
-      </div>
+            <nav aria-label={label} className="flex flex-col pt-4">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="group flex items-center justify-between border-b border-ink-200/70 py-4 text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-900"
+                >
+                  {l.label}
+                  <ChevronRight className="h-5 w-5 text-ink-400 transition-transform group-active:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-8 grid gap-3">
+              <Link
+                href="/register"
+                onClick={() => setOpen(false)}
+                className="pressable inline-flex h-12 items-center justify-center rounded-full bg-brand-700 px-5 font-semibold text-white"
+              >
+                {registerLabel}
+              </Link>
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="pressable inline-flex h-12 items-center justify-center rounded-full border border-ink-200 bg-white px-5 font-semibold text-ink-900"
+              >
+                {loginLabel}
+              </Link>
+            </div>
+            <LocaleSwitcher className="mt-8 justify-center" />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
