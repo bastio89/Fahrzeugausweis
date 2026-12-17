@@ -15,11 +15,25 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className, tone = "default" }: { className?: string; tone?: "default" | "current" }) {
+/** Mark and name; with `tagline`, the subtitle (meta.tagline) as a small second line. */
+export function Logo({
+  className,
+  tone = "default",
+  tagline,
+}: {
+  className?: string;
+  tone?: "default" | "current";
+  tagline?: string;
+}) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 font-semibold", tone === "default" && "text-ink-900", className)}>
       <LogoMark className="h-8 w-8 drop-shadow-[0_2px_6px_rgb(10_117_101/0.25)]" />
-      <span className="text-[1.0625rem] tracking-[-0.02em]">{brand.name}</span>
+      <span className="flex flex-col">
+        <span className="text-[1.0625rem] leading-tight tracking-[-0.02em]">{brand.name}</span>
+        {tagline && (
+          <span className="text-[0.6875rem] leading-tight font-medium opacity-60">{tagline}</span>
+        )}
+      </span>
     </span>
   );
 }

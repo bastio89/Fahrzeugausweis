@@ -9,7 +9,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { title: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "Fahrzeugausweis";
+  const title = data.title || "Veholio";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

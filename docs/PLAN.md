@@ -1,6 +1,6 @@
 # Fahrzeugausweis-App Schweiz – Produkt- und Umsetzungsplan
 
-> Arbeitstitel: **«Fahrzeugausweis»** (Name, Logo und Farben zentral konfigurierbar, finaler Name vor dem Launch).
+> Name: **Veholio** mit Untertitel «Dein Fahrzeugausweis, digital» (seit 17.12.2026, siehe Abschnitt 14; vorher Arbeitstitel «Fahrzeugausweis»).
 > Stand: 16.12.2026 · Status: **Grundsatzentscheide getroffen (Abschnitt 14), Umsetzung noch nicht gestartet**
 
 ---
@@ -373,7 +373,7 @@ User ─┬─ Session / Account (Auth)
 
 **Weitere Klärungen:**
 - **MWST** ab CHF 100'000 Umsatz.
-- **Markenrecherche:** «Fahrzeugausweis» ist beschreibend und daher schwer schützbar. Ein unterscheidungskräftiger Markenname ist ratsam.
+- **Markenrecherche:** «Fahrzeugausweis» ist beschreibend und daher schwer schützbar. Deshalb heisst die App seit 17.12.2026 **Veholio** (siehe Abschnitt 14). Vor dem Kauf der Domain auf Swissreg prüfen, auch ähnlich klingende Marken in den Klassen 9 und 42.
 
 **Empfehlung:** Die rechtlichen Texte entwerfe ich als Vorlage. **Vor dem Launch sollte eine Fachperson sie prüfen.**
 
@@ -455,6 +455,14 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 | Preise | **Gratis** (3 Fahrzeuge) · **Plus** CHF 3.90/Monat oder 39/Jahr · **Pro** CHF 9.90/Monat oder 99/Jahr |
 | Testfotos | **1 bis 5 echte Fotos** von dir, ergänzt durch Muster-Ausweise und Live-Messung |
 
+### Entschieden am 17.12.2026
+
+| Thema | Entscheid |
+|---|---|
+| Name | **Veholio** (Fahrzeug, véhicule, veicolo + Folio, also «Fahrzeugmappe»), immer mit Untertitel: DE «Dein Fahrzeugausweis, digital», FR «Votre permis de circulation, numérique», IT «La tua licenza di circolazione, digitale» |
+| Warum nicht «Fahrzeugausweis» | `fahrzeugausweis.ch` ist seit 2008 vergeben und leitet auf fahrzeugschein.de weiter; das Wort ist beschreibend und kaum als Marke schützbar, wirkt amtlich und ist nur deutsch. Als Suchbegriff bleibt es im Untertitel und in den Inhalten. |
+| Domain | **veholio.ch** (am 17.12.2026 frei, veholio.com ebenfalls). Noch zu registrieren, vorher Markenprüfung auf Swissreg. |
+
 ### Noch offen (blockiert den Start nicht, muss aber vor dem Launch geklärt sein)
 
 1. **KI-Anbieter im Detail:** Name, Modell, Serverstandort, Datenaufbewahrung und Training. Das braucht es für Datenschutzerklärung und Auftragsbearbeitungsvertrag.
@@ -462,7 +470,7 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 3. **Gegenlesen FR/IT:** Wer liest die Übersetzungen vor dem Launch?
 4. **Impressum:** Firmenname, Adresse und Kontakt-E-Mail.
 5. **E-Mail-Anbieter** für den Versand (Bestätigungen, Erinnerungen).
-6. **Finaler Name und Domain**, inkl. Markenprüfung (z. B. Swissreg).
+6. **Markenprüfung für «Veholio»** auf Swissreg, danach `veholio.ch` registrieren.
 7. **Rechtstexte** von einer Fachperson prüfen lassen.
 
 ## 15. Quellen
