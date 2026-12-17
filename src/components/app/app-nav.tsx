@@ -62,7 +62,7 @@ export function BottomNav() {
       aria-label="App"
       className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.625rem)] z-40 mx-auto max-w-md lg:hidden no-print"
     >
-      <div className="glass grid grid-cols-5 items-end rounded-[1.75rem] px-1.5 pt-1.5 pb-1.5 shadow-float">
+      <div className="glass grid grid-cols-5 items-end rounded-[1.75rem] px-1 pt-1.5 pb-1.5 shadow-float">
         {items.map(({ href, key, icon: Icon, ...rest }) => {
           const active = isActive(href, "exact" in rest ? rest.exact : false);
           if (key === "scan") {
@@ -86,12 +86,12 @@ export function BottomNav() {
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "pressable flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] font-semibold tracking-[-0.01em]",
+                "pressable flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl py-1 text-[10px] font-medium tracking-[-0.015em] max-[389px]:tracking-[-0.04em] max-[359px]:text-[9px]",
                 active ? "text-brand-700" : "text-ink-500",
               )}
             >
               <Icon className={cn("h-[1.375rem] w-[1.375rem]", active && "stroke-[2.25]")} aria-hidden="true" />
-              <span className="max-w-full truncate px-0.5">{t(key)}</span>
+              <span className="max-w-full truncate">{t(key)}</span>
             </Link>
           );
         })}
