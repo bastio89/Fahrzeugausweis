@@ -67,6 +67,58 @@ body {
   background: rgb(18 181 150 / 0.25);
 }
 
+/* ---------- Date fields ----------
+ * Safari (Mac and iPhone) lays out the inside of date fields on its own: the value sits at the
+ * top, and on the iPhone the field keeps a minimum width and runs into the field next to it.
+ * A fixed 1.5rem line plus padding fills the 2.75rem field exactly, so the value is centred.
+ */
+@layer base {
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"] {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 0.5625rem;
+    line-height: 1.5rem;
+    text-align: left;
+  }
+
+  /* iPhone and iPad only: without the system look the field keeps the size it is given */
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  /* One rule per pseudo-element: a browser drops a whole rule if it does not know one of them */
+  ::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    margin: 0;
+    text-align: left;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+    padding: 0;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit-day-field {
+    padding-block: 0;
+  }
+  ::-webkit-datetime-edit-month-field {
+    padding-block: 0;
+  }
+  ::-webkit-datetime-edit-year-field {
+    padding-block: 0;
+  }
+}
+
 /* ---------- Typography: tracking and leading follow the size ---------- */
 
 @utility text-display {

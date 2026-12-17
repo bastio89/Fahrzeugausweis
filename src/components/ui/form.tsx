@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "block w-full rounded-xl border border-ink-200 bg-white px-3.5 text-[0.9375rem] text-ink-900 shadow-[0_1px_2px_rgb(15_18_22/0.04)] transition-[border-color,box-shadow] placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-ink-50 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15";
+  "block w-full min-w-0 rounded-xl border border-ink-200 bg-white px-3.5 text-[0.9375rem] text-ink-900 shadow-[0_1px_2px_rgb(15_18_22/0.04)] transition-[border-color,box-shadow] placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-ink-50 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(fieldBase, "h-11", className)} {...props} />;
@@ -40,7 +40,7 @@ export function Field({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <div className={cn("min-w-0", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {hint && !error && <p className="mt-1 text-xs text-ink-500">{hint}</p>}
