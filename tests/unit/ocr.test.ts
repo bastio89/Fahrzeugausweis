@@ -1,41 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  cleanOcrFields,
-  extractFieldsFromWords,
-  fallbackFromText,
-  fixDigits,
-  judgeOcr,
-  readRegistrationFromOcr,
-  type OcrWord,
-} from "@/lib/scan/ocr";
+import { cleanOcrFields, completeFromText, fallbackFromText, fixDigits, judgeOcr, type OcrFields } from "@/lib/scan/ocr";
 import { chooseScanPath, parseOcrPayload } from "@/lib/scan";
-
-/** Builds word boxes like the MUSTER layout: number + label on top, value below, 3 columns. */
-function grid(cells: { nr: string; label: string; value: string; conf?: number }[], cols = 3): OcrWord[] {
-  const words: OcrWord[] = [];
-  const colW = 500;
-  const word = (text: string, x: number, y: number, h: number, confidence = 92): OcrWord => ({
-    text,
-    confidence,
-    bbox: { x0: x, y0: y, x1: x + Math.max(1, text.length) * h * 0.6, y1: y + h },
-  });
-  cells.forEach((c, i) => {
-    const x = 40 + (i % cols) * (colW + 16);
-    const y = 112 + Math.floor(i / cols) * 108;
-    words.push(word(c.nr, x + 12, y + 10, 18));
-    let lx = x + 62;
-    for (const part of c.label.split(" ")) {
-      words.push(word(part, lx, y + 10, 18));
-      lx += part.length * 11 + 8;
-    }
-    let vx = x + 14;
-    for (const part of c.value.split(" ").filter(Boolean)) {
-      words.push(word(part, vx, y + 44, 28, c.conf ?? 92));
-      vx += part.length * 18 + 18;
-    }
-  });
-  return words;
-}
 
 const MUSTER_A: Record<string, string> = {
   "15": "ZH 123456",
@@ -58,52 +23,11 @@ const MUSTER_A: Record<string, string> = {
   "38": "ZH 02.05.2023",
 };
 
-const cellsOf = (values: Record<string, string>) =>
-  Object.entries(values).map(([nr, value]) => ({ nr, label: `Bezeichnung ${nr}`, value }));
-
-describe("OCR field mapping", () => {
-  it("maps values to field numbers in a grid", () => {
-    const { raw, confidence } = extractFieldsFromWords(grid(cellsOf(MUSTER_A)));
-    for (const [nr, v] of Object.entries(MUSTER_A)) {
-      if (v) expect(raw[nr], nr).toBe(v);
-    }
-    expect(confidence["23"]).toBeCloseTo(0.92);
-  });
-
-  it("does not take the next row's label as value of an empty cell", () => {
-    const { raw } = extractFieldsFromWords(grid(cellsOf(MUSTER_A)));
-    expect(raw["17"]).toBeUndefined();
-  });
-
-  it("ignores box borders read as characters", () => {
-    const words = grid(cellsOf({ "26": "grau", "31": "1500", "72": "EURO 6D" }));
-    const n26 = words.find((w) => w.text === "26")!;
-    n26.text = "(26";
-    n26.bbox.x0 -= 30;
-    n26.bbox.y0 -= 13;
-    words.find((w) => w.text === "Bezeichnung")!.text = "_Bezeichnung";
-    words.find((w) => w.text === "grau")!.text = "|grau";
-    expect(extractFieldsFromWords(words).raw).toEqual({ "26": "grau", "31": "1500", "72": "EURO 6D" });
-  });
-
-  it("drops holder fields", () => {
-    const { raw } = extractFieldsFromWords(
-      grid([
-        { nr: "07", label: "Geburtsdatum", value: "01.01.1980" },
-        { nr: "08", label: "Heimatort", value: "CH" },
-        { nr: "15", label: "Kontrollschild", value: "BE 45678" },
-      ]),
-    );
-    expect(raw).toEqual({ "15": "BE 45678" });
-  });
-
-  it("returns nothing without recognisable labels", () => {
-    expect(extractFieldsFromWords([]).raw).toEqual({});
-    expect(
-      extractFieldsFromWords([{ text: "Hallo", confidence: 90, bbox: { x0: 0, y0: 0, x1: 50, y1: 20 } }]).raw,
-    ).toEqual({});
-  });
-});
+/** OCR result as the browser sends it: cleaned values, Tesseract confidence. */
+function ocrResult(values: Record<string, string>, conf = 0.92): OcrFields {
+  const raw = cleanOcrFields(Object.fromEntries(Object.entries(values).filter(([, v]) => v)));
+  return { raw, confidence: Object.fromEntries(Object.keys(raw).map((nr) => [nr, conf])) };
+}
 
 describe("OCR cleanup", () => {
   it("fixes letters that look like digits", () => {
@@ -159,6 +83,16 @@ describe("OCR cleanup", () => {
     expect(cleanOcrFields({ "27": "12" })["27"]).toBe("12");
   });
 
+  it("keeps place names and drops the canton from the first registration", () => {
+    expect(cleanOcrFields({ "38": "Musterwil, 02.O5.2023", "36": "15.03.2019 ZH", "39": "10.06.2024 / ZH" })).toEqual({
+      "38": "Musterwil, 02.05.2023",
+      "36": "15.03.2019",
+      "39": "10.06.2024 ZH",
+    });
+    // Z in Arial is often read as 7
+    expect(cleanOcrFields({ "38": "7H 02.05.2023", "15": "7H 123456" })).toEqual({ "38": "ZH 02.05.2023", "15": "ZH 123456" });
+  });
+
   it("is idempotent", () => {
     const once = cleanOcrFields({ "15": "zh I23", "27": "5/2", "36": "I5.O3.2019", "23": "wvwzzz1kzaw000000" });
     expect(cleanOcrFields(once)).toEqual(once);
@@ -180,14 +114,15 @@ describe("OCR full-text fallback", () => {
   it("fills missing key fields from the full text", () => {
     const values = { ...MUSTER_A };
     delete values["18"];
-    const result = readRegistrationFromOcr(grid(cellsOf(values)), "… 123.456.789 …");
+    const result = completeFromText(ocrResult(values), "… 123.456.789 …");
     expect(result.raw["18"]).toBe("123.456.789");
     expect(result.confidence["18"]).toBeLessThanOrEqual(0.7);
+    expect(result.raw["23"]).toBe("WVWZZZ1KZAW000000");
   });
 });
 
 describe("OCR verdict", () => {
-  const ok = readRegistrationFromOcr(grid(cellsOf(MUSTER_A)), "");
+  const ok = ocrResult(MUSTER_A);
 
   it("accepts a complete, plausible result", () => {
     const v = judgeOcr(ok, "2026-01-01");

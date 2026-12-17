@@ -32,7 +32,10 @@ Muster «a» – das prüft nur, ob das Skript funktioniert, und sagt nichts üb
 `scripts/generate-samples.ts` erzeugt fünf erfundene Fahrzeuge in fünf Varianten (sauber, gedreht,
 unscharf, dunkel, Spiegelung) sowie ein Bild mit beiden Seiten. Alle Bilder tragen ein grosses «MUSTER»
 und den Hinweis «kein amtliches Dokument». Das Layout ist frei gestaltet und kein Nachbau des amtlichen
-Ausweises – für eine verlässliche Qualitätsaussage braucht es deshalb echte Fotos.
+Ausweises. Sie taugen deshalb nur für die KI: Die Texterkennung (`--engine ocr`) liest mit einer Vorlage der
+echten Fahrzeugseite (`src/lib/scan/form/`) und findet in diesen Bildern keine Seite. Für eine Aussage über
+die Texterkennung braucht es echte Fotos. Die E2E-Tests nehmen stattdessen ein Bildschirmfoto des
+Muster-Ausweises im Ratgeber (`/de/guide`), der dem echten Ausweis nachempfunden ist.
 
 ## Echte Fotos (bleiben lokal)
 

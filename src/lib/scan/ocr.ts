@@ -1,14 +1,11 @@
 /**
- * Auswertung einer Texterkennung (OCR), die im Browser des Nutzers läuft.
+ * Texterkennung (OCR) des Fahrzeugausweises ohne KI: gemeinsame Typen,
+ * Bereinigung der Feldwerte und die Entscheidung, ob das Ergebnis reicht.
  *
- * Die OCR liefert Wörter mit Position. Daraus wird hier die Zuordnung zu den
- * amtlichen Feldnummern gebaut: Eine Feldnummer ist ein zweistelliges Wort,
- * dem auf derselben Zeile ein Bezeichnungswort folgt; der Wert steht darunter,
- * links von der nächsten Spalte. Nur Fahrzeugfelder (keine Halterdaten) werden
- * übernommen.
- *
- * Reine Funktionen, ohne Abhängigkeit vom OCR-Paket: läuft im Browser und auf
- * dem Server (der Server prüft die Entscheidung «OCR reicht» nochmals).
+ * Das Lesen selbst steckt in `./form` (Vorlage der Fahrzeugseite, Ausrichtung
+ * am Foto, Feld für Feld lesen) und läuft im Browser des Nutzers. Diese Datei
+ * hat keine Abhängigkeit vom OCR-Paket: Der Server prüft die Entscheidung
+ * «OCR reicht» mit denselben Funktionen nochmals.
  */
 import { SPECIAL_PLATE_PREFIXES, SWISS_CANTONS } from "@/lib/registration/fields";
 import { cleanText, isValidStammnummer, isValidVin } from "@/lib/registration/normalize";
@@ -45,109 +42,6 @@ export const OCR_MIN_FIELDS = 10;
 /** Mindest-Sicherheit der Schlüsselfelder (0..1). */
 export const OCR_MIN_KEY_CONFIDENCE = 0.6;
 
-type Box = { t: string; c: number; x0: number; x1: number; y0: number; y1: number };
-
-/** Zeichen, die Tesseract aus Kastenrändern und Linien macht. */
-const EDGE_JUNK = /^[|_\[\](){}—–=~"'´`‘’“”«»:;,]+|[|_\[\](){}—–=~"'´`‘’“”«»:;,]+$/g;
-const LABEL_NR = /^\d{2}$/;
-const LABEL_WORD = /^[A-Za-zÄÖÜäöüÀ-ÿ1.]/;
-
-function toBoxes(words: OcrWord[]): Box[] {
-  return words
-    .map((w) => ({
-      t: w.text.trim().replace(EDGE_JUNK, ""),
-      c: Number.isFinite(w.confidence) ? w.confidence : 0,
-      x0: w.bbox.x0,
-      x1: w.bbox.x1,
-      y0: w.bbox.y0,
-      y1: w.bbox.y1,
-    }))
-    .filter((w) => w.t && w.x1 > w.x0 && w.y1 > w.y0);
-}
-
-const height = (b: Box) => b.y1 - b.y0;
-
-/** Feldnummern: zweistellige Zahl, rechts daneben (gleiche Zeile, nah) ein Bezeichnungswort. */
-function findLabels(boxes: Box[], h: number): Box[] {
-  return boxes.filter(
-    (w) =>
-      LABEL_NR.test(w.t) &&
-      boxes.some(
-        (o) =>
-          o !== w &&
-          LABEL_WORD.test(o.t) &&
-          Math.abs(o.y1 - w.y1) < h * 0.6 &&
-          o.x0 > w.x1 &&
-          o.x0 - w.x1 < h * 4,
-      ),
-  );
-}
-
-function median(values: number[]) {
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)] ?? 0;
-}
-
-/**
- * Ordnet erkannte Wörter den Feldnummern zu.
- * Ergebnis enthält nur Fahrzeugfelder; Halterfelder (01–14) werden verworfen.
- */
-export function extractFieldsFromWords(words: OcrWord[]): OcrFields {
-  const boxes = toBoxes(words);
-  const raw: Record<string, string> = {};
-  const confidence: Record<string, number> = {};
-
-  // Typische Höhe einer Feldnummer: aus allen zweistelligen Zahlen, Ausreisser (Kastenränder) zählen kaum
-  const numberHeights = boxes.filter((w) => LABEL_NR.test(w.t)).map(height);
-  if (!numberHeights.length) return { raw, confidence };
-  const h0 = median(numberHeights);
-  const labels = findLabels(boxes, h0);
-  if (!labels.length) return { raw, confidence };
-  const h = median(labels.map(height));
-
-  // Linke Kante einer Feldnummer; ein mitgelesener Kastenrand macht die Box links zu breit
-  const left = (l: Box) => Math.max(l.x0, l.x1 - h * 2);
-  // Spaltenanfänge = linke Kanten der Feldnummern auf der ganzen Seite
-  const cols = [...new Set(labels.map(left))]
-    .sort((a, b) => a - b)
-    .filter((x, i, a) => i === 0 || x - a[i - 1] > h * 3);
-  const rightOf = (l: Box) => {
-    const next = cols.find((x) => x > left(l) + h * 3);
-    return next !== undefined ? next - h * 0.5 : Infinity;
-  };
-  const sameRow = (a: Box, b: Box) => Math.abs(a.y1 - b.y1) < h * 0.6;
-
-  // Bezeichnungstexte (gleiche Zeile wie eine Feldnummer, bis zur nächsten Spalte) sind keine Werte
-  const labelText = new Set<Box>(labels);
-  for (const l of labels) {
-    const right = rightOf(l);
-    for (const w of boxes) if (sameRow(w, l) && w.x0 > l.x1 && w.x1 <= right) labelText.add(w);
-  }
-
-  for (const l of labels) {
-    if (!OCR_FIELD_SET.has(l.t) || raw[l.t] !== undefined) continue;
-    const right = rightOf(l);
-    // Nächste Feldnummer darunter in derselben Spalte begrenzt den Wert nach unten
-    const nextBelow = labels
-      .filter((o) => o !== l && o.y1 > l.y1 + h && Math.abs(left(o) - left(l)) < h * 3)
-      .reduce((min, o) => Math.min(min, o.y1 - h), Infinity);
-    const bottom = Math.min(l.y1 + h * 4, nextBelow - h * 0.3);
-    const below = boxes.filter(
-      (w) => !labelText.has(w) && w.y0 > l.y1 - h * 0.2 && w.y0 < bottom && w.x0 >= left(l) - h && w.x1 <= right,
-    );
-    if (!below.length) continue;
-    const top = Math.min(...below.map((w) => w.y0));
-    const firstLine = below.filter((w) => w.y0 < top + h * 1.2).sort((a, b) => a.x0 - b.x0);
-    const text = cleanText(firstLine.map((w) => w.t).join(" "));
-    if (!text) continue;
-    raw[l.t] = text;
-    confidence[l.t] = round2(firstLine.reduce((s, w) => s + w.c, 0) / firstLine.length / 100);
-  }
-  return { raw, confidence };
-}
-
-const round2 = (n: number) => Math.round(Math.max(0, Math.min(1, n)) * 100) / 100;
-
 // --- Bereinigung typischer OCR-Verwechslungen ---------------------------------
 
 const DIGIT_FIX: Record<string, string> = {
@@ -166,7 +60,7 @@ export function fixDigits(text: string): string {
 
 const CANTONS = new Set<string>([...SWISS_CANTONS, ...SPECIAL_PLATE_PREFIXES]);
 const TWO_LETTER_CANTONS = new Set<string>(SWISS_CANTONS);
-const LETTER_FIX: Record<string, string> = { "0": "O", "1": "I", "|": "I", l: "I", "2": "Z", "5": "S", "6": "G", "8": "B" };
+const LETTER_FIX: Record<string, string> = { "0": "O", "1": "I", "|": "I", l: "I", "2": "Z", "7": "Z", "5": "S", "6": "G", "8": "B" };
 
 /** Kantonskürzel, auch wenn die OCR einen Buchstaben als Ziffer gelesen hat ("T1" -> "TI"). */
 function asCanton(token: string): string | null {
@@ -207,6 +101,20 @@ function fixCantonPrefixed(text: string): string {
   return fixDigits(text);
 }
 
+/**
+ * 38 und 39: Kanton und Datum («ZH 10.06.2024», «10.06.2024 / ZH») oder Ort und
+ * Datum («Musterwil, 02.05.2023»). Ziffern werden nur im Datum korrigiert,
+ * damit der Ortsname heil bleibt.
+ */
+function fixPlaceDate(text: string): string {
+  const lead = splitLeadingCanton(text);
+  if (lead) return `${lead[0]} ${fixDigits(lead[1])}`.trim();
+  const tokens = text.trim().split(/[\s/]+/);
+  const last = tokens.length > 1 ? asCanton(tokens[tokens.length - 1]) : null;
+  if (last) return `${fixDigits(tokens.slice(0, -1).join(" "))} ${last}`;
+  return text.replace(/[0-9OoQDIl|!SB][0-9OoQDIl|!SB.,]{5,}/g, (t) => (/\d/.test(t) ? fixDigits(t) : t));
+}
+
 const DATE_FIELDS = new Set(["36", "38", "39"]);
 
 /** "20.112022" oder "20112022" -> "20.11.2022" (fehlende Punkte). */
@@ -222,6 +130,7 @@ function fixSeats(text: string): string {
 }
 
 const NUMERIC_FIELDS = new Set(["18", "27", "30", "31", "32", "33", "35", "36", "37", "55", "76", "78"]);
+
 const CANTON_FIELDS = new Set(["15", "38", "39"]);
 
 /** Wendet die feldtypischen Korrekturen an. Unbekannte Felder werden verworfen. */
@@ -233,13 +142,13 @@ export function cleanOcrFields(raw: RawFieldTexts): Record<string, string> {
     if (!text) continue;
     if (NUMERIC_FIELDS.has(nr)) text = fixDigits(text).replace(/\s*([./])\s*/g, nr === "27" ? " $1 " : "$1");
     if (nr === "27") text = fixSeats(text);
-    else if (CANTON_FIELDS.has(nr)) {
-      text = fixCantonPrefixed(text);
-      if (nr === "15") text = text.replace(/(\d)\s+(?=\d)/g, "$1");
-    }
+    else if (nr === "15") text = fixCantonPrefixed(text).replace(/(\d)\s+(?=\d)/g, "$1");
+    else if (CANTON_FIELDS.has(nr)) text = fixPlaceDate(text);
     else if (nr === "23") text = text.toUpperCase().replace(/[\s\-.]/g, "");
     else if (nr === "24" || nr === "72") text = text.toUpperCase();
     if (DATE_FIELDS.has(nr)) text = fixDate(text);
+    // 36 ist nur ein Datum; ein mitgelesenes Kantonskürzel («15.03.2019 ZH») fällt weg
+    if (nr === "36") text = text.match(/\b\d{1,2}\.\d{1,2}\.\d{4}\b/)?.[0] ?? text;
     out[nr] = text.replace(/\s+/g, " ").trim();
   }
   return out;
@@ -268,11 +177,13 @@ export function fallbackFromText(fullText: string): Record<string, string> {
   return out;
 }
 
-/** Ganze Auswertung: Wörter + Gesamttext -> bereinigte Feldwerte mit Sicherheit. */
-export function readRegistrationFromOcr(words: OcrWord[], fullText: string): OcrFields {
-  const extracted = extractFieldsFromWords(words);
-  const raw = cleanOcrFields(extracted.raw);
-  const confidence = { ...extracted.confidence };
+/**
+ * Ergänzt Stammnummer und Fahrgestellnummer aus dem Gesamttext, wenn sie in
+ * ihrem Feld fehlen oder ungültig sind (z. B. weil die Zelle unleserlich war).
+ */
+export function completeFromText(fields: OcrFields, fullText: string): OcrFields {
+  const raw = cleanOcrFields(fields.raw);
+  const confidence = { ...fields.confidence };
   for (const [nr, value] of Object.entries(fallbackFromText(fullText))) {
     const current = raw[nr];
     const currentValid = nr === "18" ? isValidStammnummer(current ?? null) : isValidVin(current ?? null);
