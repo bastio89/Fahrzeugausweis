@@ -15,7 +15,7 @@ export function KwPsConverter() {
   const [ps, setPs] = useState(fmt(kwToPs(110)));
 
   return (
-    <div className="space-y-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+    <div className="space-y-4 rounded-3xl border border-ink-200/70 bg-white shadow-soft p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("kw")} htmlFor="kw">
           <Input

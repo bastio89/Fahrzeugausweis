@@ -35,7 +35,7 @@ export function PricingTable({
   return (
     <div>
       <div className="flex justify-center">
-        <div role="radiogroup" aria-label={t("title")} className="inline-flex rounded-full border border-ink-200 bg-white p-1 shadow-sm">
+        <div role="radiogroup" aria-label={t("title")} className="inline-flex rounded-full bg-ink-900/[0.06] p-1">
           {(["month", "year"] as const).map((i) => (
             <button
               key={i}
@@ -44,13 +44,13 @@ export function PricingTable({
               aria-checked={interval === i}
               onClick={() => setInterval(i)}
               className={cn(
-                "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-                interval === i ? "bg-ink-900 text-white" : "text-ink-600 hover:text-ink-900",
+                "pressable min-h-9 rounded-full px-4 py-1.5 text-sm font-semibold",
+                interval === i ? "bg-white text-ink-950 shadow-soft" : "text-ink-600 hover:text-ink-900",
               )}
             >
               {i === "month" ? t("monthly") : t("yearly")}
               {i === "year" && (
-                <span className={cn("ml-2 rounded-full px-2 py-0.5 text-xs", interval === i ? "bg-brand-500" : "bg-brand-50 text-brand-800")}>
+                <span className={cn("ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-800")}>
                   {t("yearlySave")}
                 </span>
               )}
@@ -81,21 +81,21 @@ export function PricingTable({
             <div
               key={id}
               className={cn(
-                "relative flex flex-col rounded-2xl border bg-white shadow-sm",
-                compact ? "p-4" : "p-6",
-                popular ? "border-brand-600 ring-2 ring-brand-600/20" : "border-ink-200",
+                "relative flex flex-col rounded-[1.75rem] border bg-white",
+                compact ? "p-4" : "p-6 sm:p-7",
+                popular ? "border-brand-600 shadow-lift ring-4 ring-brand-500/15" : "border-ink-200/70 shadow-soft",
               )}
               data-testid={`plan-${id}`}
             >
               {popular && (
-                <span className="absolute -top-3 left-6 rounded-full bg-brand-700 px-3 py-0.5 text-xs font-semibold text-white">
+                <span className="absolute -top-3 left-6 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white shadow-[0_6px_14px_-6px_rgb(10_117_101/0.8)]">
                   {t("popular")}
                 </span>
               )}
               <PlanHeading className={cn("font-semibold", compact ? "text-base" : "text-lg")}>{t(id)}</PlanHeading>
               <p className="mt-1 text-sm text-ink-500">{t(`${id}Description`)}</p>
               <p className={cn("flex flex-wrap items-baseline gap-x-1", compact ? "mt-4" : "mt-6")}>
-                <span className={cn("font-bold tracking-tight", compact ? "text-2xl" : "text-4xl")}>{formatChf(price, locale)}</span>
+                <span className={cn("font-display font-bold tracking-[-0.03em]", compact ? "text-2xl" : "text-[2.5rem] leading-none")}>{formatChf(price, locale)}</span>
                 {id !== "free" && <span className="text-sm text-ink-500">{t("perMonthShort")}</span>}
               </p>
               <p className="mt-1 h-5 text-xs text-ink-500">

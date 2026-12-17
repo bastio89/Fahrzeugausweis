@@ -29,7 +29,7 @@ export function PhotoUpload({ vehicleId, hasPhoto }: { vehicleId: string; hasPho
             className="sr-only"
             onChange={() => formRef.current?.requestSubmit()}
           />
-          <span className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-ink-300 bg-white px-3 text-sm font-medium hover:bg-ink-50">
+          <span className="pressable inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 text-sm font-semibold text-ink-800 shadow-soft hover:bg-ink-50">
             <Camera className="h-4 w-4" aria-hidden="true" />
             {pending ? "…" : hasPhoto ? t("photoChange") : t("photo")}
           </span>

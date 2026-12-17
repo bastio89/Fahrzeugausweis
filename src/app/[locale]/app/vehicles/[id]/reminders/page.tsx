@@ -46,7 +46,7 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
         </form>
       )}
       <ReminderList open={open} done={done} locale={locale} showVehicle={false} returnTo={returnTo} emptyText={t("vehicleEmpty")} />
-      <details className="group rounded-2xl border border-ink-200 bg-white shadow-sm" data-testid="new-reminder">
+      <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-reminder">
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
           <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
           {t("new")}

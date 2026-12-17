@@ -107,7 +107,31 @@
     "finalTitle": "Prêt pour le garage numérique ?",
     "finalText": "Configuré en deux minutes. Gratuit, sans carte de crédit.",
     "notOfficialTitle": "L'app remplace-t-elle le permis de circulation ?",
-    "notOfficialText": "Non. L'app est une aide à la gestion et aux rappels. Vous devez toujours avoir le permis de circulation original dans le véhicule."
+    "notOfficialText": "Non. L'app est une aide à la gestion et aux rappels. Vous devez toujours avoir le permis de circulation original dans le véhicule.",
+    "videoPause": "Mettre la vidéo en pause",
+    "videoPlay": "Lire la vidéo",
+    "storyAlign": "Placez le permis dans le cadre",
+    "storyReading": "Lecture sur l'appareil …",
+    "storyCheckTitle": "Données reconnues",
+    "storyUncertain": "Vérifier",
+    "storyGarage": "Garage",
+    "storyNickname": "Voiture familiale",
+    "storyNextMfk": "Prochaine expertise",
+    "storyInDays": "dans 24 jours",
+    "driveEyebrow": "Garage numérique",
+    "driveTitle": "Tout sur votre véhicule. Toujours à portée de main.",
+    "driveText": "Données du permis, documents, coûts et échéances – pour chaque véhicule de votre ménage.",
+    "featuresEyebrow": "Fonctions",
+    "remindersEyebrow": "Rappels",
+    "notificationNow": "maintenant",
+    "notificationIn": "dans {days} jours",
+    "privacyEyebrow": "Protection des données",
+    "privacyPoint1": "Lu d'abord directement sur votre appareil",
+    "privacyPoint2": "Données du détenteur seulement si vous le souhaitez",
+    "privacyPoint3": "Aucun traceur publicitaire, aucune vente de données",
+    "pricingEyebrow": "Prix",
+    "guideEyebrow": "Guide",
+    "scrollHint": "Faire défiler vers le bas"
   },
   "features": {
     "title": "Fonctionnalités",
@@ -276,7 +300,9 @@
     "errorUserExists": "Un compte existe déjà avec cet e-mail.",
     "errorWeakPassword": "Le mot de passe est trop court (au moins 10 caractères).",
     "errorInvalidCode": "Le code est invalide.",
-    "errorRateLimit": "Trop de tentatives. Veuillez patienter un instant."
+    "errorRateLimit": "Trop de tentatives. Veuillez patienter un instant.",
+    "panelTitle": "Votre garage. Toujours sur vous.",
+    "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur."
   },
   "app": {
     "welcome": "Bonjour {name}",

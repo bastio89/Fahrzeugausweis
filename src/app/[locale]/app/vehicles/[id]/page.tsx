@@ -84,7 +84,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
               {facts.map((f) => (
                 <div key={f.label}>
                   <dt className="text-xs text-ink-500">{f.label}</dt>
-                  <dd className="mt-0.5 font-medium">{f.value}</dd>
+                  <dd className="mt-0.5 text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink-950">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -118,9 +118,11 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
                 const warn = warnings.find((w) => w.field === f.nr);
                 return (
                   <li key={f.nr}>
-                    <details className="group py-2.5">
-                      <summary className="flex cursor-pointer list-none items-baseline gap-3 [&::-webkit-details-marker]:hidden">
-                        <span className="w-7 shrink-0 font-mono text-xs text-brand-700">{f.nr}</span>
+                    <details className="group py-3">
+                      <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+                        <span className="inline-flex h-6 w-8 shrink-0 items-center justify-center self-start rounded-lg bg-brand-50 font-mono text-[11px] font-semibold text-brand-800 ring-1 ring-brand-700/10 ring-inset">
+                          {f.nr}
+                        </span>
                         <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
                           <span className="block text-sm text-ink-600 sm:w-44 sm:shrink-0">{localized(f.label, locale)}</span>
                           <span className="block min-w-0 break-words font-medium text-ink-900 sm:flex-1">
@@ -129,12 +131,11 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
                           </span>
                         </span>
                         {warn && <Badge tone="warning">{it(warn.code)}</Badge>}
-                        <span className="shrink-0 self-center text-xs text-ink-400 group-open:text-brand-700">
-                          <span className="hidden sm:inline group-open:sm:hidden">{t("explain")}</span>
-                          <CircleHelp className="h-4 w-4 sm:hidden" aria-label={t("explain")} />
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-400 transition-colors group-open:bg-brand-50 group-open:text-brand-700 group-hover:text-ink-700">
+                          <CircleHelp className="h-[1.125rem] w-[1.125rem]" aria-label={t("explain")} />
                         </span>
                       </summary>
-                      <p className="mt-2 ml-10 text-sm text-ink-600">{localized(f.explanation, locale)}</p>
+                      <p className="mt-2.5 ml-11 rounded-2xl bg-ink-50 px-3.5 py-2.5 text-sm leading-relaxed text-ink-600">{localized(f.explanation, locale)}</p>
                     </details>
                   </li>
                 );

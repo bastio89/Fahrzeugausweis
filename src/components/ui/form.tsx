@@ -2,26 +2,26 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "block w-full rounded-lg border border-ink-300 bg-white px-3 text-sm text-ink-900 shadow-sm placeholder:text-ink-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 disabled:bg-ink-50 aria-[invalid=true]:border-red-500";
+  "block w-full rounded-xl border border-ink-200 bg-white px-3.5 text-[0.9375rem] text-ink-900 shadow-[0_1px_2px_rgb(15_18_22/0.04)] transition-[border-color,box-shadow] placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-ink-50 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={cn(fieldBase, "h-10", className)} {...props} />;
+  return <input className={cn(fieldBase, "h-11", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(fieldBase, "min-h-24 py-2", className)} {...props} />;
+  return <textarea className={cn(fieldBase, "min-h-24 py-2.5", className)} {...props} />;
 }
 
 export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(fieldBase, "h-10 pr-8", className)} {...props}>
+    <select className={cn(fieldBase, "h-11 pr-9", className)} {...props}>
       {children}
     </select>
   );
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("mb-1.5 block text-sm font-medium text-ink-800", className)} {...props} />;
+  return <label className={cn("mb-1.5 block text-sm font-medium text-ink-700", className)} {...props} />;
 }
 
 export function Field({
@@ -53,7 +53,7 @@ export function Checkbox({ className, ...props }: React.InputHTMLAttributes<HTML
   return (
     <input
       type="checkbox"
-      className={cn("h-4 w-4 rounded border-ink-300 text-brand-700 focus:ring-brand-600", className)}
+      className={cn("h-[1.125rem] w-[1.125rem] rounded-md border-ink-300 accent-brand-700 focus:ring-brand-600", className)}
       {...props}
     />
   );

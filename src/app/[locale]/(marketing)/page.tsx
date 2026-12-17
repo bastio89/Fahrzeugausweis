@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BellRing, CalendarClock, Check, Languages, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Fuel, Languages, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/button";
-import { Container } from "@/components/site/section";
+import { Container, SectionHeading } from "@/components/site/section";
 import { JsonLd } from "@/components/site/json-ld";
-import { SampleDocument } from "@/components/guide/sample-document";
+import { LogoMark } from "@/components/site/logo";
 import { sampleFields } from "@/components/guide/sample-fields";
-import { FEATURES } from "@/content/features";
-import { PLANS } from "@/lib/plans";
+import { HeroFilm } from "@/components/home/hero";
+import { ScanStory } from "@/components/home/scan-story";
+import { DriveScene } from "@/components/home/drive-scene";
+import { PLANS, PLAN_IDS } from "@/lib/plans";
 import { brand } from "@/config/brand";
-import { appUrl, formatChf } from "@/lib/utils";
+import { appUrl, cn, formatChf } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -19,12 +22,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { ...pageMetadata({ locale, path: "", title: t("title"), description: t("description") }), title: { absolute: t("title") } };
 }
 
+const VEHICLES = ["pw", "motorrad", "wohnmobil", "lieferwagen", "anhaenger"] as const;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const f = await getTranslations("features");
   const g = await getTranslations("guide");
+  const p = await getTranslations("pricing");
+  const vt = await getTranslations("vehicleTypes");
   const meta = await getTranslations("meta");
 
   const jsonLd = {
@@ -50,139 +57,217 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     { icon: Sparkles, text: t("trustFree") },
   ];
 
-  const steps = [
-    { n: 1, title: t("step1Title"), text: t("step1Text") },
-    { n: 2, title: t("step2Title"), text: t("step2Text") },
-    { n: 3, title: t("step3Title"), text: t("step3Text") },
-  ];
+  const fields = sampleFields(locale);
+  const byNr = (nr: string) => fields.find((x) => x.nr === nr)!;
+  const docValues = Object.fromEntries(fields.filter((x) => x.side === "vehicle").map((x) => [x.nr, x.value === "—" ? "" : x.value]));
+  const checkFields = [
+    { nr: "15", uncertain: false },
+    { nr: "18", uncertain: false },
+    { nr: "24", uncertain: true },
+    { nr: "36", uncertain: false },
+    { nr: "30", uncertain: false },
+  ].map(({ nr, uncertain }) => {
+    const x = byNr(nr);
+    return { nr, label: x.label, value: x.unit ? `${x.value} ${x.unit}` : x.value, uncertain };
+  });
 
   const reminders = [
-    { label: t("reminderMfk"), tone: "bg-amber-100 text-amber-800", days: 24 },
-    { label: t("reminderVignette"), tone: "bg-sky-100 text-sky-800", days: 15 },
-    { label: t("reminderInsurance"), tone: "bg-violet-100 text-violet-800", days: 41 },
-    { label: t("reminderTires"), tone: "bg-emerald-100 text-emerald-800", days: 63 },
+    { label: t("reminderMfk"), when: t("notificationNow"), dot: "bg-glow-400" },
+    { label: t("reminderVignette"), when: t("notificationIn", { days: 15 }), dot: "bg-sky-400" },
+    { label: t("reminderInsurance"), when: t("notificationIn", { days: 41 }), dot: "bg-violet-400" },
+    { label: t("reminderTires"), when: t("notificationIn", { days: 63 }), dot: "bg-brand-400" },
   ];
+
+  const bento = [
+    { key: "scan", img: "/media/icon-scan.webp", span: "lg:col-span-2", tone: "bg-[linear-gradient(140deg,#ffffff_40%,#e3f6f0)]" },
+    { key: "reminders", img: "/media/icon-bell.webp", span: "", tone: "bg-[linear-gradient(160deg,#ffffff_45%,#fff1e2)]" },
+    { key: "documents", img: "/media/icon-docs.webp", span: "", tone: "bg-white" },
+    { key: "costs", img: "/media/icon-costs.webp", span: "", tone: "bg-white" },
+    { key: "fuel", img: null, span: "", tone: "bg-white" },
+  ] as const;
 
   return (
     <>
       <JsonLd data={jsonLd} />
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-ink-50">
-        <Container className="grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="text-sm font-semibold text-brand-700">{t("eyebrow")}</p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink-950 sm:text-5xl">{t("heroTitle")}</h1>
-            <p className="mt-5 text-lg text-ink-600">{t("heroSubtitle")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/register" className={buttonClasses("primary", "lg")}>
-                {t("heroCta")}
-              </Link>
-              <Link href="/guide" className={buttonClasses("outline", "lg")}>
-                {t("heroSecondary")}
-              </Link>
-            </div>
-            <ul className="mt-8 grid gap-2 text-sm text-ink-600 sm:grid-cols-2">
-              {trust.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative pb-12">
-            <SampleDocument
-              fields={sampleFields(locale)}
-              watermark={g("sample").split(" ")[0]}
-              holderTitle={g("holderSide")}
-              vehicleTitle={g("vehicleSide")}
-              fieldLabel={g("field", { nr: "{nr}" })}
-              moreLabel={g("moreAbout", { nr: "{nr}" })}
-              selectLabel={g("selectField")}
-              interactive={false}
-            />
-            <div className="absolute bottom-0 left-4 right-4 rounded-xl border border-ink-200 bg-white p-4 shadow-lg sm:left-auto sm:w-72">
-              <div className="flex items-start gap-3">
-                <span className="rounded-lg bg-amber-100 p-2 text-amber-700">
-                  <CalendarClock className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink-900">{t("reminderMfk")}</p>
-                  <p className="text-xs text-ink-500">VW Golf · ZH 123456</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
-      {/* How it works */}
-      <section className="py-20">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight">{t("howTitle")}</h2>
-            <p className="mt-3 text-ink-600">{t("howSubtitle")}</p>
+      {/* 1 — Hero film */}
+      <HeroFilm pauseLabel={t("videoPause")} playLabel={t("videoPlay")}>
+        <Container className="pb-[calc(env(safe-area-inset-bottom)+5rem)] sm:pb-20 lg:pb-24">
+          <p className="text-eyebrow text-white/80">{t("eyebrow")}</p>
+          <h1 className="text-display mt-3 max-w-4xl text-balance text-white">{t("heroTitle")}</h1>
+          <p className="text-lead mt-5 max-w-xl text-pretty text-white/80">{t("heroSubtitle")}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/register" className={buttonClasses("light", "lg")}>
+              {t("heroCta")}
+            </Link>
+            <Link href="/guide" className={buttonClasses("glass", "lg")}>
+              {t("heroSecondary")}
+            </Link>
           </div>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map((s) => (
-              <li key={s.n} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 font-semibold text-white">
-                  {s.n}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-ink-600">{s.text}</p>
+          <ul className="mt-9 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-white/75 sm:flex">
+            {trust.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2">
+                <Icon className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+                {text}
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
-      </section>
+      </HeroFilm>
 
-      {/* Features */}
-      <section className="bg-white py-20">
+      {/* Trust strip for phones (the hero keeps only the essentials there) */}
+      <Container className="pt-8 sm:hidden">
+        <ul className="grid grid-cols-2 gap-2.5 text-[0.8125rem] leading-snug text-ink-700">
+          {trust.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-start gap-2 rounded-2xl bg-white p-3 shadow-soft">
+              <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </ul>
+      </Container>
+
+      {/* 2 — How it works, told by scrolling */}
+      <ScanStory
+        docValues={docValues}
+        checkFields={checkFields}
+        text={{
+          eyebrow: t("howTitle"),
+          title: t("howSubtitle"),
+          steps: [
+            { title: t("step1Title"), text: t("step1Text") },
+            { title: t("step2Title"), text: t("step2Text") },
+            { title: t("step3Title"), text: t("step3Text") },
+          ],
+          align: t("storyAlign"),
+          reading: t("storyReading"),
+          checkTitle: t("storyCheckTitle"),
+          uncertain: t("storyUncertain"),
+          save: (await getTranslations("common"))("save"),
+          garage: t("storyGarage"),
+          nickname: t("storyNickname"),
+          nextMfk: t("storyNextMfk"),
+          inDays: t("storyInDays"),
+          watermark: g("sample").split(" ")[0],
+          upcoming: [
+            { label: t("reminderVignette"), when: t("notificationIn", { days: 15 }), dot: "bg-sky-400" },
+            { label: t("reminderInsurance"), when: t("notificationIn", { days: 41 }), dot: "bg-violet-400" },
+          ],
+        }}
+      />
+
+      {/* 3 — The drive: digital garage */}
+      <DriveScene>
+        <div className="mx-auto max-w-3xl px-5 pt-24 text-center sm:pt-28">
+          <p className="text-eyebrow text-brand-800">{t("driveEyebrow")}</p>
+          <h2 className="text-headline mt-3 text-balance text-ink-950">{t("driveTitle")}</h2>
+          <p className="text-lead mx-auto mt-4 max-w-xl text-pretty text-ink-700">{t("driveText")}</p>
+        </div>
+      </DriveScene>
+
+      {/* 4 — Features bento (slides over the end of the drive like a sheet) */}
+      <section className="relative z-10 -mt-12 rounded-t-[2.5rem] bg-white py-24 shadow-[0_-20px_40px_-20px_rgb(15_18_22/0.18)] sm:py-32">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight">{t("featuresTitle")}</h2>
-            <p className="mt-3 text-ink-600">{t("featuresSubtitle")}</p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.filter((x) => x.highlight).map(({ key, icon: Icon }) => (
-              <div key={key} className="rounded-2xl border border-ink-200 p-6">
-                <Icon className="h-6 w-6 text-brand-700" aria-hidden="true" />
-                <h3 className="mt-4 font-semibold">{f(`${key}Title`)}</h3>
-                <p className="mt-2 text-sm text-ink-600">{f(`${key}Text`)}</p>
-              </div>
+          <SectionHeading eyebrow={t("featuresEyebrow")} title={t("featuresTitle")} text={t("featuresSubtitle")} />
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {bento.map(({ key, img, span, tone }) => (
+              <article
+                key={key}
+                className={cn("reveal relative overflow-hidden rounded-[2rem] border border-ink-200/60 p-7 shadow-soft sm:p-8", span, tone)}
+              >
+                {img ? (
+                  <Image src={img} alt="" width={112} height={112} className={cn("h-24 w-24 object-contain", key === "scan" && "lg:absolute lg:top-8 lg:right-10 lg:h-40 lg:w-40")} />
+                ) : (
+                  <span className="inline-flex h-24 w-24 items-center justify-center">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-[linear-gradient(160deg,#34cfae,#0a7565)] text-white shadow-[0_12px_24px_-10px_rgb(10_117_101/0.8)]">
+                      <Fuel className="h-8 w-8" aria-hidden="true" />
+                    </span>
+                  </span>
+                )}
+                <h3 className={cn("mt-5 text-[1.375rem] font-semibold tracking-[-0.022em] text-ink-950", key === "scan" && "lg:mt-24 lg:text-[1.75rem]")}>
+                  {f(`${key}Title`)}
+                </h3>
+                <p className={cn("mt-2 leading-relaxed text-ink-600", key === "scan" && "lg:max-w-md lg:text-lg")}>{f(`${key}Text`)}</p>
+              </article>
             ))}
+            <article className="reveal relative overflow-hidden rounded-[2rem] bg-night-900 p-7 text-white shadow-lift sm:col-span-2 sm:p-8 lg:col-span-3">
+              <div className="grid items-end gap-8 lg:grid-cols-[1fr_2fr]">
+                <div>
+                  <Image src="/media/icon-key.webp" alt="" width={112} height={112} className="h-24 w-24 object-contain" />
+                  <h3 className="mt-5 text-[1.375rem] font-semibold tracking-[-0.022em]">{f("garageTitle")}</h3>
+                  <p className="mt-2 leading-relaxed text-white/70">{f("garageText")}</p>
+                </div>
+                <ul className="no-scrollbar -mx-7 flex snap-x gap-3 overflow-x-auto px-7 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+                  {VEHICLES.map((v) => (
+                    <li key={v} className="w-40 shrink-0 snap-start rounded-3xl bg-white/[0.06] p-3 ring-1 ring-white/10 lg:w-auto">
+                      <div className="relative aspect-[4/3]">
+                        <Image src={`/media/vehicle-${v}.webp`} alt="" fill sizes="160px" className="object-contain" />
+                      </div>
+                      <p className="mt-2 text-center text-xs font-medium text-white/75">{vt(v)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </div>
-          <div className="mt-10 text-center">
+          <div className="mt-12 text-center">
             <Link href="/features" className={buttonClasses("outline", "md")}>
-              {f("title")} →
+              {f("title")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </Container>
       </section>
 
-      {/* Guide teaser */}
-      <section className="py-20">
+      {/* 5 — Reminders over a winter evening */}
+      <section data-header-theme="dark" className="relative isolate overflow-hidden bg-night-950 py-24 text-white sm:py-32">
+        <Image src="/media/winter.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[70%_50%] opacity-90" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(6_18_21/0.9)_0%,rgb(6_18_21/0.65)_45%,rgb(6_18_21/0.15)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(6_18_21/0.88),rgb(6_18_21/0.55)_60%,rgb(6_18_21/0.8))]" />
         <Container className="grid items-center gap-12 lg:grid-cols-2">
+          <SectionHeading align="left" tone="dark" eyebrow={t("remindersEyebrow")} title={t("remindersTitle")} text={t("remindersText")} />
+          <ul className="mx-auto w-full max-w-md space-y-3" aria-label={t("remindersEyebrow")}>
+            {reminders.map((r) => (
+              <li key={r.label} className="reveal glass-dark flex items-center gap-3 rounded-[1.4rem] p-3.5 pr-4 shadow-float">
+                <LogoMark className="h-10 w-10 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-3 text-[0.75rem] text-white/60">
+                    <span className="font-semibold tracking-wide uppercase">{brand.name}</span>
+                    <span>{r.when}</span>
+                  </div>
+                  <p className="mt-0.5 flex items-center gap-2 truncate text-[0.9375rem] font-semibold">
+                    <span className={cn("h-2 w-2 shrink-0 rounded-full", r.dot)} aria-hidden="true" />
+                    {r.label}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* 6 — Guide teaser */}
+      <section className="py-24 sm:py-32">
+        <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight">{t("guideTitle")}</h2>
-            <p className="mt-4 text-lg text-ink-600">{t("guideText")}</p>
-            <Link href="/guide" className={buttonClasses("primary", "md", "mt-6")}>
+            <SectionHeading align="left" eyebrow={t("guideEyebrow")} title={t("guideTitle")} text={t("guideText")} />
+            <Link href="/guide" className={buttonClasses("primary", "lg", "mt-8")}>
               {t("guideCta")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {["18", "24", "30", "39"].map((nr) => {
-              const field = sampleFields(locale).find((x) => x.nr === nr)!;
+              const field = byNr(nr);
               return (
-                <li key={nr}>
+                <li key={nr} className="reveal">
                   <Link
                     href={`/guide/field/${nr}`}
-                    className="block h-full rounded-xl border border-ink-200 bg-white p-4 shadow-sm hover:border-brand-500"
+                    className="pressable group block h-full rounded-3xl border border-ink-200/70 bg-white p-5 shadow-soft hover:shadow-lift"
                   >
-                    <span className="font-mono text-xs font-semibold text-brand-700">{g("field", { nr })}</span>
-                    <span className="mt-1 block font-semibold">{field.label}</span>
-                    <span className="mt-1 block text-sm text-ink-600">{field.short}</span>
+                    <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 font-mono text-xs font-semibold text-brand-700">{g("field", { nr })}</span>
+                    <span className="mt-3 block text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink-950">{field.label}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-ink-600">{field.short}</span>
+                    <ArrowRight className="mt-3 h-4 w-4 text-ink-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" aria-hidden="true" />
                   </Link>
                 </li>
               );
@@ -191,81 +276,86 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Container>
       </section>
 
-      {/* Reminders */}
-      <section className="bg-white py-20">
-        <Container className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="order-2 lg:order-1">
-            <ul className="space-y-3 rounded-2xl border border-ink-200 bg-ink-50 p-5" aria-hidden="true">
-              {reminders.map((r) => (
-                <li key={r.label} className="flex items-center justify-between rounded-xl bg-white p-4 shadow-sm">
-                  <span className="flex items-center gap-3">
-                    <BellRing className="h-5 w-5 text-brand-700" />
-                    <span className="font-medium">{r.label}</span>
-                  </span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${r.tone}`}>{r.days} d</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="order-1 lg:order-2">
-            <h2 className="text-3xl font-bold tracking-tight">{t("remindersTitle")}</h2>
-            <p className="mt-4 text-lg text-ink-600">{t("remindersText")}</p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Privacy */}
-      <section className="py-20">
-        <Container>
-          <div className="rounded-3xl bg-brand-950 px-6 py-12 text-white sm:px-12">
-            <ShieldCheck className="h-10 w-10 text-brand-300" aria-hidden="true" />
-            <h2 className="mt-4 text-3xl font-bold tracking-tight">{t("privacyTitle")}</h2>
-            <p className="mt-4 max-w-3xl text-lg text-brand-100">{t("privacyText")}</p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Pricing teaser */}
-      <section className="bg-white py-20">
+      {/* 7 — Privacy */}
+      <section data-header-theme="dark" className="relative isolate overflow-hidden bg-night-950 py-24 text-white sm:py-32">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(18_181_150/0.28),transparent_70%)]" />
         <Container className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{t("pricingTitle")}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-600">{t("pricingText")}</p>
-          <div className="mx-auto mt-8 flex max-w-xl flex-wrap justify-center gap-3 text-sm">
-            <span className="rounded-full bg-ink-100 px-4 py-2 font-medium">Free · {formatChf(0, locale)}</span>
-            <span className="rounded-full bg-brand-50 px-4 py-2 font-medium text-brand-800">
-              Plus · {formatChf(PLANS.plus.priceMonthly, locale)}
-            </span>
-            <span className="rounded-full bg-ink-100 px-4 py-2 font-medium">
-              Pro · {formatChf(PLANS.pro.priceMonthly, locale)}
-            </span>
-          </div>
-          <Link href="/pricing" className={buttonClasses("outline", "md", "mt-8")}>
-            {t("pricingCta")}
-          </Link>
+          <Image src="/media/icon-shield.webp" alt="" width={160} height={160} className="reveal mx-auto h-32 w-32 object-contain sm:h-40 sm:w-40" />
+          <SectionHeading className="mt-8" tone="dark" eyebrow={t("privacyEyebrow")} title={t("privacyTitle")} text={t("privacyText")} />
+          <ul className="mx-auto mt-10 grid max-w-4xl gap-3 text-left sm:grid-cols-3">
+            {[t("privacyPoint1"), t("privacyPoint2"), t("privacyPoint3")].map((x) => (
+              <li key={x} className="reveal flex items-start gap-3 rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-night-950">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span className="text-[0.9375rem] leading-snug text-white/85">{x}</span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* Not official + final CTA */}
-      <section className="py-20">
-        <Container className="grid gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-ink-200 bg-white p-8">
-            <h2 className="text-xl font-semibold">{t("notOfficialTitle")}</h2>
-            <p className="mt-3 text-ink-600">{t("notOfficialText")}</p>
+      {/* 8 — Pricing teaser */}
+      <section className="bg-white py-24 sm:py-32">
+        <Container>
+          <SectionHeading eyebrow={t("pricingEyebrow")} title={t("pricingTitle")} text={t("pricingText")} />
+          <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
+            {PLAN_IDS.map((id) => {
+              const plan = PLANS[id];
+              const featured = id === "plus";
+              return (
+                <div
+                  key={id}
+                  className={cn(
+                    "reveal rounded-[1.75rem] p-6 text-left",
+                    featured ? "bg-night-900 text-white shadow-lift" : "border border-ink-200/70 bg-ink-50",
+                  )}
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold">{p(id)}</p>
+                    {featured && <span className="rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-semibold text-night-950">{p("popular")}</span>}
+                  </div>
+                  <p className="mt-4 font-display text-4xl font-bold tracking-[-0.03em]">
+                    {formatChf(plan.priceMonthly, locale)}
+                    <span className={cn("ml-1 text-sm font-medium tracking-normal", featured ? "text-white/60" : "text-ink-500")}>{p("perMonthShort")}</span>
+                  </p>
+                  <p className={cn("mt-2 text-sm", featured ? "text-white/70" : "text-ink-600")}>{p("vehicles", { count: plan.limits.vehicles })}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="rounded-2xl bg-brand-700 p-8 text-white">
-            <h2 className="text-2xl font-bold">{t("finalTitle")}</h2>
-            <p className="mt-2 text-brand-100">{t("finalText")}</p>
-            <ul className="mt-4 space-y-1 text-sm text-brand-50">
+          <div className="mt-10 text-center">
+            <Link href="/pricing" className={buttonClasses("outline", "md")}>
+              {t("pricingCta")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* 9 — Not official + final call */}
+      <section className="py-24 sm:py-28">
+        <Container className="space-y-5">
+          <div className="reveal rounded-[1.75rem] border border-ink-200/70 bg-white p-6 shadow-soft sm:p-8">
+            <h2 className="text-lg font-semibold tracking-[-0.015em] text-ink-950">{t("notOfficialTitle")}</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed text-ink-600">{t("notOfficialText")}</p>
+          </div>
+          <div data-header-theme="dark" className="reveal relative isolate overflow-hidden rounded-[2rem] bg-night-950 px-6 py-16 text-center text-white sm:rounded-[2.5rem] sm:px-12 sm:py-24">
+            <Image src="/media/hero-poster.webp" alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="-z-10 object-cover opacity-70" />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_18_21/0.35),rgb(6_18_21/0.85))]" />
+            <h2 className="text-headline mx-auto max-w-2xl text-balance">{t("finalTitle")}</h2>
+            <p className="text-lead mx-auto mt-4 max-w-xl text-white/75">{t("finalText")}</p>
+            <Link href="/register" className={buttonClasses("light", "lg", "mt-8")}>
+              {t("heroCta")}
+            </Link>
+            <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/70">
               {[t("trustFree"), t("trustData")].map((x) => (
                 <li key={x} className="flex items-center gap-2">
-                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-brand-300" aria-hidden="true" />
                   {x}
                 </li>
               ))}
             </ul>
-            <Link href="/register" className={buttonClasses("secondary", "lg", "mt-6 bg-white text-brand-800 hover:bg-brand-50")}>
-              {t("heroCta")}
-            </Link>
           </div>
         </Container>
       </section>

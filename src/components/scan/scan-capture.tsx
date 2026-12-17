@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Camera, ImageUp, Loader2, RotateCcw, ScanLine } from "lucide-react";
 import { analyzeScan } from "@/app/[locale]/app/scan/actions";
@@ -33,9 +33,11 @@ type ScanCaptureProps = {
   scanLimit: number;
   /** Photo must reach the server anyway (kept as document / holder data read by the AI). */
   uploadImageAlways: boolean;
+  /** Decorative framing guide shown until a photo is chosen. */
+  viewfinder?: ReactNode;
 };
 
-export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways }: ScanCaptureProps) {
+export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways, viewfinder }: ScanCaptureProps) {
   const t = useTranslations("scan");
   const locale = useLocale();
   const router = useRouter();
@@ -158,6 +160,7 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways }
         </Alert>
       )}
 
+      {!file && viewfinder}
       {!file && (
         <div className="grid gap-3 sm:grid-cols-2">
           <Button size="lg" onClick={() => cameraRef.current?.click()} className="h-auto min-h-14 py-3">
@@ -182,7 +185,7 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways }
         aria-label={t("uploadImage")}
       />
 
-      <label className="flex items-start gap-3 rounded-xl border border-ink-200 bg-white p-4 text-sm">
+      <label className="flex items-start gap-3 rounded-2xl border border-ink-200/70 bg-white p-4 text-sm shadow-soft">
         <Checkbox checked={mask} onChange={onMask} className="mt-0.5" name="mask" />
         <span>
           <span className="font-medium text-ink-900">{t("maskHolder")}</span>

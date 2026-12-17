@@ -107,7 +107,31 @@
     "finalTitle": "Pronto per il garage digitale?",
     "finalText": "Pronto in due minuti. Gratis, senza carta di credito.",
     "notOfficialTitle": "L'app sostituisce la licenza di circolazione?",
-    "notOfficialText": "No. L'app è un aiuto per la gestione e i promemoria. La licenza di circolazione originale deve continuare a trovarsi nel veicolo."
+    "notOfficialText": "No. L'app è un aiuto per la gestione e i promemoria. La licenza di circolazione originale deve continuare a trovarsi nel veicolo.",
+    "videoPause": "Metti in pausa il video",
+    "videoPlay": "Riproduci il video",
+    "storyAlign": "Allinea la licenza nella cornice",
+    "storyReading": "Lettura sul dispositivo …",
+    "storyCheckTitle": "Dati riconosciuti",
+    "storyUncertain": "Verifica",
+    "storyGarage": "Garage",
+    "storyNickname": "Auto di famiglia",
+    "storyNextMfk": "Prossimo collaudo",
+    "storyInDays": "tra 24 giorni",
+    "driveEyebrow": "Garage digitale",
+    "driveTitle": "Tutto sul tuo veicolo. Sempre a portata di mano.",
+    "driveText": "Dati della licenza, documenti, costi e scadenze – per ogni veicolo della tua economia domestica.",
+    "featuresEyebrow": "Funzioni",
+    "remindersEyebrow": "Promemoria",
+    "notificationNow": "ora",
+    "notificationIn": "tra {days} giorni",
+    "privacyEyebrow": "Protezione dei dati",
+    "privacyPoint1": "Letta prima direttamente sul tuo dispositivo",
+    "privacyPoint2": "Dati del detentore solo se lo desideri",
+    "privacyPoint3": "Nessun tracker pubblicitario, nessuna vendita di dati",
+    "pricingEyebrow": "Prezzi",
+    "guideEyebrow": "Guida",
+    "scrollHint": "Scorri verso il basso"
   },
   "features": {
     "title": "Funzioni",
@@ -276,7 +300,9 @@
     "errorUserExists": "Esiste già un account con questa e-mail.",
     "errorWeakPassword": "La password è troppo corta (almeno 10 caratteri).",
     "errorInvalidCode": "Il codice non è valido.",
-    "errorRateLimit": "Troppi tentativi. Attendi un momento."
+    "errorRateLimit": "Troppi tentativi. Attendi un momento.",
+    "panelTitle": "Il tuo garage. Sempre con te.",
+    "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer."
   },
   "app": {
     "welcome": "Ciao {name}",

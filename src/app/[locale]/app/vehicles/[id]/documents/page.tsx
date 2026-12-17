@@ -69,7 +69,7 @@ export default async function DocumentsPage({ params, searchParams }: PageProps<
             {shown.map((d) => {
               const url = `/api/files/${d.fileKey}`;
               return (
-                <li key={d.id} className="rounded-2xl border border-ink-200 bg-white p-4 shadow-sm" data-testid="document">
+                <li key={d.id} className="rounded-3xl border border-ink-200/70 bg-white shadow-soft p-4" data-testid="document">
                   <div className="flex items-start gap-4">
                     <a href={url} target="_blank" rel="noopener" className="flex h-16 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-200 bg-ink-50">
                       {d.mimeType.startsWith("image/") ? (

@@ -23,7 +23,7 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guide">
   const list = (title: string, fields: typeof VEHICLE_FIELDS) => (
     <section>
       <h3 className="mb-3 text-lg font-semibold">{title}</h3>
-      <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-200 bg-white">
+      <ul className="divide-y divide-ink-100 overflow-hidden rounded-3xl border border-ink-200/70 bg-white shadow-soft">
         {fields.map((f) => (
           <li key={f.nr}>
             <Link href={`/guide/field/${f.nr}`} className="flex gap-4 p-4 hover:bg-ink-50">

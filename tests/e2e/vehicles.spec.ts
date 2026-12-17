@@ -43,7 +43,7 @@ test.describe("Digitale Garage", () => {
     await page.locator("#nextInspectionDate").fill("2027-03-01");
     await page.getByRole("button", { name: "Speichern" }).click();
     await expect(page.getByText(/Nächste MFK: 01\.03\.2027/)).toBeVisible();
-    await expect(page.getByText("· laut Aufgebot")).toBeVisible();
+    await expect(page.getByText("laut Aufgebot", { exact: true })).toBeVisible();
     const [mfk] = await sql<{ due_date: string }[]>`
       select to_char(r.due_date, 'YYYY-MM-DD') as due_date from reminder r join "user" u on u.id = r.user_id
       where u.email = ${email} and r.type = 'mfk'`;

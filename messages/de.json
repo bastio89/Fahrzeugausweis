@@ -107,7 +107,31 @@
     "finalTitle": "Bereit für die digitale Garage?",
     "finalText": "In zwei Minuten eingerichtet. Gratis, ohne Kreditkarte.",
     "notOfficialTitle": "Ersetzt die App den Fahrzeugausweis?",
-    "notOfficialText": "Nein. Die App ist eine Verwaltungs- und Erinnerungshilfe. Den Fahrzeugausweis im Original musst du weiterhin im Fahrzeug mitführen."
+    "notOfficialText": "Nein. Die App ist eine Verwaltungs- und Erinnerungshilfe. Den Fahrzeugausweis im Original musst du weiterhin im Fahrzeug mitführen.",
+    "videoPause": "Video anhalten",
+    "videoPlay": "Video abspielen",
+    "storyAlign": "Ausweis im Rahmen ausrichten",
+    "storyReading": "Wird auf dem Gerät gelesen …",
+    "storyCheckTitle": "Erkannte Daten",
+    "storyUncertain": "Prüfen",
+    "storyGarage": "Garage",
+    "storyNickname": "Familienauto",
+    "storyNextMfk": "Nächste MFK",
+    "storyInDays": "in 24 Tagen",
+    "driveEyebrow": "Digitale Garage",
+    "driveTitle": "Alles zu deinem Fahrzeug. Unterwegs immer griffbereit.",
+    "driveText": "Ausweisdaten, Dokumente, Kosten und Fristen – für jedes Fahrzeug in deinem Haushalt.",
+    "featuresEyebrow": "Funktionen",
+    "remindersEyebrow": "Erinnerungen",
+    "notificationNow": "jetzt",
+    "notificationIn": "in {days} Tagen",
+    "privacyEyebrow": "Datenschutz",
+    "privacyPoint1": "Zuerst direkt auf deinem Gerät gelesen",
+    "privacyPoint2": "Halterdaten nur, wenn du es willst",
+    "privacyPoint3": "Keine Werbe-Tracker, kein Datenverkauf",
+    "pricingEyebrow": "Preise",
+    "guideEyebrow": "Ratgeber",
+    "scrollHint": "Weiter nach unten"
   },
   "features": {
     "title": "Funktionen",
@@ -276,7 +300,9 @@
     "errorUserExists": "Mit dieser E-Mail gibt es bereits ein Konto.",
     "errorWeakPassword": "Das Passwort ist zu kurz (mindestens 10 Zeichen).",
     "errorInvalidCode": "Der Code ist ungültig.",
-    "errorRateLimit": "Zu viele Versuche. Bitte warte einen Moment."
+    "errorRateLimit": "Zu viele Versuche. Bitte warte einen Moment.",
+    "panelTitle": "Deine Garage. Immer dabei.",
+    "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop."
   },
   "app": {
     "welcome": "Hallo {name}",

@@ -17,8 +17,8 @@ export function VehicleTabs({ vehicleId }: { vehicleId: string }) {
   const pathname = usePathname();
   const base = `/app/vehicles/${vehicleId}`;
   return (
-    <nav aria-label="Vehicle" className="-mx-4 overflow-x-auto px-4">
-      <ul className="flex min-w-max gap-1 border-b border-ink-200">
+    <nav aria-label="Vehicle" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="inline-flex min-w-max gap-1 rounded-full bg-ink-900/[0.05] p-1">
         {tabs.map((tab) => {
           const href = `${base}${tab.path}`;
           const active = tab.path === "" ? pathname === base || pathname === `${base}/edit` : pathname.startsWith(href);
@@ -28,8 +28,8 @@ export function VehicleTabs({ vehicleId }: { vehicleId: string }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "-mb-px inline-block border-b-2 px-3 py-2 text-sm font-medium",
-                  active ? "border-brand-700 text-brand-800" : "border-transparent text-ink-600 hover:text-ink-900",
+                  "pressable inline-flex min-h-9 items-center rounded-full px-4 text-sm font-semibold",
+                  active ? "bg-white text-ink-950 shadow-soft" : "text-ink-600 hover:text-ink-900",
                 )}
               >
                 {t(tab.key)}

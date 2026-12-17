@@ -16,7 +16,7 @@ export function ContactForm() {
   if (state.status === "success") return <Alert tone="success">{t("success")}</Alert>;
 
   return (
-    <form action={action} className="space-y-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+    <form action={action} className="space-y-4 rounded-3xl border border-ink-200/70 bg-white shadow-soft p-6">
       {state.status === "error" && (
         <Alert tone="danger">{state.message === "rateLimit" ? a("errorRateLimit") : c("error")}</Alert>
       )}

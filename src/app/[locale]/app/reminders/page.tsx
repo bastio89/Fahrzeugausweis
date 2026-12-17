@@ -36,7 +36,7 @@ export default async function RemindersPage({ params }: PageProps<"/[locale]/app
     <div className="grid max-w-6xl grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0 space-y-6">
         <PageTitle title={t("title")} subtitle={t("subtitle")} />
-        <details className="group rounded-2xl border border-ink-200 bg-white shadow-sm" data-testid="new-reminder">
+        <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-reminder">
           <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
             <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
             {t("new")}

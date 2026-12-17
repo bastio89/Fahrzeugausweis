@@ -32,6 +32,8 @@ export const viewport: Viewport = {
   themeColor: brand.themeColor,
   width: "device-width",
   initialScale: 1,
+  // Lets the floating tab bar sit above the home indicator (env(safe-area-inset-*))
+  viewportFit: "cover",
 };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

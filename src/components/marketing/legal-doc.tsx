@@ -7,8 +7,8 @@ import { Alert } from "@/components/ui/alert";
 export async function LegalDocView({ doc, locale }: { doc: LegalDoc; locale: string }) {
   const t = await getTranslations("legal");
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14">
-      <h1 className="text-3xl font-bold tracking-tight">{localized(doc.title, locale)}</h1>
+    <article className="mx-auto max-w-3xl px-5 pt-12 pb-20 sm:px-6 sm:pt-20">
+      <h1 className="text-headline text-ink-950">{localized(doc.title, locale)}</h1>
       <p className="mt-2 text-sm text-ink-500">{t("lastUpdated", { date: formatDate(doc.updated, locale) })}</p>
       <Alert tone="warning" className="mt-6">
         {t("templateNote")}

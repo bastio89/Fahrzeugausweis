@@ -12,6 +12,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScanCapture } from "@/components/scan/scan-capture";
 import { ScanSteps } from "@/components/scan/scan-steps";
+import { ScanViewfinder } from "@/components/scan/scan-viewfinder";
 
 // The extraction call can take a while with large vision models.
 export const maxDuration = 150;
@@ -55,6 +56,7 @@ export default async function ScanPage({ params, searchParams }: PageProps<"/[lo
               maxEdge={maxEdge}
               scanLimit={limits.scansPerMonth}
               uploadImageAlways={user.keepScanImages || user.storeHolderData}
+              viewfinder={<ScanViewfinder locale={locale} />}
             />
           )}
           <p className="text-xs text-ink-500" data-testid="scan-usage">

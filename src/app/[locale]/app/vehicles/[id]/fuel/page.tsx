@@ -91,7 +91,7 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
         </Card>
       )}
 
-      <details className="group rounded-2xl border border-ink-200 bg-white shadow-sm" data-testid="new-fuel" open={entries.length === 0}>
+      <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-fuel" open={entries.length === 0}>
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
           <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
           {t("add")}

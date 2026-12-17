@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Car, Plus, ScanLine } from "lucide-react";
+import { Plus, ScanLine } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { getLimits } from "@/lib/limits";
@@ -9,6 +9,8 @@ import { PageTitle } from "@/components/app/page-title";
 import { buttonClasses } from "@/components/ui/button";
 import { Plate } from "@/components/vehicles/plate";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
+import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
+import { EmptyState } from "@/components/app/empty-state";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles">): Promise<Metadata> {
   const { locale } = await params;
@@ -44,31 +46,20 @@ export default async function VehiclesPage({ params }: PageProps<"/[locale]/app/
         }
       />
       {vehicles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-ink-300 bg-white p-10 text-center">
-          <Car className="mx-auto h-10 w-10 text-ink-300" aria-hidden="true" />
-          <p className="mt-3 font-medium">{a("noVehicles")}</p>
-          <p className="mt-1 text-sm text-ink-600">{a("noVehiclesText")}</p>
-        </div>
+        <EmptyState title={a("noVehicles")} text={a("noVehiclesText")} />
       ) : (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {vehicles.map((v) => (
             <li key={v.id}>
               <Link
                 href={`/app/vehicles/${v.id}`}
-                className="block overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition hover:border-brand-500 hover:shadow"
+                className="pressable group block overflow-hidden rounded-[1.75rem] border border-ink-200/60 bg-white shadow-soft hover:shadow-lift"
               >
-                <div className="flex aspect-[16/9] items-center justify-center bg-ink-100">
-                  {v.photoKey ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/api/files/${v.photoKey}`} alt="" className="h-full w-full object-cover" />
-                  ) : (
-                    <Car className="h-12 w-12 text-ink-300" aria-hidden="true" />
-                  )}
-                </div>
-                <div className="space-y-2 p-4">
+                <VehicleVisual photoKey={v.photoKey} type={v.vehicleType} className="aspect-[16/10]" />
+                <div className="space-y-3 p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-ink-900">{vehicleName(v, t("unnamed"))}</p>
+                      <p className="truncate text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink-950">{vehicleName(v, t("unnamed"))}</p>
                       <p className="truncate text-sm text-ink-500">
                         {[v.nickname ? v.makeModel : null, vt(v.vehicleType)].filter(Boolean).join(" · ")}
                       </p>

@@ -11,5 +11,5 @@ const tones: Record<Tone, string> = {
 };
 
 export function Alert({ tone = "info", className, ...props }: React.HTMLAttributes<HTMLDivElement> & { tone?: Tone }) {
-  return <div role="status" className={cn("rounded-xl border px-4 py-3 text-sm", tones[tone], className)} {...props} />;
+  return <div role="status" className={cn("rounded-2xl border px-4 py-3 text-sm leading-relaxed", tones[tone], className)} {...props} />;
 }

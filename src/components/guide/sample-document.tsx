@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { RegistrationPaper } from "./registration-paper";
 
 export type SampleField = {
   nr: string;
@@ -13,9 +13,7 @@ export type SampleField = {
   unit?: string;
 };
 
-/** Wide fields span two columns in the vehicle grid. */
-const WIDE = new Set(["01-06", "21", "23", "19", "39", "38"]);
-
+/** Sample registration document; in interactive mode every field can be selected and explained. */
 export function SampleDocument({
   fields,
   watermark,
@@ -40,82 +38,27 @@ export function SampleDocument({
 }) {
   const [selected, setSelected] = useState<string | null>(interactive ? initial : null);
   const current = fields.find((f) => f.nr === selected);
-  const holder = fields.filter((f) => f.side === "holder");
-  const vehicle = fields.filter((f) => f.side === "vehicle");
-
-  const box = (f: SampleField) => {
-    const active = f.nr === selected;
-    const content = (
-      <>
-        <span className={cn("block font-mono text-[10px] font-semibold", active ? "text-white/80" : "text-brand-700")}>
-          {f.nr}
-        </span>
-        <span
-          className={cn(
-            "mt-0.5 block whitespace-pre-line break-words font-mono text-[11px] leading-tight sm:text-xs",
-            active ? "text-white" : "text-ink-800",
-          )}
-        >
-          {f.value}
-          {f.unit && f.value !== "—" ? ` ${f.unit}` : ""}
-        </span>
-      </>
-    );
-    const cls = cn(
-      "min-h-11 min-w-0 rounded-md border px-1.5 py-1 text-left transition-colors",
-      WIDE.has(f.nr) && "col-span-2",
-      active ? "border-brand-700 bg-brand-700" : "border-ink-300/70 bg-white/70",
-      interactive && !active && "hover:border-brand-500 hover:bg-brand-50",
-    );
-    return interactive ? (
-      <button
-        key={f.nr}
-        type="button"
-        className={cls}
-        aria-pressed={active}
-        aria-label={`${fieldLabel.replace("{nr}", f.nr)}: ${f.label}`}
-        onClick={() => setSelected(f.nr)}
-      >
-        {content}
-      </button>
-    ) : (
-      <div key={f.nr} className={cls}>
-        {content}
-      </div>
-    );
-  };
+  const values = Object.fromEntries(fields.map((f) => [f.nr, f.value === "—" ? "" : f.value]));
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-2xl border border-ink-300 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm sm:p-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center text-5xl font-black tracking-widest text-red-500/15 select-none sm:text-7xl"
-          style={{ transform: "rotate(-18deg)" }}
-        >
-          {watermark}
-        </div>
-        <div className="relative grid gap-3 md:grid-cols-[1fr_1.6fr]">
-          <section aria-label={holderTitle}>
-            <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-500">{holderTitle}</h3>
-            <div className="grid grid-cols-2 gap-1.5">{holder.map((f) => box(f))}</div>
-          </section>
-          <section aria-label={vehicleTitle}>
-            <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-500">{vehicleTitle}</h3>
-            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">{vehicle.map((f) => box(f))}</div>
-          </section>
-        </div>
-      </div>
+      <RegistrationPaper
+        values={values}
+        watermark={watermark}
+        holderTitle={holderTitle}
+        vehicleTitle={vehicleTitle}
+        selected={selected}
+        onSelect={interactive ? setSelected : undefined}
+        fieldName={(nr) => `${fieldLabel.replace("{nr}", nr)}: ${fields.find((f) => f.nr === nr)?.label ?? ""}`}
+      />
       {interactive && (
-        <div aria-live="polite" className="min-h-28 rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
+        <div aria-live="polite" className="min-h-28 rounded-3xl border border-ink-200/70 bg-white p-5 shadow-soft sm:p-6">
           {current ? (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-                {fieldLabel.replace("{nr}", current.nr)}
-              </p>
-              <h3 className="text-lg font-semibold text-ink-900">{current.label}</h3>
+              <p className="text-eyebrow text-brand-700">{fieldLabel.replace("{nr}", current.nr)}</p>
+              <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink-900">{current.label}</h3>
               <p className="text-ink-700">{current.short}</p>
-              <Link href={`/guide/field/${current.nr}`} className="inline-block text-sm font-medium text-brand-700 hover:underline">
+              <Link href={`/guide/field/${current.nr}`} className="inline-block text-sm font-semibold text-brand-700 hover:underline">
                 {moreLabel.replace("{nr}", current.nr)} →
               </Link>
             </div>

@@ -30,10 +30,10 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
     <>
       <JsonLd data={jsonLd} />
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <Container className="max-w-3xl space-y-12">
+      <Container className="max-w-3xl space-y-12 pb-12">
         {(Object.keys(FAQ_CATEGORIES) as (keyof typeof FAQ_CATEGORIES)[]).map((cat) => (
           <section key={cat}>
-            <h2 className="mb-4 text-xl font-semibold">{localized(FAQ_CATEGORIES[cat], locale)}</h2>
+            <h2 className="mb-4 text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-950">{localized(FAQ_CATEGORIES[cat], locale)}</h2>
             <FaqList items={FAQ.filter((f) => f.category === cat)} locale={locale} />
           </section>
         ))}

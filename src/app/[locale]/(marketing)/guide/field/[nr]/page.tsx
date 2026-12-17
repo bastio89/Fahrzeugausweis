@@ -60,7 +60,7 @@ export default async function FieldPage({ params }: PageProps<"/[locale]/guide/f
       </nav>
       <h1 className="mt-4 text-3xl font-bold tracking-tight">{t("fieldPageTitle", { nr, label })}</h1>
       <p className="mt-4 text-lg text-ink-700">{localized(field.short, locale)}</p>
-      <div className="mt-6 space-y-4 rounded-2xl border border-ink-200 bg-white p-6">
+      <div className="mt-6 space-y-4 rounded-3xl border border-ink-200/70 bg-white p-6 shadow-soft">
         <p className="leading-relaxed text-ink-700">{localized(field.explanation, locale)}</p>
         {(field.example || field.unit) && (
           <dl className="grid grid-cols-2 gap-4 border-t border-ink-100 pt-4 text-sm">

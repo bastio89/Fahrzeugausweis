@@ -130,7 +130,7 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
         </Card>
       </div>
 
-      <details className="group rounded-2xl border border-ink-200 bg-white shadow-sm" data-testid="new-cost" open={costs.length === 0 && fuel.length === 0}>
+      <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-cost" open={costs.length === 0 && fuel.length === 0}>
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
           <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
           {t("add")}
@@ -150,27 +150,27 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
           ) : (
             <ul className="divide-y divide-ink-100" data-testid="cost-list">
               {yearCosts.map((e) => (
-                <li key={e.id} className="flex items-center gap-3 py-3" data-testid="cost-entry">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium break-words hyphens-auto text-ink-900">{t(`categories.${e.category}` as "categories.other")}</p>
-                    <p className="text-sm text-ink-500">
-                      {formatDate(e.date, locale)}
-                      {e.odometerKm !== null && ` · ${formatNumber(e.odometerKm, locale)} km`}
-                      {e.note && ` · ${e.note}`}
-                    </p>
+                <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 py-3.5" data-testid="cost-entry">
+                  <p className="min-w-0 font-semibold break-words text-ink-950">{t(`categories.${e.category}` as "categories.other")}</p>
+                  <span className="shrink-0 text-right font-semibold tabular-nums text-ink-950">{formatChf(e.amount, locale)}</span>
+                  <p className="min-w-0 text-sm text-ink-500">
+                    {formatDate(e.date, locale)}
+                    {e.odometerKm !== null && ` · ${formatNumber(e.odometerKm, locale)} km`}
+                    {e.note && ` · ${e.note}`}
+                  </p>
+                  <div className="-mr-2 flex shrink-0 items-center justify-end">
+                    <Link href={`/app/vehicles/${v.id}/costs/${e.id}/edit`} className={buttonClasses("ghost", "icon")} aria-label={c("edit")}>
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <form action={deleteCostAction}>
+                      <input type="hidden" name="id" value={e.id} />
+                      <input type="hidden" name="vehicleId" value={v.id} />
+                      <input type="hidden" name="locale" value={locale} />
+                      <ConfirmButton message={c("confirmDelete")} className={buttonClasses("ghost", "icon")} aria-label={c("delete")}>
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </ConfirmButton>
+                    </form>
                   </div>
-                  <span className="shrink-0 font-medium tabular-nums">{formatChf(e.amount, locale)}</span>
-                  <Link href={`/app/vehicles/${v.id}/costs/${e.id}/edit`} className={buttonClasses("ghost", "icon")} aria-label={c("edit")}>
-                    <Pencil className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <form action={deleteCostAction}>
-                    <input type="hidden" name="id" value={e.id} />
-                    <input type="hidden" name="vehicleId" value={v.id} />
-                    <input type="hidden" name="locale" value={locale} />
-                    <ConfirmButton message={c("confirmDelete")} className={buttonClasses("ghost", "icon")} aria-label={c("delete")}>
-                      <Trash2 className="h-4 w-4" aria-hidden="true" />
-                    </ConfirmButton>
-                  </form>
                 </li>
               ))}
             </ul>

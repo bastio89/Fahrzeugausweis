@@ -108,7 +108,7 @@ export async function ReminderItem({
               <CircleCheck className="h-4 w-4" aria-hidden="true" />
               {t("markMfkDone")}
             </summary>
-            <form action={completeReminderAction} className="mt-2 flex flex-wrap items-end gap-2 rounded-lg border border-ink-200 bg-white p-3 shadow-sm sm:absolute sm:right-0 sm:z-10 sm:w-72">
+            <form action={completeReminderAction} className="mt-2 flex flex-wrap items-end gap-2 rounded-2xl border border-ink-200/70 bg-white p-3 shadow-lift sm:absolute sm:right-0 sm:z-10 sm:w-72">
               {hidden}
               <label className="w-full text-xs text-ink-600" htmlFor={`insp-${r.id}`}>
                 {t("inspectionDate")}

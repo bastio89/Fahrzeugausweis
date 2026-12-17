@@ -22,7 +22,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
       <Container>
         <PricingTable />
         <section className="mx-auto mt-20 max-w-3xl">
-          <h2 className="mb-6 text-2xl font-bold">{t("faqTitle")}</h2>
+          <h2 className="mb-6 text-title text-ink-950">{t("faqTitle")}</h2>
           <FaqList items={FAQ.filter((f) => f.category === "billing")} locale={locale} />
         </section>
       </Container>

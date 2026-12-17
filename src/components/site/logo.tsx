@@ -5,20 +5,21 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("h-8 w-8", className)}>
-      <rect x="2" y="6" width="28" height="20" rx="4" fill="currentColor" />
-      <rect x="6" y="11" width="9" height="2.5" rx="1.25" fill="#fff" opacity="0.95" />
-      <rect x="6" y="16" width="13" height="2" rx="1" fill="#fff" opacity="0.7" />
-      <rect x="6" y="20" width="10" height="2" rx="1" fill="#fff" opacity="0.7" />
-      <circle cx="24" cy="17" r="3.5" fill="none" stroke="#fff" strokeWidth="2" />
+      <rect x="1" y="1" width="30" height="30" rx="8.5" fill="#0a7565" />
+      <path d="M1 9.5A8.5 8.5 0 0 1 9.5 1h13A8.5 8.5 0 0 1 31 9.5V12C22 8 10 8 1 13Z" fill="#fff" opacity=".1" />
+      <rect x="6.5" y="9.5" width="8" height="2.4" rx="1.2" fill="#fff" />
+      <rect x="6.5" y="14.8" width="11" height="1.9" rx=".95" fill="#fff" opacity=".72" />
+      <rect x="6.5" y="19.6" width="8.5" height="1.9" rx=".95" fill="#fff" opacity=".72" />
+      <circle cx="22.5" cy="17.5" r="3.6" fill="none" stroke="#fff" strokeWidth="2" />
     </svg>
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, tone = "default" }: { className?: string; tone?: "default" | "current" }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 font-semibold text-ink-900", className)}>
-      <LogoMark className="text-brand-700" />
-      <span className="text-base tracking-tight sm:text-lg">{brand.name}</span>
+    <span className={cn("inline-flex items-center gap-2.5 font-semibold", tone === "default" && "text-ink-900", className)}>
+      <LogoMark className="h-8 w-8 drop-shadow-[0_2px_6px_rgb(10_117_101/0.25)]" />
+      <span className="text-[1.0625rem] tracking-[-0.02em]">{brand.name}</span>
     </span>
   );
 }

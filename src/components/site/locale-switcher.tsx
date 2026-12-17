@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const labels: Record<string, string> = { de: "DE", fr: "FR", it: "IT" };
 const names: Record<string, string> = { de: "Deutsch", fr: "Français", it: "Italiano" };
 
-export function LocaleSwitcher({ className }: { className?: string }) {
+export function LocaleSwitcher({ className, tone = "default" }: { className?: string; tone?: "default" | "current" }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -33,8 +33,14 @@ export function LocaleSwitcher({ className }: { className?: string }) {
             })
           }
           className={cn(
-            "rounded-md px-2 py-1 text-xs font-semibold transition-colors",
-            l === locale ? "bg-ink-900 text-white" : "text-ink-600 hover:bg-ink-100",
+            "pressable min-h-8 min-w-9 rounded-full px-2.5 text-xs font-semibold tracking-wide",
+            tone === "current"
+              ? l === locale
+                ? "bg-current/12 text-current"
+                : "text-current/65 hover:text-current"
+              : l === locale
+                ? "bg-ink-900 text-white"
+                : "text-ink-600 hover:bg-ink-900/5",
           )}
         >
           {labels[l]}

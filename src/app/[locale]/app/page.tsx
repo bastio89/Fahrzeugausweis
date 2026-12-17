@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, Car, Plus, ScanLine } from "lucide-react";
+import { ArrowRight, Plus, ScanLine } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { getLimits, scansThisMonth, storageUsed } from "@/lib/limits";
@@ -14,6 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plate } from "@/components/vehicles/plate";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { ReminderItem } from "@/components/reminders/reminder-item";
+import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
+import { EmptyState } from "@/components/app/empty-state";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app">): Promise<Metadata> {
   const { locale } = await params;
@@ -26,8 +28,8 @@ function Meter({ label, value, max }: { label: string; value: number; max: numbe
   return (
     <div>
       <p className="text-sm text-ink-700">{label}</p>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
-        <div className={pct >= 90 ? "h-full bg-amber-500" : "h-full bg-brand-600"} style={{ width: `${pct}%` }} />
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+        <div className={pct >= 90 ? "h-full rounded-full bg-amber-500" : "h-full rounded-full bg-[linear-gradient(90deg,#12b596,#0a7565)]"} style={{ width: `${Math.max(pct, 2)}%` }} />
       </div>
     </div>
   );
@@ -71,19 +73,16 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
     <div className="max-w-6xl">
       <PageTitle title={t("welcome", { name: user.name })} subtitle={t("dashboardSubtitle")} actions={vehicles.length ? actions : undefined} />
       {vehicles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-ink-300 bg-white p-10 text-center" data-testid="dashboard-empty">
-          <Car className="mx-auto h-10 w-10 text-ink-300" aria-hidden="true" />
-          <p className="mt-3 font-medium">{t("noVehicles")}</p>
-          <p className="mt-1 text-sm text-ink-600">{t("noVehiclesText")}</p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">{actions}</div>
-        </div>
+        <EmptyState title={t("noVehicles")} text={t("noVehiclesText")} testId="dashboard-empty">
+          {actions}
+        </EmptyState>
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-6">
             <Card>
               <CardHeader className="flex-row items-center justify-between gap-3">
-                <CardTitle>{t("nextDue")}</CardTitle>
-                <Link href="/app/reminders" className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline">
+                <CardTitle className="text-xl tracking-[-0.02em]">{t("nextDue")}</CardTitle>
+                <Link href="/app/reminders" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
                   {r("title")}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -101,24 +100,33 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
               </CardContent>
             </Card>
             <section>
-              <h2 className="mb-3 text-lg font-semibold text-ink-900">{t("yourVehicles")}</h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {vehicles.map((x) => (
-                  <li key={x.id}>
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink-950">{t("yourVehicles")}</h2>
+                <Link href="/app/vehicles" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                  {v("listTitle")}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
+                {vehicles.map((x, i) => (
+                  <li key={x.id} className="w-[82%] shrink-0 snap-center sm:w-auto">
                     <Link
                       href={`/app/vehicles/${x.id}`}
-                      className="flex h-full flex-col gap-2 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm transition hover:border-brand-500"
+                      className="pressable flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-200/60 bg-white shadow-soft hover:shadow-lift"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="min-w-0 truncate font-semibold text-ink-900">{vehicleName(x, v("unnamed"))}</p>
-                        <Plate text={plateText(x)} className="shrink-0 text-xs" />
+                      <VehicleVisual photoKey={x.photoKey} type={x.vehicleType} priority={i === 0} className="aspect-[16/10]" />
+                      <div className="flex flex-1 flex-col gap-3 p-5">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="min-w-0 truncate text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink-950">{vehicleName(x, v("unnamed"))}</p>
+                          <Plate text={plateText(x)} className="shrink-0 text-xs" />
+                        </div>
+                        <MfkBadge result={nextMfk(x)} locale={locale} />
+                        {costs.has(x.id) && (
+                          <p className="mt-auto text-xs text-ink-500">
+                            {t("costsThisYear", { year })}: <span className="font-semibold text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
+                          </p>
+                        )}
                       </div>
-                      <MfkBadge result={nextMfk(x)} locale={locale} />
-                      {costs.has(x.id) && (
-                        <p className="mt-auto text-xs text-ink-500">
-                          {t("costsThisYear", { year })}: <span className="font-medium text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
-                        </p>
-                      )}
                     </Link>
                   </li>
                 ))}
@@ -126,13 +134,15 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
             </section>
           </div>
           <aside className="space-y-6">
-            <Card data-testid="dashboard-costs">
-              <CardContent>
-                <p className="text-sm text-ink-500">{t("costsThisYear", { year })}</p>
-                <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{formatChf(costsTotal, locale)}</p>
-                <p className="mt-1 text-xs text-ink-500">{t("costsHint")}</p>
-              </CardContent>
-            </Card>
+            <div
+              data-testid="dashboard-costs"
+              className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#173a40,#0a1d21)] p-6 text-white shadow-lift"
+            >
+              <span aria-hidden="true" className="absolute -top-16 -right-10 h-44 w-44 rounded-full bg-brand-500/25 blur-3xl" />
+              <p className="relative text-sm text-white/65">{t("costsThisYear", { year })}</p>
+              <p className="relative mt-1 font-display text-[2rem] leading-tight font-bold tracking-[-0.03em] tabular-nums">{formatChf(costsTotal, locale)}</p>
+              <p className="relative mt-1 text-xs text-white/55">{t("costsHint")}</p>
+            </div>
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">{t("planLabel", { plan: p(plan) })}</CardTitle>

@@ -33,7 +33,7 @@ export function MfkCalculator() {
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+      <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-ink-200/70 bg-white shadow-soft p-6">
         <Field label={t("vehicleType")} htmlFor="mfk-type">
           <Select id="mfk-type" value={vehicleType} onChange={(e) => setVehicleType(e.target.value)}>
             {VEHICLE_TYPES.map((v) => (
@@ -67,7 +67,7 @@ export function MfkCalculator() {
       </form>
       <div aria-live="polite" className="space-y-4">
         {result?.source === "calculated" && (
-          <div className="rounded-2xl bg-brand-700 p-6 text-white shadow-sm">
+          <div className="rounded-3xl bg-[linear-gradient(160deg,#0f8a75,#0a5f53)] p-6 text-white shadow-lift">
             <CalendarCheck className="h-8 w-8 text-brand-200" aria-hidden="true" />
             <p className="mt-3 text-sm text-brand-100">{t("result")}</p>
             <p className="mt-1 text-3xl font-bold" data-testid="mfk-result">

@@ -39,7 +39,7 @@ export async function ReminderList({
         </section>
       ))}
       {done.length > 0 && (
-        <details className="rounded-xl border border-ink-200 bg-white px-4 py-3">
+        <details className="rounded-2xl border border-ink-200/70 bg-white px-4 py-3 shadow-soft">
           <summary className="cursor-pointer text-sm font-medium text-ink-700">
             {t("showDone")} ({done.length})
           </summary>

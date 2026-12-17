@@ -1,5 +1,10 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// Our type-scale utilities (globals.css) are font sizes, not colours: they must not cancel text-<colour>.
+const twMerge = extendTailwindMerge({
+  extend: { classGroups: { "font-size": [{ text: ["display", "headline", "title", "lead", "eyebrow"] }] } },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
