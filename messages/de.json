@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Fahrzeugausweis digital – Scan, MFK-Erinnerung und Fahrzeugverwaltung",
-    "description": "Fahrzeugausweis fotografieren, alle Felder verständlich erklärt, Erinnerungen für MFK, Vignette und Versicherung. Gratis bis 3 Fahrzeuge, Daten in der Schweiz gespeichert.",
+    "description": "Fahrzeugausweis fotografieren, alle Felder verständlich erklärt, Erinnerungen für MFK, Vignette und Versicherung. Gratis bis 3 Fahrzeuge, Daten in der EU gespeichert.",
     "tagline": "Dein Fahrzeugausweis, digital und verständlich"
   },
   "common": {
@@ -67,7 +67,7 @@
     "privacy": "Datenschutz",
     "terms": "AGB",
     "disclaimer": "Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden. Kein Angebot des ASTRA oder eines Strassenverkehrsamts.",
-    "dataLocation": "Daten in der Schweiz gespeichert",
+    "dataLocation": "Daten in der EU gespeichert",
     "rights": "Alle Rechte vorbehalten."
   },
   "home": {
@@ -76,7 +76,7 @@
     "heroSubtitle": "Fotografiere den Ausweis, prüfe die erkannten Daten und behalte MFK, Vignette, Versicherung und Kosten im Griff. Gratis bis 3 Fahrzeuge.",
     "heroCta": "Gratis starten",
     "heroSecondary": "Wie lese ich den Ausweis?",
-    "trustData": "Daten in der Schweiz gespeichert",
+    "trustData": "Daten in der EU gespeichert",
     "trustPrivacy": "Halterdaten standardmässig nicht gespeichert",
     "trustLanguages": "Deutsch · Français · Italiano",
     "trustFree": "Gratis bis 3 Fahrzeuge",

@@ -296,7 +296,7 @@ User ─┬─ Session / Account (Auth)
   - **Postgres** über den Verbindungs-Pooler, Migrationen mit Prisma.
   - **Storage** mit privaten Buckets über die S3-kompatible Schnittstelle, derselbe Code wie lokal mit MinIO.
   - **Supabase Auth nutzen wir bewusst nicht.** Better Auth läuft in der eigenen Datenbank, damit ein späterer Umzug einfach bleibt.
-- **Aussage auf der Website:** «Daten in der Schweiz gespeichert». Nicht «gehostet in der Schweiz», weil die App-Server in Frankfurt laufen und die KI-Verarbeitung beim Anbieter stattfindet.
+- **Aussage auf der Website:** «Daten in der Schweiz gespeichert», sobald die Daten in Zürich liegen. Solange das Projekt in Irland läuft, heisst es «Daten in der EU gespeichert» (siehe [DEPLOYMENT.md](DEPLOYMENT.md)). Nicht «gehostet in der Schweiz», weil die App-Server in Frankfurt laufen und die KI-Verarbeitung beim Anbieter stattfindet.
 - **Portabel:** Standard-Postgres, S3-API und ein Docker-Image. Ein Umzug zu einem Schweizer Anbieter (z. B. Infomaniak oder Exoscale) bleibt möglich.
 
 ### 8.2 Sicherheit

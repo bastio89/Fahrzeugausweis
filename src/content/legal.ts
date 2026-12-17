@@ -102,9 +102,9 @@ export const PRIVACY: LegalDoc = {
       ],
       list: [
         L(
-          "Datenbank und Dateispeicher: Supabase, Rechenzentrum Zürich (Schweiz).",
-          "Base de données et stockage de fichiers : Supabase, centre de données de Zurich (Suisse).",
-          "Database e archiviazione dei file: Supabase, centro dati di Zurigo (Svizzera).",
+          "Datenbank und Dateispeicher: Supabase, Rechenzentrum in Irland (EU).",
+          "Base de données et stockage de fichiers : Supabase, centre de données en Irlande (UE).",
+          "Database e archiviazione dei file: Supabase, centro dati in Irlanda (UE).",
         ),
         L(
           "Webhosting: Vercel, Serverregion Frankfurt (EU).",

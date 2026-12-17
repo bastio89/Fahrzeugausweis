@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Permis de circulation numérique – scan, rappel d'expertise et gestion de véhicules",
-    "description": "Photographiez votre permis de circulation, chaque champ expliqué simplement, rappels pour l'expertise, la vignette et l'assurance. Gratuit jusqu'à 3 véhicules, données stockées en Suisse.",
+    "description": "Photographiez votre permis de circulation, chaque champ expliqué simplement, rappels pour l'expertise, la vignette et l'assurance. Gratuit jusqu'à 3 véhicules, données stockées dans l'UE.",
     "tagline": "Votre permis de circulation, numérique et compréhensible"
   },
   "common": {
@@ -67,7 +67,7 @@
     "privacy": "Protection des données",
     "terms": "CG",
     "disclaimer": "Application non officielle. Le permis de circulation original doit toujours se trouver dans le véhicule. Aucune offre de l'OFROU ou d'un office de la circulation routière.",
-    "dataLocation": "Données stockées en Suisse",
+    "dataLocation": "Données stockées dans l'UE",
     "rights": "Tous droits réservés."
   },
   "home": {
@@ -76,7 +76,7 @@
     "heroSubtitle": "Photographiez le permis, vérifiez les données reconnues et gardez l'expertise, la vignette, l'assurance et les coûts sous contrôle. Gratuit jusqu'à 3 véhicules.",
     "heroCta": "Commencer gratuitement",
     "heroSecondary": "Comment lire le permis ?",
-    "trustData": "Données stockées en Suisse",
+    "trustData": "Données stockées dans l'UE",
     "trustPrivacy": "Données du détenteur non enregistrées par défaut",
     "trustLanguages": "Deutsch · Français · Italiano",
     "trustFree": "Gratuit jusqu'à 3 véhicules",

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Licenza di circolazione digitale – scansione, promemoria collaudo e gestione veicoli",
-    "description": "Fotografa la licenza di circolazione, ogni campo spiegato in modo semplice, promemoria per collaudo, vignetta e assicurazione. Gratis fino a 3 veicoli, dati salvati in Svizzera.",
+    "description": "Fotografa la licenza di circolazione, ogni campo spiegato in modo semplice, promemoria per collaudo, vignetta e assicurazione. Gratis fino a 3 veicoli, dati salvati nell'UE.",
     "tagline": "La tua licenza di circolazione, digitale e comprensibile"
   },
   "common": {
@@ -67,7 +67,7 @@
     "privacy": "Protezione dei dati",
     "terms": "CG",
     "disclaimer": "App non ufficiale. La licenza di circolazione originale deve continuare a trovarsi nel veicolo. Non è un'offerta dell'USTRA o di un ufficio della circolazione.",
-    "dataLocation": "Dati salvati in Svizzera",
+    "dataLocation": "Dati salvati nell'UE",
     "rights": "Tutti i diritti riservati."
   },
   "home": {
@@ -76,7 +76,7 @@
     "heroSubtitle": "Fotografa la licenza, verifica i dati riconosciuti e tieni sotto controllo collaudo, vignetta, assicurazione e costi. Gratis fino a 3 veicoli.",
     "heroCta": "Inizia gratis",
     "heroSecondary": "Come leggere la licenza?",
-    "trustData": "Dati salvati in Svizzera",
+    "trustData": "Dati salvati nell'UE",
     "trustPrivacy": "Dati del detentore non salvati di default",
     "trustLanguages": "Deutsch · Français · Italiano",
     "trustFree": "Gratis fino a 3 veicoli",

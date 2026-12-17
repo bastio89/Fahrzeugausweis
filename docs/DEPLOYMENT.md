@@ -6,6 +6,12 @@ Diese Anleitung beschreibt den Weg vom Repo zum produktiven Betrieb. Grundlage s
 - KI über einen OpenAI-kompatiblen Anbieter
 - Zahlungen über Stripe
 
+> **Stand heute:** Das Supabase-Projekt läuft vorerst als Testumgebung in **Irland** (`eu-west-1`).
+> Die Website sagt deshalb «Daten in der EU gespeichert». Nach dem Umzug nach Zürich diese Texte
+> in DE, FR und IT anpassen: `meta.description`, `footer.dataLocation`, `home.trustData` in
+> `messages/*.json`, die FAQ-Antwort «Wo werden meine Daten gespeichert?» in `src/content/faq.ts`
+> und Abschnitt 5 der Datenschutzerklärung in `src/content/legal.ts`.
+
 > **Stand:** Alles hier ist lokal mit Mock-Diensten, MinIO-/S3-Emulator und stripe-mock getestet, aber noch **nicht gegen echte Vercel-, Supabase- oder Stripe-Konten**. Die Punkte, die beim ersten echten Deployment zu prüfen sind, stehen in der [Checkliste](#8-checkliste-vor-dem-launch).
 
 ---
