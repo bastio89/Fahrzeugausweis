@@ -364,7 +364,7 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 
 - **Datenexport** (`/api/export`): Klicks der Person aufnehmen (Datum, Partner, übergebene Felder).
 - **Konto löschen:** `offer_click.userId` wird `null`. Die Provisionsdaten bleiben ohne Personenbezug für die Buchhaltung.
-- **Aufräum-Cron** (`RETENTION` in `src/lib/cleanup.ts`): Personenbezug in `offer_click` nach 13 Monaten entfernen (`userId` und `vehicleId` auf `null`). Provisionsdaten zehn Jahre aufbewahren (Geschäftsbücher, Art. 958f OR). Beide Fristen in Abschnitt 8 der Datenschutzerklärung nachtragen.
+- **Aufräum-Cron** (`RETENTION` in `src/lib/cleanup.ts`): Personenbezug in `offer_click` nach 13 Monaten entfernen (`userId` und `vehicleId` auf `null`). Provisionsdaten zehn Jahre aufbewahren (Geschäftsbücher, Art. 958f OR). Beide Fristen stehen in Abschnitt 9 der Datenschutzerklärung.
 - **Audit-Log:** Änderungen der Einwilligungen als `offers.consent`.
 
 ### 5.9 Tests
@@ -432,6 +432,16 @@ Neuer Abschnitt in `/app/admin` (`src/lib/admin/stats.ts`), letzte 30 Tage, pro 
 | später | Ratgeberseite «Autoversicherung wechseln» (SEO), Versicherer und Ablauf aus der hochgeladenen Police lesen, weitere Kategorien (Leasing, Reifen, Garagen), Textvarianten testen | – | – |
 
 B1 bis B5 lassen sich sofort bauen. Jede Phase endet wie bisher mit grünen Tests und einem Push. B6 wartet auf die Antwort von comparis, die Klärung der Einstufung und das Deployment (B0).
+
+**Stand der Umsetzung**
+
+- B1 erledigt: Karte «Versicherung», Deckung, Jahresprämie mit Vorschlag aus den Kosten, Migration `0002_offers`, Vorlauf 30 Tage.
+- B2 erledigt:
+  - Checkbox bei der Registrierung, mit Zeitpunkt und Audit-Eintrag (`offers.consent`).
+  - Karte «Partnerangebote» in den Einstellungen und einmaliger Hinweis auf dem Dashboard.
+  - Seite `/how-we-earn` («So finanzieren wir uns»).
+  - Abschnitte in Datenschutzerklärung (6, 9) und AGB (9).
+  - Die Einwilligung lässt sich nicht über den allgemeinen Endpunkt `/api/auth/update-user` setzen, nur über die Einstellungen, den Hinweis oder den Abmeldelink.
 
 ---
 

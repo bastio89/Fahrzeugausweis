@@ -6,7 +6,7 @@ import { storage, UPLOADS_PREFIX } from "@/lib/storage";
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
-/** Retention periods. Keep in line with section 8 of the privacy policy. */
+/** Retention periods. Keep in line with section 9 of the privacy policy. */
 export const RETENTION = {
   /** Unconfirmed scans: image and holder data are removed after this. */
   scanImageMs: DAY,

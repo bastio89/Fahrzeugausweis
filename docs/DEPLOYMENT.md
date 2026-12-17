@@ -161,6 +161,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `CRON_SECRET` | lange Zufallszeichenkette | |
 | `ADMIN_EMAILS` | eigene Adresse(n) | |
 | `ERROR_WEBHOOK_URL` | optional | |
+| `OFFERS_ENABLED`, `OFFERS_*` | `false`, bis ein Partnervertrag vorliegt | **Nie** `OFFERS_CAR_INSURANCE_PARTNER=mock` in Produktion. Siehe [AFFILIATE.md](AFFILIATE.md) |
 | `NEXT_PUBLIC_ANALYTICS_*` | optional | Wird beim Build gesetzt |
 | `AUTH_RATE_LIMIT` | **nicht setzen** | `off` schaltet die Login-Bremse ab; nur für E2E-Tests |
 
@@ -185,7 +186,7 @@ Deshalb zusätzlich:
    - Dazu muss der `DATA_ENCRYPTION_KEY` verfügbar sein.
 4. **Löschfristen:**
    - Gelöschte Konten bleiben bis zum Ablauf der Backups darin enthalten. Die Datenschutzerklärung muss das abdecken.
-   - Die Fristen im Code stehen in `src/lib/cleanup.ts` (`RETENTION`) und entsprechen Abschnitt 8 der Datenschutzerklärung.
+   - Die Fristen im Code stehen in `src/lib/cleanup.ts` (`RETENTION`) und entsprechen Abschnitt 9 der Datenschutzerklärung.
 
 ---
 

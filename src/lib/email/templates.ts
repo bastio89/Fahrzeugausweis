@@ -34,13 +34,14 @@ async function t(locale: string | null | undefined) {
   return getTranslations({ locale: safeLocale(locale), namespace: "email" });
 }
 
-export async function verificationEmail(p: { name: string; url: string; locale?: string | null }) {
+export async function verificationEmail(p: { name: string; url: string; locale?: string | null; offersEmail?: boolean }) {
   const tr = await t(p.locale);
   return {
     subject: tr("verifySubject"),
     ...layout({
       greeting: tr("greeting", { name: p.name }),
-      lines: [tr("verifyText", { brand: brand.name })],
+      // Confirms the optional e-mail consent given at sign-up (docs/AFFILIATE.md 4.6).
+      lines: [tr("verifyText", { brand: brand.name }), ...(p.offersEmail ? [tr("verifyOffersConsent")] : [])],
       button: { label: tr("verifyButton"), url: p.url },
       footer: tr("footer", { brand: brand.name }),
     }),

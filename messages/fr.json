@@ -68,7 +68,8 @@
     "terms": "CG",
     "disclaimer": "Application non officielle. Le permis de circulation original doit toujours se trouver dans le véhicule. Aucune offre de l'OFROU ou d'un office de la circulation routière.",
     "dataLocation": "Données stockées dans l'UE",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "howWeEarn": "Comment nous nous finançons"
   },
   "home": {
     "eyebrow": "Pour les détentrices et détenteurs de véhicules en Suisse",
@@ -309,7 +310,8 @@
     "errorInvalidCode": "Le code est invalide.",
     "errorRateLimit": "Trop de tentatives. Veuillez patienter un instant.",
     "panelTitle": "Votre garage. Toujours sur vous.",
-    "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur."
+    "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur.",
+    "offersEmailConsent": "Oui, je souhaite recevoir par e-mail des offres de partenaires, p. ex. une comparaison de primes avant mon délai de résiliation. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>"
   },
   "app": {
     "welcome": "Bonjour {name}",
@@ -745,7 +747,21 @@
     "prorationHint": "En cas de changement, la durée restante est calculée au prorata.",
     "checkoutChanged": "Votre plan a été changé pour {plan}.",
     "checkoutError": "Cela n'a pas fonctionné. Aucun montant n'a été débité. Veuillez réessayer.",
-    "checkoutEnded": "Votre abonnement a été terminé. Vous utilisez maintenant le plan gratuit."
+    "checkoutEnded": "Votre abonnement a été terminé. Vous utilisez maintenant le plan gratuit.",
+    "offers": "Offres de partenaires",
+    "offersIntro": "Si tu conclus une assurance chez un partenaire via notre lien, nous recevons une commission. C'est le partenaire qui la paie, pas toi. <more>Comment nous nous finançons</more>",
+    "offersInApp": "Afficher les offres dans l'app",
+    "offersInAppHint": "Par exemple une comparaison de primes à l'approche de ton délai de résiliation.",
+    "offersEmail": "Offres de partenaires par e-mail",
+    "offersEmailHint": "Uniquement avec ton consentement. Tu peux le révoquer à tout moment.",
+    "offersEmailSince": "Consentement donné le {date}. Tu peux le révoquer à tout moment.",
+    "offersDataSharing": "Transmettre les données du véhicule au partenaire",
+    "offersDataSharingHint": "Pour t'éviter de tout ressaisir, nous pouvons transmettre p. ex. la marque, le modèle et l'année. Nous ne transmettons jamais ton nom, ton e-mail, tes plaques ni le numéro matricule.",
+    "offersDataSharingModes": {
+      "ask": "Demander à chaque fois",
+      "always": "Toujours transmettre",
+      "never": "Ne jamais transmettre"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -840,7 +856,8 @@
     "reminderIntro": "Ces échéances concernent vos véhicules :",
     "reminderLine": "• {title} – échéance le {date}",
     "reminderLineVehicle": "• {title} – échéance le {date} ({vehicle})",
-    "reminderDigestSubject": "{count} rappels pour vos véhicules"
+    "reminderDigestSubject": "{count} rappels pour vos véhicules",
+    "verifyOffersConsent": "Vous avez accepté de recevoir par e-mail des offres de partenaires. Vous pouvez vous désabonner à tout moment dans les paramètres ou via le lien figurant dans chacun de ces e-mails."
   },
   "pwa": {
     "install": "Installer l'app",
@@ -868,5 +885,23 @@
     "liability": "Responsabilité civile",
     "partial": "Casco partielle",
     "full": "Casco complète"
+  },
+  "offers": {
+    "promptTitle": "Veux-tu un rappel avant ton délai de résiliation ?",
+    "promptText": "Avant le délai de résiliation de ton assurance auto, nous pouvons te proposer par e-mail une comparaison de primes chez un partenaire. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>",
+    "promptYes": "Oui, volontiers",
+    "promptNo": "Non, merci"
+  },
+  "howWeEarn": {
+    "title": "Comment nous nous finançons",
+    "subtitle": "Comment nous gagnons de l'argent et ce qu'il advient de tes données.",
+    "plansTitle": "Abonnements",
+    "plansText": "La version de base est gratuite. Qui a besoin de plus de véhicules, de stockage ou de scans paie un abonnement. C'est notre principale source de revenus. <pricing>Voir les prix</pricing>",
+    "offersTitle": "Commissions de partenaires",
+    "offersText": "Avant ton délai de résiliation, nous t'affichons un lien vers un comparateur. Si tu y conclus une assurance, le partenaire nous verse une commission. C'est lui qui la paie, pas toi. Nous ne comparons pas nous-mêmes les primes et ne recommandons aucune assurance : la comparaison est faite par le partenaire sur son site.",
+    "dataTitle": "Ce que le partenaire apprend de nous",
+    "dataText": "Par défaut, uniquement un numéro de clic aléatoire qui permet au partenaire de nous attribuer une conclusion. Nous ne transmettons des données du véhicule comme la marque, le modèle ou l'année que si tu le choisis. Nous ne transmettons jamais ton nom, ton e-mail, tes plaques, le numéro matricule, le numéro de châssis ni les données du détenteur. Plus d'informations dans la <privacy>déclaration de protection des données</privacy>.",
+    "controlTitle": "C'est toi qui décides",
+    "controlText": "Tu peux désactiver les offres dans l'app à tout moment. Nous n'envoyons des e-mails avec des offres de partenaires qu'avec ton consentement. Tout se règle dans les <settings>paramètres</settings>."
   }
 }

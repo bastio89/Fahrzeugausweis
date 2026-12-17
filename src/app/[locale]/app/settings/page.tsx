@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@/lib/session";
 import { PageTitle } from "@/components/app/page-title";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ProfileForm, PreferencesForm, DeleteAccountForm } from "./forms";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProfileForm, PreferencesForm, OffersForm, DeleteAccountForm } from "./forms";
+import { Link } from "@/i18n/navigation";
+import { isDataSharingMode, offersEnabled } from "@/lib/offers/config";
+import { formatDate } from "@/lib/utils";
 import { PasswordForm } from "./password-form";
 import { TwoFactorSection } from "./two-factor";
 import { buttonClasses } from "@/components/ui/button";
@@ -66,6 +69,31 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           </div>
         </CardContent>
       </Card>
+
+      {offersEnabled() && (
+        <Card id="offers">
+          <CardHeader>
+            <CardTitle>{t("offers")}</CardTitle>
+            <CardDescription>
+              {t.rich("offersIntro", {
+                more: (chunks) => (
+                  <Link href="/how-we-earn" className="text-brand-700 underline">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <OffersForm
+              offersInApp={user.offersInApp}
+              offersEmail={user.offersEmail}
+              offersEmailConsentAt={user.offersEmailConsentAt ? formatDate(user.offersEmailConsentAt, locale) : null}
+              offersDataSharing={isDataSharingMode(user.offersDataSharing) ? user.offersDataSharing : "ask"}
+            />
+          </CardContent>
+        </Card>
+      )}
 
       <Card id="data">
         <CardHeader>

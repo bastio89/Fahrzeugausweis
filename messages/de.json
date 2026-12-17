@@ -68,7 +68,8 @@
     "terms": "AGB",
     "disclaimer": "Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden. Kein Angebot des ASTRA oder eines Strassenverkehrsamts.",
     "dataLocation": "Daten in der EU gespeichert",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "howWeEarn": "So finanzieren wir uns"
   },
   "home": {
     "eyebrow": "Für Fahrzeughalterinnen und -halter in der Schweiz",
@@ -309,7 +310,8 @@
     "errorInvalidCode": "Der Code ist ungültig.",
     "errorRateLimit": "Zu viele Versuche. Bitte warte einen Moment.",
     "panelTitle": "Deine Garage. Immer dabei.",
-    "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop."
+    "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop.",
+    "offersEmailConsent": "Ja, ich möchte per E-Mail Hinweise auf Partnerangebote erhalten, z. B. einen Prämienvergleich vor meiner Kündigungsfrist. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>"
   },
   "app": {
     "welcome": "Hallo {name}",
@@ -745,7 +747,21 @@
     "prorationHint": "Beim Wechsel wird die Restlaufzeit anteilig verrechnet.",
     "checkoutChanged": "Dein Plan wurde auf {plan} geändert.",
     "checkoutError": "Das hat nicht geklappt. Es wurde nichts belastet. Bitte versuche es noch einmal.",
-    "checkoutEnded": "Dein Abo wurde beendet. Du nutzt jetzt den Gratis-Plan."
+    "checkoutEnded": "Dein Abo wurde beendet. Du nutzt jetzt den Gratis-Plan.",
+    "offers": "Partnerangebote",
+    "offersIntro": "Schliesst du über unseren Link bei einem Partner eine Versicherung ab, erhalten wir eine Provision. Sie wird vom Partner bezahlt, nicht von dir. <more>So finanzieren wir uns</more>",
+    "offersInApp": "Angebote in der App anzeigen",
+    "offersInAppHint": "Zum Beispiel ein Hinweis auf einen Prämienvergleich, wenn deine Kündigungsfrist naht.",
+    "offersEmail": "Hinweise auf Partnerangebote per E-Mail",
+    "offersEmailHint": "Nur mit deiner Einwilligung. Du kannst sie jederzeit widerrufen.",
+    "offersEmailSince": "Eingewilligt am {date}. Du kannst die Einwilligung jederzeit widerrufen.",
+    "offersDataSharing": "Fahrzeugdaten an den Partner mitgeben",
+    "offersDataSharingHint": "Damit du beim Partner weniger abtippen musst, können wir z. B. Marke, Modell und Jahrgang mitgeben. Name, E-Mail, Kontrollschild und Stammnummer geben wir nie weiter.",
+    "offersDataSharingModes": {
+      "ask": "Jedes Mal fragen",
+      "always": "Immer mitgeben",
+      "never": "Nie mitgeben"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -840,7 +856,8 @@
     "reminderIntro": "Diese Termine stehen bei deinen Fahrzeugen an:",
     "reminderLine": "• {title} – fällig am {date}",
     "reminderLineVehicle": "• {title} – fällig am {date} ({vehicle})",
-    "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge"
+    "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge",
+    "verifyOffersConsent": "Du hast zugestimmt, per E-Mail Hinweise auf Partnerangebote zu erhalten. Du kannst das jederzeit in den Einstellungen oder über den Link in jeder dieser E-Mails abbestellen."
   },
   "pwa": {
     "install": "App installieren",
@@ -868,5 +885,23 @@
     "liability": "Haftpflicht",
     "partial": "Teilkasko",
     "full": "Vollkasko"
+  },
+  "offers": {
+    "promptTitle": "Sollen wir dich vor deiner Kündigungsfrist erinnern?",
+    "promptText": "Wir können dir vor der Kündigungsfrist deiner Autoversicherung per E-Mail einen Prämienvergleich bei einem Partner vorschlagen. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>",
+    "promptYes": "Ja, gerne",
+    "promptNo": "Nein, danke"
+  },
+  "howWeEarn": {
+    "title": "So finanzieren wir uns",
+    "subtitle": "Womit wir Geld verdienen und was dabei mit deinen Daten passiert.",
+    "plansTitle": "Abos",
+    "plansText": "Die Grundversion ist gratis. Wer mehr Fahrzeuge, Speicher oder Scans braucht, bezahlt ein Abo. Das ist unsere wichtigste Einnahme. <pricing>Preise ansehen</pricing>",
+    "offersTitle": "Provisionen von Partnern",
+    "offersText": "Vor deiner Kündigungsfrist zeigen wir dir einen Link zu einem Vergleichsportal. Schliesst du dort eine Versicherung ab, erhalten wir vom Partner eine Provision. Bezahlt wird sie vom Partner, nicht von dir. Wir selbst vergleichen keine Prämien und empfehlen keine Versicherung: Den Vergleich macht der Partner auf seiner Website.",
+    "dataTitle": "Was der Partner von uns erfährt",
+    "dataText": "Standardmässig nur eine zufällige Klick-Nummer, damit der Partner einen Abschluss uns zuordnen kann. Fahrzeugdaten wie Marke, Modell oder Jahrgang geben wir nur mit, wenn du das wählst. Name, E-Mail, Kontrollschild, Stammnummer, Fahrgestellnummer und Halterdaten geben wir nie weiter. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>.",
+    "controlTitle": "Du entscheidest",
+    "controlText": "Angebote in der App kannst du jederzeit ausschalten. E-Mails mit Partnerangeboten senden wir nur mit deiner Einwilligung. Alles dazu findest du in den <settings>Einstellungen</settings>."
   }
 }

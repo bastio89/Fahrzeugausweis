@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getSession } from "@/lib/session";
 import { isPlanId } from "@/lib/plans";
+import { offersEnabled } from "@/lib/offers/config";
 import { RegisterForm } from "./register-form";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/register">): Promise<Metadata> {
@@ -21,5 +22,5 @@ export default async function RegisterPage({ params, searchParams }: PageProps<"
   // Already signed in (e.g. "Plus wählen" on the pricing page): straight to the plan choice.
   if (await getSession()) redirect({ href: target, locale });
   const callbackURL = `/${locale}${target}`;
-  return <RegisterForm callbackURL={callbackURL} />;
+  return <RegisterForm callbackURL={callbackURL} offersConsent={offersEnabled()} />;
 }

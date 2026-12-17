@@ -68,7 +68,8 @@
     "terms": "CG",
     "disclaimer": "App non ufficiale. La licenza di circolazione originale deve continuare a trovarsi nel veicolo. Non è un'offerta dell'USTRA o di un ufficio della circolazione.",
     "dataLocation": "Dati salvati nell'UE",
-    "rights": "Tutti i diritti riservati."
+    "rights": "Tutti i diritti riservati.",
+    "howWeEarn": "Come ci finanziamo"
   },
   "home": {
     "eyebrow": "Per le detentrici e i detentori di veicoli in Svizzera",
@@ -309,7 +310,8 @@
     "errorInvalidCode": "Il codice non è valido.",
     "errorRateLimit": "Troppi tentativi. Attendi un momento.",
     "panelTitle": "Il tuo garage. Sempre con te.",
-    "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer."
+    "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer.",
+    "offersEmailConsent": "Sì, desidero ricevere per e-mail offerte di partner, p. es. un confronto dei premi prima del mio termine di disdetta. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>"
   },
   "app": {
     "welcome": "Ciao {name}",
@@ -745,7 +747,21 @@
     "prorationHint": "In caso di cambio, la durata residua viene conteggiata pro rata.",
     "checkoutChanged": "Il tuo piano è stato cambiato in {plan}.",
     "checkoutError": "Non ha funzionato. Non è stato addebitato nulla. Riprova.",
-    "checkoutEnded": "Il tuo abbonamento è stato terminato. Ora usi il piano gratuito."
+    "checkoutEnded": "Il tuo abbonamento è stato terminato. Ora usi il piano gratuito.",
+    "offers": "Offerte di partner",
+    "offersIntro": "Se stipuli un'assicurazione presso un partner tramite il nostro link, riceviamo una provvigione. La paga il partner, non tu. <more>Come ci finanziamo</more>",
+    "offersInApp": "Mostra offerte nell'app",
+    "offersInAppHint": "Per esempio un confronto dei premi quando si avvicina il tuo termine di disdetta.",
+    "offersEmail": "Offerte di partner per e-mail",
+    "offersEmailHint": "Solo con il tuo consenso. Puoi revocarlo in qualsiasi momento.",
+    "offersEmailSince": "Consenso dato il {date}. Puoi revocarlo in qualsiasi momento.",
+    "offersDataSharing": "Trasmettere i dati del veicolo al partner",
+    "offersDataSharingHint": "Per evitarti di riscrivere tutto, possiamo trasmettere p. es. marca, modello e anno. Non trasmettiamo mai nome, e-mail, targa né numero di matricola.",
+    "offersDataSharingModes": {
+      "ask": "Chiedi ogni volta",
+      "always": "Trasmetti sempre",
+      "never": "Non trasmettere mai"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -840,7 +856,8 @@
     "reminderIntro": "Queste scadenze riguardano i tuoi veicoli:",
     "reminderLine": "• {title} – scadenza il {date}",
     "reminderLineVehicle": "• {title} – scadenza il {date} ({vehicle})",
-    "reminderDigestSubject": "{count} promemoria per i tuoi veicoli"
+    "reminderDigestSubject": "{count} promemoria per i tuoi veicoli",
+    "verifyOffersConsent": "Hai acconsentito a ricevere per e-mail offerte di partner. Puoi disdire in qualsiasi momento nelle impostazioni o tramite il link presente in ognuna di queste e-mail."
   },
   "pwa": {
     "install": "Installa l'app",
@@ -868,5 +885,23 @@
     "liability": "Responsabilità civile",
     "partial": "Casco parziale",
     "full": "Casco totale"
+  },
+  "offers": {
+    "promptTitle": "Vuoi un promemoria prima del termine di disdetta?",
+    "promptText": "Prima del termine di disdetta della tua assicurazione auto possiamo proporti per e-mail un confronto dei premi presso un partner. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>",
+    "promptYes": "Sì, volentieri",
+    "promptNo": "No, grazie"
+  },
+  "howWeEarn": {
+    "title": "Come ci finanziamo",
+    "subtitle": "Con che cosa guadagniamo e che cosa succede ai tuoi dati.",
+    "plansTitle": "Abbonamenti",
+    "plansText": "La versione base è gratuita. Chi ha bisogno di più veicoli, spazio o scansioni paga un abbonamento. È la nostra principale fonte di entrate. <pricing>Vedi i prezzi</pricing>",
+    "offersTitle": "Provvigioni dei partner",
+    "offersText": "Prima del tuo termine di disdetta ti mostriamo un link a un portale di confronto. Se lì stipuli un'assicurazione, il partner ci versa una provvigione. La paga il partner, non tu. Non confrontiamo noi i premi e non raccomandiamo alcuna assicurazione: il confronto lo fa il partner sul suo sito.",
+    "dataTitle": "Che cosa sa il partner da noi",
+    "dataText": "Di norma solo un numero di clic casuale, che permette al partner di attribuirci una stipulazione. I dati del veicolo come marca, modello o anno li trasmettiamo solo se lo scegli tu. Non trasmettiamo mai nome, e-mail, targa, numero di matricola, numero di telaio né i dati del detentore. Maggiori informazioni nell'<privacy>informativa sulla protezione dei dati</privacy>.",
+    "controlTitle": "Decidi tu",
+    "controlText": "Puoi disattivare le offerte nell'app in qualsiasi momento. Inviamo e-mail con offerte di partner solo con il tuo consenso. Trovi tutto nelle <settings>impostazioni</settings>."
   }
 }

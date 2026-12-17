@@ -33,6 +33,7 @@ Ohne Konfiguration läuft alles im Testmodus:
 | E-Mail | `EMAIL_DRIVER=console`: Tabelle `email_outbox` und Log | `smtp` |
 | Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `stripe` (siehe `npm run stripe:setup`) |
 | Web-Push | aus | `npm run vapid:generate` |
+| Partnerangebote | aus (`OFFERS_ENABLED=false`). Zum Ausprobieren `OFFERS_ENABLED=true` und `OFFERS_CAR_INSURANCE_PARTNER=mock` | erst mit Partnervertrag, siehe [docs/AFFILIATE.md](docs/AFFILIATE.md) |
 
 E-Mails im Testmodus: `select subject, text from email_outbox order by created_at desc;` (enthält z. B. den Bestätigungslink).
 

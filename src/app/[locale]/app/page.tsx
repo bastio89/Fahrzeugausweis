@@ -16,6 +16,8 @@ import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { ReminderItem } from "@/components/reminders/reminder-item";
 import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
 import { EmptyState } from "@/components/app/empty-state";
+import { OffersConsentPrompt } from "@/components/offers/consent-prompt";
+import { offersEnabled } from "@/lib/offers/config";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app">): Promise<Metadata> {
   const { locale } = await params;
@@ -72,6 +74,7 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
   return (
     <div className="max-w-6xl">
       <PageTitle title={t("welcome", { name: user.name })} subtitle={t("dashboardSubtitle")} actions={vehicles.length ? actions : undefined} />
+      {offersEnabled() && !user.offersEmailAskedAt && <OffersConsentPrompt />}
       {vehicles.length === 0 ? (
         <EmptyState title={t("noVehicles")} text={t("noVehiclesText")} testId="dashboard-empty">
           {actions}

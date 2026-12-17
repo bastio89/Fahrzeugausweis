@@ -12,7 +12,7 @@ const L = (de: string, fr: string, it: string): Localized => ({ de, fr, it });
 
 export const PRIVACY: LegalDoc = {
   title: L("Datenschutzerklärung", "Déclaration de protection des données", "Informativa sulla protezione dei dati"),
-  updated: "2026-12-16",
+  updated: "2026-12-17",
   sections: [
     {
       heading: L("1. Verantwortliche Stelle", "1. Responsable du traitement", "1. Titolare del trattamento"),
@@ -75,9 +75,9 @@ export const PRIVACY: LegalDoc = {
       heading: L("3. Zwecke", "3. Finalités", "3. Finalità"),
       paragraphs: [
         L(
-          "Wir verwenden die Daten, um die App bereitzustellen (Konto, Fahrzeugverwaltung, Texterkennung, Erinnerungen per E-Mail und Push), Abos abzurechnen, Anfragen zu beantworten, Missbrauch zu verhindern und die Erkennungsqualität zu messen (nur anhand von Korrekturstatistiken, ohne Inhalte weiterzugeben). Wir verkaufen keine Daten und verwenden keine Werbe-Tracker.",
-          "Nous utilisons les données pour fournir l'app (compte, gestion des véhicules, reconnaissance du texte, rappels par e-mail et push), facturer les abonnements, répondre aux demandes, prévenir les abus et mesurer la qualité de la reconnaissance (uniquement à partir de statistiques de corrections, sans transmettre de contenus). Nous ne vendons pas de données et n'utilisons pas de traceurs publicitaires.",
-          "Utilizziamo i dati per fornire l'app (account, gestione dei veicoli, riconoscimento del testo, promemoria via e-mail e push), fatturare gli abbonamenti, rispondere alle richieste, prevenire abusi e misurare la qualità del riconoscimento (solo tramite statistiche sulle correzioni, senza trasmettere contenuti). Non vendiamo dati e non utilizziamo tracker pubblicitari.",
+          "Wir verwenden die Daten, um die App bereitzustellen (Konto, Fahrzeugverwaltung, Texterkennung, Erinnerungen per E-Mail und Push), Abos abzurechnen, Partnerangebote anzuzeigen und Provisionen abzurechnen (Abschnitt 6), Anfragen zu beantworten, Missbrauch zu verhindern und die Erkennungsqualität zu messen (nur anhand von Korrekturstatistiken, ohne Inhalte weiterzugeben). Wir verkaufen keine Daten und verwenden keine Werbe-Tracker.",
+          "Nous utilisons les données pour fournir l'app (compte, gestion des véhicules, reconnaissance du texte, rappels par e-mail et push), facturer les abonnements, afficher des offres de partenaires et décompter les commissions (section 6), répondre aux demandes, prévenir les abus et mesurer la qualité de la reconnaissance (uniquement à partir de statistiques de corrections, sans transmettre de contenus). Nous ne vendons pas de données et n'utilisons pas de traceurs publicitaires.",
+          "Utilizziamo i dati per fornire l'app (account, gestione dei veicoli, riconoscimento del testo, promemoria via e-mail e push), fatturare gli abbonamenti, mostrare offerte dei partner e conteggiare le provvigioni (sezione 6), rispondere alle richieste, prevenire abusi e misurare la qualità del riconoscimento (solo tramite statistiche sulle correzioni, senza trasmettere contenuti). Non vendiamo dati e non utilizziamo tracker pubblicitari.",
         ),
       ],
     },
@@ -125,7 +125,27 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: L("6. Bekanntgabe ins Ausland", "6. Communication à l'étranger", "6. Comunicazione all'estero"),
+      heading: L("6. Partnerangebote", "6. Offres de partenaires", "6. Offerte dei partner"),
+      paragraphs: [
+        L(
+          "Vor dem letzten Kündigungstag deiner Autoversicherung zeigen wir dir in der App einen gekennzeichneten Hinweis auf einen Prämienvergleich bei einem Partner (Vergleichsportal). Wir vergleichen keine Versicherungen und empfehlen keine Versicherer. Schliesst du über den Link eine Offerte oder Versicherung ab, erhalten wir vom Partner eine Provision. Die Hinweise kannst du in den Einstellungen jederzeit abschalten.",
+          "Avant le dernier jour pour résilier votre assurance auto, nous vous montrons dans l'app une mention signalée comme telle vers une comparaison de primes chez un partenaire (comparateur). Nous ne comparons pas d'assurances et ne recommandons aucun assureur. Si vous demandez une offre ou concluez une assurance via le lien, le partenaire nous verse une commission. Vous pouvez désactiver ces mentions à tout moment dans les paramètres.",
+          "Prima dell'ultimo giorno utile per disdire la tua assicurazione auto ti mostriamo nell'app un'indicazione contrassegnata come tale verso un confronto dei premi presso un partner (portale di confronto). Non confrontiamo assicurazioni e non raccomandiamo assicuratori. Se tramite il link richiedi un'offerta o stipuli un'assicurazione, il partner ci versa una provvigione. Puoi disattivare queste indicazioni in qualsiasi momento nelle impostazioni.",
+        ),
+        L(
+          "Klickst du auf ein Partnerangebot, speichern wir den Klick (Zeitpunkt, Partner, Ort in der App, übergebene Felder) und geben dem Partner nur eine zufällige Klick-ID mit. Daraus kann der Partner nicht auf dich schliessen. Meldet der Partner einen Abschluss, ordnen wir die Provision über diese Klick-ID zu. Fahrzeugdaten zum Vorausfüllen (z. B. Marke und Typ, 1. Inverkehrsetzung, Typengenehmigung, Leistung, Treibstoff, aktuelle Versicherung) übergeben wir nur, wenn du das beim Weiterleiten wählst. Name, E-Mail-Adresse, Kontrollschild, Stammnummer, Fahrgestellnummer und Halterdaten geben wir nie weiter. Ab dem Klick gilt auf der Website des Partners dessen Datenschutzerklärung; der Partner ist für seine Bearbeitung selbst verantwortlich.",
+          "Si vous cliquez sur une offre de partenaire, nous enregistrons le clic (moment, partenaire, emplacement dans l'app, champs transmis) et ne transmettons au partenaire qu'un identifiant de clic aléatoire. Le partenaire ne peut pas en déduire votre identité. Si le partenaire signale une conclusion, nous attribuons la commission grâce à cet identifiant. Nous ne transmettons des données du véhicule pour préremplir le formulaire (p. ex. marque et type, 1re mise en circulation, réception par type, puissance, carburant, assurance actuelle) que si vous le choisissez lors de la redirection. Nous ne transmettons jamais le nom, l'adresse e-mail, les plaques, le numéro matricule, le numéro de châssis ni les données du détenteur. Dès le clic, la déclaration de protection des données du partenaire s'applique sur son site ; le partenaire est lui-même responsable de son traitement.",
+          "Se clicchi su un'offerta di un partner, salviamo il clic (momento, partner, posizione nell'app, campi trasmessi) e trasmettiamo al partner solo un ID di clic casuale. Il partner non può risalire a te. Se il partner segnala una stipulazione, attribuiamo la provvigione tramite questo ID. Trasmettiamo dati del veicolo per precompilare il modulo (ad es. marca e tipo, 1a messa in circolazione, approvazione del tipo, potenza, carburante, assicurazione attuale) solo se lo scegli al momento del reindirizzamento. Non trasmettiamo mai nome, indirizzo e-mail, targa, numero di matricola, numero di telaio né dati del detentore. Dal clic vale sul sito del partner la sua informativa sulla protezione dei dati; il partner è responsabile del proprio trattamento.",
+        ),
+        L(
+          "Hinweise auf Partnerangebote per E-Mail erhältst du nur, wenn du ausdrücklich eingewilligt hast (bei der Registrierung oder in den Einstellungen). Wir speichern den Zeitpunkt der Einwilligung. Du kannst sie jederzeit in den Einstellungen oder über den Link in jeder solchen E-Mail widerrufen; die Erinnerungen bleiben davon unberührt.",
+          "Vous ne recevez des mentions d'offres de partenaires par e-mail que si vous y avez expressément consenti (lors de l'inscription ou dans les paramètres). Nous enregistrons le moment du consentement. Vous pouvez le révoquer à tout moment dans les paramètres ou via le lien figurant dans chacun de ces e-mails ; les rappels n'en sont pas affectés.",
+          "Ricevi indicazioni su offerte dei partner via e-mail solo se hai dato il tuo consenso esplicito (al momento della registrazione o nelle impostazioni). Salviamo il momento del consenso. Puoi revocarlo in qualsiasi momento nelle impostazioni o tramite il link presente in ciascuna di queste e-mail; i promemoria non ne sono toccati.",
+        ),
+      ],
+    },
+    {
+      heading: L("7. Bekanntgabe ins Ausland", "7. Communication à l'étranger", "7. Comunicazione all'estero"),
       paragraphs: [
         L(
           "Daten können in Staaten der EU bzw. des EWR bearbeitet werden, die gemäss Bundesrat einen angemessenen Datenschutz bieten. Bei einer Übermittlung in andere Staaten (z. B. die USA) stützen wir uns auf die Standardvertragsklauseln der EU-Kommission mit Schweizer Ergänzungen oder auf eine Zertifizierung nach dem Swiss-U.S. Data Privacy Framework.",
@@ -135,7 +155,7 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: L("7. Cookies und Analyse", "7. Cookies et analyse", "7. Cookie e analisi"),
+      heading: L("8. Cookies und Analyse", "8. Cookies et analyse", "8. Cookie e analisi"),
       paragraphs: [
         L(
           "Wir verwenden nur technisch notwendige Cookies, insbesondere für die Anmeldung. Falls wir eine Reichweitenmessung einsetzen, ist sie cookielos und speichert keine persönlichen Profile.",
@@ -145,17 +165,17 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: L("8. Aufbewahrung", "8. Conservation", "8. Conservazione"),
+      heading: L("9. Aufbewahrung", "9. Conservation", "9. Conservazione"),
       paragraphs: [
         L(
-          "Wir speichern deine Daten, solange dein Konto besteht. Beim Löschen des Kontos werden alle Daten inklusive Dateien gelöscht. Buchhaltungsrelevante Belege bewahren wir gemäss gesetzlicher Pflicht 10 Jahre auf. Server-Logs und IP-Adressen in Sicherheitsprotokollen werden nach spätestens 30 Tagen gelöscht, die Sicherheitsprotokolle selbst nach 12 Monaten. Nicht bestätigte Scans (Foto und Halterdaten) löschen wir nach 24 Stunden, Kontaktanfragen nach 12 Monaten.",
-          "Nous conservons vos données tant que votre compte existe. Lors de la suppression du compte, toutes les données, fichiers compris, sont supprimées. Les pièces comptables sont conservées 10 ans conformément à l'obligation légale. Les journaux de serveur et les adresses IP des journaux de sécurité sont supprimés au plus tard après 30 jours, les journaux de sécurité eux-mêmes après 12 mois. Les scans non confirmés (photo et données du détenteur) sont supprimés après 24 heures, les demandes de contact après 12 mois.",
-          "Conserviamo i tuoi dati finché esiste il tuo account. Con l'eliminazione dell'account vengono eliminati tutti i dati, file compresi. I documenti contabili vengono conservati per 10 anni secondo l'obbligo di legge. I log del server e gli indirizzi IP nei registri di sicurezza vengono eliminati al più tardi dopo 30 giorni, i registri di sicurezza stessi dopo 12 mesi. Le scansioni non confermate (foto e dati del detentore) vengono eliminate dopo 24 ore, le richieste di contatto dopo 12 mesi.",
+          "Wir speichern deine Daten, solange dein Konto besteht. Beim Löschen des Kontos werden alle Daten inklusive Dateien gelöscht. Buchhaltungsrelevante Belege bewahren wir gemäss gesetzlicher Pflicht 10 Jahre auf. Server-Logs und IP-Adressen in Sicherheitsprotokollen werden nach spätestens 30 Tagen gelöscht, die Sicherheitsprotokolle selbst nach 12 Monaten. Nicht bestätigte Scans (Foto und Halterdaten) löschen wir nach 24 Stunden, Kontaktanfragen nach 12 Monaten. Bei Klicks auf Partnerangebote entfernen wir den Bezug zu deinem Konto und Fahrzeug nach 13 Monaten; die Provisionsabrechnung bewahren wir ohne Personenbezug 10 Jahre auf.",
+          "Nous conservons vos données tant que votre compte existe. Lors de la suppression du compte, toutes les données, fichiers compris, sont supprimées. Les pièces comptables sont conservées 10 ans conformément à l'obligation légale. Les journaux de serveur et les adresses IP des journaux de sécurité sont supprimés au plus tard après 30 jours, les journaux de sécurité eux-mêmes après 12 mois. Les scans non confirmés (photo et données du détenteur) sont supprimés après 24 heures, les demandes de contact après 12 mois. Pour les clics sur des offres de partenaires, nous supprimons le lien avec votre compte et votre véhicule après 13 mois ; le décompte des commissions est conservé 10 ans sans référence personnelle.",
+          "Conserviamo i tuoi dati finché esiste il tuo account. Con l'eliminazione dell'account vengono eliminati tutti i dati, file compresi. I documenti contabili vengono conservati per 10 anni secondo l'obbligo di legge. I log del server e gli indirizzi IP nei registri di sicurezza vengono eliminati al più tardi dopo 30 giorni, i registri di sicurezza stessi dopo 12 mesi. Le scansioni non confermate (foto e dati del detentore) vengono eliminate dopo 24 ore, le richieste di contatto dopo 12 mesi. Per i clic su offerte dei partner eliminiamo il collegamento con il tuo account e il tuo veicolo dopo 13 mesi; il conteggio delle provvigioni viene conservato per 10 anni senza riferimento personale.",
         ),
       ],
     },
     {
-      heading: L("9. Deine Rechte", "9. Vos droits", "9. I tuoi diritti"),
+      heading: L("10. Deine Rechte", "10. Vos droits", "10. I tuoi diritti"),
       paragraphs: [
         L(
           "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Herausgabe deiner Daten. Vieles kannst du direkt in der App erledigen (Export und Kontolöschung in den Einstellungen). Du kannst dich zudem beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.",
@@ -165,7 +185,7 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: L("10. Sicherheit", "10. Sécurité", "10. Sicurezza"),
+      heading: L("11. Sicherheit", "11. Sécurité", "11. Sicurezza"),
       paragraphs: [
         L(
           "Alle Verbindungen sind verschlüsselt (TLS). Halterdaten werden zusätzlich auf Feldebene verschlüsselt. Passwörter werden nur als Hash gespeichert, und du kannst eine Zwei-Faktor-Authentifizierung aktivieren.",
@@ -175,7 +195,7 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: L("11. Änderungen", "11. Modifications", "11. Modifiche"),
+      heading: L("12. Änderungen", "12. Modifications", "12. Modifiche"),
       paragraphs: [
         L(
           "Wir können diese Erklärung anpassen. Es gilt die jeweils hier veröffentlichte Fassung. Über wesentliche Änderungen informieren wir per E-Mail.",
@@ -189,7 +209,7 @@ export const PRIVACY: LegalDoc = {
 
 export const TERMS: LegalDoc = {
   title: L("Allgemeine Geschäftsbedingungen", "Conditions générales", "Condizioni generali"),
-  updated: "2026-12-16",
+  updated: "2026-12-17",
   sections: [
     {
       heading: L("1. Geltungsbereich", "1. Champ d'application", "1. Campo d'applicazione"),
@@ -277,7 +297,17 @@ export const TERMS: LegalDoc = {
       ],
     },
     {
-      heading: L("9. Änderungen der AGB", "9. Modification des CG", "9. Modifica delle CG"),
+      heading: L("9. Partnerangebote", "9. Offres de partenaires", "9. Offerte dei partner"),
+      paragraphs: [
+        L(
+          "Die App kann gekennzeichnete Hinweise auf Angebote von Partnern zeigen, z. B. einen Prämienvergleich für die Autoversicherung. Wir vermitteln und vergleichen keine Versicherungen; Vergleich, Offerte und Vertrag kommen ausschliesslich zwischen dir und dem Partner bzw. dem Versicherer zustande. Für Inhalte und Angebote auf der Website des Partners ist dieser verantwortlich. Bei einem Abschluss über einen solchen Hinweis erhalten wir eine Provision. Du kannst die Hinweise in den Einstellungen abschalten.",
+          "L'app peut afficher des mentions signalées comme telles vers des offres de partenaires, p. ex. une comparaison de primes d'assurance auto. Nous n'agissons pas comme intermédiaire et ne comparons pas d'assurances ; la comparaison, l'offre et le contrat sont conclus exclusivement entre vous et le partenaire ou l'assureur. Le partenaire est responsable des contenus et offres de son site. Lors d'une conclusion via une telle mention, nous recevons une commission. Vous pouvez désactiver ces mentions dans les paramètres.",
+          "L'app può mostrare indicazioni contrassegnate come tali verso offerte di partner, ad es. un confronto dei premi per l'assicurazione auto. Non fungiamo da intermediari e non confrontiamo assicurazioni; confronto, offerta e contratto si concludono esclusivamente tra te e il partner o l'assicuratore. Il partner è responsabile dei contenuti e delle offerte sul suo sito. In caso di stipulazione tramite una tale indicazione riceviamo una provvigione. Puoi disattivare queste indicazioni nelle impostazioni.",
+        ),
+      ],
+    },
+    {
+      heading: L("10. Änderungen der AGB", "10. Modification des CG", "10. Modifica delle CG"),
       paragraphs: [
         L(
           "Wir können diese AGB ändern. Wesentliche Änderungen teilen wir mindestens 30 Tage im Voraus per E-Mail mit. Bist du nicht einverstanden, kannst du vor Inkrafttreten kündigen.",
@@ -287,7 +317,7 @@ export const TERMS: LegalDoc = {
       ],
     },
     {
-      heading: L("10. Recht und Gerichtsstand", "10. Droit applicable et for", "10. Diritto applicabile e foro"),
+      heading: L("11. Recht und Gerichtsstand", "11. Droit applicable et for", "11. Diritto applicabile e foro"),
       paragraphs: [
         L(
           "Es gilt Schweizer Recht. Gerichtsstand ist Menziken (Kanton Aargau), am Sitz der Betreiberin; vorbehalten bleiben zwingende Gerichtsstände für Konsumentinnen und Konsumenten.",

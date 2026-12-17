@@ -33,6 +33,7 @@ export async function SiteFooter() {
         { href: "/imprint", label: t("imprint") },
         { href: "/privacy", label: t("privacy") },
         { href: "/terms", label: t("terms") },
+        { href: "/how-we-earn", label: t("howWeEarn") },
         { href: "/contact", label: nav("contact") },
       ],
     },

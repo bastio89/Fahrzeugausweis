@@ -24,6 +24,6 @@ export default defineConfig({
     url: `http://localhost:${port}/de`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
-    env: { AUTH_RATE_LIMIT: "off" },
+    env: { AUTH_RATE_LIMIT: "off", OFFERS_ENABLED: "true", OFFERS_CAR_INSURANCE_PARTNER: "mock" },
   },
 });
