@@ -24,7 +24,7 @@ test.describe("Digitale Garage", () => {
     await page.getByRole("button", { name: "Speichern" }).click();
     await expect(page).toHaveURL(/\/de\/app\/vehicles\/[0-9a-f-]{36}$/);
     await expect(page.getByTestId("vehicle-name")).toHaveText("Familienauto");
-    await expect(page.getByText("ZH 123 456").first()).toBeVisible();
+    await expect(page.getByRole("img", { name: "ZH 123456" }).first()).toBeVisible();
     // Last periodic check 2024-06-10 (first after 5 years) -> next after 3 years
     await expect(page.getByText(/Nächste MFK: 10\.06\.2027/)).toBeVisible();
     await expect(page.getByText("110 kW (150 PS)").first()).toBeVisible();

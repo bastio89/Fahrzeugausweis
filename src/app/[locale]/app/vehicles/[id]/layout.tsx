@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { requireUser } from "@/lib/session";
-import { getVehicle, plateText, vehicleName } from "@/lib/vehicles/service";
+import { getVehicle, vehicleName } from "@/lib/vehicles/service";
 import { Plate } from "@/components/vehicles/plate";
 import { VehicleTabs } from "@/components/vehicles/vehicle-tabs";
 import { PhotoUpload } from "@/components/vehicles/photo-upload";
@@ -37,7 +37,7 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
             {vehicleName(v, t("unnamed"))}
           </h1>
           <div>
-            <Plate text={plateText(v)} className="text-base" />
+            <Plate canton={v.plateCanton} number={v.plateNumber} className="block h-11 sm:h-12" />
           </div>
           <PhotoUpload vehicleId={v.id} hasPhoto={!!v.photoKey} />
         </div>

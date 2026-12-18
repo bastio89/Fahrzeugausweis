@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Vehicle } from "@/lib/db/schema";
-import { nextMfk, plateText, vehicleName } from "@/lib/vehicles/service";
+import { nextMfk, vehicleName } from "@/lib/vehicles/service";
 import { Plate } from "./plate";
 import { MfkBadge } from "./mfk-badge";
 import { VehiclePhoto } from "./vehicle-photo";
@@ -31,7 +31,7 @@ export async function VehicleCard({ vehicle, locale, footer }: { vehicle: Vehicl
   const vt = await getTranslations("vehicleTypes");
   const name = vehicleName(vehicle, t("unnamed"));
   const subtitle = vehicle.nickname ? vehicle.makeModel : null;
-  const plate = plateText(vehicle);
+  const hasPlate = Boolean(vehicle.plateCanton || vehicle.plateNumber);
   // Almost every vehicle is a passenger car; only name the type when it is something else
   const type = vehicle.vehicleType === "pw" ? null : vt(vehicle.vehicleType);
 
@@ -52,9 +52,9 @@ export async function VehicleCard({ vehicle, locale, footer }: { vehicle: Vehicl
             <KeepHyphenated text={subtitle} />
           </p>
         )}
-        {(plate || type) && (
+        {(hasPlate || type) && (
           <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-            <Plate text={plate} className="text-xs" />
+            <Plate canton={vehicle.plateCanton} number={vehicle.plateNumber} />
             {type && <span className="text-sm text-ink-500">{type}</span>}
           </div>
         )}
