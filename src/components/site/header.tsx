@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
-import { LocaleSwitcher } from "./locale-switcher";
+import { LocaleMenu } from "./locale-menu";
 import { MobileMenu } from "./mobile-menu";
 import { HeaderShell } from "./header-shell";
 
@@ -24,11 +24,12 @@ export async function SiteHeader() {
       >
         {t("skipToContent")}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 min-[380px]:px-4 min-[400px]:gap-4 sm:px-6">
         <Link href="/" className="pressable shrink-0 rounded-xl" aria-label="Home">
           {/* No subtitle here: next to the navigation (FR, even at full width) and the phone buttons
-              (FR/IT below 430px) it pushes elements off the line. The hero headline says the same. */}
-          <Logo tone="current" />
+              (FR/IT below 430px) it pushes elements off the line. The hero headline says the same.
+              Below 360px the name gives way to language, sign-up and menu; the mark stays. */}
+          <Logo tone="current" nameClassName="max-[359px]:hidden" />
         </Link>
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
           {links.map((l) => (
@@ -41,8 +42,8 @@ export async function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <LocaleSwitcher className="hidden lg:flex" tone="current" />
+        <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2">
+          <LocaleMenu tone="current" collapse />
           <Link
             href="/login"
             className="pressable hidden h-9 items-center rounded-full px-3.5 text-sm font-semibold text-current/85 hover:bg-current/8 hover:text-current sm:inline-flex"

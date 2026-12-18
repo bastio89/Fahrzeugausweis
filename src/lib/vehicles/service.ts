@@ -71,12 +71,6 @@ export function vehicleName(v: Pick<Vehicle, "nickname" | "makeModel" | "plateCa
   return v.nickname || v.makeModel || (v.plateCanton ? `${v.plateCanton} ${v.plateNumber ?? ""}`.trim() : fallback);
 }
 
-export function plateText(v: Pick<Vehicle, "plateCanton" | "plateNumber">) {
-  if (!v.plateCanton && !v.plateNumber) return null;
-  const n = (v.plateNumber ?? "").replace(/(\d)(?=(\d{3})+$)/g, "$1 ");
-  return `${v.plateCanton ?? ""} ${n}`.trim();
-}
-
 export function nextMfk(v: Vehicle) {
   return calculateNextMfk({
     vehicleType: v.vehicleType,

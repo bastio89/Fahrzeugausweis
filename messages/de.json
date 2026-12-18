@@ -33,7 +33,9 @@
     "upgrade": "Upgrade",
     "learnMore": "Mehr erfahren",
     "perMonth": "/ Monat",
-    "perYear": "/ Jahr"
+    "perYear": "/ Jahr",
+    "languageCurrent": "Sprache: {language}",
+    "languageAlsoEmails": "Gilt auch für E-Mails und Erinnerungen."
   },
   "nav": {
     "features": "Funktionen",
@@ -56,7 +58,8 @@
     "settings": "Einstellungen",
     "admin": "Admin",
     "menu": "Menü",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "account": "Konto"
   },
   "footer": {
     "product": "Produkt",
@@ -772,7 +775,8 @@
     "supportText": "Fragen oder ein Problem? Antworten auf häufige Fragen findest du im FAQ, sonst schreib uns.",
     "supportPriority": "Mit Pro hast du priorisierten Support: Schreib uns angemeldet über das Kontaktformular, dann wird deine Anfrage bevorzugt bearbeitet.",
     "supportContact": "Kontakt aufnehmen",
-    "supportFaq": "Häufige Fragen"
+    "supportFaq": "Häufige Fragen",
+    "languageHint": "Gilt für die App, E-Mails und Erinnerungen. Wird sofort übernommen."
   },
   "admin": {
     "title": "Admin",
@@ -1104,5 +1108,10 @@
     "ctaTitle": "Eigene Fahrzeuge digital verwalten",
     "ctaText": "Fahrzeugausweis scannen, MFK und Versicherung im Blick, Dossier für den Verkauf – gratis mit {brand}.",
     "ctaButton": "Gratis starten"
+  },
+  "localeHint": {
+    "text": "Veholio gibt es auch auf Deutsch.",
+    "action": "Auf Deutsch wechseln",
+    "dismiss": "Schliessen"
   }
 }

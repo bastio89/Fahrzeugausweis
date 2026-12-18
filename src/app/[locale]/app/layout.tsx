@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { Shield } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
+import { isLocale } from "@/i18n/routing";
 import { Logo, LogoMark } from "@/components/site/logo";
-import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { BottomNav, SideNav } from "@/components/app/app-nav";
-import { LogoutButton } from "@/components/app/user-menu";
+import { AccountMenu } from "@/components/app/account-menu";
 import { isAdmin, requireUser } from "@/lib/session";
 import { brand } from "@/config/brand";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-function initials(name: string) {
+function initialsOf(name: string) {
   return (
     name
       .split(/\s+/)
@@ -26,7 +27,16 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
+
+  // The app speaks the account's language (also used for emails and reminders). Links from other
+  // devices or a login started on a page in another language land here; keep the page they asked for.
+  if (user.locale !== locale && isLocale(user.locale)) {
+    const path = (await headers()).get("x-pathname")?.slice(locale.length + 1) ?? "";
+    redirect({ href: /^\/app(?:[/?]|$)/.test(path) ? path : "/app", locale: user.locale });
+  }
+
   const admin = isAdmin(user);
+  const initials = initialsOf(user.name);
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-ink-50 lg:pl-[17rem]">
@@ -36,23 +46,8 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
           <Logo />
         </Link>
         <SideNav admin={admin} />
-        <div className="mt-auto space-y-3 border-t border-ink-200/80 pt-4">
-          <div className="flex items-center gap-3 px-1.5">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(160deg,#173a40,#0a1d21)] text-xs font-semibold text-white"
-            >
-              {initials(user.name)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-ink-900">{user.name}</p>
-              <p className="truncate text-xs text-ink-500">{user.email}</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <LocaleSwitcher />
-            <LogoutButton />
-          </div>
+        <div className="mt-auto border-t border-ink-200/80 pt-3">
+          <AccountMenu variant="sidebar" name={user.name} email={user.email} initials={initials} />
         </div>
       </aside>
 
@@ -64,13 +59,12 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
             <span className="max-[359px]:hidden">{brand.name}</span>
           </Link>
           <div className="flex items-center gap-0.5">
-            <LocaleSwitcher className="hidden sm:flex" />
             {admin && (
               <Link href="/app/admin" aria-label="Admin" className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-600 hover:bg-ink-900/5">
                 <Shield className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
               </Link>
             )}
-            <LogoutButton compact />
+            <AccountMenu variant="avatar" name={user.name} email={user.email} initials={initials} />
           </div>
         </div>
       </header>

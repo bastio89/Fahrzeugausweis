@@ -33,7 +33,9 @@
     "upgrade": "Upgrade",
     "learnMore": "Scopri di più",
     "perMonth": "/ mese",
-    "perYear": "/ anno"
+    "perYear": "/ anno",
+    "languageCurrent": "Lingua: {language}",
+    "languageAlsoEmails": "Vale anche per e-mail e promemoria."
   },
   "nav": {
     "features": "Funzioni",
@@ -56,7 +58,8 @@
     "settings": "Impostazioni",
     "admin": "Admin",
     "menu": "Menu",
-    "skipToContent": "Vai al contenuto"
+    "skipToContent": "Vai al contenuto",
+    "account": "Account"
   },
   "footer": {
     "product": "Prodotto",
@@ -772,7 +775,8 @@
     "supportText": "Domande o un problema? Consulta le FAQ o scrivici.",
     "supportPriority": "Con Pro hai il supporto prioritario: scrivici dal modulo di contatto dopo aver effettuato l’accesso e la tua richiesta verrà trattata con priorità.",
     "supportContact": "Contattaci",
-    "supportFaq": "Domande frequenti"
+    "supportFaq": "Domande frequenti",
+    "languageHint": "Vale per l'app, le e-mail e i promemoria. Ha effetto subito."
   },
   "admin": {
     "title": "Admin",
@@ -1104,5 +1108,10 @@
     "ctaTitle": "Gestire i propri veicoli in digitale",
     "ctaText": "Scansionare la licenza di circolazione, tenere d'occhio collaudo e assicurazione, preparare un dossier di vendita – gratis con {brand}.",
     "ctaButton": "Inizia gratis"
+  },
+  "localeHint": {
+    "text": "Veholio è disponibile anche in italiano.",
+    "action": "Passa all'italiano",
+    "dismiss": "Chiudi"
   }
 }

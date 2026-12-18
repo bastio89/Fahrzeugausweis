@@ -12,7 +12,6 @@ import { brand } from "@/config/brand";
 import { Container, PageHeader } from "@/components/site/section";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
 import { LineChart } from "@/components/charts/line-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 
@@ -189,13 +188,12 @@ export default async function SharedVehiclePage({ params }: PageProps<"/[locale]
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <Card className="min-w-0 self-start overflow-hidden lg:col-start-1 lg:row-start-1">
-            {d.photo ? (
+            {/* Only the owner's own photo: a stock render says nothing about this car. */}
+            {d.photo && (
               // eslint-disable-next-line @next/next/no-img-element -- served by our share route, no optimizer
               <img src={`/api/share/${token}/photo`} alt={title} className="aspect-[3/2] w-full bg-ink-100 object-cover" />
-            ) : (
-              <VehicleVisual type={d.vehicleType} className="aspect-[3/2] w-full" priority />
             )}
-            <dl className="grid grid-cols-2 divide-ink-100 border-t border-ink-100 sm:grid-cols-5 sm:divide-x">
+            <dl className={cn("grid grid-cols-2 divide-ink-100 sm:grid-cols-5 sm:divide-x", d.photo && "border-t border-ink-100")}>
               {facts.map((f) => (
                 <div key={f.label} className="flex items-start gap-2.5 p-4">
                   <f.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />

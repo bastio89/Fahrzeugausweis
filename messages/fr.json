@@ -33,7 +33,9 @@
     "upgrade": "Passer à un plan supérieur",
     "learnMore": "En savoir plus",
     "perMonth": "/ mois",
-    "perYear": "/ an"
+    "perYear": "/ an",
+    "languageCurrent": "Langue : {language}",
+    "languageAlsoEmails": "S'applique aussi aux e-mails et aux rappels."
   },
   "nav": {
     "features": "Fonctionnalités",
@@ -56,7 +58,8 @@
     "settings": "Paramètres",
     "admin": "Admin",
     "menu": "Menu",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "account": "Compte"
   },
   "footer": {
     "product": "Produit",
@@ -772,7 +775,8 @@
     "supportText": "Une question ou un problème ? Consulte la FAQ ou écris-nous.",
     "supportPriority": "Avec Pro, tu bénéficies du support prioritaire : écris-nous via le formulaire de contact pendant ta session, ta demande sera traitée en priorité.",
     "supportContact": "Nous contacter",
-    "supportFaq": "Questions fréquentes"
+    "supportFaq": "Questions fréquentes",
+    "languageHint": "S'applique à l'app, aux e-mails et aux rappels. Prend effet immédiatement."
   },
   "admin": {
     "title": "Admin",
@@ -1104,5 +1108,10 @@
     "ctaTitle": "Gérer ses véhicules en numérique",
     "ctaText": "Scanner le permis de circulation, garder un œil sur l'expertise et l'assurance, préparer un dossier de vente – gratuitement avec {brand}.",
     "ctaButton": "Commencer gratuitement"
+  },
+  "localeHint": {
+    "text": "Veholio existe aussi en français.",
+    "action": "Passer au français",
+    "dismiss": "Fermer"
   }
 }

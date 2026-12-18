@@ -2,36 +2,23 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { routing } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Field, Input, Select } from "@/components/ui/form";
+import { Checkbox, Field, Input } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
 import { deleteAccount, updateOfferPreferences, updatePreferences, updateProfile, type ActionState } from "./actions";
 import { DATA_SHARING_MODES, type DataSharingMode } from "@/lib/offers/config";
 
-const localeNames: Record<string, string> = { de: "Deutsch", fr: "Français", it: "Italiano" };
-
-export function ProfileForm({ name, email, locale }: { name: string; email: string; locale: string }) {
+export function ProfileForm({ name, email }: { name: string; email: string }) {
   const t = useTranslations("settings");
   const c = useTranslations("common");
   const [state, action, pending] = useActionState<ActionState, FormData>(updateProfile, {});
   return (
     <form action={action} className="grid gap-4 sm:grid-cols-2">
-      <input type="hidden" name="currentLocale" value={locale} />
       <Field label={t("name")} htmlFor="s-name">
         <Input id="s-name" name="name" defaultValue={name} required maxLength={100} />
       </Field>
       <Field label={t("email")} htmlFor="s-email">
         <Input id="s-email" value={email} disabled readOnly />
-      </Field>
-      <Field label={t("language")} htmlFor="s-locale">
-        <Select id="s-locale" name="locale" defaultValue={locale}>
-          {routing.locales.map((l) => (
-            <option key={l} value={l}>
-              {localeNames[l]}
-            </option>
-          ))}
-        </Select>
       </Field>
       <div className="flex items-end gap-3 sm:col-span-2">
         <Button type="submit" disabled={pending}>

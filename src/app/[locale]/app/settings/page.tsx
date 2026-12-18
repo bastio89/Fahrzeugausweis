@@ -7,6 +7,7 @@ import { ProfileForm, PreferencesForm, OffersForm, DeleteAccountForm } from "./f
 import { Link } from "@/i18n/navigation";
 import { isDataSharingMode, offersEnabled } from "@/lib/offers/config";
 import { formatDate } from "@/lib/utils";
+import { LanguageSetting } from "./language-setting";
 import { PasswordForm } from "./password-form";
 import { TwoFactorSection } from "./two-factor";
 import { buttonClasses } from "@/components/ui/button";
@@ -21,12 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/app/sett
   return { title: t("title") };
 }
 
+const exportButton = "max-sm:h-auto max-sm:min-h-11 max-sm:w-full max-sm:py-2.5 max-sm:text-center max-sm:whitespace-normal";
+
 export default async function SettingsPage({ params, searchParams }: PageProps<"/[locale]/app/settings">) {
   const { locale } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
   const user = await requireUser(locale);
   const t = await getTranslations("settings");
+  const c = await getTranslations("common");
   const { limits } = await getLimits(user.id);
 
   return (
@@ -37,7 +41,16 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <CardTitle>{t("profile")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ProfileForm name={user.name} email={user.email} locale={user.locale} />
+          <ProfileForm name={user.name} email={user.email} />
+        </CardContent>
+      </Card>
+
+      <Card id="language">
+        <CardHeader>
+          <CardTitle>{c("language")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <LanguageSetting />
         </CardContent>
       </Card>
 
@@ -117,11 +130,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <CardTitle>{t("data")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
+          {/* On phones the labels may wrap ("Exporter coûts et carnet de carburant (CSV)" is longer than the screen) */}
           <div className="flex flex-wrap gap-3">
-            <a href="/api/export" className={buttonClasses("outline", "md")} download>
+            <a href="/api/export" className={buttonClasses("outline", "md", exportButton)} download>
               {t("export")}
             </a>
-            <a href="/api/export?format=csv" className={buttonClasses("outline", "md")} download>
+            <a href="/api/export?format=csv" className={buttonClasses("outline", "md", exportButton)} download>
               {t("exportCsv")}
             </a>
           </div>

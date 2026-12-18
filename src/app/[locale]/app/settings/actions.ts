@@ -5,7 +5,6 @@ import { refresh } from "next/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { auth } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
@@ -26,21 +25,14 @@ async function userIdOrThrow() {
   return session.user.id;
 }
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1).max(100),
-  locale: z.enum(routing.locales),
-});
+// The language has its own control (applies at once, see LanguageSetting)
+const profileSchema = z.object({ name: z.string().trim().min(1).max(100) });
 
 export async function updateProfile(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const userId = await userIdOrThrow();
-  const parsed = profileSchema.safeParse({ name: formData.get("name"), locale: formData.get("locale") });
+  const parsed = profileSchema.safeParse({ name: formData.get("name") });
   if (!parsed.success) return { error: "invalid" };
-  await db
-    .update(schema.user)
-    .set({ name: parsed.data.name, locale: parsed.data.locale, updatedAt: new Date() })
-    .where(eq(schema.user.id, userId));
-  const current = formData.get("currentLocale");
-  if (current !== parsed.data.locale) redirect({ href: "/app/settings", locale: parsed.data.locale });
+  await db.update(schema.user).set({ name: parsed.data.name, updatedAt: new Date() }).where(eq(schema.user.id, userId));
   return { ok: true };
 }
 

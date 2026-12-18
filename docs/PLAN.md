@@ -351,6 +351,7 @@ User ─┬─ Session / Account (Auth)
 **Design:**
 - **Eigene Marke**, ruhig, vertrauenswürdig und modern: z. B. Anthrazit/Dunkelblau mit einer Akzentfarbe; Mobile-first; WCAG 2.1 AA.
 - **Kein Schweizer Wappen.** Das Schweizerkreuz verwenden wir nur, wenn die Swissness-Kriterien des Wappenschutzgesetzes erfüllt sind.
+- **Kontrollschilder ohne Wappen.** Wir zeichnen sie wie ein echtes Frontschild (300 × 80 mm), das auch in Wirklichkeit kein Wappen trägt. Kantonswappen und das Schweizerwappen dürfen nach Art. 8 WSchG nur die Kantone bzw. der Bund verwenden, auch nachgezeichnete oder verwechselbare Zeichen nicht.
 - **Nichts vom Vorbild übernommen:** weder Logo noch Texte noch Bilder.
 
 ---

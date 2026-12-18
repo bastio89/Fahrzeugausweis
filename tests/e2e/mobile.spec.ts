@@ -56,6 +56,22 @@ test.describe("Mobile Darstellung", () => {
     await expect(sheet).toBeHidden();
   });
 
+  test("Sprache: Globus im Header öffnet ein Sheet, in der App das Konto-Menü", async ({ page }) => {
+    await page.goto("/de");
+    await page.getByRole("button", { name: "Sprache: Deutsch" }).first().click();
+    const sheet = page.getByRole("navigation", { name: "Sprache" });
+    await expect(sheet.getByRole("link", { name: "Italiano" })).toBeInViewport();
+    await sheet.getByRole("link", { name: "Italiano" }).click();
+    await expect(page).toHaveURL(/\/it$/);
+    await expectNoHorizontalOverflow(page);
+
+    await registerAndVerify(page);
+    await page.getByRole("button", { name: "Konto" }).click();
+    const languages = page.getByRole("navigation", { name: "Sprache" });
+    await expect(languages.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("button", { name: "Abmelden" })).toBeInViewport();
+  });
+
   test("App-Seiten laufen nicht seitlich über und haben eine Navigation unten", async ({ page }) => {
     await registerAndVerify(page);
     await expect(page.getByRole("navigation", { name: "App" }).last()).toBeVisible();
@@ -88,6 +104,29 @@ test.describe("Mobile Darstellung", () => {
     await page.getByTestId("new-reminder").locator("summary").click();
     await page.locator('[data-testid="reminder"][data-type="mfk"]').getByText("MFK bestanden").click();
     await expectNoHorizontalOverflow(page);
+  });
+
+  test("Fahrzeugkarten zeigen Marke und Modell ganz und ohne eigenes Foto kein Bild", async ({ page }) => {
+    const { email } = await registerAndVerify(page);
+    const models = ["Mercedes-Benz GLC 250d 4MATIC", "Mercedes-Benz EQE 350+ SUV"];
+    const [u] = await sql<{ id: string }[]>`select id from "user" where email = ${email}`;
+    for (const [i, makeModel] of models.entries()) {
+      await sql`insert into vehicle (user_id, vehicle_type, plate_canton, plate_number, make_model)
+        values (${u.id}, 'pw', 'AG', ${`36445${i}`}, ${makeModel})`;
+    }
+    for (const p of ["/de/app", "/de/app/vehicles"]) {
+      await page.goto(p);
+      const names = page.getByTestId("vehicle-card-name");
+      await expect(names).toHaveText(models, { useInnerText: true });
+      for (const name of await names.all()) {
+        // Nothing clipped: no ellipsis, no text hidden to the side
+        const clipped = await name.evaluate((el) => el.scrollWidth > el.clientWidth || getComputedStyle(el).textOverflow === "ellipsis");
+        expect(clipped).toBe(false);
+      }
+      // No stock picture as long as the user has not added a photo
+      await expect(page.getByTestId("vehicle-card").locator("img")).toHaveCount(0);
+      await expectNoHorizontalOverflow(page);
+    }
   });
 
   test("Scan-Ablauf läuft auf dem Handy nicht seitlich über", async ({ page }) => {

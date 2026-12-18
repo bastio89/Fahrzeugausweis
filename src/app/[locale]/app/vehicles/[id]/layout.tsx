@@ -2,11 +2,11 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { requireUser } from "@/lib/session";
-import { getVehicle, plateText, vehicleName } from "@/lib/vehicles/service";
+import { getVehicle, vehicleName } from "@/lib/vehicles/service";
 import { Plate } from "@/components/vehicles/plate";
 import { VehicleTabs } from "@/components/vehicles/vehicle-tabs";
 import { PhotoUpload } from "@/components/vehicles/photo-upload";
-import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
+import { VehiclePhoto } from "@/components/vehicles/vehicle-photo";
 import { Link } from "@/i18n/navigation";
 
 export default async function VehicleLayout({ children, params }: LayoutProps<"/[locale]/app/vehicles/[id]">) {
@@ -27,7 +27,7 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
         </Link>
       </nav>
       <div className="overflow-hidden rounded-[2rem] border border-ink-200/60 bg-white shadow-soft sm:flex">
-        <VehicleVisual photoKey={v.photoKey} type={v.vehicleType} priority className="aspect-[16/9] sm:aspect-auto sm:w-[46%] sm:min-h-56" />
+        {v.photoKey && <VehiclePhoto photoKey={v.photoKey} className="aspect-[16/9] sm:aspect-auto sm:min-h-56 sm:w-[46%]" />}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
             <span className="font-medium">{vt(v.vehicleType)}</span>
@@ -37,7 +37,7 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
             {vehicleName(v, t("unnamed"))}
           </h1>
           <div>
-            <Plate text={plateText(v)} className="text-base" />
+            <Plate canton={v.plateCanton} number={v.plateNumber} className="block h-11 sm:h-12" />
           </div>
           <PhotoUpload vehicleId={v.id} hasPhoto={!!v.photoKey} />
         </div>

@@ -106,6 +106,7 @@ test.describe("Konto", () => {
     await expect(page.getByText("Ti abbiamo inviato un link di accesso")).toBeVisible();
     const mail = await latestEmail(email, "accesso");
     await page.goto(firstLink(mail.text));
-    await expect(page).toHaveURL(/\/it\/app$/);
+    // The app opens in the account's language (registered in German), whatever page the login started on
+    await expect(page).toHaveURL(/\/de\/app$/);
   });
 });
