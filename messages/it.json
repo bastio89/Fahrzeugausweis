@@ -672,7 +672,8 @@
     "emptyYear": "Nessun costo registrato quest'anno.",
     "fuelIncluded": "A questi si aggiungono {count, plural, one {# rifornimento} other {# rifornimenti}} per {total} dal registro carburante.",
     "toFuel": "Al registro carburante",
-    "edit": "Modifica costi"
+    "edit": "Modifica costi",
+    "importCsv": "Importa CSV"
   },
   "fuel": {
     "title": "Registro carburante",
@@ -1254,6 +1255,54 @@
       "nothingFound": "Non siamo riusciti a leggere valori utili. Inseriscili a mano.",
       "failed": "La lettura non è riuscita. Riprova o inserisci i valori a mano.",
       "aiUnavailable": "La lettura tramite foto non è al momento disponibile."
+    }
+  },
+  "import": {
+    "title": "Importa carburante e costi",
+    "intro": "Riprendi le tue registrazioni da un file CSV – da Excel, da un'altra app o dal nostro export. Prima dell'importazione vedi cosa verrà ripreso.",
+    "choose": "Scegli un file CSV",
+    "chooseHint": "Virgola, punto e virgola o tabulazione; fino a {rows} righe. Data p. es. 14.03.2026, importi p. es. 1'180.40.",
+    "mappingTitle": "Associa le colonne",
+    "mappingIntro": "Abbiamo associato le colonne in base al nome. Correggi ciò che non va.",
+    "kind": "Le righe sono",
+    "kinds": {
+      "auto": "Rilevamento automatico",
+      "fuel": "Registro carburante",
+      "cost": "Costi"
+    },
+    "fields": {
+      "date": "Data",
+      "type": "Tipo",
+      "category": "Categoria",
+      "amount": "Importo (CHF)",
+      "quantity": "Quantità",
+      "unit": "Unità",
+      "odometerKm": "Chilometraggio",
+      "fullTank": "Pieno",
+      "note": "Nota"
+    },
+    "notPresent": "– assente –",
+    "column": "Colonna {nr}",
+    "previewTitle": "Anteprima",
+    "summary": "{fuel} carburante, {cost} costi, {invalid} errate",
+    "line": "Riga",
+    "status": "Stato",
+    "ok": "OK",
+    "invalid": "Da verificare: {fields}",
+    "more": "… e altre {count} righe.",
+    "submit": "{count, plural, one {Importa # riga} other {Importa # righe}}",
+    "importing": "Importazione in corso…",
+    "cancel": "Annulla",
+    "duplicatesHint": "Le righe errate e le registrazioni già salvate vengono saltate.",
+    "done": "Importato: {fuel} nel registro carburante, {cost} nei costi.",
+    "doneDuplicates": "{count} già presenti saltate.",
+    "doneInvalid": "{count} righe errate saltate.",
+    "toCosts": "Vai ai costi",
+    "errors": {
+      "tooLarge": "Il file è troppo grande (al massimo 2 MB).",
+      "empty": "Nel file non abbiamo trovato righe con dati.",
+      "notFound": "Il veicolo non è stato trovato.",
+      "rateLimited": "Troppe importazioni in poco tempo. Riprova più tardi."
     }
   }
 }

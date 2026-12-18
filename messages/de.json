@@ -672,7 +672,8 @@
     "emptyYear": "Keine Kosteneinträge in diesem Jahr.",
     "fuelIncluded": "Dazu kommen {count, plural, one {# Tankfüllung} other {# Tankfüllungen}} für {total} aus dem Tankbuch.",
     "toFuel": "Zum Tankbuch",
-    "edit": "Kosten bearbeiten"
+    "edit": "Kosten bearbeiten",
+    "importCsv": "CSV importieren"
   },
   "fuel": {
     "title": "Tankbuch",
@@ -1254,6 +1255,54 @@
       "nothingFound": "Wir konnten keine passenden Werte lesen. Bitte trag sie von Hand ein.",
       "failed": "Das Auslesen hat nicht geklappt. Versuche es nochmals oder trag die Werte von Hand ein.",
       "aiUnavailable": "Das Auslesen per Foto ist gerade nicht verfügbar."
+    }
+  },
+  "import": {
+    "title": "Tankbuch und Kosten importieren",
+    "intro": "Übernimm deine bisherigen Einträge aus einer CSV-Datei – aus Excel, einer anderen App oder unserem eigenen Export. Du siehst vor dem Import, was übernommen wird.",
+    "choose": "CSV-Datei wählen",
+    "chooseHint": "Komma, Semikolon oder Tab; bis {rows} Zeilen. Datum z. B. 14.03.2026, Beträge z. B. 1'180.40.",
+    "mappingTitle": "Spalten zuordnen",
+    "mappingIntro": "Wir haben die Spalten nach ihren Namen zugeordnet. Passe an, was nicht stimmt.",
+    "kind": "Einträge sind",
+    "kinds": {
+      "auto": "Automatisch erkennen",
+      "fuel": "Tankbuch",
+      "cost": "Kosten"
+    },
+    "fields": {
+      "date": "Datum",
+      "type": "Art",
+      "category": "Kategorie",
+      "amount": "Betrag (CHF)",
+      "quantity": "Menge",
+      "unit": "Einheit",
+      "odometerKm": "Kilometerstand",
+      "fullTank": "Vollgetankt",
+      "note": "Notiz"
+    },
+    "notPresent": "– nicht vorhanden –",
+    "column": "Spalte {nr}",
+    "previewTitle": "Vorschau",
+    "summary": "{fuel} Tankbuch, {cost} Kosten, {invalid} fehlerhaft",
+    "line": "Zeile",
+    "status": "Status",
+    "ok": "OK",
+    "invalid": "Prüfen: {fields}",
+    "more": "… und {count} weitere Zeilen.",
+    "submit": "{count, plural, one {# Eintrag importieren} other {# Einträge importieren}}",
+    "importing": "Wird importiert …",
+    "cancel": "Abbrechen",
+    "duplicatesHint": "Fehlerhafte Zeilen und Einträge, die schon gespeichert sind, werden übersprungen.",
+    "done": "Importiert: {fuel} im Tankbuch, {cost} bei den Kosten.",
+    "doneDuplicates": "{count} schon vorhandene übersprungen.",
+    "doneInvalid": "{count} fehlerhafte Zeilen übersprungen.",
+    "toCosts": "Zu den Kosten",
+    "errors": {
+      "tooLarge": "Die Datei ist zu gross (höchstens 2 MB).",
+      "empty": "In der Datei haben wir keine Zeilen mit Daten gefunden.",
+      "notFound": "Das Fahrzeug wurde nicht gefunden.",
+      "rateLimited": "Zu viele Importe in kurzer Zeit. Versuche es später wieder."
     }
   }
 }

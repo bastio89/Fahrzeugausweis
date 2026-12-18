@@ -672,7 +672,8 @@
     "emptyYear": "Aucun coût saisi cette année.",
     "fuelIncluded": "S'y ajoutent {count, plural, one {# plein} other {# pleins}} pour {total} issus du carnet de carburant.",
     "toFuel": "Vers le carnet de carburant",
-    "edit": "Modifier les coûts"
+    "edit": "Modifier les coûts",
+    "importCsv": "Importer un CSV"
   },
   "fuel": {
     "title": "Carnet de carburant",
@@ -1254,6 +1255,54 @@
       "nothingFound": "Nous n'avons pas pu lire de valeurs utiles. Saisis-les à la main.",
       "failed": "La lecture a échoué. Réessaie ou saisis les valeurs à la main.",
       "aiUnavailable": "La lecture par photo n'est pas disponible pour le moment."
+    }
+  },
+  "import": {
+    "title": "Importer carburant et frais",
+    "intro": "Reprends tes saisies existantes depuis un fichier CSV – d'Excel, d'une autre app ou de notre propre export. Tu vois avant l'import ce qui sera repris.",
+    "choose": "Choisir un fichier CSV",
+    "chooseHint": "Virgule, point-virgule ou tabulation ; jusqu'à {rows} lignes. Date p. ex. 14.03.2026, montants p. ex. 1'180.40.",
+    "mappingTitle": "Associer les colonnes",
+    "mappingIntro": "Nous avons associé les colonnes selon leur nom. Corrige ce qui ne convient pas.",
+    "kind": "Les lignes sont",
+    "kinds": {
+      "auto": "Détection automatique",
+      "fuel": "Carnet de carburant",
+      "cost": "Frais"
+    },
+    "fields": {
+      "date": "Date",
+      "type": "Type",
+      "category": "Catégorie",
+      "amount": "Montant (CHF)",
+      "quantity": "Quantité",
+      "unit": "Unité",
+      "odometerKm": "Kilométrage",
+      "fullTank": "Plein complet",
+      "note": "Note"
+    },
+    "notPresent": "– absent –",
+    "column": "Colonne {nr}",
+    "previewTitle": "Aperçu",
+    "summary": "{fuel} carburant, {cost} frais, {invalid} erronées",
+    "line": "Ligne",
+    "status": "Statut",
+    "ok": "OK",
+    "invalid": "À vérifier : {fields}",
+    "more": "… et {count} autres lignes.",
+    "submit": "{count, plural, one {Importer # ligne} other {Importer # lignes}}",
+    "importing": "Import en cours…",
+    "cancel": "Annuler",
+    "duplicatesHint": "Les lignes erronées et les saisies déjà enregistrées sont ignorées.",
+    "done": "Importé : {fuel} dans le carnet de carburant, {cost} dans les frais.",
+    "doneDuplicates": "{count} déjà présentes ignorées.",
+    "doneInvalid": "{count} lignes erronées ignorées.",
+    "toCosts": "Voir les frais",
+    "errors": {
+      "tooLarge": "Le fichier est trop grand (2 Mo au maximum).",
+      "empty": "Nous n'avons trouvé aucune ligne de données dans le fichier.",
+      "notFound": "Le véhicule est introuvable.",
+      "rateLimited": "Trop d'imports en peu de temps. Réessaie plus tard."
     }
   }
 }

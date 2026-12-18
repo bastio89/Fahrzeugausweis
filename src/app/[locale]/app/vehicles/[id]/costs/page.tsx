@@ -84,9 +84,14 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
             </Link>
           ))}
         </nav>
-        <a href={`/api/export?format=csv&vehicle=${v.id}`} className={buttonClasses("outline", "sm")}>
-          {t("exportCsv")}
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/app/vehicles/${v.id}/import`} className={buttonClasses("ghost", "sm")}>
+            {t("importCsv")}
+          </Link>
+          <a href={`/api/export?format=csv&vehicle=${v.id}`} className={buttonClasses("outline", "sm")}>
+            {t("exportCsv")}
+          </a>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

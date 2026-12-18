@@ -672,7 +672,8 @@
     "emptyYear": "No cost entries this year.",
     "fuelIncluded": "Plus {count, plural, one {# refuelling} other {# refuellings}} for {total} from the fuel log.",
     "toFuel": "Go to the fuel log",
-    "edit": "Edit cost"
+    "edit": "Edit cost",
+    "importCsv": "Import CSV"
   },
   "fuel": {
     "title": "Fuel log",
@@ -1254,6 +1255,54 @@
       "nothingFound": "We could not read any matching values. Please enter them by hand.",
       "failed": "Reading the photo did not work. Try again or enter the values by hand.",
       "aiUnavailable": "Reading from a photo is not available right now."
+    }
+  },
+  "import": {
+    "title": "Import fuel log and costs",
+    "intro": "Bring in your existing entries from a CSV file – from Excel, another app or our own export. You see what will be imported before anything is saved.",
+    "choose": "Choose a CSV file",
+    "chooseHint": "Comma, semicolon or tab; up to {rows} rows. Dates like 14.03.2026, amounts like 1'180.40.",
+    "mappingTitle": "Match the columns",
+    "mappingIntro": "We matched the columns by their names. Change anything that is wrong.",
+    "kind": "Rows are",
+    "kinds": {
+      "auto": "Detect automatically",
+      "fuel": "Fuel log",
+      "cost": "Costs"
+    },
+    "fields": {
+      "date": "Date",
+      "type": "Type",
+      "category": "Category",
+      "amount": "Amount (CHF)",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "odometerKm": "Odometer",
+      "fullTank": "Full tank",
+      "note": "Note"
+    },
+    "notPresent": "– not in file –",
+    "column": "Column {nr}",
+    "previewTitle": "Preview",
+    "summary": "{fuel} fuel log, {cost} costs, {invalid} with errors",
+    "line": "Row",
+    "status": "Status",
+    "ok": "OK",
+    "invalid": "Check: {fields}",
+    "more": "… and {count} more rows.",
+    "submit": "{count, plural, one {Import # entry} other {Import # entries}}",
+    "importing": "Importing…",
+    "cancel": "Cancel",
+    "duplicatesHint": "Rows with errors and entries that are already stored are skipped.",
+    "done": "Imported: {fuel} to the fuel log, {cost} to costs.",
+    "doneDuplicates": "{count} already stored, skipped.",
+    "doneInvalid": "{count} rows with errors skipped.",
+    "toCosts": "Go to costs",
+    "errors": {
+      "tooLarge": "The file is too large (2 MB at most).",
+      "empty": "We found no data rows in the file.",
+      "notFound": "The vehicle was not found.",
+      "rateLimited": "Too many imports in a short time. Try again later."
     }
   }
 }
