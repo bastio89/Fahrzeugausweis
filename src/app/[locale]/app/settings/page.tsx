@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/app/sett
   return { title: t("title") };
 }
 
+const exportButton = "max-sm:h-auto max-sm:min-h-11 max-sm:w-full max-sm:py-2.5 max-sm:text-center max-sm:whitespace-normal";
+
 export default async function SettingsPage({ params, searchParams }: PageProps<"/[locale]/app/settings">) {
   const { locale } = await params;
   const sp = await searchParams;
@@ -111,11 +113,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <CardTitle>{t("data")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
+          {/* On phones the labels may wrap ("Exporter coûts et carnet de carburant (CSV)" is longer than the screen) */}
           <div className="flex flex-wrap gap-3">
-            <a href="/api/export" className={buttonClasses("outline", "md")} download>
+            <a href="/api/export" className={buttonClasses("outline", "md", exportButton)} download>
               {t("export")}
             </a>
-            <a href="/api/export?format=csv" className={buttonClasses("outline", "md")} download>
+            <a href="/api/export?format=csv" className={buttonClasses("outline", "md", exportButton)} download>
               {t("exportCsv")}
             </a>
           </div>

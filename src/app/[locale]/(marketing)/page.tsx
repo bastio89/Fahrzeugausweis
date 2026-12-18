@@ -258,9 +258,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Container>
       </section>
 
-      {/* 6 — Guide teaser */}
+      {/* 6 — Guide teaser (long German compounds such as "Typengenehmigung" may break on narrow phones) */}
       <section className="py-24 sm:py-32">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <Container className="grid grid-cols-1 items-center gap-12 break-words hyphens-auto lg:grid-cols-[1fr_1.1fr]">
           <div>
             <SectionHeading align="left" eyebrow={t("guideEyebrow")} title={t("guideTitle")} text={t("guideText")} />
             <Link href="/guide" className={buttonClasses("primary", "lg", "mt-8")}>

@@ -24,7 +24,7 @@ export async function SiteHeader() {
       >
         {t("skipToContent")}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 min-[400px]:gap-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 min-[380px]:px-4 min-[400px]:gap-4 sm:px-6">
         <Link href="/" className="pressable shrink-0 rounded-xl" aria-label="Home">
           {/* No subtitle here: next to the navigation (FR, even at full width) and the phone buttons
               (FR/IT below 430px) it pushes elements off the line. The hero headline says the same.

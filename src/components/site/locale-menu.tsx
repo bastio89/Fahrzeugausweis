@@ -33,7 +33,7 @@ export function LocaleMenu({
   label?: "code" | "name";
   side?: "top" | "bottom";
   align?: "start" | "end";
-  /** Globe only on narrow phones (below 400px), where the header has no room for the label */
+  /** Globe only on phones (below 440px), where the header has no room for the label with wider system fonts */
   collapse?: boolean;
   className?: string;
 }) {
@@ -48,19 +48,19 @@ export function LocaleMenu({
         className={cn(
           "pressable group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full pr-2 pl-2.5 text-sm font-semibold",
           tones[tone],
-          collapse && "max-[399px]:w-9 max-[399px]:justify-center max-[399px]:px-0",
+          collapse && "max-[439px]:w-9 max-[439px]:justify-center max-[439px]:px-0",
           className,
         )}
       >
         <Globe className="h-4 w-4" aria-hidden="true" />
         <span className="sr-only">{t("languageCurrent", { language: localeNames[locale] })}</span>
-        <span aria-hidden="true" className={cn(label === "code" && "text-[0.8125rem] tracking-[0.04em]", collapse && "max-[399px]:hidden")}>
+        <span aria-hidden="true" className={cn(label === "code" && "text-[0.8125rem] tracking-[0.04em]", collapse && "max-[439px]:hidden")}>
           {label === "code" ? locale.toUpperCase() : localeNames[locale]}
         </span>
         <ChevronDown
           className={cn(
             "h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-aria-expanded:rotate-180",
-            collapse && "max-[399px]:hidden",
+            collapse && "max-[439px]:hidden",
           )}
           aria-hidden="true"
         />
