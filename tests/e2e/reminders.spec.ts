@@ -159,3 +159,41 @@ test.describe("Erinnerungen", () => {
     expect(await res.text()).toContain("showNotification");
   });
 });
+
+test.describe("Kalender-Abo", () => {
+  test("geheimer Link liefert die offenen Erinnerungen als ICS, ohne Kontrollschild", async ({ page, request }) => {
+    await registerAndVerify(page);
+    await createVehicle(page, { nickname: "Familienauto", f_36: "15.03.2023", f_15: "ZH 123456" });
+
+    await page.goto("/de/app/reminders");
+    const card = page.getByTestId("calendar-subscribe");
+    await card.getByRole("button", { name: "Kalender-Link erstellen" }).click();
+    const field = card.getByRole("textbox", { name: "Kalender-Link" });
+    await expect(field).toHaveValue(/\/api\/calendar\/[A-Za-z0-9_-]{43}\.ics$/);
+    await expect(card.getByRole("link", { name: "Apple Kalender" })).toHaveAttribute("href", /^webcal:\/\//);
+    await expect(card.getByRole("link", { name: "Google Kalender" })).toHaveAttribute("href", /calendar\.google\.com.*cid=webcal/);
+    const url = await field.inputValue();
+
+    const res = await request.get(url);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("text/calendar");
+    const ics = await res.text();
+    expect(ics).toContain("BEGIN:VCALENDAR");
+    expect(ics).toMatch(/SUMMARY;LANGUAGE=de:Vignette \d{4} kaufen · Familienauto/);
+    expect(ics).toContain("MFK voraussichtlich fällig · Familienauto");
+    expect(ics).not.toContain("123456");
+
+    // A new link replaces the old one
+    page.once("dialog", (d) => d.accept());
+    await card.getByRole("button", { name: "Neuen Link erstellen" }).click();
+    await expect(field).not.toHaveValue(url);
+    expect((await request.get(url)).status()).toBe(404);
+
+    // Ending the subscription removes the link
+    const second = await field.inputValue();
+    page.once("dialog", (d) => d.accept());
+    await card.getByRole("button", { name: "Kalender-Abo beenden" }).click();
+    await expect(card.getByRole("button", { name: "Kalender-Link erstellen" })).toBeVisible();
+    expect((await request.get(second)).status()).toBe(404);
+  });
+});

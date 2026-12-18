@@ -12,7 +12,7 @@ const L = (de: string, fr: string, it: string, en: string): Localized => ({ de, 
 
 export const PRIVACY: LegalDoc = {
   title: L("Datenschutzerklärung", "Déclaration de protection des données", "Informativa sulla protezione dei dati", "Privacy policy"),
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   sections: [
     {
       heading: L("1. Verantwortliche Stelle", "1. Responsable du traitement", "1. Titolare del trattamento", "1. Controller"),
@@ -88,6 +88,12 @@ export const PRIVACY: LegalDoc = {
           "Nous utilisons les données pour fournir l'app (compte, gestion des véhicules, reconnaissance du texte, rappels par e-mail et push), facturer les abonnements, afficher des offres de partenaires et décompter les commissions (section 6), répondre aux demandes, prévenir les abus et mesurer la qualité de la reconnaissance (uniquement à partir de statistiques de corrections, sans transmettre de contenus). Nous ne vendons pas de données et n'utilisons pas de traceurs publicitaires.",
           "Utilizziamo i dati per fornire l'app (account, gestione dei veicoli, riconoscimento del testo, promemoria via e-mail e push), fatturare gli abbonamenti, mostrare offerte dei partner e conteggiare le provvigioni (sezione 6), rispondere alle richieste, prevenire abusi e misurare la qualità del riconoscimento (solo tramite statistiche sulle correzioni, senza trasmettere contenuti). Non vendiamo dati e non utilizziamo tracker pubblicitari.",
           "We use the data to provide the app (account, vehicle management, text recognition, reminders by email and push), to bill subscriptions, to show partner offers and settle commissions (section 6), to answer requests, to prevent abuse and to measure recognition quality (only through correction statistics, without passing on content). We do not sell data and do not use advertising trackers.",
+        ),
+        L(
+          "Kalender-Abo: Erstellst du auf der Seite «Erinnerungen» einen Kalender-Link, ruft der Kalender, in dem du ihn abonnierst (z. B. Apple, Google oder Microsoft), regelmässig Titel und Datum deiner offenen Erinnerungen und den Fahrzeugnamen ab und speichert sie nach seinen eigenen Bedingungen. Kontrollschild und Notizen sind nicht enthalten. Du kannst den Link jederzeit ersetzen oder löschen.",
+          "Abonnement d'agenda : si vous créez un lien d'agenda sur la page « Rappels », l'agenda dans lequel vous vous abonnez (p. ex. Apple, Google ou Microsoft) récupère régulièrement le titre et la date de vos rappels ouverts ainsi que le nom du véhicule et les enregistre selon ses propres conditions. Les plaques et les remarques n'y figurent pas. Vous pouvez remplacer ou supprimer le lien à tout moment.",
+          "Abbonamento al calendario: se crei un link del calendario nella pagina «Promemoria», il calendario in cui ti abboni (ad es. Apple, Google o Microsoft) recupera regolarmente titolo e data dei tuoi promemoria aperti e il nome del veicolo e li salva secondo le proprie condizioni. Targa e note non sono incluse. Puoi sostituire o eliminare il link in qualsiasi momento.",
+          "Calendar subscription: if you create a calendar link on the «Reminders» page, the calendar you subscribe with (e.g. Apple, Google or Microsoft) regularly fetches the title and date of your open reminders and the vehicle name, and stores them under its own terms. The number plate and notes are not included. You can replace or delete the link at any time.",
         ),
       ],
     },

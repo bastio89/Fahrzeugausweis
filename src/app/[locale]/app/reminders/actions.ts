@@ -10,6 +10,7 @@ import { todayIso } from "@/lib/utils";
 import { getVehicle } from "@/lib/vehicles/service";
 import { REMINDER_TYPES, REPEAT_OPTIONS } from "@/lib/reminders/schedule";
 import { completeReminder, deleteReminder, getReminder, reopenReminder, setupDefaultReminders } from "@/lib/reminders/service";
+import { createOrResetFeed, deleteFeed } from "@/lib/calendar/feed";
 
 export type ReminderFormState = { error?: "invalid" | "notFound"; fieldErrors?: string[]; values?: Record<string, string> };
 
@@ -112,4 +113,14 @@ export async function setupDefaultsAction(formData: FormData) {
   if (!v) return;
   await setupDefaultReminders(session.user.id, v.id);
   revalidatePath(`/${String(formData.get("locale") ?? "de")}/app`, "layout");
+}
+
+/** Calendar subscription: create, replace (old link stops working) or end the secret link. */
+export async function calendarFeedAction(formData: FormData) {
+  const session = await getSession();
+  if (!session) return;
+  const op = String(formData.get("op") ?? "");
+  if (op === "delete") await deleteFeed(session.user.id);
+  else if (op === "create" || op === "reset") await createOrResetFeed(session.user.id);
+  revalidatePath(`/${String(formData.get("locale") ?? "de")}/app/reminders`);
 }

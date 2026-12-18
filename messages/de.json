@@ -990,5 +990,23 @@
     "text": "Veholio gibt es auch auf Deutsch.",
     "action": "Auf Deutsch wechseln",
     "dismiss": "Schliessen"
+  },
+  "calendar": {
+    "title": "Im Kalender abonnieren",
+    "intro": "Deine offenen Erinnerungen erscheinen in Apple, Google oder Outlook Kalender und bleiben dort aktuell.",
+    "enable": "Kalender-Link erstellen",
+    "apple": "Apple Kalender",
+    "google": "Google Kalender",
+    "outlook": "Outlook",
+    "urlLabel": "Kalender-Link",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "secretNote": "Der Link ist geheim: Wer ihn kennt, sieht Titel und Datum deiner Erinnerungen, ohne Kontrollschild und Notizen. Kalender laden Änderungen meist innerhalb einiger Stunden.",
+    "reset": "Neuen Link erstellen",
+    "resetConfirm": "Der bisherige Link funktioniert danach nicht mehr. Du musst den Kalender neu abonnieren. Fortfahren?",
+    "disable": "Kalender-Abo beenden",
+    "disableConfirm": "Der Link wird gelöscht. Kalender zeigen danach keine neuen Termine mehr. Fortfahren?",
+    "calendarName": "{brand} – Erinnerungen",
+    "eventDescription": "Erinnerung aus {brand}. Ansehen und als erledigt markieren: {url}"
   }
 }

@@ -990,5 +990,23 @@
     "text": "Veholio is also available in English.",
     "action": "Switch to English",
     "dismiss": "Close"
+  },
+  "calendar": {
+    "title": "Subscribe in your calendar",
+    "intro": "Your open reminders appear in Apple, Google or Outlook Calendar and stay up to date there.",
+    "enable": "Create calendar link",
+    "apple": "Apple Calendar",
+    "google": "Google Calendar",
+    "outlook": "Outlook",
+    "urlLabel": "Calendar link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "secretNote": "The link is secret: anyone who has it sees the title and date of your reminders, without number plate or notes. Calendars usually pick up changes within a few hours.",
+    "reset": "Create a new link",
+    "resetConfirm": "The current link will stop working and you will need to subscribe again. Continue?",
+    "disable": "End calendar subscription",
+    "disableConfirm": "The link will be deleted and calendars will no longer show new dates. Continue?",
+    "calendarName": "{brand} – Reminders",
+    "eventDescription": "Reminder from {brand}. View and mark as done: {url}"
   }
 }

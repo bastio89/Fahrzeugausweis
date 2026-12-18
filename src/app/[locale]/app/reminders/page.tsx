@@ -11,6 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ReminderList } from "@/components/reminders/reminder-list";
 import { ReminderForm } from "@/components/reminders/reminder-form";
 import { PushToggle } from "@/components/reminders/push-toggle";
+import { CalendarSubscribe } from "@/components/reminders/calendar-subscribe";
+import { getFeedToken } from "@/lib/calendar/feed";
 import { loadOfferContext, windowOffers } from "@/lib/offers/service";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/reminders">): Promise<Metadata> {
@@ -26,10 +28,11 @@ export default async function RemindersPage({ params }: PageProps<"/[locale]/app
   const t = await getTranslations("reminder");
   const s = await getTranslations("settings");
   const v = await getTranslations("vehicle");
-  const [open, done, vehicles] = await Promise.all([
+  const [open, done, vehicles, feedToken] = await Promise.all([
     listReminders(user.id, { status: "open" }),
     listReminders(user.id, { status: "done", limit: 50 }),
     listVehicles(user.id),
+    getFeedToken(user.id),
   ]);
   const offers = new Map([...windowOffers(await loadOfferContext(user), vehicles, "reminder", locale)].map(([id, o]) => [id, o.link]));
   const vehicleOptions = vehicles.map((x) => ({ id: x.id, name: vehicleName(x, v("unnamed")) }));
@@ -62,6 +65,7 @@ export default async function RemindersPage({ params }: PageProps<"/[locale]/app
             </Link>
           </CardContent>
         </Card>
+        <CalendarSubscribe token={feedToken} locale={locale} />
       </aside>
     </div>
   );

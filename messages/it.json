@@ -990,5 +990,23 @@
     "text": "Veholio è disponibile anche in italiano.",
     "action": "Passa all'italiano",
     "dismiss": "Chiudi"
+  },
+  "calendar": {
+    "title": "Abbonarsi nel calendario",
+    "intro": "I tuoi promemoria aperti compaiono nel calendario Apple, Google o Outlook e restano aggiornati.",
+    "enable": "Crea il link del calendario",
+    "apple": "Calendario Apple",
+    "google": "Google Calendar",
+    "outlook": "Outlook",
+    "urlLabel": "Link del calendario",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "secretNote": "Il link è segreto: chi lo conosce vede titolo e data dei tuoi promemoria, senza targa né note. I calendari caricano di solito le modifiche entro qualche ora.",
+    "reset": "Crea un nuovo link",
+    "resetConfirm": "Il link attuale non funzionerà più e dovrai abbonarti di nuovo nel calendario. Continuare?",
+    "disable": "Termina l'abbonamento",
+    "disableConfirm": "Il link verrà eliminato e i calendari non mostreranno più nuove scadenze. Continuare?",
+    "calendarName": "{brand} – Promemoria",
+    "eventDescription": "Promemoria da {brand}. Visualizza e segna come fatto: {url}"
   }
 }

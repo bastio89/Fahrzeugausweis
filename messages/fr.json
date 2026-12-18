@@ -990,5 +990,23 @@
     "text": "Veholio existe aussi en français.",
     "action": "Passer au français",
     "dismiss": "Fermer"
+  },
+  "calendar": {
+    "title": "S'abonner dans l'agenda",
+    "intro": "Vos rappels ouverts apparaissent dans Apple, Google ou Outlook Calendar et y restent à jour.",
+    "enable": "Créer le lien d'agenda",
+    "apple": "Calendrier Apple",
+    "google": "Google Agenda",
+    "outlook": "Outlook",
+    "urlLabel": "Lien d'agenda",
+    "copy": "Copier",
+    "copied": "Copié",
+    "secretNote": "Le lien est secret : quiconque le connaît voit le titre et la date de vos rappels, sans plaques ni remarques. Les agendas chargent généralement les changements en quelques heures.",
+    "reset": "Créer un nouveau lien",
+    "resetConfirm": "L'ancien lien ne fonctionnera plus. Vous devrez vous réabonner dans l'agenda. Continuer ?",
+    "disable": "Mettre fin à l'abonnement",
+    "disableConfirm": "Le lien sera supprimé. Les agendas n'afficheront plus de nouvelles échéances. Continuer ?",
+    "calendarName": "{brand} – Rappels",
+    "eventDescription": "Rappel de {brand}. Voir et marquer comme fait : {url}"
   }
 }

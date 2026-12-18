@@ -356,6 +356,19 @@ export const pushSubscription = pgTable("push_subscription", {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index().on(t.userId)]);
 
+/**
+ * Secret calendar link (ICS) with the user's open reminders. The token is the only
+ * credential; it grants read access to data the database holds anyway, so it is stored as is.
+ */
+export const calendarFeed = pgTable("calendar_feed", {
+  userId: text()
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  token: text().notNull().unique(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  lastFetchedAt: timestamp({ withTimezone: true }),
+});
+
 export const emailOutbox = pgTable("email_outbox", {
   id: uuid().primaryKey().defaultRandom(),
   to: text().notNull(),
