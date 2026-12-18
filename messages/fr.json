@@ -967,11 +967,11 @@
     "offerLink": "Comparer les primes",
     "offerDisclosure": "Nous recevons une commission si vous concluez via ce lien. Vous recevez ce message parce que vous avez accepté les offres de partenaires par e-mail.",
     "offerUnsubscribe": "Ne plus recevoir d'offres de partenaires par e-mail",
-    "inviteSubject": "{owner} partage un véhicule avec toi",
-    "inviteText": "{owner} t'invite à gérer ensemble le véhicule « {vehicle} » dans {brand} : pleins, frais, entretien, pneus et documents.",
-    "inviteAccount": "L'invitation est valable {days} jours pour l'adresse {email}. Si tu n'as pas encore de compte, crée-le avec cette adresse, puis ouvre à nouveau le lien.",
+    "inviteSubject": "{owner} partage un véhicule avec vous",
+    "inviteText": "{owner} vous invite à gérer ensemble le véhicule « {vehicle} » dans {brand} : pleins, frais, entretien, pneus et documents.",
+    "inviteAccount": "L'invitation est valable {days} jours pour l'adresse {email}. Si vous n'avez pas encore de compte, créez-le avec cette adresse, puis ouvrez à nouveau le lien.",
     "inviteButton": "Voir l'invitation",
-    "inviteFooter": "Tu reçois cet e-mail suite à une invitation de {owner}. Si tu ne l'attendais pas, tu peux l'ignorer.",
+    "inviteFooter": "Vous recevez cet e-mail suite à une invitation de {owner}. Si vous ne l'attendiez pas, vous pouvez l'ignorer.",
     "contactPriorityPrefix": "[Priorité · Pro]",
     "contactAccount": "Envoyé avec le compte {email}, formule {plan}.",
     "contactNoAccount": "Envoyé sans connexion."
@@ -1108,7 +1108,7 @@
     "work": "Qu'est-ce qui a été fait ?",
     "workPlaceholder": "p. ex. vidange, liquide de frein, filtre d'habitacle",
     "nextDate": "Prochain service le",
-    "nextDateHint": "Crée un rappel.",
+    "nextDateHint": "Créez un rappel.",
     "deleteWithCost": "Supprimer l'intervention ? Le montant sera aussi retiré des coûts.",
     "lastService": "Dernier service",
     "mounted": "Pneus montés",
@@ -1277,13 +1277,13 @@
     },
     "keep": "Classer la photo dans les documents",
     "hint": {
-      "receipt": "Nous lisons la date, le garage, les travaux et le montant. La photo est transmise pour cela à notre service d'IA. Vérifie les valeurs avant d'enregistrer.",
-      "policy": "Nous lisons l'assureur, la couverture, la prime annuelle, l'échéance et le délai de résiliation. La photo est transmise pour cela à notre service d'IA. Vérifie les valeurs avant d'enregistrer.",
-      "mfkNotice": "Nous lisons la date de l'expertise ou le délai indiqué dans la convocation. La photo est transmise pour cela à notre service d'IA. Vérifie la date avant d'enregistrer."
+      "receipt": "Nous lisons la date, le garage, les travaux et le montant. La photo est transmise pour cela à notre service d'IA. Vérifiez les valeurs avant d'enregistrer.",
+      "policy": "Nous lisons l'assureur, la couverture, la prime annuelle, l'échéance et le délai de résiliation. La photo est transmise pour cela à notre service d'IA. Vérifiez les valeurs avant d'enregistrer.",
+      "mfkNotice": "Nous lisons la date de l'expertise ou le délai indiqué dans la convocation. La photo est transmise pour cela à notre service d'IA. Vérifiez la date avant d'enregistrer."
     },
-    "filled": "{count, plural, one {# valeur reprise} other {# valeurs reprises}} – vérifie-les, puis enregistre.",
+    "filled": "{count, plural, one {# valeur reprise} other {# valeurs reprises}} – vérifiez-les, puis enregistrez.",
     "stored": "La photo est classée dans les documents.",
-    "storeQuota": "La photo n'a pas pu être classée : ton espace de stockage est plein.",
+    "storeQuota": "La photo n'a pas pu être classée : votre espace de stockage est plein.",
     "storeFailed": "La photo n'a pas pu être classée.",
     "names": {
       "receipt": "Facture",
@@ -1296,24 +1296,24 @@
       "mfkNotice": "Convocation à l'expertise"
     },
     "errors": {
-      "limit": "Ton contingent de scans pour ce mois est épuisé.",
-      "rateLimited": "Trop de photos en peu de temps. Réessaie dans une heure.",
-      "invalidImage": "L'image n'a pas pu être lue. Utilise une photo JPG, PNG ou HEIC.",
+      "limit": "Votre contingent de scans pour ce mois est épuisé.",
+      "rateLimited": "Trop de photos en peu de temps. Réessayez dans une heure.",
+      "invalidImage": "L'image n'a pas pu être lue. Utilisez une photo JPG, PNG ou HEIC.",
       "tooLarge": "La photo est trop grande (10 Mo au maximum).",
-      "notADocument": "Document non reconnu ({kind}). Photographie le document entier, bien droit et bien éclairé.",
-      "nothingFound": "Nous n'avons pas pu lire de valeurs utiles. Saisis-les à la main.",
-      "failed": "La lecture a échoué. Réessaie ou saisis les valeurs à la main.",
+      "notADocument": "Document non reconnu ({kind}). Photographiez le document entier, bien droit et bien éclairé.",
+      "nothingFound": "Nous n'avons pas pu lire de valeurs utiles. Saisissez-les à la main.",
+      "failed": "La lecture a échoué. Réessayez ou saisissez les valeurs à la main.",
       "aiUnavailable": "La lecture par photo n'est pas disponible pour le moment.",
       "notAllowed": "La lecture de photos est disponible dès Plus."
     }
   },
   "import": {
     "title": "Importer carburant et frais",
-    "intro": "Reprends tes saisies existantes depuis un fichier CSV – d'Excel, d'une autre app ou de notre propre export. Tu vois avant l'import ce qui sera repris.",
+    "intro": "Reprenez vos saisies existantes depuis un fichier CSV – d'Excel, d'une autre app ou de notre propre export. Vous voyez avant l'import ce qui sera repris.",
     "choose": "Choisir un fichier CSV",
     "chooseHint": "Virgule, point-virgule ou tabulation ; jusqu'à {rows} lignes. Date p. ex. 14.03.2026, montants p. ex. 1'180.40.",
     "mappingTitle": "Associer les colonnes",
-    "mappingIntro": "Nous avons associé les colonnes selon leur nom. Corrige ce qui ne convient pas.",
+    "mappingIntro": "Nous avons associé les colonnes selon leur nom. Corrigez ce qui ne convient pas.",
     "kind": "Les lignes sont",
     "kinds": {
       "auto": "Détection automatique",
@@ -1352,7 +1352,7 @@
       "tooLarge": "Le fichier est trop grand (2 Mo au maximum).",
       "empty": "Nous n'avons trouvé aucune ligne de données dans le fichier.",
       "notFound": "Le véhicule est introuvable.",
-      "rateLimited": "Trop d'imports en peu de temps. Réessaie plus tard."
+      "rateLimited": "Trop d'imports en peu de temps. Réessayez plus tard."
     }
   },
   "dossier": {
@@ -1407,42 +1407,42 @@
   },
   "household": {
     "title": "Ménage",
-    "ownerText": "Partage le véhicule avec les personnes qui l'utilisent aussi. Elles saisissent pleins, frais, entretien, pneus et documents. Les données du véhicule, la photo, les données du détenteur et le dossier de vente restent chez toi.",
-    "memberText": "{name} partage ce véhicule avec toi. Tu peux saisir pleins, frais, entretien, pneus et documents ; ils appartiennent au compte de {name}. Les rappels sont personnels : crée les tiens sous « Rappels ».",
+    "ownerText": "Partagez le véhicule avec les personnes qui l'utilisent aussi. Elles saisissent pleins, frais, entretien, pneus et documents. Les données du véhicule, la photo, les données du détenteur et le dossier de vente restent chez vous.",
+    "memberText": "{name} partage ce véhicule avec vous. Vous pouvez saisir pleins, frais, entretien, pneus et documents ; ils appartiennent au compte de {name}. Les rappels sont personnels : créez les vôtres sous « Rappels ».",
     "leave": "Ne plus utiliser ce véhicule",
-    "leaveConfirm": "Retirer le véhicule de ta liste ? Tes saisies restent chez le propriétaire.",
-    "upsell": "Avec Plus, tu partages un véhicule avec jusqu'à 3 personnes, avec Pro jusqu'à 5.",
+    "leaveConfirm": "Retirer le véhicule de votre liste ? Vos saisies restent chez le propriétaire.",
+    "upsell": "Avec Plus, vous partagez un véhicule avec jusqu'à 3 personnes, avec Pro jusqu'à 5.",
     "upsellCta": "Changer de plan",
     "inviteLabel": "Inviter une personne par e-mail",
     "invitePlaceholder": "nom@exemple.ch",
     "invite": "Inviter",
     "invited": "Invitation envoyée à {email}.",
     "errors": {
-      "invalidEmail": "Saisis une adresse e-mail valide.",
-      "self": "C'est ta propre adresse.",
+      "invalidEmail": "Saisissez une adresse e-mail valide.",
+      "self": "C'est votre propre adresse.",
       "already": "Cette personne utilise déjà le véhicule.",
-      "limit": "Toutes les places de ton plan sont prises.",
-      "plan": "Ton plan n'inclut pas le partage au sein du ménage.",
-      "rateLimited": "Trop d'invitations. Réessaie plus tard.",
+      "limit": "Toutes les places de votre formule sont prises.",
+      "plan": "Votre formule n'inclut pas le partage au sein du ménage.",
+      "rateLimited": "Trop d'invitations. Réessayez plus tard.",
       "notFound": "Le véhicule est introuvable."
     },
     "pending": "Invitation valable jusqu'au {date}",
     "revoke": "Retirer",
     "remove": "Retirer",
-    "removeConfirm": "Retirer {name} ? Les saisies restent chez toi.",
+    "removeConfirm": "Retirer {name} ? Les saisies restent chez vous.",
     "full": "Toutes les places sont prises.",
     "slots": "{used} places sur {max} occupées",
-    "sharedWithYou": "Partagés avec toi",
+    "sharedWithYou": "Partagés avec vous",
     "sharedByShort": "Partagé par {name}",
     "inviteTitle": "Invitation au véhicule",
-    "inviteSummary": "{owner} souhaite partager « {vehicle} » avec toi.",
-    "inviteExplain": "Tu verras alors les données du véhicule et pourras saisir pleins, frais, entretien, pneus et documents. Tes saisies appartiennent au compte du propriétaire. Tu peux te retirer à tout moment.",
+    "inviteSummary": "{owner} souhaite partager « {vehicle} » avec vous.",
+    "inviteExplain": "Vous verrez alors les données du véhicule et pourrez saisir pleins, frais, entretien, pneus et documents. Vos saisies appartiennent au compte du propriétaire. Vous pouvez vous retirer à tout moment.",
     "accept": "Accepter l'invitation",
     "toDashboard": "Vers l'aperçu",
     "acceptErrors": {
-      "invalid": "Cette invitation a expiré ou a été retirée. Demande-en une nouvelle.",
-      "wrongEmail": "L'invitation est valable pour {email}, mais ton compte actuel est {current}. Connecte-toi avec l'adresse invitée.",
-      "own": "C'est ton propre véhicule.",
+      "invalid": "Cette invitation a expiré ou a été retirée. Demandez-en une nouvelle.",
+      "wrongEmail": "L'invitation est valable pour {email}, mais votre compte actuel est {current}. Connectez-vous avec l'adresse invitée.",
+      "own": "C'est votre propre véhicule.",
       "plan": "Le plan du propriétaire n'inclut plus le partage au sein du ménage.",
       "limit": "Toutes les places pour ce véhicule sont prises."
     }
@@ -1452,7 +1452,7 @@
     "approval": "Réception par type {number}",
     "approvedOn": "délivrée le {date}",
     "missing": "L'OFROU n'a publié aucune donnée pour la réception par type {number}. Le numéro du champ 24 est-il correct ?",
-    "error": "Les données de type de l'OFROU ne sont pas accessibles pour le moment. Réessaie plus tard.",
+    "error": "Les données de type de l'OFROU ne sont pas accessibles pour le moment. Réessayez plus tard.",
     "powerValue": "{kw} kW ({ps} ch)",
     "atRpm": "à {rpm} tr/min",
     "drive": {
@@ -1498,8 +1498,8 @@
       "category": "Catégorie de véhicule"
     },
     "rim": "Jante {rim}",
-    "tiresHint": "Pour d'autres dimensions, vérifie avec ton garage ou le service des automobiles si une inscription dans le permis de circulation est nécessaire.",
-    "note": "Les indications valent pour le type de véhicule, les fourchettes couvrent plusieurs variantes. Pour ton véhicule, le permis de circulation et ses éventuelles inscriptions font foi.",
+    "tiresHint": "Pour d'autres dimensions, vérifiez avec votre garage ou le service des automobiles si une inscription dans le permis de circulation est nécessaire.",
+    "note": "Les indications valent pour le type de véhicule, les fourchettes couvrent plusieurs variantes. Pour votre véhicule, le permis de circulation et ses éventuelles inscriptions font foi.",
     "source": "Source : Office fédéral des routes OFROU, <link>données de réception par type (open data)</link>, consultées le {date}."
   },
   "listing": {
@@ -1550,10 +1550,10 @@
     "disable": "Désactiver le lien",
     "paused": "Ton lien est en pause, car ton plan ne comprend pas de liens de partage. Avec Plus ou Pro, il est de nouveau accessible immédiatement.",
     "noPhoto": "Aucune photo pour l’instant. Ajoute-la dans l’aperçu.",
-    "code178": "Ton permis contient le code 178 : un changement de détenteur n'est possible qu'après suppression de l'inscription par l'office de la circulation, généralement avec l'accord de la société de leasing ou du prêteur. Règle cela avant la vente.",
+    "code178": "Votre permis contient le code 178 : un changement de détenteur n'est possible qu'après suppression de l'inscription par l'office de la circulation, généralement avec l'accord de la société de leasing ou du prêteur. Réglez cela avant la vente.",
     "code178More": "En savoir plus sur le code 178",
     "validUntil": "Valable jusqu'au {date}",
-    "expired": "Le lien a expiré le {date}. Prolonge-le, et le lien et le code QR fonctionneront à nouveau.",
+    "expired": "Le lien a expiré le {date}. Prolongez-le, et le lien et le code QR fonctionneront à nouveau.",
     "extend": "Prolonger de {days} jours",
     "expiryHint": "Le lien est valable {days} jours. La prolongation conserve le lien et le code QR."
   },
