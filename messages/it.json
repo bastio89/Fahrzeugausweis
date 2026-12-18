@@ -171,11 +171,13 @@
     "toolsTitle": "Strumenti gratuiti",
     "toolsText": "Calcolatore del collaudo e convertitore kW-CV – utilizzabili senza account.",
     "comingTitle": "Prossimamente",
-    "comingText": "Lettura automatica delle ricevute, dati tecnici tramite l'approvazione del tipo e imposta di circolazione per cantone.",
+    "comingText": "Dati tecnici tramite l'approvazione del tipo e imposta di circolazione per cantone.",
     "dossierTitle": "Dossier del veicolo in PDF",
     "dossierText": "Per la vendita: prezzo, descrizione, dati tecnici, collaudo, manutenzione e consumo, impaginati come un annuncio. Decidi tu cosa mostrare. Da Plus.",
     "shareTitle": "Link di condivisione con codice QR",
-    "shareText": "Un link per gli interessati all'acquisto o per il tuo garage, senza account. Rinnovabile o disattivabile in qualsiasi momento, con contatore delle visite. Da Plus."
+    "shareText": "Un link per gli interessati all'acquisto o per il tuo garage, senza account. Rinnovabile o disattivabile in qualsiasi momento, con contatore delle visite. Da Plus.",
+    "receiptsTitle": "Scansionare le ricevute",
+    "receiptsText": "Fotografa uno scontrino di rifornimento o una fattura dell'officina: data, importo e litri vengono letti, prima sul tuo dispositivo. Tu controlli e salvi, la ricevuta finisce nei documenti. Da Plus."
   },
   "pricing": {
     "title": "Prezzi",
@@ -207,7 +209,9 @@
     "faqTitle": "Domande su abbonamento e pagamento",
     "perMonthShort": "/ mese",
     "switchToYearly": "Passa all'annuale",
-    "switchToMonthly": "Passa al mensile"
+    "switchToMonthly": "Passa al mensile",
+    "scansWithReceipts": "{count} scansioni al mese (licenza e ricevute)",
+    "receiptScan": "Scansione ricevute: scontrini di rifornimento e fatture"
   },
   "guide": {
     "title": "La licenza di circolazione spiegata: cosa si trova dove?",
@@ -884,7 +888,17 @@
     "offersOff": "disattivate",
     "offersNoPartner": "attive, senza partner",
     "messagePriority": "Priorità",
-    "messagePlan": "Piano: {plan}"
+    "messagePlan": "Piano: {plan}",
+    "receiptsTitle": "Scansioni di ricevute degli ultimi {days} giorni",
+    "receiptsHint": "Scontrini di rifornimento e fatture. Contano nel contingente di scansioni, ma non sono incluse nelle statistiche sopra.",
+    "receiptField": {
+      "kind": "Tipo",
+      "date": "Data",
+      "total": "Importo",
+      "quantity": "Quantità",
+      "unit": "Unità",
+      "category": "Categoria"
+    }
   },
   "email": {
     "greeting": "Ciao {name}",
@@ -1113,5 +1127,59 @@
     "text": "Veholio è disponibile anche in italiano.",
     "action": "Passa all'italiano",
     "dismiss": "Chiudi"
+  },
+  "receipts": {
+    "title": "Scansiona ricevuta",
+    "intro": "Fotografa uno scontrino di rifornimento, una ricevuta di ricarica o una fattura dell'officina. Data, importo e litri vengono letti, tu controlli e salvi.",
+    "scanCta": "Scansiona ricevuta",
+    "fuelHint": "Hai lo scontrino? Scansionalo invece di digitare litri e importo.",
+    "receipt": "Ricevuta",
+    "mockNotice": "Modalità test: nessun fornitore di IA configurato. Se il riconoscimento sul tuo dispositivo non basta, l'IA di test fornisce valori di esempio.",
+    "usage": "{used} di {limit} scansioni utilizzate questo mese (licenza e ricevute)",
+    "limitCta": "Cambia piano",
+    "upgradeFuel": "Scontrini di rifornimento e ricevute di ricarica diventano voci del registro carburante.",
+    "upgradeCost": "Le fatture di officina, gommista o parcheggio diventano costi.",
+    "upgradeText": "La scansione delle ricevute è disponibile dal piano Plus.",
+    "upgradeCta": "Scopri Plus",
+    "takePhoto": "Fotografa la ricevuta",
+    "upload": "Carica immagine",
+    "preview": "Foto della ricevuta",
+    "privacy": "La foto viene prima letta sul tuo dispositivo e non lo lascia. Solo se non basta, la legge la nostra IA. Viene salvata solo se archivi la ricevuta.",
+    "manual": "Inserisci manualmente",
+    "again": "Altra ricevuta",
+    "readingOnDevice": "Lettura della ricevuta sul tuo dispositivo …",
+    "analyzing": "Riconoscimento dei valori …",
+    "readByAi": "Letta dall'IA. Controlla i valori prima di salvare.",
+    "readOnDevice": "Letta sul tuo dispositivo, senza IA. Controlla i valori prima di salvare.",
+    "readOnDevicePartly": "Letta sul tuo dispositivo. Non tutto era leggibile: completa i campi evidenziati.",
+    "photoStayed": "La foto non ha lasciato il tuo dispositivo.",
+    "foreignCurrency": "La ricevuta è in {currency}. Converti l'importo in franchi.",
+    "kindLabel": "Tipo di ricevuta",
+    "kindFuel": "Rifornimento",
+    "kindCost": "Costi",
+    "notRead": "Non riconosciuto, inseriscilo",
+    "pleaseCheck": "Da controllare",
+    "enterKm": "Raramente è sulla ricevuta: leggilo dal contachilometri",
+    "keep": "Archivia la ricevuta nei documenti",
+    "keepHint": "La foto viene salvata con il veicolo e conta nel tuo spazio di archiviazione.",
+    "documentFuel": "Scontrino di rifornimento",
+    "documentCost": "Ricevuta",
+    "errors": {
+      "notAllowed": "La scansione delle ricevute è disponibile dal piano Plus.",
+      "limit": "Hai raggiunto il tuo contingente mensile di scansioni ({count}).",
+      "rateLimited": "Troppe scansioni in poco tempo. Riprova più tardi.",
+      "invalidImage": "Non è stato possibile leggere l'immagine. Scegli un'altra foto.",
+      "notAReceipt": "Sulla foto non è stata riconosciuta nessuna ricevuta. Fotografa tutta la ricevuta dritta, dall'alto.",
+      "failed": "Il riconoscimento non è riuscito. Riprova con un'altra foto.",
+      "aiUnavailable": "Il riconoscimento automatico non è disponibile al momento.",
+      "tooLarge": "L'immagine è troppo grande (max. 10 MB).",
+      "wrongType": "Scegli un'immagine (JPG, PNG, WebP o HEIC).",
+      "heicUnsupported": "Il tuo browser non riesce a leggere questa immagine HEIC. Salvala come JPG o scatta direttamente una foto."
+    },
+    "saveErrors": {
+      "quotaExceeded": "Lo spazio di archiviazione non basta per la ricevuta. Togli la spunta da «Archivia la ricevuta» o elimina documenti.",
+      "invalidImage": "Non è stato possibile salvare la foto della ricevuta. Togli la spunta da «Archivia la ricevuta» e salva di nuovo.",
+      "tooLarge": "La foto della ricevuta è troppo grande (max. 10 MB)."
+    }
   }
 }

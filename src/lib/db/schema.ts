@@ -273,9 +273,11 @@ export const costEntry = pgTable(
     date: date().notNull(),
     odometerKm: integer(),
     note: text(),
+    /** Receipt kept as a document (Beleg-Scan) */
+    documentId: uuid().references(() => document.id, { onDelete: "set null" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId), index().on(t.userId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId), index().on(t.documentId)],
 );
 
 export const fuelEntry = pgTable(
@@ -295,9 +297,11 @@ export const fuelEntry = pgTable(
     odometerKm: integer().notNull(),
     fullTank: boolean().notNull().default(true),
     note: text(),
+    /** Receipt kept as a document (Beleg-Scan) */
+    documentId: uuid().references(() => document.id, { onDelete: "set null" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId), index().on(t.userId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId), index().on(t.documentId)],
 );
 
 export const odometerEntry = pgTable(
@@ -325,6 +329,7 @@ export const scanJob = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     vehicleId: uuid().references(() => vehicle.id, { onDelete: "set null" }),
+    kind: text().notNull().default("registration"), // registration | receipt
     status: text().notNull().default("processing"), // processing | done | failed | confirmed | discarded
     imageKey: text(),
     provider: text().notNull(),

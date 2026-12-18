@@ -9,6 +9,8 @@ export type PlanLimits = {
   shareLinks: boolean;
   pdfExport: boolean;
   csvExport: boolean;
+  /** Beleg-Scan: receipts become cost and fuel entries */
+  receiptScan: boolean;
   prioritySupport: boolean;
 };
 
@@ -26,6 +28,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       shareLinks: false,
       pdfExport: false,
       csvExport: true,
+      receiptScan: false,
       prioritySupport: false,
     },
   },
@@ -39,6 +42,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       shareLinks: true,
       pdfExport: true,
       csvExport: true,
+      receiptScan: true,
       prioritySupport: false,
     },
   },
@@ -52,6 +56,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       shareLinks: true,
       pdfExport: true,
       csvExport: true,
+      receiptScan: true,
       prioritySupport: true,
     },
   },

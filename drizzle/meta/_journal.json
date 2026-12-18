@@ -29,6 +29,13 @@
       "when": 1797588536988,
       "tag": "0003_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797599820019,
+      "tag": "0004_receipts",
+      "breakpoints": true
     }
   ]
 }

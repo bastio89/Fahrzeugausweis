@@ -105,6 +105,20 @@ export const FAQ: FaqItem[] = [
     },
   },
   {
+    id: "receipts",
+    category: "app",
+    q: {
+      de: "Kann ich Tankquittungen und Rechnungen scannen?",
+      fr: "Puis-je scanner les tickets de carburant et les factures ?",
+      it: "Posso scansionare scontrini di rifornimento e fatture?",
+    },
+    a: {
+      de: "Ja, ab Plus. Im Fahrzeug unter «Tankbuch» oder «Kosten» tippst du auf «Beleg scannen» und fotografierst die Quittung. Datum, Betrag und bei Tankquittungen die Liter oder kWh werden ausgelesen, zuerst auf deinem Gerät. Nur wenn das nicht reicht, liest unsere KI das Foto. Du prüfst die Werte, ergänzt den Kilometerstand und speicherst. Auf Wunsch wird der Beleg bei den Dokumenten des Fahrzeugs abgelegt. Jeder Beleg zählt als ein Scan.",
+      fr: "Oui, dès Plus. Dans le véhicule, sous « Carburant » ou « Coûts », touchez « Scanner un justificatif » et photographiez le ticket. La date, le montant et, pour les tickets de carburant, les litres ou kWh sont lus, d'abord sur votre appareil. Ce n'est que si cela ne suffit pas que notre IA lit la photo. Vous vérifiez les valeurs, complétez le kilométrage et enregistrez. Si vous le souhaitez, le justificatif est classé dans les documents du véhicule. Chaque justificatif compte comme un scan.",
+      it: "Sì, da Plus. Nel veicolo, sotto «Carburante» o «Costi», tocca «Scansiona ricevuta» e fotografa lo scontrino. Data, importo e, per i rifornimenti, i litri o kWh vengono letti, prima sul tuo dispositivo. Solo se non basta, la nostra IA legge la foto. Controlli i valori, aggiungi il chilometraggio e salvi. Se vuoi, la ricevuta viene archiviata nei documenti del veicolo. Ogni ricevuta conta come una scansione.",
+    },
+  },
+  {
     id: "dossier",
     category: "app",
     q: {

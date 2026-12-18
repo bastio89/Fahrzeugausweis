@@ -67,10 +67,11 @@ export function PricingTable({
           const features = [
             t("vehicles", { count: plan.limits.vehicles }),
             t("storage", { size: formatBytes(plan.limits.storageBytes, locale) }),
-            t("scans", { count: plan.limits.scansPerMonth }),
+            t(plan.limits.receiptScan ? "scansWithReceipts" : "scans", { count: plan.limits.scansPerMonth }),
             t("allReminders"),
             t("costsFuel"),
             t("csvExport"),
+            ...(plan.limits.receiptScan ? [t("receiptScan")] : []),
             ...(plan.limits.pdfExport ? [t("pdfExport")] : []),
             ...(plan.limits.shareLinks ? [t("shareLinks")] : []),
             ...(plan.limits.prioritySupport ? [t("prioritySupport")] : []),

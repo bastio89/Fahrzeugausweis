@@ -171,11 +171,13 @@
     "toolsTitle": "Gratis-Tools",
     "toolsText": "MFK-Rechner und kW-PS-Umrechner – ohne Konto nutzbar.",
     "comingTitle": "Demnächst",
-    "comingText": "Belege automatisch auslesen, technische Daten über die Typengenehmigung und die Motorfahrzeugsteuer pro Kanton.",
+    "comingText": "Technische Daten über die Typengenehmigung und die Motorfahrzeugsteuer pro Kanton.",
     "dossierTitle": "Fahrzeugdossier als PDF",
     "dossierText": "Für den Verkauf: Preis, Beschreibung, technische Daten, MFK, Service und Verbrauch im Stil eines Inserats. Du entscheidest, was drinsteht. Ab Plus.",
     "shareTitle": "Teilen-Link mit QR-Code",
-    "shareText": "Ein Link für Kaufinteressenten oder deine Garage, ohne Konto. Jederzeit neu erzeugen oder abschalten, mit Zähler für die Aufrufe. Ab Plus."
+    "shareText": "Ein Link für Kaufinteressenten oder deine Garage, ohne Konto. Jederzeit neu erzeugen oder abschalten, mit Zähler für die Aufrufe. Ab Plus.",
+    "receiptsTitle": "Belege scannen",
+    "receiptsText": "Tankquittung oder Werkstattrechnung fotografieren: Datum, Betrag und Liter werden ausgelesen, zuerst auf deinem Gerät. Du prüfst und speicherst, der Beleg landet bei den Dokumenten. Ab Plus."
   },
   "pricing": {
     "title": "Preise",
@@ -207,7 +209,9 @@
     "faqTitle": "Fragen zu Abo und Zahlung",
     "perMonthShort": "/ Mt.",
     "switchToYearly": "Auf jährlich wechseln",
-    "switchToMonthly": "Auf monatlich wechseln"
+    "switchToMonthly": "Auf monatlich wechseln",
+    "scansWithReceipts": "{count} Scans pro Monat (Ausweis und Belege)",
+    "receiptScan": "Belege scannen: Tankquittungen und Rechnungen"
   },
   "guide": {
     "title": "Fahrzeugausweis erklärt: Was steht wo?",
@@ -884,7 +888,17 @@
     "offersOff": "aus",
     "offersNoPartner": "an, ohne Partner",
     "messagePriority": "Priorität",
-    "messagePlan": "Plan: {plan}"
+    "messagePlan": "Plan: {plan}",
+    "receiptsTitle": "Beleg-Scans der letzten {days} Tage",
+    "receiptsHint": "Tankquittungen und Rechnungen. Zählen zum Scan-Kontingent, sind aber in der Statistik oben nicht enthalten.",
+    "receiptField": {
+      "kind": "Art",
+      "date": "Datum",
+      "total": "Betrag",
+      "quantity": "Menge",
+      "unit": "Einheit",
+      "category": "Kategorie"
+    }
   },
   "email": {
     "greeting": "Hallo {name}",
@@ -1113,5 +1127,59 @@
     "text": "Veholio gibt es auch auf Deutsch.",
     "action": "Auf Deutsch wechseln",
     "dismiss": "Schliessen"
+  },
+  "receipts": {
+    "title": "Beleg scannen",
+    "intro": "Fotografiere eine Tankquittung, einen Ladebeleg oder eine Werkstattrechnung. Datum, Betrag und Liter werden ausgelesen, du prüfst und speicherst.",
+    "scanCta": "Beleg scannen",
+    "fuelHint": "Quittung zur Hand? Scanne sie, statt Liter und Betrag abzutippen.",
+    "receipt": "Beleg",
+    "mockNotice": "Testmodus: Es ist kein KI-Anbieter konfiguriert. Reicht die Texterkennung auf deinem Gerät nicht, liefert die Test-KI Beispielwerte.",
+    "usage": "{used} von {limit} Scans in diesem Monat genutzt (Ausweis und Belege)",
+    "limitCta": "Plan wechseln",
+    "upgradeFuel": "Tankquittungen und Ladebelege werden zu Einträgen im Tankbuch.",
+    "upgradeCost": "Rechnungen von Garage, Reifenhändler oder Parkhaus werden zu Kosten.",
+    "upgradeText": "Das Scannen von Belegen gibt es ab dem Plan Plus.",
+    "upgradeCta": "Plus ansehen",
+    "takePhoto": "Beleg fotografieren",
+    "upload": "Bild hochladen",
+    "preview": "Foto des Belegs",
+    "privacy": "Das Foto wird zuerst auf deinem Gerät gelesen und verlässt es dabei nicht. Nur wenn das nicht reicht, liest es unsere KI. Gespeichert wird es nur, wenn du den Beleg ablegst.",
+    "manual": "Von Hand erfassen",
+    "again": "Anderer Beleg",
+    "readingOnDevice": "Beleg wird auf deinem Gerät gelesen …",
+    "analyzing": "Werte werden erkannt …",
+    "readByAi": "Von der KI gelesen. Bitte prüfe die Werte, bevor du speicherst.",
+    "readOnDevice": "Auf deinem Gerät gelesen, ohne KI. Bitte prüfe die Werte, bevor du speicherst.",
+    "readOnDevicePartly": "Auf deinem Gerät gelesen. Nicht alles war lesbar: Bitte ergänze die markierten Felder.",
+    "photoStayed": "Das Foto hat dein Gerät nicht verlassen.",
+    "foreignCurrency": "Der Beleg ist in {currency}. Rechne den Betrag bitte in Franken um.",
+    "kindLabel": "Art des Belegs",
+    "kindFuel": "Tankfüllung",
+    "kindCost": "Kosten",
+    "notRead": "Nicht erkannt, bitte eintragen",
+    "pleaseCheck": "Bitte prüfen",
+    "enterKm": "Steht selten auf dem Beleg: bitte vom Tacho eintragen",
+    "keep": "Beleg bei den Dokumenten ablegen",
+    "keepHint": "Das Foto wird beim Fahrzeug gespeichert und zählt zu deinem Speicherplatz.",
+    "documentFuel": "Tankquittung",
+    "documentCost": "Beleg",
+    "errors": {
+      "notAllowed": "Das Scannen von Belegen gibt es ab dem Plan Plus.",
+      "limit": "Du hast dein monatliches Scan-Kontingent erreicht ({count}).",
+      "rateLimited": "Zu viele Scans in kurzer Zeit. Bitte versuche es später nochmals.",
+      "invalidImage": "Das Bild konnte nicht gelesen werden. Bitte wähle ein anderes Foto.",
+      "notAReceipt": "Auf dem Foto wurde kein Beleg erkannt. Fotografiere den ganzen Beleg gerade von oben.",
+      "failed": "Die Erkennung hat nicht geklappt. Versuche es mit einem anderen Foto.",
+      "aiUnavailable": "Die automatische Erkennung ist gerade nicht verfügbar.",
+      "tooLarge": "Das Bild ist zu gross (max. 10 MB).",
+      "wrongType": "Bitte ein Bild (JPG, PNG, WebP oder HEIC) wählen.",
+      "heicUnsupported": "Dein Browser kann dieses HEIC-Bild nicht lesen. Bitte als JPG speichern oder ein Foto direkt aufnehmen."
+    },
+    "saveErrors": {
+      "quotaExceeded": "Dein Speicherplatz reicht für den Beleg nicht. Entferne den Haken bei «Beleg ablegen» oder lösche Dokumente.",
+      "invalidImage": "Das Foto des Belegs konnte nicht gespeichert werden. Entferne den Haken bei «Beleg ablegen» und speichere nochmals.",
+      "tooLarge": "Das Foto des Belegs ist zu gross (max. 10 MB)."
+    }
   }
 }

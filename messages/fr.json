@@ -171,11 +171,13 @@
     "toolsTitle": "Outils gratuits",
     "toolsText": "Calculateur d'expertise et convertisseur kW-ch – utilisables sans compte.",
     "comingTitle": "Bientôt",
-    "comingText": "Lecture automatique des justificatifs, données techniques via la réception par type et impôt sur les véhicules par canton.",
+    "comingText": "Données techniques via la réception par type et impôt sur les véhicules par canton.",
     "dossierTitle": "Dossier du véhicule en PDF",
     "dossierText": "Pour la vente : prix, description, données techniques, expertise, entretien et consommation, présentés comme une annonce. Vous choisissez ce qui y figure. Dès Plus.",
     "shareTitle": "Lien de partage avec code QR",
-    "shareText": "Un lien pour les acheteurs intéressés ou votre garage, sans compte. Renouvelable ou désactivable à tout moment, avec compteur de vues. Dès Plus."
+    "shareText": "Un lien pour les acheteurs intéressés ou votre garage, sans compte. Renouvelable ou désactivable à tout moment, avec compteur de vues. Dès Plus.",
+    "receiptsTitle": "Scanner les justificatifs",
+    "receiptsText": "Photographiez un ticket de carburant ou une facture de garage : la date, le montant et les litres sont lus, d'abord sur votre appareil. Vous vérifiez et enregistrez, le justificatif est classé dans les documents. Dès Plus."
   },
   "pricing": {
     "title": "Prix",
@@ -207,7 +209,9 @@
     "faqTitle": "Questions sur l'abonnement et le paiement",
     "perMonthShort": "/ mois",
     "switchToYearly": "Passer à l'annuel",
-    "switchToMonthly": "Passer au mensuel"
+    "switchToMonthly": "Passer au mensuel",
+    "scansWithReceipts": "{count} scans par mois (permis et justificatifs)",
+    "receiptScan": "Scan des justificatifs : tickets de carburant et factures"
   },
   "guide": {
     "title": "Le permis de circulation expliqué : où trouver quoi ?",
@@ -884,7 +888,17 @@
     "offersOff": "désactivées",
     "offersNoPartner": "activées, sans partenaire",
     "messagePriority": "Priorité",
-    "messagePlan": "Formule : {plan}"
+    "messagePlan": "Formule : {plan}",
+    "receiptsTitle": "Scans de justificatifs des {days} derniers jours",
+    "receiptsHint": "Tickets de carburant et factures. Ils comptent dans le quota de scans, mais ne figurent pas dans les statistiques ci-dessus.",
+    "receiptField": {
+      "kind": "Type",
+      "date": "Date",
+      "total": "Montant",
+      "quantity": "Quantité",
+      "unit": "Unité",
+      "category": "Catégorie"
+    }
   },
   "email": {
     "greeting": "Bonjour {name}",
@@ -1113,5 +1127,59 @@
     "text": "Veholio existe aussi en français.",
     "action": "Passer au français",
     "dismiss": "Fermer"
+  },
+  "receipts": {
+    "title": "Scanner un justificatif",
+    "intro": "Photographiez un ticket de carburant, un justificatif de recharge ou une facture de garage. La date, le montant et les litres sont lus, vous vérifiez et enregistrez.",
+    "scanCta": "Scanner un justificatif",
+    "fuelHint": "Vous avez le ticket ? Scannez-le au lieu de saisir les litres et le montant.",
+    "receipt": "Justificatif",
+    "mockNotice": "Mode test : aucun fournisseur d'IA n'est configuré. Si la lecture sur votre appareil ne suffit pas, l'IA de test fournit des valeurs d'exemple.",
+    "usage": "{used} scans sur {limit} utilisés ce mois-ci (permis et justificatifs)",
+    "limitCta": "Changer de plan",
+    "upgradeFuel": "Les tickets de carburant et de recharge deviennent des entrées du carnet de carburant.",
+    "upgradeCost": "Les factures du garage, du marchand de pneus ou du parking deviennent des coûts.",
+    "upgradeText": "Le scan de justificatifs est disponible dès le plan Plus.",
+    "upgradeCta": "Voir Plus",
+    "takePhoto": "Photographier le justificatif",
+    "upload": "Importer une image",
+    "preview": "Photo du justificatif",
+    "privacy": "La photo est d'abord lue sur votre appareil et ne le quitte pas. Seulement si cela ne suffit pas, notre IA la lit. Elle n'est enregistrée que si vous classez le justificatif.",
+    "manual": "Saisir manuellement",
+    "again": "Autre justificatif",
+    "readingOnDevice": "Lecture du justificatif sur votre appareil …",
+    "analyzing": "Reconnaissance des valeurs …",
+    "readByAi": "Lu par l'IA. Veuillez vérifier les valeurs avant d'enregistrer.",
+    "readOnDevice": "Lu sur votre appareil, sans IA. Veuillez vérifier les valeurs avant d'enregistrer.",
+    "readOnDevicePartly": "Lu sur votre appareil. Tout n'était pas lisible : veuillez compléter les champs marqués.",
+    "photoStayed": "La photo n'a pas quitté votre appareil.",
+    "foreignCurrency": "Le justificatif est en {currency}. Veuillez convertir le montant en francs.",
+    "kindLabel": "Type de justificatif",
+    "kindFuel": "Plein",
+    "kindCost": "Coûts",
+    "notRead": "Non reconnu, veuillez saisir",
+    "pleaseCheck": "Veuillez vérifier",
+    "enterKm": "Figure rarement sur le ticket : veuillez le relever au compteur",
+    "keep": "Classer le justificatif dans les documents",
+    "keepHint": "La photo est enregistrée avec le véhicule et compte dans votre espace de stockage.",
+    "documentFuel": "Ticket de carburant",
+    "documentCost": "Justificatif",
+    "errors": {
+      "notAllowed": "Le scan de justificatifs est disponible dès le plan Plus.",
+      "limit": "Vous avez atteint votre quota mensuel de scans ({count}).",
+      "rateLimited": "Trop de scans en peu de temps. Veuillez réessayer plus tard.",
+      "invalidImage": "L'image n'a pas pu être lue. Veuillez choisir une autre photo.",
+      "notAReceipt": "Aucun justificatif n'a été reconnu sur la photo. Photographiez tout le justificatif bien à plat, vu d'en haut.",
+      "failed": "La reconnaissance a échoué. Essayez avec une autre photo.",
+      "aiUnavailable": "La reconnaissance automatique n'est pas disponible pour le moment.",
+      "tooLarge": "L'image est trop grande (max. 10 Mo).",
+      "wrongType": "Veuillez choisir une image (JPG, PNG, WebP ou HEIC).",
+      "heicUnsupported": "Votre navigateur ne peut pas lire cette image HEIC. Enregistrez-la en JPG ou prenez directement une photo."
+    },
+    "saveErrors": {
+      "quotaExceeded": "Votre espace de stockage ne suffit pas pour le justificatif. Décochez « Classer le justificatif » ou supprimez des documents.",
+      "invalidImage": "La photo du justificatif n'a pas pu être enregistrée. Décochez « Classer le justificatif » et enregistrez à nouveau.",
+      "tooLarge": "La photo du justificatif est trop grande (max. 10 Mo)."
+    }
   }
 }

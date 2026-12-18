@@ -54,9 +54,10 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
 
   const t = await getTranslations("admin");
   const p = await getTranslations("pricing");
-  const [overview, scans, users, messages, offers] = await Promise.all([
+  const [overview, scans, receipts, users, messages, offers] = await Promise.all([
     adminOverview(),
     scanStats(30),
+    scanStats(30, new Date(), "receipt"),
     latestUsers(20),
     latestContactMessages(10),
     offerStats(30),
@@ -213,6 +214,33 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
                 )}
               </ul>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("receiptsTitle", { days: receipts.days })}</CardTitle>
+          <CardDescription>{t("receiptsHint")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <StatTile testId="admin-receipts" label={t("scans")} value={formatNumber(receipts.total, locale)} hint={t("confirmedHint", { count: receipts.confirmed })} />
+            <StatTile label={t("scanSuccess")} value={pct(receipts.successRate, locale)} hint={t("scanSuccessHint")} />
+            <StatTile label={t("withoutAi")} value={pct(receipts.withoutAi.rate, locale)} hint={t("withoutAiHint", { count: receipts.withoutAi.count })} />
+            <StatTile
+              label={t("avgCorrections")}
+              value={receipts.avgCorrections === null ? "–" : formatNumber(receipts.avgCorrections, locale, 2)}
+              hint={
+                receipts.fieldCorrections.length
+                  ? receipts.fieldCorrections
+                      .slice(0, 3)
+                      .map((f) => `${t(`receiptField.${f.field}` as "receiptField.total")} ${pct(f.rate, locale)}`)
+                      .join(" · ")
+                  : t("avgCorrectionsHint")
+              }
+            />
+            <StatTile label={t("avgCost")} value={receipts.avgCostUsd === null ? "–" : usd(receipts.avgCostUsd, locale)} hint={sys.aiPriced ? undefined : t("costUnknown")} />
           </div>
         </CardContent>
       </Card>

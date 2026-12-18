@@ -519,7 +519,7 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | Teilen-Link und QR-Code | ✅ 18.12.2026 | Ab Plus. Öffentliche Seite `/v/<token>` (32 Zeichen, zufällig) mit denselben Abschnitten, PDF-Download, Anrufen und E-Mail. `noindex`, Aufrufzähler ohne IP, Link neu erzeugen oder abschalten, Audit-Einträge. Ohne Plus oder Pro ist der Link pausiert und kommt mit einem Upgrade zurück. |
 | Sichtbarkeit | ✅ | Pro Fahrzeug wählbar: Foto, Kilometerstand, MFK und Service, Verbrauch, Kosten mit Beträgen, Kontrollschild, Stammnummer und VIN. Die letzten drei und die Kosten sind zu Beginn aus. Halterdaten, Versicherung und Dateien sind nie sichtbar. |
 | Priorisierter Support (Pro) | ✅ 18.12.2026 | Das Kontaktformular erkennt angemeldete Nutzer, füllt Name und E-Mail vor und speichert Konto und Plan. Pro-Anfragen tragen im Betreff `[Priorität · Pro]` und im Admin-Bereich das Abzeichen «Priorität». Einstellungen haben eine Karte «Hilfe und Support». |
-| Beleg-OCR | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| Beleg-OCR | ✅ 18.12.2026 | Ab Plus, in Tankbuch und Kosten («Beleg scannen»). Tankquittungen, Ladebelege und Rechnungen werden zuerst auf dem Gerät gelesen (Tesseract und Parser für DE/FR/IT), die KI nur, wenn Art, Datum, Betrag oder Menge fehlen oder unsicher sind; das Foto wird dafür nicht gespeichert. Vorbelegtes Formular mit Prüfhinweisen, Wechsel zwischen Tankfüllung und Kosten, Hinweis bei Euro-Belegen. Auf Wunsch wird der Beleg als Dokument abgelegt und am Eintrag verlinkt. Zählt zum Scan-Kontingent, Korrekturen fliessen in die Admin-Statistik. |
 | ASTRA-Anreicherung (Typengenehmigung) | ⏳ | Auf der Website als «Demnächst» angekündigt |
 | Motorfahrzeugsteuer pro Kanton | ⏳ | Auf der Website als «Demnächst» angekündigt |
 | Englisch, Reifenverwaltung, CSV-Import | ⏳ | Nicht angekündigt |
@@ -555,6 +555,7 @@ Tests: `tests/e2e/dossier.spec.ts`, `tests/e2e/support.spec.ts`, `tests/unit/lis
 | Queue für Erinnerungen | **Vercel Cron ohne Queue.** Der Versandstatus steht beim Termin. So wird derselbe Termin nicht mehrfach gemeldet. | Wie in Abschnitt 8 vorgesehen, ohne zusätzlichen Dienst |
 | Admin-Rechte | **`ADMIN_EMAILS` gilt erst nach bestätigter Adresse**, zusätzlich zur Rolle `admin` | Absicherung |
 | Scan nur über KI | **Zuerst Texterkennung im Browser (Tesseract), KI nur als Rückfall** (Abschnitt 7.7) | Datenschutz (Foto bleibt meist auf dem Gerät), Kosten, Betrieb ohne KI möglich |
+| Beleg-OCR «automatisch zu Kosteneinträgen» | **Vorbelegtes Formular, das der Nutzer bestätigt.** Belege nur als Foto, keine PDF-Rechnungen. | Beträge und Datum auf Quittungen sind oft verblasst; ein falscher Eintrag verfälscht Verbrauch und Kosten. PDF-Rechnungen gehören vorerst in die Dokumentenablage (wie beim Ausweis-Scan). |
 | PDF-Dossier | **Standardschrift Helvetica** im PDF, keine eingebettete Schrift. Zeichen ausserhalb von Windows-1252 erscheinen ohne Akzent (z. B. «ć» als «c»). | Kleine Dateien, keine Schriftdateien im Deployment; Deutsch, Französisch und Italienisch sind vollständig abgedeckt |
 
 ### Was nicht automatisch getestet ist
