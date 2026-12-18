@@ -3,7 +3,8 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/site/logo";
-import { LocaleSwitcher } from "@/components/site/locale-switcher";
+import { LocaleMenu } from "@/components/site/locale-menu";
+import { LocaleHint } from "@/components/site/locale-hint";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -41,10 +42,11 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[lo
           <Link href="/" aria-label="Home" className="pressable rounded-xl text-white lg:hidden">
             <Logo tone="current" />
           </Link>
-          <LocaleSwitcher className="rounded-full p-0.5 max-lg:glass" />
+          <LocaleMenu tone="floating" />
         </div>
         <div className="relative flex flex-1 flex-col justify-center px-4 pt-20 pb-12 sm:px-6 lg:pt-8">{children}</div>
       </main>
+      <LocaleHint />
     </div>
   );
 }

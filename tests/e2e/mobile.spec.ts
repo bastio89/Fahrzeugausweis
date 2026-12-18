@@ -56,6 +56,22 @@ test.describe("Mobile Darstellung", () => {
     await expect(sheet).toBeHidden();
   });
 
+  test("Sprache: Globus im Header öffnet ein Sheet, in der App das Konto-Menü", async ({ page }) => {
+    await page.goto("/de");
+    await page.getByRole("button", { name: "Sprache: Deutsch" }).first().click();
+    const sheet = page.getByRole("navigation", { name: "Sprache" });
+    await expect(sheet.getByRole("link", { name: "Italiano" })).toBeInViewport();
+    await sheet.getByRole("link", { name: "Italiano" }).click();
+    await expect(page).toHaveURL(/\/it$/);
+    await expectNoHorizontalOverflow(page);
+
+    await registerAndVerify(page);
+    await page.getByRole("button", { name: "Konto" }).click();
+    const languages = page.getByRole("navigation", { name: "Sprache" });
+    await expect(languages.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("button", { name: "Abmelden" })).toBeInViewport();
+  });
+
   test("App-Seiten laufen nicht seitlich über und haben eine Navigation unten", async ({ page }) => {
     await registerAndVerify(page);
     await expect(page.getByRole("navigation", { name: "App" }).last()).toBeVisible();

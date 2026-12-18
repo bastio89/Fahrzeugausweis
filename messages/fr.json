@@ -33,7 +33,9 @@
     "upgrade": "Passer à un plan supérieur",
     "learnMore": "En savoir plus",
     "perMonth": "/ mois",
-    "perYear": "/ an"
+    "perYear": "/ an",
+    "languageCurrent": "Langue : {language}",
+    "languageAlsoEmails": "S'applique aussi aux e-mails et aux rappels."
   },
   "nav": {
     "features": "Fonctionnalités",
@@ -56,7 +58,8 @@
     "settings": "Paramètres",
     "admin": "Admin",
     "menu": "Menu",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "account": "Compte"
   },
   "footer": {
     "product": "Produit",
@@ -730,7 +733,8 @@
     "prorationHint": "En cas de changement, la durée restante est calculée au prorata.",
     "checkoutChanged": "Votre plan a été changé pour {plan}.",
     "checkoutError": "Cela n'a pas fonctionné. Aucun montant n'a été débité. Veuillez réessayer.",
-    "checkoutEnded": "Votre abonnement a été terminé. Vous utilisez maintenant le plan gratuit."
+    "checkoutEnded": "Votre abonnement a été terminé. Vous utilisez maintenant le plan gratuit.",
+    "languageHint": "S'applique à l'app, aux e-mails et aux rappels. Prend effet immédiatement."
   },
   "admin": {
     "title": "Admin",
@@ -848,5 +852,10 @@
   },
   "charts": {
     "showTable": "Afficher sous forme de tableau"
+  },
+  "localeHint": {
+    "text": "Veholio existe aussi en français.",
+    "action": "Passer au français",
+    "dismiss": "Fermer"
   }
 }

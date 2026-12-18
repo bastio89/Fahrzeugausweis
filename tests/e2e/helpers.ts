@@ -69,7 +69,9 @@ export async function registerAndVerify(page: Page, opts: { name?: string; email
   return { email, password };
 }
 
+/** Logs out through the account menu (sidebar on laptops, avatar on phones). */
 export async function logout(page: Page) {
+  await page.getByRole("button", { name: /^(Konto|Compte|Account)(:|$)/ }).filter({ visible: true }).click();
   await page.getByRole("button", { name: /Abmelden|Se déconnecter|Esci/ }).click();
   await expect(page).toHaveURL(/\/(de|fr|it)$/);
 }

@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { LocaleSwitcher } from "./locale-switcher";
 
 const noop = () => () => {};
 
@@ -114,7 +113,6 @@ export function MobileMenu({
                 {loginLabel}
               </Link>
             </div>
-            <LocaleSwitcher className="mt-8 justify-center" />
           </div>,
           document.body,
         )}

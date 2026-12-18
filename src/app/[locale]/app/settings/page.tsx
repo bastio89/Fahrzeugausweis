@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/session";
 import { PageTitle } from "@/components/app/page-title";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProfileForm, PreferencesForm, DeleteAccountForm } from "./forms";
+import { LanguageSetting } from "./language-setting";
 import { PasswordForm } from "./password-form";
 import { TwoFactorSection } from "./two-factor";
 import { buttonClasses } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   setRequestLocale(locale);
   const user = await requireUser(locale);
   const t = await getTranslations("settings");
+  const c = await getTranslations("common");
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -32,7 +34,16 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <CardTitle>{t("profile")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ProfileForm name={user.name} email={user.email} locale={user.locale} />
+          <ProfileForm name={user.name} email={user.email} />
+        </CardContent>
+      </Card>
+
+      <Card id="language">
+        <CardHeader>
+          <CardTitle>{c("language")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <LanguageSetting />
         </CardContent>
       </Card>
 

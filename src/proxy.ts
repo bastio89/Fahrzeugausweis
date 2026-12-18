@@ -14,6 +14,11 @@ export default function proxy(request: NextRequest) {
     url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
+  if (match) {
+    // The app layout moves the page into the account's language and needs to know which page it was.
+    // Always overwritten here, so a client cannot inject its own value. next-intl forwards request headers.
+    request.headers.set("x-pathname", request.nextUrl.pathname + request.nextUrl.search);
+  }
   return intl(request);
 }
 
