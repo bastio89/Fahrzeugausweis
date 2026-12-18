@@ -5,6 +5,7 @@ Web-App für Fahrzeughalterinnen und -halter in der Schweiz: Fahrzeugausweis fot
 > Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden.
 
 - Produkt- und Umsetzungsplan: [`docs/PLAN.md`](docs/PLAN.md), mit Umsetzungsstand und Abweichungen in Abschnitt 16
+- Partnerangebote Autoversicherung (Affiliate), Plan: [`docs/AFFILIATE.md`](docs/AFFILIATE.md)
 - Betrieb und Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (heute Vercel + Supabase)
 - Geplanter Umzug auf den eigenen Hetzner-Server: [`docs/UMZUG-HETZNER.md`](docs/UMZUG-HETZNER.md)
 - Erkennungsqualität messen: [`eval/README.md`](eval/README.md)
@@ -33,6 +34,7 @@ Ohne Konfiguration läuft alles im Testmodus:
 | E-Mail | `EMAIL_DRIVER=console`: Tabelle `email_outbox` und Log | `smtp` |
 | Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `stripe` (siehe `npm run stripe:setup`) |
 | Web-Push | aus | `npm run vapid:generate` |
+| Partnerangebote | aus (`OFFERS_ENABLED=false`). Zum Ausprobieren `OFFERS_ENABLED=true` und `OFFERS_CAR_INSURANCE_PARTNER=mock` | erst mit Partnervertrag, siehe [docs/AFFILIATE.md](docs/AFFILIATE.md) |
 
 E-Mails im Testmodus: `select subject, text from email_outbox order by created_at desc;` (enthält z. B. den Bestätigungslink).
 

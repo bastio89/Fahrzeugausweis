@@ -70,7 +70,8 @@
     "terms": "CG",
     "disclaimer": "App non ufficiale. La licenza di circolazione originale deve continuare a trovarsi nel veicolo. Non è un'offerta dell'USTRA o di un ufficio della circolazione.",
     "dataLocation": "Dati salvati nell'UE",
-    "rights": "Tutti i diritti riservati."
+    "rights": "Tutti i diritti riservati.",
+    "howWeEarn": "Come ci finanziamo"
   },
   "home": {
     "eyebrow": "Per le detentrici e i detentori di veicoli in Svizzera",
@@ -311,7 +312,8 @@
     "errorInvalidCode": "Il codice non è valido.",
     "errorRateLimit": "Troppi tentativi. Attendi un momento.",
     "panelTitle": "Il tuo garage. Sempre con te.",
-    "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer."
+    "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer.",
+    "offersEmailConsent": "Sì, desidero ricevere per e-mail offerte di partner, p. es. un confronto dei premi prima del mio termine di disdetta. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>"
   },
   "app": {
     "welcome": "Ciao {name}",
@@ -328,7 +330,8 @@
     "planLabel": "Piano: {plan}",
     "vehiclesUsed": "{used} di {max} veicoli",
     "storageUsed": "{used} di {max} di spazio",
-    "costsHint": "Tutti i veicoli, registro carburante incluso."
+    "costsHint": "Tutti i veicoli, registro carburante incluso.",
+    "offerFor": "Assicurazione {vehicle}"
   },
   "vehicle": {
     "listTitle": "Veicoli",
@@ -384,7 +387,21 @@
     "mfkProjected": "stima",
     "mfkProjectedHint": "Stima basata sull'ipotesi che tutti i collaudi precedenti siano avvenuti puntualmente. Inserisci l'ultimo collaudo (campo 39) per una data precisa.",
     "settingsLink": "Modifica le impostazioni",
-    "logbookTitle": "Chilometri e costi"
+    "logbookTitle": "Chilometri e costi",
+    "insuranceTitle": "Assicurazione",
+    "insuranceIntro": "Con la scadenza e il termine di disdetta ti ricordiamo per tempo l'ultimo giorno utile per disdire.",
+    "insuranceCoverage": "Copertura",
+    "insurancePremium": "Premio annuo (CHF)",
+    "insurancePremiumHint": "Si trova sulla polizza o sulla fattura del premio.",
+    "insurancePremiumSuggestion": "Nei costi degli ultimi 12 mesi: {amount}.",
+    "insurancePremiumApply": "Riprendi",
+    "insurancePremiumInvalid": "Inserisci un importo in CHF, p. es. 1'240.00.",
+    "insurancePremiumValue": "{amount} all'anno",
+    "insuranceEmpty": "Registra la tua assicurazione con scadenza e termine di disdetta. Ti ricorderemo per tempo l'ultimo giorno utile per disdire.",
+    "insuranceAdd": "Registra l'assicurazione",
+    "insuranceEdit": "Modifica l'assicurazione",
+    "insuranceNoticeInfo": "Ultimo giorno per la disdetta: {date}. Te lo ricordiamo per tempo.",
+    "insuranceNoticeMissing": "Con la scadenza della polizza e il termine di disdetta calcoliamo l'ultimo giorno per la disdetta."
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -734,7 +751,21 @@
     "checkoutChanged": "Il tuo piano è stato cambiato in {plan}.",
     "checkoutError": "Non ha funzionato. Non è stato addebitato nulla. Riprova.",
     "checkoutEnded": "Il tuo abbonamento è stato terminato. Ora usi il piano gratuito.",
-    "languageHint": "Vale per l'app, le e-mail e i promemoria. Ha effetto subito."
+    "languageHint": "Vale per l'app, le e-mail e i promemoria. Ha effetto subito.",
+    "offers": "Offerte di partner",
+    "offersIntro": "Se stipuli un'assicurazione presso un partner tramite il nostro link, riceviamo una provvigione. La paga il partner, non tu. <more>Come ci finanziamo</more>",
+    "offersInApp": "Mostra offerte nell'app",
+    "offersInAppHint": "Per esempio un confronto dei premi quando si avvicina il tuo termine di disdetta.",
+    "offersEmail": "Offerte di partner per e-mail",
+    "offersEmailHint": "Solo con il tuo consenso. Puoi revocarlo in qualsiasi momento.",
+    "offersEmailSince": "Consenso dato il {date}. Puoi revocarlo in qualsiasi momento.",
+    "offersDataSharing": "Trasmettere i dati del veicolo al partner",
+    "offersDataSharingHint": "Per evitarti di riscrivere tutto, possiamo trasmettere p. es. marca, modello e anno. Non trasmettiamo mai nome, e-mail, targa né numero di matricola.",
+    "offersDataSharingModes": {
+      "ask": "Chiedi ogni volta",
+      "always": "Trasmetti sempre",
+      "never": "Non trasmettere mai"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -807,7 +838,40 @@
     "noData": "Ancora nessun dato.",
     "withoutAi": "Letti senza IA",
     "withoutAiHint": "{count} scansioni solo con il riconoscimento del testo sul dispositivo",
-    "aiNone": "nessuna (solo riconoscimento del testo sul dispositivo)"
+    "aiNone": "nessuna (solo riconoscimento del testo sul dispositivo)",
+    "offersTitle": "Offerte partner ({days} giorni)",
+    "offersHint": "Impressioni, clic e provvigioni, senza dati personali.",
+    "offersCsv": "Provvigioni in CSV",
+    "offersClicks": "Clic",
+    "offersClicksHint": "{impressions} impressioni · tasso di clic {ctr}",
+    "offersConversions": "Stipulazioni e lead",
+    "offersConversionsHint": "{sales} stipulazioni · {leads} lead, senza i rifiutati",
+    "offersPending": "Provvigione in sospeso",
+    "offersRejectedHint": "Rifiutato: {amount}",
+    "offersApproved": "Provvigione confermata",
+    "offersPaidHint": "Di cui versato: {amount}",
+    "offersPartner": "Partner",
+    "offersPlacement": "Posizione",
+    "offersImpressions": "Impressioni",
+    "offersCtr": "Tasso di clic",
+    "offersLeads": "Lead",
+    "offersSales": "Stipulazioni",
+    "offersConversionRate": "Tasso di conversione",
+    "offersLatest": "Ultime conversioni",
+    "placement_vehicle_card": "Scheda veicolo",
+    "placement_reminder": "Promemoria",
+    "placement_dashboard": "Panoramica",
+    "placement_email": "E-mail",
+    "placement_unknown": "senza clic",
+    "conversion_lead": "Lead",
+    "conversion_sale": "Stipulazione",
+    "conversionStatus_pending": "in sospeso",
+    "conversionStatus_approved": "confermata",
+    "conversionStatus_rejected": "rifiutata",
+    "conversionStatus_paid": "versata",
+    "sys_offers": "Offerte partner",
+    "offersOff": "disattivate",
+    "offersNoPartner": "attive, senza partner"
   },
   "email": {
     "greeting": "Ciao {name}",
@@ -829,7 +893,13 @@
     "reminderIntro": "Queste scadenze riguardano i tuoi veicoli:",
     "reminderLine": "• {title} – scadenza il {date}",
     "reminderLineVehicle": "• {title} – scadenza il {date} ({vehicle})",
-    "reminderDigestSubject": "{count} promemoria per i tuoi veicoli"
+    "reminderDigestSubject": "{count} promemoria per i tuoi veicoli",
+    "verifyOffersConsent": "Hai acconsentito a ricevere per e-mail offerte di partner. Puoi disdire in qualsiasi momento nelle impostazioni o tramite il link presente in ognuna di queste e-mail.",
+    "offerLabel": "Offerta partner",
+    "offerText": "Prima che l'assicurazione di {vehicle} si rinnovi: confronta i premi su {partner}. Ultimo giorno utile per disdire: {date}.",
+    "offerLink": "Confronta i premi",
+    "offerDisclosure": "Riceviamo una provvigione se stipuli tramite questo link. Ricevi questo messaggio perché hai acconsentito alle offerte di partner per e-mail.",
+    "offerUnsubscribe": "Non ricevere più offerte di partner per e-mail"
   },
   "pwa": {
     "install": "Installa l'app",
@@ -852,6 +922,69 @@
   },
   "charts": {
     "showTable": "Mostra come tabella"
+  },
+  "insuranceCoverages": {
+    "liability": "Responsabilità civile",
+    "partial": "Casco parziale",
+    "full": "Casco totale"
+  },
+  "offers": {
+    "promptTitle": "Vuoi un promemoria prima del termine di disdetta?",
+    "promptText": "Prima del termine di disdetta della tua assicurazione auto possiamo proporti per e-mail un confronto dei premi presso un partner. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>",
+    "promptYes": "Sì, volentieri",
+    "promptNo": "No, grazie",
+    "label": "Offerta partner",
+    "labelShort": "link partner a {partner}, riceviamo una provvigione",
+    "compareLink": "Confronta i premi",
+    "boxTitle": "{days, plural, =0 {Oggi è l'ultimo giorno utile per disdire} one {Manca # giorno al termine di disdetta} other {Mancano # giorni al termine di disdetta}}",
+    "windowText": "Confronta i premi prima che la tua polizza si rinnovi di un anno.",
+    "compare": "Confronta i premi",
+    "compareShort": "Confronta le offerte",
+    "notNow": "Non ora",
+    "disclosure": "Offerta partner di {partner}. Riceviamo una provvigione se stipuli tramite questo link.",
+    "handoffMetaTitle": "Al confronto dei premi",
+    "handoffTitle": "Continua su {partner}",
+    "handoffText": "{partner} confronta i premi e allestisce le offerte. Riceviamo una provvigione se lì stipuli un'assicurazione. Non confrontiamo noi e non raccomandiamo alcuna assicurazione.",
+    "handoffPrefillQuestion": "Precompilare il modulo con i dati del tuo veicolo?",
+    "handoffNever": "Mai trasmessi: nome, e-mail, targa, numero di matricola, numero di telaio e dati del detentore.",
+    "handoffWithData": "Continua con i dati del veicolo",
+    "handoffWithoutData": "Continua senza dati",
+    "handoffContinue": "Continua su {partner}",
+    "handoffRemember": "Ricorda la mia scelta",
+    "fields": {
+      "makeModel": "Marca e tipo",
+      "firstRegistration": "1a messa in circolazione",
+      "typeApproval": "Approvazione del tipo",
+      "vehicleType": "Genere di veicolo",
+      "fuelType": "Carburante",
+      "powerKw": "Potenza",
+      "displacementCcm": "Cilindrata",
+      "insuranceCompany": "Assicuratore attuale",
+      "insuranceCoverage": "Copertura",
+      "insuranceRenewalDate": "Scadenza della polizza"
+    },
+    "switchTitle": "Hai cambiato assicurazione?",
+    "switchText": "Aggiorna allora i dati, così il prossimo promemoria sarà corretto.",
+    "switchYes": "Sì, aggiorna i dati",
+    "switchNo": "No",
+    "windowTextDate": "Ultimo giorno utile per disdire: {date}. Confronta i premi prima che la tua polizza si rinnovi di un anno.",
+    "unsubscribedTitle": "Disiscrizione confermata",
+    "unsubscribedText": "Non riceverai più offerte di partner per e-mail. I promemoria continuerai a riceverli.",
+    "unsubscribeInvalidTitle": "Link non valido",
+    "unsubscribeInvalidText": "Il link di disiscrizione non è valido o è incompleto. Puoi disattivare le offerte di partner per e-mail anche nelle impostazioni.",
+    "unsubscribedSettings": "Alle impostazioni"
+  },
+  "howWeEarn": {
+    "title": "Come ci finanziamo",
+    "subtitle": "Con che cosa guadagniamo e che cosa succede ai tuoi dati.",
+    "plansTitle": "Abbonamenti",
+    "plansText": "La versione base è gratuita. Chi ha bisogno di più veicoli, spazio o scansioni paga un abbonamento. È la nostra principale fonte di entrate. <pricing>Vedi i prezzi</pricing>",
+    "offersTitle": "Provvigioni dei partner",
+    "offersText": "Prima del tuo termine di disdetta ti mostriamo un link a un portale di confronto. Se lì stipuli un'assicurazione, il partner ci versa una provvigione. La paga il partner, non tu. Non confrontiamo noi i premi e non raccomandiamo alcuna assicurazione: il confronto lo fa il partner sul suo sito.",
+    "dataTitle": "Che cosa sa il partner da noi",
+    "dataText": "Di norma solo un numero di clic casuale, che permette al partner di attribuirci una stipulazione. I dati del veicolo come marca, modello o anno li trasmettiamo solo se lo scegli tu. Non trasmettiamo mai nome, e-mail, targa, numero di matricola, numero di telaio né i dati del detentore. Maggiori informazioni nell'<privacy>informativa sulla protezione dei dati</privacy>.",
+    "controlTitle": "Decidi tu",
+    "controlText": "Puoi disattivare le offerte nell'app in qualsiasi momento. Inviamo e-mail con offerte di partner solo con il tuo consenso. Trovi tutto nelle <settings>impostazioni</settings>."
   },
   "localeHint": {
     "text": "Veholio è disponibile anche in italiano.",

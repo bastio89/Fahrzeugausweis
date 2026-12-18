@@ -3,6 +3,8 @@ import { db } from "@/lib/db";
 import { PLANS, type BillingInterval, type PlanId } from "@/lib/plans";
 import { billingMode, isStripeConfigured } from "@/lib/billing";
 import { isPushConfigured } from "@/lib/push";
+import { offersEnabled } from "@/lib/offers/config";
+import { activePartner } from "@/lib/offers/partners";
 
 const ENTITLED = sql`(s.status in ('active', 'trialing', 'past_due') or (s.status = 'canceled' and s.current_period_end > now()))`;
 
@@ -191,7 +193,10 @@ export async function latestContactMessages(limit = 10) {
 /** Which integrations are active. Names and modes only, never secrets. */
 export function systemStatus() {
   const cron = process.env.CRON_SECRET;
+  const partner = activePartner();
   return {
+    /** off | no_partner | mock | <partner id> */
+    offers: !offersEnabled() ? "off" : !partner ? "no_partner" : partner.network === "mock" ? "mock" : partner.id,
     ai:
       process.env.AI_PROVIDER === "openai"
         ? `openai-kompatibel · ${process.env.AI_MODEL || "?"}`

@@ -10,6 +10,8 @@ import { ColumnChart } from "@/components/charts/column-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 import { BarList } from "@/components/charts/bar-list";
 import { adminOverview, latestContactMessages, latestUsers, scanStats, systemStatus } from "@/lib/admin/stats";
+import { offerStats } from "@/lib/offers/stats";
+import { buttonClasses } from "@/components/ui/button";
 import { REGISTRATION_FIELDS, type Localized } from "@/lib/registration/fields";
 import { formatBytes, formatChf, formatDate, formatNumber, localeTag } from "@/lib/utils";
 
@@ -51,7 +53,13 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
 
   const t = await getTranslations("admin");
   const p = await getTranslations("pricing");
-  const [overview, scans, users, messages] = await Promise.all([adminOverview(), scanStats(30), latestUsers(20), latestContactMessages(10)]);
+  const [overview, scans, users, messages, offers] = await Promise.all([
+    adminOverview(),
+    scanStats(30),
+    latestUsers(20),
+    latestContactMessages(10),
+    offerStats(30),
+  ]);
   const sys = systemStatus();
   const loc = locale as keyof Localized;
   const fieldLabel = (nr: string) => REGISTRATION_FIELDS.find((f) => f.nr === nr)?.label[loc] ?? "";
@@ -263,10 +271,113 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
               <Flag ok={sys.cron} label={t("sys_cron")} value={sys.cron ? t("active") : t("notSet")} />
               <Flag ok={sys.errorWebhook} label={t("sys_errorWebhook")} value={sys.errorWebhook ? t("active") : t("notSet")} />
               <Flag ok={sys.encryptionKey} label={t("sys_encryption")} value={sys.encryptionKey ? t("active") : t("notSet")} />
+              <Flag
+                ok={sys.offers !== "off" && sys.offers !== "no_partner" && sys.offers !== "mock"}
+                label={t("sys_offers")}
+                value={sys.offers === "off" ? t("offersOff") : sys.offers === "no_partner" ? t("offersNoPartner") : sys.offers === "mock" ? t("mock") : sys.offers}
+              />
             </ul>
           </CardContent>
         </Card>
       </div>
+
+      <Card data-testid="admin-offers">
+        <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1.5">
+            <CardTitle>{t("offersTitle", { days: offers.days })}</CardTitle>
+            <CardDescription>{t("offersHint")}</CardDescription>
+          </div>
+          <a href="/api/admin/offers" className={buttonClasses("outline", "sm")} download>
+            {t("offersCsv")}
+          </a>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatTile
+              label={t("offersClicks")}
+              value={formatNumber(offers.totals.clicks, locale)}
+              hint={t("offersClicksHint", {
+                impressions: formatNumber(offers.totals.impressions, locale),
+                ctr: pct(offers.totals.impressions ? offers.totals.clicks / offers.totals.impressions : null, locale),
+              })}
+            />
+            <StatTile
+              label={t("offersConversions")}
+              value={formatNumber(offers.totals.sales + offers.totals.leads, locale)}
+              hint={t("offersConversionsHint", { sales: offers.totals.sales, leads: offers.totals.leads })}
+            />
+            <StatTile
+              testId="admin-offers-pending"
+              label={t("offersPending")}
+              value={formatChf(offers.commission.pending, locale)}
+              hint={t("offersRejectedHint", { amount: formatChf(offers.commission.rejected, locale) })}
+            />
+            <StatTile
+              label={t("offersApproved")}
+              value={formatChf(offers.commission.approved + offers.commission.paid, locale)}
+              hint={t("offersPaidHint", { amount: formatChf(offers.commission.paid, locale) })}
+            />
+          </div>
+          {offers.rows.length ? (
+            <div className="relative overflow-x-auto">
+              <table className="w-full min-w-[40rem] text-left text-sm" data-testid="admin-offers-table">
+                <thead>
+                  <tr className="border-b border-ink-200 text-xs text-ink-500">
+                    <th className="py-1.5 pr-3 font-medium">{t("offersPartner")}</th>
+                    <th className="py-1.5 pr-3 font-medium">{t("offersPlacement")}</th>
+                    <th className="py-1.5 pr-3 text-right font-medium">{t("offersImpressions")}</th>
+                    <th className="py-1.5 pr-3 text-right font-medium">{t("offersClicks")}</th>
+                    <th className="py-1.5 pr-3 text-right font-medium">{t("offersCtr")}</th>
+                    <th className="py-1.5 pr-3 text-right font-medium">{t("offersLeads")}</th>
+                    <th className="py-1.5 pr-3 text-right font-medium">{t("offersSales")}</th>
+                    <th className="py-1.5 text-right font-medium">{t("offersConversionRate")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {offers.rows.map((r) => (
+                    <tr key={`${r.partnerId}-${r.placement}`} className="border-b border-ink-100">
+                      <td className="py-1.5 pr-3">{r.partnerId}</td>
+                      <td className="py-1.5 pr-3">{t(`placement_${r.placement}` as never)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{formatNumber(r.impressions, locale)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{formatNumber(r.clicks, locale)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{pct(r.ctr, locale)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{formatNumber(r.leads, locale)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{formatNumber(r.sales, locale)}</td>
+                      <td className="py-1.5 text-right tabular-nums">{pct(r.conversionRate, locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="text-sm text-ink-500">{t("noData")}</p>
+          )}
+          <div>
+            <h3 className="text-sm font-semibold text-ink-900">{t("offersLatest")}</h3>
+            {offers.latest.length ? (
+              <ul className="mt-2 text-sm" data-testid="admin-offers-latest">
+                {offers.latest.map((c, i) => (
+                  <li key={i} className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-ink-100 py-1.5 last:border-0">
+                    <span className="text-ink-700">
+                      {formatDate(c.occurredAt, locale)} · {c.partnerId} · {t(`placement_${c.placement}` as never)} · {t(`conversion_${c.type}`)}
+                    </span>
+                    <span className="tabular-nums">
+                      {c.commissionChf !== null
+                        ? formatChf(c.commissionChf, locale)
+                        : c.amountOriginal !== null
+                          ? `${c.currency} ${formatNumber(c.amountOriginal, locale, 2)}`
+                          : "–"}{" "}
+                      · {t(`conversionStatus_${c.status}`)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-ink-500">{t("noData")}</p>
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

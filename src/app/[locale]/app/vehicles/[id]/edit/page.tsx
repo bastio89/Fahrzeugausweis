@@ -6,6 +6,8 @@ import { getVehicle, rowToRegistration } from "@/lib/vehicles/service";
 import { toFieldTexts } from "@/lib/registration/validation";
 import { VehicleForm } from "@/components/vehicles/vehicle-form";
 import { vehicleFieldDefs } from "@/components/vehicles/field-defs";
+import { insuranceCostsLastYear } from "@/lib/costs/service";
+import { todayIso } from "@/lib/utils";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/edit">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,11 +22,13 @@ export default async function EditVehiclePage({ params }: PageProps<"/[locale]/a
   const v = await getVehicle(user.id, id);
   if (!v) notFound();
   const s = (x: string | number | null) => (x === null ? "" : String(x));
+  const premiumSuggestion = v.insurancePremiumChf === null ? await insuranceCostsLastYear(user.id, v.id, todayIso()) : null;
   return (
     <div className="max-w-4xl">
       <VehicleForm
         fields={vehicleFieldDefs(locale)}
         cancelHref={`/app/vehicles/${v.id}`}
+        premiumSuggestion={premiumSuggestion}
         initial={{
           id: v.id,
           values: toFieldTexts(rowToRegistration(v)),
@@ -36,6 +40,8 @@ export default async function EditVehiclePage({ params }: PageProps<"/[locale]/a
             insuranceCompany: s(v.insuranceCompany),
             insuranceRenewalDate: s(v.insuranceRenewalDate),
             insuranceNoticeMonths: s(v.insuranceNoticeMonths),
+            insuranceCoverage: s(v.insuranceCoverage),
+            insurancePremiumChf: s(v.insurancePremiumChf),
             leasingEndDate: s(v.leasingEndDate),
           },
         }}

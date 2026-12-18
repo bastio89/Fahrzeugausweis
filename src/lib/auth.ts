@@ -8,6 +8,8 @@ import { routing } from "@/i18n/routing";
 import { sendEmail } from "@/lib/email";
 import { magicLinkEmail, resetPasswordEmail, verificationEmail } from "@/lib/email/templates";
 import { appUrl } from "@/lib/utils";
+import { audit } from "@/lib/audit";
+import { offersEnabled } from "@/lib/offers/config";
 
 /** Derives the UI locale from a callback URL like "/fr/app" inside an auth link. */
 function localeFromUrl(url: string): string {
@@ -51,6 +53,43 @@ export const auth = betterAuth({
       storeHolderData: { type: "boolean", required: false, defaultValue: false, input: false },
       emailReminders: { type: "boolean", required: false, defaultValue: true, input: false },
       pushReminders: { type: "boolean", required: false, defaultValue: true, input: false },
+      // Partner offers (docs/AFFILIATE.md 4.6/4.7). Only offersEmail can be sent, and only
+      // at sign-up: the update hook below refuses it, changes go through the settings action.
+      offersEmail: { type: "boolean", required: false, defaultValue: false, input: true },
+      offersEmailConsentAt: { type: "date", required: false, input: false },
+      offersEmailAskedAt: { type: "date", required: false, input: false },
+      offersInApp: { type: "boolean", required: false, defaultValue: true, input: false },
+      offersDataSharing: { type: "string", required: false, defaultValue: "ask", input: false },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        // The consent checkbox is optional and unticked: record the choice with a timestamp.
+        before: async (user) => {
+          const enabled = offersEnabled();
+          const consent = enabled && user.offersEmail === true;
+          const now = new Date();
+          return {
+            data: {
+              ...user,
+              offersEmail: consent,
+              offersEmailConsentAt: consent ? now : null,
+              offersEmailAskedAt: enabled ? now : null,
+            },
+          };
+        },
+        after: async (user) => {
+          if (user.offersEmailAskedAt) {
+            await audit({ userId: user.id, action: "offers.consent", meta: { source: "register", value: user.offersEmail === true } });
+          }
+        },
+      },
+      update: {
+        // Better Auth merges a returned object into the update, so a key cannot be removed:
+        // a generic update (POST /update-user) that tries to set the consent is rejected.
+        before: async (data) => (data.offersEmail === undefined ? undefined : false),
+      },
     },
   },
   emailAndPassword: {
@@ -72,8 +111,13 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     expiresIn: 60 * 60 * 24,
     sendVerificationEmail: async ({ user, url }) => {
-      const u = user as typeof user & { locale?: string };
-      const mail = await verificationEmail({ name: user.name, url, locale: u.locale ?? localeFromUrl(url) });
+      const u = user as typeof user & { locale?: string; offersEmail?: boolean };
+      const mail = await verificationEmail({
+        name: user.name,
+        url,
+        locale: u.locale ?? localeFromUrl(url),
+        offersEmail: u.offersEmail === true,
+      });
       await sendEmail({ to: user.email, ...mail });
     },
   },

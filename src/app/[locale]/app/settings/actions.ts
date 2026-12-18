@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { refresh } from "next/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
@@ -12,6 +13,9 @@ import { sendEmail } from "@/lib/email";
 import { accountDeletedEmail } from "@/lib/email/templates";
 import { cancelBillingForUser } from "@/lib/billing";
 import { audit } from "@/lib/audit";
+import { clientIp } from "@/lib/request";
+import { isDataSharingMode } from "@/lib/offers/config";
+import { setOffersEmailConsent } from "@/lib/offers/consent";
 
 export type ActionState = { ok?: boolean; error?: string };
 
@@ -46,6 +50,26 @@ export async function updatePreferences(_prev: ActionState, formData: FormData):
     })
     .where(eq(schema.user.id, userId));
   return { ok: true };
+}
+
+/** Partner offers card (docs/AFFILIATE.md 4.7). E-mail consent is logged with a timestamp. */
+export async function updateOfferPreferences(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const userId = await userIdOrThrow();
+  const sharing = formData.get("offersDataSharing");
+  if (!isDataSharingMode(sharing)) return { error: "invalid" };
+  await db
+    .update(schema.user)
+    .set({ offersInApp: formData.get("offersInApp") === "on", offersDataSharing: sharing, updatedAt: new Date() })
+    .where(eq(schema.user.id, userId));
+  await setOffersEmailConsent(userId, formData.get("offersEmail") === "on", "settings", await clientIp());
+  return { ok: true };
+}
+
+/** Answer to the one-time prompt on the dashboard for accounts created before the checkbox existed. */
+export async function answerOffersPrompt(formData: FormData): Promise<void> {
+  const userId = await userIdOrThrow();
+  await setOffersEmailConsent(userId, formData.get("answer") === "yes", "prompt", await clientIp());
+  refresh();
 }
 
 export async function deleteAccount(_prev: ActionState, formData: FormData): Promise<ActionState> {

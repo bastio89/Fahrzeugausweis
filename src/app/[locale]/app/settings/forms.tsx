@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
-import { deleteAccount, updatePreferences, updateProfile, type ActionState } from "./actions";
+import { deleteAccount, updateOfferPreferences, updatePreferences, updateProfile, type ActionState } from "./actions";
+import { DATA_SHARING_MODES, type DataSharingMode } from "@/lib/offers/config";
 
 export function ProfileForm({ name, email }: { name: string; email: string }) {
   const t = useTranslations("settings");
@@ -65,6 +66,62 @@ export function PreferencesForm(props: {
           {pending ? c("saving") : c("save")}
         </Button>
         {state.ok && <span className="text-sm text-emerald-700">{c("saved")}</span>}
+      </div>
+    </form>
+  );
+}
+
+export function OffersForm(props: {
+  offersInApp: boolean;
+  offersEmail: boolean;
+  offersEmailConsentAt: string | null;
+  offersDataSharing: DataSharingMode;
+}) {
+  const t = useTranslations("settings");
+  const c = useTranslations("common");
+  const [state, action, pending] = useActionState<ActionState, FormData>(updateOfferPreferences, {});
+  return (
+    <form action={action} className="space-y-4" data-testid="offers-form">
+      <label className="flex items-start gap-3">
+        <Checkbox name="offersInApp" defaultChecked={props.offersInApp} className="mt-0.5" />
+        <span>
+          <span className="block text-sm font-medium text-ink-900">{t("offersInApp")}</span>
+          <span className="block text-xs text-ink-500">{t("offersInAppHint")}</span>
+        </span>
+      </label>
+      <label className="flex items-start gap-3">
+        <Checkbox name="offersEmail" defaultChecked={props.offersEmail} className="mt-0.5" />
+        <span>
+          <span className="block text-sm font-medium text-ink-900">{t("offersEmail")}</span>
+          <span className="block text-xs text-ink-500">
+            {props.offersEmail && props.offersEmailConsentAt
+              ? t("offersEmailSince", { date: props.offersEmailConsentAt })
+              : t("offersEmailHint")}
+          </span>
+        </span>
+      </label>
+      <fieldset className="space-y-2 border-t border-ink-100 pt-4">
+        <legend className="mb-1 text-sm font-semibold text-ink-700">{t("offersDataSharing")}</legend>
+        <p className="text-xs text-ink-500">{t("offersDataSharingHint")}</p>
+        {DATA_SHARING_MODES.map((mode) => (
+          <label key={mode} className="flex items-start gap-3 text-sm text-ink-800">
+            <input
+              type="radio"
+              name="offersDataSharing"
+              value={mode}
+              defaultChecked={props.offersDataSharing === mode}
+              className="mt-0.5 size-4 accent-brand-600"
+            />
+            <span>{t(`offersDataSharingModes.${mode}`)}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={pending}>
+          {pending ? c("saving") : c("save")}
+        </Button>
+        {state.ok && <span className="text-sm text-emerald-700">{c("saved")}</span>}
+        {state.error && <span className="text-sm text-red-600">{c("error")}</span>}
       </div>
     </form>
   );

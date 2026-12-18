@@ -51,7 +51,10 @@ export function totp(secret: string, now = Date.now()): string {
 }
 
 /** Registers and verifies a user, ending logged in on the dashboard. */
-export async function registerAndVerify(page: Page, opts: { name?: string; email?: string; password?: string; locale?: string } = {}) {
+export async function registerAndVerify(
+  page: Page,
+  opts: { name?: string; email?: string; password?: string; locale?: string; offersEmail?: boolean } = {},
+) {
   const email = opts.email ?? uniqueEmail();
   const password = opts.password ?? "sicheres-Passwort-123";
   const locale = opts.locale ?? "de";
@@ -61,6 +64,7 @@ export async function registerAndVerify(page: Page, opts: { name?: string; email
   await page.locator("#reg-password").fill(password);
   await page.locator("#reg-confirm").fill(password);
   await page.locator('input[name="terms"]').check();
+  if (opts.offersEmail) await page.locator('input[name="offersEmail"]').check();
   await page.locator('form button[type="submit"]').click();
   await expect(page).toHaveURL(new RegExp(`/${locale}/verify-email`));
   const mail = await latestEmail(email);

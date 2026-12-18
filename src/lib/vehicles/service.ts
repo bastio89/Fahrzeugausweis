@@ -14,8 +14,16 @@ export type VehicleExtras = {
   insuranceCompany: string | null;
   insuranceRenewalDate: string | null;
   insuranceNoticeMonths: number | null;
+  insuranceCoverage: string | null;
+  insurancePremiumChf: number | null;
   leasingEndDate: string | null;
 };
+
+/** Numeric columns are written as strings. */
+function extrasToColumns<T extends Partial<VehicleExtras>>(e: T) {
+  const { insurancePremiumChf, ...rest } = e;
+  return insurancePremiumChf === undefined ? rest : { ...rest, insurancePremiumChf: insurancePremiumChf === null ? null : insurancePremiumChf.toFixed(2) };
+}
 
 /** Converts a vehicle row into RegistrationData (numerics come back as strings). */
 export function rowToRegistration(v: Vehicle): RegistrationData {
@@ -102,7 +110,7 @@ export async function createVehicle(
     .insert(schema.vehicle)
     .values({
       userId,
-      ...extras,
+      ...extrasToColumns(extras),
       ...registrationToColumns(registration),
       registrationSource: source.kind,
       registrationVerifiedAt: source.kind === "scan" ? new Date() : null,
@@ -123,7 +131,7 @@ export async function updateVehicle(
   await db
     .update(schema.vehicle)
     .set({
-      ...extras,
+      ...extrasToColumns(extras),
       ...(registration ? registrationToColumns(registration) : {}),
       ...(source === "scan" ? { registrationSource: "scan", registrationVerifiedAt: new Date(), rawFields } : {}),
       updatedAt: new Date(),

@@ -10,6 +10,8 @@ import { vehicleName } from "@/lib/vehicles/service";
 import { shouldNotify } from "./schedule";
 import { syncAutoReminders } from "./sync";
 import { reminderTitle } from "./titles";
+import { emailOffer } from "@/lib/offers/email";
+import { addImpressions } from "@/lib/offers/tracking";
 
 export type NotifyReport = { rolledOver: number; users: number; reminders: number; emails: number; pushes: number; errors: number };
 
@@ -66,8 +68,18 @@ export async function runReminderNotifications(today = todayIso()): Promise<Noti
       const url = appUrl(`/${locale}/app/reminders`);
 
       if (user.emailReminders && user.emailVerified) {
-        const mail = await reminderEmail({ name: user.name, items: list, url, locale });
+        const offer = await emailOffer(
+          user,
+          items.map((r) => ({
+            type: r.reminder.type,
+            vehicle: r.vehicle ? { ...r.vehicle, name: vehicleName(r.vehicle, v("unnamed")) } : null,
+          })),
+          locale,
+          today,
+        );
+        const mail = await reminderEmail({ name: user.name, items: list, url, locale, offer });
         await sendEmail({ to: user.email, ...mail });
+        if (offer) await addImpressions(offer.partnerId, "email");
         report.emails++;
       }
       if (user.pushReminders) {

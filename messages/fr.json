@@ -70,7 +70,8 @@
     "terms": "CG",
     "disclaimer": "Application non officielle. Le permis de circulation original doit toujours se trouver dans le véhicule. Aucune offre de l'OFROU ou d'un office de la circulation routière.",
     "dataLocation": "Données stockées dans l'UE",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "howWeEarn": "Comment nous nous finançons"
   },
   "home": {
     "eyebrow": "Pour les détentrices et détenteurs de véhicules en Suisse",
@@ -311,7 +312,8 @@
     "errorInvalidCode": "Le code est invalide.",
     "errorRateLimit": "Trop de tentatives. Veuillez patienter un instant.",
     "panelTitle": "Votre garage. Toujours sur vous.",
-    "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur."
+    "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur.",
+    "offersEmailConsent": "Oui, je souhaite recevoir par e-mail des offres de partenaires, p. ex. une comparaison de primes avant mon délai de résiliation. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>"
   },
   "app": {
     "welcome": "Bonjour {name}",
@@ -328,7 +330,8 @@
     "planLabel": "Plan : {plan}",
     "vehiclesUsed": "{used} sur {max} véhicules",
     "storageUsed": "{used} sur {max} d'espace",
-    "costsHint": "Tous les véhicules, carnet de carburant compris."
+    "costsHint": "Tous les véhicules, carnet de carburant compris.",
+    "offerFor": "Assurance {vehicle}"
   },
   "vehicle": {
     "listTitle": "Véhicules",
@@ -384,7 +387,21 @@
     "mfkProjected": "estimation",
     "mfkProjectedHint": "Estimation en supposant que tous les contrôles précédents ont eu lieu à temps. Indiquez le dernier contrôle (champ 39) pour obtenir une date exacte.",
     "settingsLink": "Modifier les paramètres",
-    "logbookTitle": "Kilomètres et coûts"
+    "logbookTitle": "Kilomètres et coûts",
+    "insuranceTitle": "Assurance",
+    "insuranceIntro": "Avec l'échéance et le délai de résiliation, nous te rappelons à temps le dernier jour pour résilier.",
+    "insuranceCoverage": "Couverture",
+    "insurancePremium": "Prime annuelle (CHF)",
+    "insurancePremiumHint": "Elle figure sur la police ou la facture de prime.",
+    "insurancePremiumSuggestion": "Dans les coûts des 12 derniers mois : {amount}.",
+    "insurancePremiumApply": "Reprendre",
+    "insurancePremiumInvalid": "Saisis un montant en CHF, p. ex. 1'240.00.",
+    "insurancePremiumValue": "{amount} par an",
+    "insuranceEmpty": "Saisis ton assurance avec l'échéance et le délai de résiliation. Nous te rappellerons à temps le dernier jour pour résilier.",
+    "insuranceAdd": "Saisir l'assurance",
+    "insuranceEdit": "Modifier l'assurance",
+    "insuranceNoticeInfo": "Dernier jour pour résilier : {date}. Nous te le rappelons à temps.",
+    "insuranceNoticeMissing": "Avec l'échéance de la police et le délai de résiliation, nous calculons le dernier jour pour résilier."
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -734,7 +751,21 @@
     "checkoutChanged": "Votre plan a été changé pour {plan}.",
     "checkoutError": "Cela n'a pas fonctionné. Aucun montant n'a été débité. Veuillez réessayer.",
     "checkoutEnded": "Votre abonnement a été terminé. Vous utilisez maintenant le plan gratuit.",
-    "languageHint": "S'applique à l'app, aux e-mails et aux rappels. Prend effet immédiatement."
+    "languageHint": "S'applique à l'app, aux e-mails et aux rappels. Prend effet immédiatement.",
+    "offers": "Offres de partenaires",
+    "offersIntro": "Si tu conclus une assurance chez un partenaire via notre lien, nous recevons une commission. C'est le partenaire qui la paie, pas toi. <more>Comment nous nous finançons</more>",
+    "offersInApp": "Afficher les offres dans l'app",
+    "offersInAppHint": "Par exemple une comparaison de primes à l'approche de ton délai de résiliation.",
+    "offersEmail": "Offres de partenaires par e-mail",
+    "offersEmailHint": "Uniquement avec ton consentement. Tu peux le révoquer à tout moment.",
+    "offersEmailSince": "Consentement donné le {date}. Tu peux le révoquer à tout moment.",
+    "offersDataSharing": "Transmettre les données du véhicule au partenaire",
+    "offersDataSharingHint": "Pour t'éviter de tout ressaisir, nous pouvons transmettre p. ex. la marque, le modèle et l'année. Nous ne transmettons jamais ton nom, ton e-mail, tes plaques ni le numéro matricule.",
+    "offersDataSharingModes": {
+      "ask": "Demander à chaque fois",
+      "always": "Toujours transmettre",
+      "never": "Ne jamais transmettre"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -807,7 +838,40 @@
     "noData": "Pas encore de données.",
     "withoutAi": "Lus sans IA",
     "withoutAiHint": "{count} scans uniquement avec la reconnaissance de texte sur l'appareil",
-    "aiNone": "aucune (reconnaissance de texte sur l'appareil uniquement)"
+    "aiNone": "aucune (reconnaissance de texte sur l'appareil uniquement)",
+    "offersTitle": "Offres partenaires ({days} jours)",
+    "offersHint": "Impressions, clics et commissions, sans données personnelles.",
+    "offersCsv": "Commissions en CSV",
+    "offersClicks": "Clics",
+    "offersClicksHint": "{impressions} impressions · taux de clic {ctr}",
+    "offersConversions": "Conclusions et leads",
+    "offersConversionsHint": "{sales} conclusions · {leads} leads, sans les refusés",
+    "offersPending": "Commission en attente",
+    "offersRejectedHint": "Refusé : {amount}",
+    "offersApproved": "Commission confirmée",
+    "offersPaidHint": "Dont versé : {amount}",
+    "offersPartner": "Partenaire",
+    "offersPlacement": "Emplacement",
+    "offersImpressions": "Impressions",
+    "offersCtr": "Taux de clic",
+    "offersLeads": "Leads",
+    "offersSales": "Conclusions",
+    "offersConversionRate": "Taux de conversion",
+    "offersLatest": "Dernières conversions",
+    "placement_vehicle_card": "Fiche véhicule",
+    "placement_reminder": "Rappel",
+    "placement_dashboard": "Aperçu",
+    "placement_email": "E-mail",
+    "placement_unknown": "sans clic",
+    "conversion_lead": "Lead",
+    "conversion_sale": "Conclusion",
+    "conversionStatus_pending": "en attente",
+    "conversionStatus_approved": "confirmée",
+    "conversionStatus_rejected": "refusée",
+    "conversionStatus_paid": "versée",
+    "sys_offers": "Offres partenaires",
+    "offersOff": "désactivées",
+    "offersNoPartner": "activées, sans partenaire"
   },
   "email": {
     "greeting": "Bonjour {name}",
@@ -829,7 +893,13 @@
     "reminderIntro": "Ces échéances concernent vos véhicules :",
     "reminderLine": "• {title} – échéance le {date}",
     "reminderLineVehicle": "• {title} – échéance le {date} ({vehicle})",
-    "reminderDigestSubject": "{count} rappels pour vos véhicules"
+    "reminderDigestSubject": "{count} rappels pour vos véhicules",
+    "verifyOffersConsent": "Vous avez accepté de recevoir par e-mail des offres de partenaires. Vous pouvez vous désabonner à tout moment dans les paramètres ou via le lien figurant dans chacun de ces e-mails.",
+    "offerLabel": "Offre partenaire",
+    "offerText": "Avant le renouvellement de l'assurance de {vehicle} : comparez les primes chez {partner}. Dernier jour pour résilier : {date}.",
+    "offerLink": "Comparer les primes",
+    "offerDisclosure": "Nous recevons une commission si vous concluez via ce lien. Vous recevez ce message parce que vous avez accepté les offres de partenaires par e-mail.",
+    "offerUnsubscribe": "Ne plus recevoir d'offres de partenaires par e-mail"
   },
   "pwa": {
     "install": "Installer l'app",
@@ -852,6 +922,69 @@
   },
   "charts": {
     "showTable": "Afficher sous forme de tableau"
+  },
+  "insuranceCoverages": {
+    "liability": "Responsabilité civile",
+    "partial": "Casco partielle",
+    "full": "Casco complète"
+  },
+  "offers": {
+    "promptTitle": "Veux-tu un rappel avant ton délai de résiliation ?",
+    "promptText": "Avant le délai de résiliation de ton assurance auto, nous pouvons te proposer par e-mail une comparaison de primes chez un partenaire. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>",
+    "promptYes": "Oui, volontiers",
+    "promptNo": "Non, merci",
+    "label": "Offre partenaire",
+    "labelShort": "lien partenaire vers {partner}, nous recevons une commission",
+    "compareLink": "Comparer les primes",
+    "boxTitle": "{days, plural, =0 {C'est aujourd'hui le dernier jour pour résilier} one {Plus que # jour pour résilier} other {Plus que # jours pour résilier}}",
+    "windowText": "Compare les primes avant que ta police ne soit reconduite d'un an.",
+    "compare": "Comparer les primes",
+    "compareShort": "Comparer les offres",
+    "notNow": "Pas maintenant",
+    "disclosure": "Offre partenaire de {partner}. Nous recevons une commission si tu conclus via ce lien.",
+    "handoffMetaTitle": "Vers la comparaison de primes",
+    "handoffTitle": "Continuer vers {partner}",
+    "handoffText": "{partner} compare les primes et établit les offres. Nous recevons une commission si tu y conclus une assurance. Nous ne comparons pas nous-mêmes et ne recommandons aucune assurance.",
+    "handoffPrefillQuestion": "Préremplir le formulaire avec les données de ton véhicule ?",
+    "handoffNever": "Jamais transmis : nom, e-mail, plaques, numéro matricule, numéro de châssis et données du détenteur.",
+    "handoffWithData": "Continuer avec les données du véhicule",
+    "handoffWithoutData": "Continuer sans données",
+    "handoffContinue": "Continuer vers {partner}",
+    "handoffRemember": "Mémoriser mon choix",
+    "fields": {
+      "makeModel": "Marque et type",
+      "firstRegistration": "1re mise en circulation",
+      "typeApproval": "Réception par type",
+      "vehicleType": "Genre de véhicule",
+      "fuelType": "Carburant",
+      "powerKw": "Puissance",
+      "displacementCcm": "Cylindrée",
+      "insuranceCompany": "Assureur actuel",
+      "insuranceCoverage": "Couverture",
+      "insuranceRenewalDate": "Échéance de la police"
+    },
+    "switchTitle": "As-tu changé d'assurance ?",
+    "switchText": "Mets alors les données à jour pour que le prochain rappel soit juste.",
+    "switchYes": "Oui, mettre à jour",
+    "switchNo": "Non",
+    "windowTextDate": "Dernier jour pour résilier : {date}. Compare les primes avant que ta police ne soit reconduite d'un an.",
+    "unsubscribedTitle": "Désabonnement confirmé",
+    "unsubscribedText": "Tu ne recevras plus d'offres de partenaires par e-mail. Tu continues à recevoir tes rappels.",
+    "unsubscribeInvalidTitle": "Lien non valable",
+    "unsubscribeInvalidText": "Le lien de désabonnement est non valable ou incomplet. Tu peux aussi désactiver les offres de partenaires par e-mail dans les paramètres.",
+    "unsubscribedSettings": "Vers les paramètres"
+  },
+  "howWeEarn": {
+    "title": "Comment nous nous finançons",
+    "subtitle": "Comment nous gagnons de l'argent et ce qu'il advient de tes données.",
+    "plansTitle": "Abonnements",
+    "plansText": "La version de base est gratuite. Qui a besoin de plus de véhicules, de stockage ou de scans paie un abonnement. C'est notre principale source de revenus. <pricing>Voir les prix</pricing>",
+    "offersTitle": "Commissions de partenaires",
+    "offersText": "Avant ton délai de résiliation, nous t'affichons un lien vers un comparateur. Si tu y conclus une assurance, le partenaire nous verse une commission. C'est lui qui la paie, pas toi. Nous ne comparons pas nous-mêmes les primes et ne recommandons aucune assurance : la comparaison est faite par le partenaire sur son site.",
+    "dataTitle": "Ce que le partenaire apprend de nous",
+    "dataText": "Par défaut, uniquement un numéro de clic aléatoire qui permet au partenaire de nous attribuer une conclusion. Nous ne transmettons des données du véhicule comme la marque, le modèle ou l'année que si tu le choisis. Nous ne transmettons jamais ton nom, ton e-mail, tes plaques, le numéro matricule, le numéro de châssis ni les données du détenteur. Plus d'informations dans la <privacy>déclaration de protection des données</privacy>.",
+    "controlTitle": "C'est toi qui décides",
+    "controlText": "Tu peux désactiver les offres dans l'app à tout moment. Nous n'envoyons des e-mails avec des offres de partenaires qu'avec ton consentement. Tout se règle dans les <settings>paramètres</settings>."
   },
   "localeHint": {
     "text": "Veholio existe aussi en français.",

@@ -29,12 +29,13 @@ Diese Anleitung beschreibt den Weg vom Repo zum produktiven Betrieb. Grundlage s
 | Zahlung | Stripe Billing (CHF, TWINT, Karte, Apple Pay, Google Pay) | Checkout und Kundenportal von Stripe |
 | KI | Eigener Anbieter, OpenAI-kompatibel | Nur für den Ausweis-Scan |
 
-Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer <CRON_SECRET>`:
+Täglich laufen drei Cron-Jobs (`vercel.json`), alle mit `Authorization: Bearer <CRON_SECRET>`:
 
 | Pfad | Zeit (UTC) | Aufgabe |
 |---|---|---|
 | `/api/cron/reminders` | 06:00 | Fällige Erinnerungen per E-Mail und Push |
 | `/api/cron/cleanup` | 03:30 | Abgelaufene Scans und Uploads, Sitzungen, Rate-Limits und alte Protokolle löschen |
+| `/api/cron/offers-sync` | 05:15 | Status der Partner-Provisionen mit dem Report des Netzwerks abgleichen (ohne Report-Schnittstelle: nichts zu tun) |
 
 ---
 
@@ -79,7 +80,7 @@ Täglich laufen zwei Cron-Jobs (`vercel.json`), beide mit `Authorization: Bearer
 5. **Preview-Deployments** nie mit der Produktionsdatenbank oder echten Stripe-Schlüsseln betreiben. Am einfachsten setzt man für *Preview* eigene Werte: `BILLING_MODE=mock`, `EMAIL_DRIVER=console`, `AI_PROVIDER=mock` und eine separate Datenbank. Sonst lässt man Previews ohne Datenbank laufen und nutzt sie nur für die öffentliche Website.
 6. **Cron:**
    - Vercel sendet `CRON_SECRET` automatisch als Bearer-Token, wenn die Variable gesetzt ist.
-   - Unter *Settings → Cron Jobs* prüfen, ob beide Jobs angelegt sind.
+   - Unter *Settings → Cron Jobs* prüfen, ob alle drei Jobs angelegt sind.
    - Ein Job lässt sich dort manuell auslösen.
 
 ---
@@ -163,6 +164,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `CRON_SECRET` | lange Zufallszeichenkette | |
 | `ADMIN_EMAILS` | eigene Adresse(n) | |
 | `ERROR_WEBHOOK_URL` | optional | |
+| `OFFERS_ENABLED`, `OFFERS_*` | `false`, bis ein Partnervertrag vorliegt | **Nie** `OFFERS_CAR_INSURANCE_PARTNER=mock` in Produktion. Siehe [AFFILIATE.md](AFFILIATE.md) |
 | `NEXT_PUBLIC_ANALYTICS_*` | optional | Wird beim Build gesetzt |
 | `AUTH_RATE_LIMIT` | **nicht setzen** | `off` schaltet die Login-Bremse ab; nur für E2E-Tests |
 
@@ -187,7 +189,7 @@ Deshalb zusätzlich:
    - Dazu muss der `DATA_ENCRYPTION_KEY` verfügbar sein.
 4. **Löschfristen:**
    - Gelöschte Konten bleiben bis zum Ablauf der Backups darin enthalten. Die Datenschutzerklärung muss das abdecken.
-   - Die Fristen im Code stehen in `src/lib/cleanup.ts` (`RETENTION`) und entsprechen Abschnitt 8 der Datenschutzerklärung.
+   - Die Fristen im Code stehen in `src/lib/cleanup.ts` (`RETENTION`) und entsprechen Abschnitt 9 der Datenschutzerklärung.
 
 ---
 

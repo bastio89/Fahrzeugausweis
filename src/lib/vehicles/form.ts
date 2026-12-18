@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { FIELD_KEYS } from "@/lib/registration/validation";
-import { FUEL_TYPES, VEHICLE_TYPES } from "./constants";
+import { parseDecimal } from "@/lib/numbers";
+import { FUEL_TYPES, INSURANCE_COVERAGES, VEHICLE_TYPES } from "./constants";
 
 /** Reads the raw registration field texts (inputs named f_{nr}) from a form. */
 export function readRawFields(formData: FormData): Record<string, string> {
@@ -22,6 +23,20 @@ const extrasSchema = z.object({
   insuranceCompany: z.string().trim().max(120).nullable(),
   insuranceRenewalDate: isoDate,
   insuranceNoticeMonths: z.coerce.number().int().min(0).max(24).nullable(),
+  insuranceCoverage: z.enum(INSURANCE_COVERAGES).nullable(),
+  // Swiss formats («1'240.50», «CHF 980.-») are accepted; stored with two decimals.
+  insurancePremiumChf: z
+    .string()
+    .nullable()
+    .transform((v, ctx) => {
+      if (v === null) return null;
+      const n = parseDecimal(v);
+      if (n === null || n < 0 || n > 100_000) {
+        ctx.addIssue({ code: "custom", message: "premium" });
+        return z.NEVER;
+      }
+      return Math.round(n * 100) / 100;
+    }),
   leasingEndDate: isoDate,
 });
 
@@ -33,6 +48,8 @@ const EXTRA_KEYS = [
   "insuranceCompany",
   "insuranceRenewalDate",
   "insuranceNoticeMonths",
+  "insuranceCoverage",
+  "insurancePremiumChf",
   "leasingEndDate",
 ] as const;
 

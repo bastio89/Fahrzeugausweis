@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ReminderList } from "@/components/reminders/reminder-list";
 import { ReminderForm } from "@/components/reminders/reminder-form";
 import { PushToggle } from "@/components/reminders/push-toggle";
+import { loadOfferContext, windowOffers } from "@/lib/offers/service";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/reminders">): Promise<Metadata> {
   const { locale } = await params;
@@ -30,6 +31,7 @@ export default async function RemindersPage({ params }: PageProps<"/[locale]/app
     listReminders(user.id, { status: "done", limit: 50 }),
     listVehicles(user.id),
   ]);
+  const offers = new Map([...windowOffers(await loadOfferContext(user), vehicles, "reminder", locale)].map(([id, o]) => [id, o.link]));
   const vehicleOptions = vehicles.map((x) => ({ id: x.id, name: vehicleName(x, v("unnamed")) }));
 
   return (
@@ -45,7 +47,7 @@ export default async function RemindersPage({ params }: PageProps<"/[locale]/app
             <ReminderForm vehicles={vehicleOptions} returnTo="/app/reminders" cancel={false} />
           </div>
         </details>
-        <ReminderList open={open} done={done} locale={locale} returnTo="/app/reminders" />
+        <ReminderList open={open} done={done} locale={locale} returnTo="/app/reminders" offers={offers} />
       </div>
       <aside className="space-y-4">
         <Card>

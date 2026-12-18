@@ -10,12 +10,12 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
 
-export function RegisterForm({ callbackURL }: { callbackURL: string }) {
+export function RegisterForm({ callbackURL, offersConsent }: { callbackURL: string; offersConsent: boolean }) {
   const t = useTranslations("auth");
   const c = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "", terms: false });
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "", terms: false, offersEmail: false });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,6 +33,7 @@ export function RegisterForm({ callbackURL }: { callbackURL: string }) {
       email: form.email.trim(),
       password: form.password,
       locale,
+      offersEmail: offersConsent && form.offersEmail,
       callbackURL,
     });
     setPending(false);
@@ -101,6 +102,15 @@ export function RegisterForm({ callbackURL }: { callbackURL: string }) {
           <Checkbox className="mt-0.5" checked={form.terms} onChange={set("terms")} name="terms" />
           <span>{t.rich("acceptTerms", { terms: link("/terms"), privacy: link("/privacy") })}</span>
         </label>
+        {offersConsent && (
+          // Separate, optional and unticked: registering works without it (UWG Art. 3 lit. o, revDSG).
+          <label className="flex items-start gap-3 text-sm text-ink-700">
+            <Checkbox className="mt-0.5" checked={form.offersEmail} onChange={set("offersEmail")} name="offersEmail" />
+            <span>
+              {t.rich("offersEmailConsent", { more: link("/how-we-earn") })}
+            </span>
+          </label>
+        )}
         <Button type="submit" className="w-full" disabled={pending}>
           {t("submitRegister")}
         </Button>

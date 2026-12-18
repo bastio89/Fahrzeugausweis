@@ -15,7 +15,7 @@ Geprüft am 17.12.2026:
 - **Supabase** dient nur als normale Postgres-Datenbank und als S3-Dateispeicher. Die Anmeldung läuft über Better Auth in der eigenen Datenbank. Supabase Auth, Realtime, Edge Functions und die Data API nutzt die App nicht. Nichts davon geht also nur bei Supabase.
 - **Daten:** Bei Supabase liegen 1 Konto, 0 Fahrzeuge und 0 Dateien. Deshalb ist ein **Neustart ohne Datenübernahme** geplant: Das Konto wird auf dem neuen Server neu registriert. Es braucht kein Umschalt-Fenster: Wir bauen auf Hetzner auf, testen und schalten danach Vercel und Supabase ab.
 - **Vercel:** Nur `fahrzeugausweis.vercel.app`, keine eigene Domain. Von Vercel abhängig sind:
-  - die zwei Cron-Jobs in `vercel.json`;
+  - die drei Cron-Jobs in `vercel.json`;
   - `process.env.VERCEL` in `src/lib/db/index.ts` (Grösse des Verbindungspools);
   - `VERCEL_GIT_COMMIT_SHA` in `src/instrumentation.ts` und `src/app/api/health/route.ts` (Versionsnummer);
   - `VERCEL_URL` und `VERCEL_BRANCH_URL` in `src/lib/auth.ts` (fallen auf dem eigenen Server einfach weg);
@@ -95,7 +95,7 @@ Schätzung für Veholio: App höchstens 1 GB (`mem_limit`), Postgres etwa 150–
   - `veholio.caddy` als Site-Datei für `/opt/edge/sites/`, mit `X-Real-IP` und `X-Forwarded-For` aus der echten Verbindung, wie bei fascis.
   - `deploy.sh`, `server-setup.sh` (erzeugt die Geheimnisse in `.env`) und `.env.production.example`.
 - [ ] ops-Container, Zeiten in `TZ=Europe/Zurich`:
-  - Erinnerungen täglich um 07:00, Aufräumen um 04:30. Beide rufen `/api/cron/*` über das interne Netz mit `CRON_SECRET` auf.
+  - Erinnerungen täglich um 07:00, Aufräumen um 04:30, Abgleich der Partnerangebote (`/api/cron/offers-sync`) um 06:15. Alle rufen `/api/cron/*` über das interne Netz mit `CRON_SECRET` auf.
   - Backup nachts nach dem von fascis, z. B. um 03:45: `pg_dump` und das Datei-Volume aufs eigene Unterkonto der Storage Box, 30 Tage aufbewahrt.
   - Ein Wiederherstellungs-Skript.
 - [ ] Workflow `.github/workflows/deploy.yml` («Deploy (Hetzner)»):
@@ -135,7 +135,7 @@ Schätzung für Veholio: App höchstens 1 GB (`mem_limit`), Postgres etwa 150–
 - [ ] Registrierung, Bestätigungs-E-Mail, Magic Link und 2FA.
 - [ ] Scan mit Texterkennung im Browser und mit KI-Rückfall.
 - [ ] Dokument mit etwa 15 MB hochladen und wieder öffnen.
-- [ ] Beide Cron-Jobs einmal von Hand auslösen und die Antwort im Log prüfen.
+- [ ] Alle drei Cron-Jobs einmal von Hand auslösen und die Antwort im Log prüfen.
 - [ ] Backup auslösen und testweise in eine leere Datenbank wiederherstellen.
 - [ ] Stripe-Testkauf, Webhook kommt an, Kundenportal funktioniert.
 - [ ] Web-Push auf Android und iOS.
@@ -157,4 +157,4 @@ Damit der Umzug einfach bleibt, beim Weiterentwickeln nichts einbauen, was nur b
 - **Vercel:** keine `@vercel/*`-Pakete (Blob, KV, Edge Config, Analytics) und kein Edge-Runtime.
 - **Supabase:** weder Supabase Auth noch Realtime, Edge Functions oder die Data API.
 - **Dateien:** immer über `storage()` aus `src/lib/storage`.
-- **Neue Zeitpläne:** als Endpunkt unter `/api/cron/…` mit `CRON_SECRET`, wie die bestehenden zwei.
+- **Neue Zeitpläne:** als Endpunkt unter `/api/cron/…` mit `CRON_SECRET`, wie die bestehenden drei.

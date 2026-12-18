@@ -6,8 +6,10 @@ import {
   jsonb,
   numeric,
   pgTable,
+  primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   bigint,
 } from "drizzle-orm/pg-core";
@@ -32,6 +34,14 @@ export const user = pgTable("user", {
   storeHolderData: boolean().notNull().default(false),
   emailReminders: boolean().notNull().default(true),
   pushReminders: boolean().notNull().default(true),
+  // Partner offers (docs/AFFILIATE.md)
+  offersInApp: boolean().notNull().default(true),
+  /** Consent to partner offers by email (UWG Art. 3 Abs. 1 lit. o); off unless the user opted in. */
+  offersEmail: boolean().notNull().default(false),
+  offersEmailConsentAt: timestamp({ withTimezone: true }),
+  /** When the user last saw the consent question (registration, prompt or settings). Null: never asked. */
+  offersEmailAskedAt: timestamp({ withTimezone: true }),
+  offersDataSharing: text().notNull().default("ask"), // ask | always | never
 });
 
 export const session = pgTable(
@@ -182,6 +192,8 @@ export const vehicle = pgTable(
     insuranceNoticeMonths: integer(),
     leasingEndDate: date(),
     insuranceCompany: text(),
+    insuranceCoverage: text(), // liability | partial | full
+    insurancePremiumChf: numeric({ precision: 10, scale: 2 }),
 
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
@@ -380,6 +392,79 @@ export const contactMessage = pgTable("contact_message", {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ------------------------------------------------------------------ */
+/* Partner offers (affiliate, docs/AFFILIATE.md)                        */
+/* ------------------------------------------------------------------ */
+
+/** One click on a partner offer. The id goes to the partner as sub-ID; nothing else identifies the user. */
+export const offerClick = pgTable(
+  "offer_click",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text().references(() => user.id, { onDelete: "set null" }),
+    vehicleId: uuid().references(() => vehicle.id, { onDelete: "set null" }),
+    partnerId: text().notNull(),
+    placement: text().notNull(), // vehicle_card | reminder | dashboard | email
+    locale: text().notNull(),
+    dataShared: boolean().notNull().default(false),
+    /** Names of the fields handed to the partner (never their values). */
+    sharedFields: jsonb().$type<string[]>(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId), index().on(t.vehicleId), index().on(t.createdAt)],
+);
+
+/** A lead or sale reported by the partner (postback or report). */
+export const offerConversion = pgTable(
+  "offer_conversion",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    clickId: uuid().references(() => offerClick.id, { onDelete: "set null" }),
+    partnerId: text().notNull(),
+    /** Transaction id from the partner; unique per partner, so repeated reports update instead of duplicating. */
+    externalId: text().notNull(),
+    type: text().notNull(), // lead | sale
+    status: text().notNull().default("pending"), // pending | approved | rejected | paid
+    commissionChf: numeric({ precision: 10, scale: 2 }),
+    currency: text(),
+    amountOriginal: numeric({ precision: 10, scale: 2 }),
+    occurredAt: timestamp({ withTimezone: true }).notNull(),
+    raw: jsonb().$type<Record<string, string>>(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex().on(t.partnerId, t.externalId), index().on(t.clickId), index().on(t.occurredAt)],
+);
+
+/** «Nicht jetzt» and answered «Gewechselt?» questions, per vehicle. */
+export const offerDismissal = pgTable(
+  "offer_dismissal",
+  {
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: text().notNull(), // window | switch_prompt
+    until: date().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.vehicleId, t.kind] }), index().on(t.userId)],
+);
+
+/** Daily impression counters without any personal reference (for the click rate). */
+export const offerImpressionDaily = pgTable(
+  "offer_impression_daily",
+  {
+    day: date().notNull(),
+    partnerId: text().notNull(),
+    placement: text().notNull(),
+    count: integer().notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.partnerId, t.placement] })],
+);
+
 export type User = typeof user.$inferSelect;
 export type Vehicle = typeof vehicle.$inferSelect;
 export type NewVehicle = typeof vehicle.$inferInsert;
@@ -389,3 +474,5 @@ export type CostEntry = typeof costEntry.$inferSelect;
 export type FuelEntry = typeof fuelEntry.$inferSelect;
 export type ScanJob = typeof scanJob.$inferSelect;
 export type Subscription = typeof subscription.$inferSelect;
+export type OfferClick = typeof offerClick.$inferSelect;
+export type OfferConversion = typeof offerConversion.$inferSelect;

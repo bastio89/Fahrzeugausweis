@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { saveVehicle, type VehicleFormState } from "@/app/[locale]/app/vehicles/actions";
-import { FUEL_TYPES, VEHICLE_TYPES } from "@/lib/vehicles/constants";
+import { FUEL_TYPES, INSURANCE_COVERAGES, VEHICLE_TYPES } from "@/lib/vehicles/constants";
+import { formatChf } from "@/lib/utils";
 import { Button, buttonClasses } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Input, Select } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
 import { Link } from "@/i18n/navigation";
@@ -18,11 +19,24 @@ export type VehicleFormInitial = {
   extras: Record<string, string>;
 };
 
-export function VehicleForm({ fields, initial, cancelHref }: { fields: FieldDef[]; initial: VehicleFormInitial; cancelHref: string }) {
+export function VehicleForm({
+  fields,
+  initial,
+  cancelHref,
+  premiumSuggestion = null,
+}: {
+  fields: FieldDef[];
+  initial: VehicleFormInitial;
+  cancelHref: string;
+  /** Sum of the insurance cost entries of the last 12 months, offered as the yearly premium. */
+  premiumSuggestion?: number | null;
+}) {
   const t = useTranslations("vehicle");
   const c = useTranslations("common");
   const vt = useTranslations("vehicleTypes");
   const ft = useTranslations("fuelTypes");
+  const ct = useTranslations("insuranceCoverages");
+  const premiumRef = useRef<HTMLInputElement>(null);
   const locale = useLocale();
   const [state, action, pending] = useActionState<VehicleFormState, FormData>(saveVehicle, {});
   const values = state.values ?? initial.values;
@@ -90,8 +104,60 @@ export function VehicleForm({ fields, initial, cancelHref }: { fields: FieldDef[
           <Field label={t("leasingEndDate")} htmlFor="leasingEndDate">
             <Input id="leasingEndDate" name="leasingEndDate" type="date" defaultValue={extras.leasingEndDate} />
           </Field>
+        </CardContent>
+      </Card>
+
+      <Card id="insurance" className="scroll-mt-24">
+        <CardHeader>
+          <CardTitle>{t("insuranceTitle")}</CardTitle>
+          <CardDescription>{t("insuranceIntro")}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 sm:grid-cols-2">
           <Field label={t("insuranceCompany")} htmlFor="insuranceCompany">
             <Input id="insuranceCompany" name="insuranceCompany" maxLength={120} defaultValue={extras.insuranceCompany} />
+          </Field>
+          <Field label={t("insuranceCoverage")} htmlFor="insuranceCoverage">
+            <Select id="insuranceCoverage" name="insuranceCoverage" defaultValue={extras.insuranceCoverage}>
+              <option value="">–</option>
+              {INSURANCE_COVERAGES.map((v) => (
+                <option key={v} value={v}>
+                  {ct(v)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field
+            label={t("insurancePremium")}
+            htmlFor="insurancePremiumChf"
+            error={state.extrasErrors?.includes("insurancePremiumChf") ? t("insurancePremiumInvalid") : undefined}
+            hint={
+              premiumSuggestion !== null && !extras.insurancePremiumChf ? (
+                <>
+                  {t("insurancePremiumSuggestion", { amount: formatChf(premiumSuggestion, locale) })}{" "}
+                  <button
+                    type="button"
+                    className="font-semibold text-brand-700 underline"
+                    onClick={() => {
+                      if (premiumRef.current) premiumRef.current.value = premiumSuggestion.toFixed(2);
+                    }}
+                  >
+                    {t("insurancePremiumApply")}
+                  </button>
+                </>
+              ) : (
+                t("insurancePremiumHint")
+              )
+            }
+          >
+            <Input
+              ref={premiumRef}
+              id="insurancePremiumChf"
+              name="insurancePremiumChf"
+              inputMode="decimal"
+              maxLength={20}
+              placeholder="1'240.00"
+              defaultValue={extras.insurancePremiumChf}
+            />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label={t("insuranceRenewalDate")} htmlFor="insuranceRenewalDate">

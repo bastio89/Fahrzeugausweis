@@ -70,7 +70,8 @@
     "terms": "AGB",
     "disclaimer": "Keine amtliche App. Der Fahrzeugausweis im Original muss weiterhin im Fahrzeug mitgeführt werden. Kein Angebot des ASTRA oder eines Strassenverkehrsamts.",
     "dataLocation": "Daten in der EU gespeichert",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "howWeEarn": "So finanzieren wir uns"
   },
   "home": {
     "eyebrow": "Für Fahrzeughalterinnen und -halter in der Schweiz",
@@ -311,7 +312,8 @@
     "errorInvalidCode": "Der Code ist ungültig.",
     "errorRateLimit": "Zu viele Versuche. Bitte warte einen Moment.",
     "panelTitle": "Deine Garage. Immer dabei.",
-    "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop."
+    "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop.",
+    "offersEmailConsent": "Ja, ich möchte per E-Mail Hinweise auf Partnerangebote erhalten, z. B. einen Prämienvergleich vor meiner Kündigungsfrist. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>"
   },
   "app": {
     "welcome": "Hallo {name}",
@@ -328,7 +330,8 @@
     "planLabel": "Plan: {plan}",
     "vehiclesUsed": "{used} von {max} Fahrzeugen",
     "storageUsed": "{used} von {max} Speicher",
-    "costsHint": "Alle Fahrzeuge, inklusive Tankbuch."
+    "costsHint": "Alle Fahrzeuge, inklusive Tankbuch.",
+    "offerFor": "Versicherung {vehicle}"
   },
   "vehicle": {
     "listTitle": "Fahrzeuge",
@@ -384,7 +387,21 @@
     "mfkProjected": "geschätzt",
     "mfkProjectedHint": "Geschätzt unter der Annahme, dass alle bisherigen Prüfungen pünktlich stattfanden. Trag die letzte Prüfung (Feld 39) ein, damit das Datum stimmt.",
     "settingsLink": "Einstellungen ändern",
-    "logbookTitle": "Kilometer und Kosten"
+    "logbookTitle": "Kilometer und Kosten",
+    "insuranceTitle": "Versicherung",
+    "insuranceIntro": "Mit Ablauf und Kündigungsfrist erinnern wir dich rechtzeitig vor dem letzten Kündigungstag.",
+    "insuranceCoverage": "Deckung",
+    "insurancePremium": "Jahresprämie (CHF)",
+    "insurancePremiumHint": "Steht auf der Police oder der Prämienrechnung.",
+    "insurancePremiumSuggestion": "In den Kosten der letzten 12 Monate: {amount}.",
+    "insurancePremiumApply": "Übernehmen",
+    "insurancePremiumInvalid": "Bitte einen Betrag in CHF eingeben, z. B. 1'240.00.",
+    "insurancePremiumValue": "{amount} pro Jahr",
+    "insuranceEmpty": "Erfasse deine Versicherung mit Ablauf und Kündigungsfrist. Dann erinnern wir dich rechtzeitig vor dem letzten Kündigungstag.",
+    "insuranceAdd": "Versicherung erfassen",
+    "insuranceEdit": "Versicherung bearbeiten",
+    "insuranceNoticeInfo": "Letzter Kündigungstag: {date}. Wir erinnern dich rechtzeitig davor.",
+    "insuranceNoticeMissing": "Mit Ablauf der Police und Kündigungsfrist berechnen wir den letzten Kündigungstag."
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -734,7 +751,21 @@
     "checkoutChanged": "Dein Plan wurde auf {plan} geändert.",
     "checkoutError": "Das hat nicht geklappt. Es wurde nichts belastet. Bitte versuche es noch einmal.",
     "checkoutEnded": "Dein Abo wurde beendet. Du nutzt jetzt den Gratis-Plan.",
-    "languageHint": "Gilt für die App, E-Mails und Erinnerungen. Wird sofort übernommen."
+    "languageHint": "Gilt für die App, E-Mails und Erinnerungen. Wird sofort übernommen.",
+    "offers": "Partnerangebote",
+    "offersIntro": "Schliesst du über unseren Link bei einem Partner eine Versicherung ab, erhalten wir eine Provision. Sie wird vom Partner bezahlt, nicht von dir. <more>So finanzieren wir uns</more>",
+    "offersInApp": "Angebote in der App anzeigen",
+    "offersInAppHint": "Zum Beispiel ein Hinweis auf einen Prämienvergleich, wenn deine Kündigungsfrist naht.",
+    "offersEmail": "Hinweise auf Partnerangebote per E-Mail",
+    "offersEmailHint": "Nur mit deiner Einwilligung. Du kannst sie jederzeit widerrufen.",
+    "offersEmailSince": "Eingewilligt am {date}. Du kannst die Einwilligung jederzeit widerrufen.",
+    "offersDataSharing": "Fahrzeugdaten an den Partner mitgeben",
+    "offersDataSharingHint": "Damit du beim Partner weniger abtippen musst, können wir z. B. Marke, Modell und Jahrgang mitgeben. Name, E-Mail, Kontrollschild und Stammnummer geben wir nie weiter.",
+    "offersDataSharingModes": {
+      "ask": "Jedes Mal fragen",
+      "always": "Immer mitgeben",
+      "never": "Nie mitgeben"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -807,7 +838,40 @@
     "noData": "Noch keine Daten.",
     "withoutAi": "Ohne KI gelesen",
     "withoutAiHint": "{count} Scans nur mit der Texterkennung auf dem Gerät",
-    "aiNone": "keine (nur Texterkennung auf dem Gerät)"
+    "aiNone": "keine (nur Texterkennung auf dem Gerät)",
+    "offersTitle": "Partnerangebote ({days} Tage)",
+    "offersHint": "Impressionen, Klicks und Provisionen, ohne Personendaten.",
+    "offersCsv": "Provisionen als CSV",
+    "offersClicks": "Klicks",
+    "offersClicksHint": "{impressions} Impressionen · Klickrate {ctr}",
+    "offersConversions": "Abschlüsse und Leads",
+    "offersConversionsHint": "{sales} Abschlüsse · {leads} Leads, ohne abgelehnte",
+    "offersPending": "Provision offen",
+    "offersRejectedHint": "Abgelehnt: {amount}",
+    "offersApproved": "Provision bestätigt",
+    "offersPaidHint": "Davon ausbezahlt: {amount}",
+    "offersPartner": "Partner",
+    "offersPlacement": "Platzierung",
+    "offersImpressions": "Impressionen",
+    "offersCtr": "Klickrate",
+    "offersLeads": "Leads",
+    "offersSales": "Abschlüsse",
+    "offersConversionRate": "Conversion-Rate",
+    "offersLatest": "Letzte Conversions",
+    "placement_vehicle_card": "Fahrzeugkarte",
+    "placement_reminder": "Erinnerung",
+    "placement_dashboard": "Übersicht",
+    "placement_email": "E-Mail",
+    "placement_unknown": "ohne Klick",
+    "conversion_lead": "Lead",
+    "conversion_sale": "Abschluss",
+    "conversionStatus_pending": "offen",
+    "conversionStatus_approved": "bestätigt",
+    "conversionStatus_rejected": "abgelehnt",
+    "conversionStatus_paid": "ausbezahlt",
+    "sys_offers": "Partnerangebote",
+    "offersOff": "aus",
+    "offersNoPartner": "an, ohne Partner"
   },
   "email": {
     "greeting": "Hallo {name}",
@@ -829,7 +893,13 @@
     "reminderIntro": "Diese Termine stehen bei deinen Fahrzeugen an:",
     "reminderLine": "• {title} – fällig am {date}",
     "reminderLineVehicle": "• {title} – fällig am {date} ({vehicle})",
-    "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge"
+    "reminderDigestSubject": "{count} Erinnerungen für deine Fahrzeuge",
+    "verifyOffersConsent": "Du hast zugestimmt, per E-Mail Hinweise auf Partnerangebote zu erhalten. Du kannst das jederzeit in den Einstellungen oder über den Link in jeder dieser E-Mails abbestellen.",
+    "offerLabel": "Partnerangebot",
+    "offerText": "Bevor sich die Versicherung für {vehicle} verlängert: Vergleiche die Prämien bei {partner}. Letzter Kündigungstag: {date}.",
+    "offerLink": "Prämien vergleichen",
+    "offerDisclosure": "Wir erhalten eine Provision, wenn du über diesen Link abschliesst. Du erhältst diesen Hinweis, weil du Partnerangebote per E-Mail erlaubt hast.",
+    "offerUnsubscribe": "Keine Partnerangebote mehr per E-Mail"
   },
   "pwa": {
     "install": "App installieren",
@@ -852,6 +922,69 @@
   },
   "charts": {
     "showTable": "Als Tabelle anzeigen"
+  },
+  "insuranceCoverages": {
+    "liability": "Haftpflicht",
+    "partial": "Teilkasko",
+    "full": "Vollkasko"
+  },
+  "offers": {
+    "promptTitle": "Sollen wir dich vor deiner Kündigungsfrist erinnern?",
+    "promptText": "Wir können dir vor der Kündigungsfrist deiner Autoversicherung per E-Mail einen Prämienvergleich bei einem Partner vorschlagen. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>",
+    "promptYes": "Ja, gerne",
+    "promptNo": "Nein, danke",
+    "label": "Partnerangebot",
+    "labelShort": "Partnerlink zu {partner}, wir erhalten eine Provision",
+    "compareLink": "Prämien vergleichen",
+    "boxTitle": "{days, plural, =0 {Heute ist der letzte Kündigungstag} one {Noch # Tag bis zum letzten Kündigungstag} other {Noch # Tage bis zum letzten Kündigungstag}}",
+    "windowText": "Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert.",
+    "compare": "Prämien vergleichen",
+    "compareShort": "Angebote vergleichen",
+    "notNow": "Nicht jetzt",
+    "disclosure": "Partnerangebot von {partner}. Wir erhalten eine Provision, wenn du über diesen Link abschliesst.",
+    "handoffMetaTitle": "Weiter zum Prämienvergleich",
+    "handoffTitle": "Weiter zu {partner}",
+    "handoffText": "{partner} vergleicht die Prämien und erstellt die Offerten. Wir erhalten eine Provision, wenn du dort abschliesst. Wir selbst vergleichen nicht und empfehlen keine Versicherung.",
+    "handoffPrefillQuestion": "Formular mit deinen Fahrzeugdaten vorausfüllen?",
+    "handoffNever": "Nie übergeben: Name, E-Mail, Kontrollschild, Stammnummer, Fahrgestellnummer und Halterdaten.",
+    "handoffWithData": "Mit Fahrzeugdaten weiter",
+    "handoffWithoutData": "Ohne Daten weiter",
+    "handoffContinue": "Weiter zu {partner}",
+    "handoffRemember": "Meine Wahl merken",
+    "fields": {
+      "makeModel": "Marke und Typ",
+      "firstRegistration": "1. Inverkehrsetzung",
+      "typeApproval": "Typengenehmigung",
+      "vehicleType": "Fahrzeugart",
+      "fuelType": "Treibstoff",
+      "powerKw": "Leistung",
+      "displacementCcm": "Hubraum",
+      "insuranceCompany": "Aktueller Versicherer",
+      "insuranceCoverage": "Deckung",
+      "insuranceRenewalDate": "Policenablauf"
+    },
+    "switchTitle": "Hast du die Versicherung gewechselt?",
+    "switchText": "Dann aktualisiere die Daten, damit die nächste Erinnerung stimmt.",
+    "switchYes": "Ja, Daten aktualisieren",
+    "switchNo": "Nein",
+    "windowTextDate": "Letzter Kündigungstag: {date}. Vergleiche die Prämien, bevor sich deine Police um ein Jahr verlängert.",
+    "unsubscribedTitle": "Abgemeldet",
+    "unsubscribedText": "Du erhältst keine Partnerangebote mehr per E-Mail. Erinnerungen bekommst du weiterhin.",
+    "unsubscribeInvalidTitle": "Link ungültig",
+    "unsubscribeInvalidText": "Der Abmeldelink ist ungültig oder unvollständig. Partnerangebote per E-Mail kannst du auch in den Einstellungen abschalten.",
+    "unsubscribedSettings": "Zu den Einstellungen"
+  },
+  "howWeEarn": {
+    "title": "So finanzieren wir uns",
+    "subtitle": "Womit wir Geld verdienen und was dabei mit deinen Daten passiert.",
+    "plansTitle": "Abos",
+    "plansText": "Die Grundversion ist gratis. Wer mehr Fahrzeuge, Speicher oder Scans braucht, bezahlt ein Abo. Das ist unsere wichtigste Einnahme. <pricing>Preise ansehen</pricing>",
+    "offersTitle": "Provisionen von Partnern",
+    "offersText": "Vor deiner Kündigungsfrist zeigen wir dir einen Link zu einem Vergleichsportal. Schliesst du dort eine Versicherung ab, erhalten wir vom Partner eine Provision. Bezahlt wird sie vom Partner, nicht von dir. Wir selbst vergleichen keine Prämien und empfehlen keine Versicherung: Den Vergleich macht der Partner auf seiner Website.",
+    "dataTitle": "Was der Partner von uns erfährt",
+    "dataText": "Standardmässig nur eine zufällige Klick-Nummer, damit der Partner einen Abschluss uns zuordnen kann. Fahrzeugdaten wie Marke, Modell oder Jahrgang geben wir nur mit, wenn du das wählst. Name, E-Mail, Kontrollschild, Stammnummer, Fahrgestellnummer und Halterdaten geben wir nie weiter. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>.",
+    "controlTitle": "Du entscheidest",
+    "controlText": "Angebote in der App kannst du jederzeit ausschalten. E-Mails mit Partnerangeboten senden wir nur mit deiner Einwilligung. Alles dazu findest du in den <settings>Einstellungen</settings>."
   },
   "localeHint": {
     "text": "Veholio gibt es auch auf Deutsch.",

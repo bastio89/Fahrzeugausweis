@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Bell, CalendarClock, CircleCheck, ClipboardCheck, FileText, Pencil, RefreshCw, RotateCcw, ShieldCheck, Sun, Snowflake, Ticket, Trash2, Wrench } from "lucide-react";
+import { ArrowUpRight, Bell, CalendarClock, CircleCheck, ClipboardCheck, FileText, Pencil, RefreshCw, RotateCcw, ShieldCheck, Sun, Snowflake, Ticket, Trash2, Wrench } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { completeReminderAction, deleteReminderAction, reopenReminderAction } from "@/app/[locale]/app/reminders/actions";
 import { dueState } from "@/lib/reminders/schedule";
@@ -10,6 +10,9 @@ import { daysBetween, formatDate, todayIso, cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
+import { OfferCta } from "@/components/offers/offer-cta";
+import type { OfferLink } from "@/lib/offers/service";
+import { countImpression } from "@/lib/offers/tracking";
 
 function TypeIcon({ type, dueDate }: { type: string; dueDate: string }) {
   const cls = "h-5 w-5";
@@ -36,15 +39,19 @@ export async function ReminderItem({
   locale,
   showVehicle = true,
   returnTo,
+  offer,
 }: {
   r: ReminderRow;
   locale: string;
   showVehicle?: boolean;
   returnTo: string;
+  /** Partner offer for an insurance notice reminder in its window (P2). */
+  offer?: OfferLink | null;
 }) {
   const t = await getTranslations("reminder");
   const c = await getTranslations("common");
   const v = await getTranslations("vehicle");
+  const ot = await getTranslations("offers");
   const translate = (key: string, values?: Record<string, string | number>) => t(key as never, values as never);
   const title = reminderTitle({ ...r, vehicleNextInspectionDate: r.vehicle?.nextInspectionDate }, translate);
   const today = todayIso();
@@ -52,6 +59,8 @@ export async function ReminderItem({
   const days = daysBetween(today, r.dueDate);
   const relative = days === 0 ? t("today") : days > 0 ? t("inDays", { days }) : t("daysAgo", { days: -days });
   const tone = state === "overdue" ? "danger" : state === "soon" ? "warning" : state === "done" ? "success" : "neutral";
+  const showOffer = Boolean(offer) && r.type === "insurance" && r.status === "open";
+  if (showOffer && offer) countImpression(offer.partnerId, "reminder");
   const hidden = (
     <>
       <input type="hidden" name="id" value={r.id} />
@@ -99,6 +108,15 @@ export async function ReminderItem({
             )}
           </p>
           {r.notes && <p className="mt-1 text-sm whitespace-pre-line text-ink-500">{r.notes}</p>}
+          {showOffer && offer && (
+            <div className="mt-2 space-y-1.5">
+              <OfferCta link={offer} className={buttonClasses("primary", "sm")} testId="reminder-offer">
+                {ot("compareShort")}
+                {offer.direct && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </OfferCta>
+              <p className="text-xs text-ink-500">{ot("disclosure", { partner: offer.partnerName })}</p>
+            </div>
+          )}
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 pl-12 sm:pl-0">
