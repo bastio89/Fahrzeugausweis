@@ -395,3 +395,11 @@ html:has(#mobile-menu:not([hidden])) .site-header {
     display: none !important;
   }
 }
+
+/* Inputs filled from a photo (document reader) until the user edits them again. */
+@layer utilities {
+  [data-filled="true"]:not(:focus) {
+    border-color: var(--color-brand-500);
+    background-color: var(--color-brand-50);
+  }
+}

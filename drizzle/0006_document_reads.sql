@@ -1,0 +1,1 @@
+ALTER TABLE "scan_job" ADD COLUMN "kind" text DEFAULT 'registration' NOT NULL;

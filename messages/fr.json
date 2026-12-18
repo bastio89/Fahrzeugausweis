@@ -1217,5 +1217,43 @@
     "cardAdjust": "Affiner dans le calculateur",
     "cardOpen": "Ouvrir le calculateur",
     "firstYearPlaceholder": "p. ex. 2019"
+  },
+  "docRead": {
+    "reading": "Lecture en cours…",
+    "button": {
+      "receipt": "Photographier le justificatif",
+      "policy": "Photographier la police",
+      "mfkNotice": "Photographier la convocation"
+    },
+    "keep": "Classer la photo dans les documents",
+    "hint": {
+      "receipt": "Nous lisons le montant, la date et le fournisseur, et la quantité sur les tickets de carburant. La photo est transmise pour cela à notre service d'IA. Vérifie les valeurs avant d'enregistrer.",
+      "policy": "Nous lisons l'assureur, la couverture, la prime annuelle, l'échéance et le délai de résiliation. La photo est transmise pour cela à notre service d'IA. Vérifie les valeurs avant d'enregistrer.",
+      "mfkNotice": "Nous lisons la date de l'expertise ou le délai indiqué dans la convocation. La photo est transmise pour cela à notre service d'IA. Vérifie la date avant d'enregistrer."
+    },
+    "filled": "{count, plural, one {# valeur reprise} other {# valeurs reprises}} – vérifie-les, puis enregistre.",
+    "stored": "La photo est classée dans les documents.",
+    "storeQuota": "La photo n'a pas pu être classée : ton espace de stockage est plein.",
+    "storeFailed": "La photo n'a pas pu être classée.",
+    "names": {
+      "receipt": "justificatif",
+      "policy": "police",
+      "mfkNotice": "convocation"
+    },
+    "titles": {
+      "receipt": "Justificatif",
+      "policy": "Police d'assurance",
+      "mfkNotice": "Convocation à l'expertise"
+    },
+    "errors": {
+      "limit": "Ton contingent de scans pour ce mois est épuisé.",
+      "rateLimited": "Trop de photos en peu de temps. Réessaie dans une heure.",
+      "invalidImage": "L'image n'a pas pu être lue. Utilise une photo JPG, PNG ou HEIC.",
+      "tooLarge": "La photo est trop grande (10 Mo au maximum).",
+      "notADocument": "Document non reconnu ({kind}). Photographie le document entier, bien droit et bien éclairé.",
+      "nothingFound": "Nous n'avons pas pu lire de valeurs utiles. Saisis-les à la main.",
+      "failed": "La lecture a échoué. Réessaie ou saisis les valeurs à la main.",
+      "aiUnavailable": "La lecture par photo n'est pas disponible pour le moment."
+    }
   }
 }

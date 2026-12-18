@@ -17,6 +17,7 @@ import { StatTile } from "@/components/logbook/stat-tile";
 import { ColumnChart } from "@/components/charts/column-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 import { BarList } from "@/components/charts/bar-list";
+import { aiMode } from "@/lib/scan";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/costs">): Promise<Metadata> {
   const { locale } = await params;
@@ -136,7 +137,7 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <CostForm vehicleId={v.id} />
+          <CostForm vehicleId={v.id} photo={aiMode() !== "none"} />
         </div>
       </details>
 

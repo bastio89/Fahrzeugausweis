@@ -17,6 +17,7 @@ import { FuelForm, OdometerForm } from "@/components/logbook/entry-forms";
 import { StatTile } from "@/components/logbook/stat-tile";
 import { LineChart } from "@/components/charts/line-chart";
 import { ChartTable } from "@/components/charts/chart-table";
+import { aiMode } from "@/lib/scan";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/fuel">): Promise<Metadata> {
   const { locale } = await params;
@@ -97,7 +98,7 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <FuelForm vehicleId={v.id} defaultUnit={main?.unit ?? defaultFuelUnit(v.fuelType)} lastKm={lastKm} />
+          <FuelForm vehicleId={v.id} defaultUnit={main?.unit ?? defaultFuelUnit(v.fuelType)} lastKm={lastKm} photo={aiMode() !== "none"} />
         </div>
       </details>
 

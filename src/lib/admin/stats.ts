@@ -93,7 +93,7 @@ export async function scanStats(days = 30, now = new Date()): Promise<ScanStats>
   const since = sinceDate.toISOString();
   const until = now.toISOString();
   const statusRows = await db.execute<{ status: string; n: number }>(sql`
-    select status, count(*)::int as n from scan_job where created_at >= ${since}::timestamptz group by status`);
+    select status, count(*)::int as n from scan_job where created_at >= ${since}::timestamptz and kind = 'registration' group by status`);
   const byStatus = Object.fromEntries(statusRows.map((s) => [s.status, Number(s.n)]));
   const total = Object.values(byStatus).reduce((a, b) => a + b, 0);
 
@@ -107,7 +107,7 @@ export async function scanStats(days = 30, now = new Date()): Promise<ScanStats>
 
   const [corr] = await db.execute<{ confirmed: number; avg: number | null }>(sql`
     select count(*)::int as confirmed, avg(coalesce(jsonb_array_length(corrections), 0))::float as avg
-    from scan_job where created_at >= ${since}::timestamptz and status = 'confirmed'`);
+    from scan_job where created_at >= ${since}::timestamptz and kind = 'registration' and status = 'confirmed'`);
   const fieldRows = await db.execute<{ field: string; n: number }>(sql`
     select f as field, count(*)::int as n
     from scan_job, jsonb_array_elements_text(coalesce(corrections, '[]'::jsonb)) as f
@@ -119,19 +119,19 @@ export async function scanStats(days = 30, now = new Date()): Promise<ScanStats>
     from generate_series((${since}::timestamptz at time zone 'Europe/Zurich')::date + 1, (${until}::timestamptz at time zone 'Europe/Zurich')::date, interval '1 day') as d
     left join (
       select (created_at at time zone 'Europe/Zurich')::date as day, count(*) as n
-      from scan_job where created_at >= ${since}::timestamptz group by 1
+      from scan_job where created_at >= ${since}::timestamptz and kind = 'registration' group by 1
     ) c on c.day = d::date
     order by d`);
 
   const modelRows = await db.execute<{ provider: string; model: string | null; n: number }>(sql`
-    select provider, model, count(*)::int as n from scan_job where created_at >= ${since}::timestamptz
+    select provider, model, count(*)::int as n from scan_job where created_at >= ${since}::timestamptz and kind = 'registration'
     group by provider, model order by n desc limit 5`);
   const [ocr] = await db.execute<{ n: number }>(sql`
     select count(*)::int as n from scan_job
     where created_at >= ${since}::timestamptz and provider = 'ocr' and status in ('done', 'confirmed', 'discarded')`);
   const errorRows = await db.execute<{ error: string; n: number }>(sql`
     select error, count(*)::int as n from scan_job
-    where created_at >= ${since}::timestamptz and status = 'failed' and error is not null
+    where created_at >= ${since}::timestamptz and kind = 'registration' and status = 'failed' and error is not null
     group by error order by n desc limit 5`);
 
   const reached = total - (byStatus.processing ?? 0);

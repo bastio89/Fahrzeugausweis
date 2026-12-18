@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { buttonClasses } from "@/components/ui/button";
 import { VehicleForm } from "@/components/vehicles/vehicle-form";
 import { vehicleFieldDefs } from "@/components/vehicles/field-defs";
+import { aiMode } from "@/lib/scan";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/new">): Promise<Metadata> {
   const { locale } = await params;
@@ -49,7 +50,7 @@ export default async function NewVehiclePage({ params }: PageProps<"/[locale]/ap
           </Link>
         }
       />
-      <VehicleForm fields={vehicleFieldDefs(locale)} initial={{ values: {}, extras: { vehicleType: "pw" } }} cancelHref="/app/vehicles" />
+      <VehicleForm fields={vehicleFieldDefs(locale)} initial={{ values: {}, extras: { vehicleType: "pw" } }} cancelHref="/app/vehicles" photo={aiMode() !== "none"} />
     </div>
   );
 }

@@ -1217,5 +1217,43 @@
     "cardAdjust": "Affinare nel calcolatore",
     "cardOpen": "Apri il calcolatore",
     "firstYearPlaceholder": "p. es. 2019"
+  },
+  "docRead": {
+    "reading": "Lettura in corso…",
+    "button": {
+      "receipt": "Fotografa la ricevuta",
+      "policy": "Fotografa la polizza",
+      "mfkNotice": "Fotografa la convocazione"
+    },
+    "keep": "Archivia la foto nei documenti",
+    "hint": {
+      "receipt": "Leggiamo importo, data e fornitore, e per i rifornimenti anche la quantità. Per questo la foto viene trasmessa al nostro servizio di IA. Controlla i valori prima di salvare.",
+      "policy": "Leggiamo assicuratore, copertura, premio annuo, scadenza e termine di disdetta. Per questo la foto viene trasmessa al nostro servizio di IA. Controlla i valori prima di salvare.",
+      "mfkNotice": "Leggiamo la data del collaudo o il termine indicato nella convocazione. Per questo la foto viene trasmessa al nostro servizio di IA. Controlla la data prima di salvare."
+    },
+    "filled": "{count, plural, one {# valore ripreso} other {# valori ripresi}} – controllali e poi salva.",
+    "stored": "La foto è archiviata nei documenti.",
+    "storeQuota": "Non è stato possibile archiviare la foto: lo spazio di archiviazione è pieno.",
+    "storeFailed": "Non è stato possibile archiviare la foto.",
+    "names": {
+      "receipt": "ricevuta",
+      "policy": "polizza",
+      "mfkNotice": "convocazione"
+    },
+    "titles": {
+      "receipt": "Ricevuta",
+      "policy": "Polizza assicurativa",
+      "mfkNotice": "Convocazione al collaudo"
+    },
+    "errors": {
+      "limit": "Il tuo contingente di scansioni per questo mese è esaurito.",
+      "rateLimited": "Troppe foto in poco tempo. Riprova tra un'ora.",
+      "invalidImage": "Non è stato possibile leggere l'immagine. Usa una foto JPG, PNG o HEIC.",
+      "tooLarge": "La foto è troppo grande (al massimo 10 MB).",
+      "notADocument": "Documento non riconosciuto ({kind}). Fotografa l'intero documento dritto e ben illuminato.",
+      "nothingFound": "Non siamo riusciti a leggere valori utili. Inseriscili a mano.",
+      "failed": "La lettura non è riuscita. Riprova o inserisci i valori a mano.",
+      "aiUnavailable": "La lettura tramite foto non è al momento disponibile."
+    }
   }
 }

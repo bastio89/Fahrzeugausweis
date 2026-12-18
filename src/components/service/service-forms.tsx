@@ -10,6 +10,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { Link } from "@/i18n/navigation";
+import { DocumentPhotoReader } from "@/components/scan/document-photo-reader";
 
 type Values = Record<string, string | number | boolean | null | undefined>;
 const str = (v: Values[string]) => (v === null || v === undefined ? "" : String(v));
@@ -55,7 +56,19 @@ function Footer({ pending, cancelHref, state }: { pending: boolean; cancelHref?:
   );
 }
 
-export function ServiceForm({ vehicleId, initial = {}, cancelHref, lastKm }: { vehicleId: string; initial?: Values; cancelHref?: string; lastKm?: number | null }) {
+export function ServiceForm({
+  vehicleId,
+  initial = {},
+  cancelHref,
+  lastKm,
+  photo,
+}: {
+  vehicleId: string;
+  initial?: Values;
+  cancelHref?: string;
+  lastKm?: number | null;
+  photo?: boolean;
+}) {
   const t = useTranslations("service");
   const c = useTranslations("common");
   const f = useTranslations("form");
@@ -65,6 +78,7 @@ export function ServiceForm({ vehicleId, initial = {}, cancelHref, lastKm }: { v
   return (
     <form action={formAction} className="space-y-4" noValidate data-testid="service-form">
       <Hidden vehicleId={vehicleId} id={str(initial.id) || undefined} />
+      {photo && <DocumentPhotoReader kind="receipt" target="service" hint="service" vehicleId={vehicleId} />}
       {state.error === "invalid" && <Alert tone="danger">{f("invalidForm")}</Alert>}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("kind")} htmlFor="kind" error={err("kind")}>

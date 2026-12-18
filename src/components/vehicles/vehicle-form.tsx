@@ -12,6 +12,7 @@ import { Alert } from "@/components/ui/alert";
 import { Link } from "@/i18n/navigation";
 import { RegistrationInputs } from "./registration-inputs";
 import type { FieldDef } from "./field-defs";
+import { DocumentPhotoReader } from "@/components/scan/document-photo-reader";
 
 export type VehicleFormInitial = {
   id?: string;
@@ -24,10 +25,13 @@ export function VehicleForm({
   initial,
   cancelHref,
   premiumSuggestion = null,
+  photo = false,
 }: {
   fields: FieldDef[];
   initial: VehicleFormInitial;
   cancelHref: string;
+  /** Offer reading the MFK notice and the policy from a photo (needs an AI provider). */
+  photo?: boolean;
   /** Sum of the insurance cost entries of the last 12 months, offered as the yearly premium. */
   premiumSuggestion?: number | null;
 }) {
@@ -98,6 +102,7 @@ export function VehicleForm({
           <CardTitle>{t("datesTitle")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
+          {photo && <DocumentPhotoReader kind="mfkNotice" target="mfk" vehicleId={initial.id} className="sm:col-span-2" />}
           <Field label={t("nextInspectionDate")} htmlFor="nextInspectionDate" hint={t("nextInspectionHint")}>
             <Input id="nextInspectionDate" name="nextInspectionDate" type="date" defaultValue={extras.nextInspectionDate} />
           </Field>
@@ -157,6 +162,7 @@ export function VehicleForm({
           <CardDescription>{t("insuranceIntro")}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
+          {photo && <DocumentPhotoReader kind="policy" target="insurance" vehicleId={initial.id} className="sm:col-span-2" />}
           <Field label={t("insuranceCompany")} htmlFor="insuranceCompany">
             <Input id="insuranceCompany" name="insuranceCompany" maxLength={120} defaultValue={extras.insuranceCompany} />
           </Field>

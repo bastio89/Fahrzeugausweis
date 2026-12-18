@@ -1217,5 +1217,43 @@
     "cardAdjust": "Refine in the tax calculator",
     "cardOpen": "Open the tax calculator",
     "firstYearPlaceholder": "e.g. 2019"
+  },
+  "docRead": {
+    "reading": "Reading…",
+    "button": {
+      "receipt": "Photograph receipt",
+      "policy": "Photograph policy",
+      "mfkNotice": "Photograph inspection notice"
+    },
+    "keep": "File the photo under documents",
+    "hint": {
+      "receipt": "We read the amount, date and vendor, and the quantity on fuel receipts. The photo is sent to our AI service for this. Check the values before saving.",
+      "policy": "We read the insurer, cover, yearly premium, expiry date and notice period. The photo is sent to our AI service for this. Check the values before saving.",
+      "mfkNotice": "We read the inspection date or the deadline from the notice. The photo is sent to our AI service for this. Check the date before saving."
+    },
+    "filled": "{count, plural, one {# value filled in} other {# values filled in}} – check them, then save.",
+    "stored": "The photo is filed under documents.",
+    "storeQuota": "The photo could not be filed: your storage is full.",
+    "storeFailed": "The photo could not be filed.",
+    "names": {
+      "receipt": "Receipt",
+      "policy": "Policy",
+      "mfkNotice": "Inspection notice"
+    },
+    "titles": {
+      "receipt": "Receipt",
+      "policy": "Insurance policy",
+      "mfkNotice": "Inspection notice"
+    },
+    "errors": {
+      "limit": "Your scans for this month are used up.",
+      "rateLimited": "Too many photos in a short time. Try again in an hour.",
+      "invalidImage": "The image could not be read. Please use a JPG, PNG or HEIC photo.",
+      "tooLarge": "The photo is too large (10 MB at most).",
+      "notADocument": "{kind} not recognised. Photograph the whole document straight on and in good light.",
+      "nothingFound": "We could not read any matching values. Please enter them by hand.",
+      "failed": "Reading the photo did not work. Try again or enter the values by hand.",
+      "aiUnavailable": "Reading from a photo is not available right now."
+    }
   }
 }

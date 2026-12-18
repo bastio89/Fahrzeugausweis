@@ -380,6 +380,7 @@ export const scanJob = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     vehicleId: uuid().references(() => vehicle.id, { onDelete: "set null" }),
+    kind: text().notNull().default("registration"), // registration | receipt | policy | mfkNotice
     status: text().notNull().default("processing"), // processing | done | failed | confirmed | discarded
     imageKey: text(),
     provider: text().notNull(),

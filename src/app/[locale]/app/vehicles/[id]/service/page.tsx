@@ -16,6 +16,7 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Input } from "@/components/ui/form";
 import { StatTile } from "@/components/logbook/stat-tile";
 import { ServiceForm, TireForm } from "@/components/service/service-forms";
+import { aiMode } from "@/lib/scan";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/service">): Promise<Metadata> {
   const { locale } = await params;
@@ -84,7 +85,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/app/v
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <ServiceForm vehicleId={v.id} lastKm={lastKm} />
+          <ServiceForm vehicleId={v.id} lastKm={lastKm} photo={aiMode() !== "none"} />
         </div>
       </details>
 

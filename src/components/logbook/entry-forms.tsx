@@ -11,6 +11,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { Link } from "@/i18n/navigation";
+import { DocumentPhotoReader } from "@/components/scan/document-photo-reader";
 
 type Values = Record<string, string | number | boolean | null | undefined>;
 
@@ -53,7 +54,7 @@ function Actions({ pending, cancelHref }: { pending: boolean; cancelHref?: strin
 
 const str = (v: Values[string]) => (v === null || v === undefined ? "" : String(v));
 
-export function CostForm({ vehicleId, initial = {}, cancelHref }: { vehicleId: string; initial?: Values; cancelHref?: string }) {
+export function CostForm({ vehicleId, initial = {}, cancelHref, photo }: { vehicleId: string; initial?: Values; cancelHref?: string; photo?: boolean }) {
   const t = useTranslations("costs");
   const c = useTranslations("common");
   const f = useTranslations("form");
@@ -62,6 +63,7 @@ export function CostForm({ vehicleId, initial = {}, cancelHref }: { vehicleId: s
   return (
     <form action={formAction} className="space-y-4" noValidate data-testid="cost-form">
       <Hidden vehicleId={vehicleId} id={str(initial.id) || undefined} />
+      {photo && <DocumentPhotoReader kind="receipt" target="cost" hint="cost" vehicleId={vehicleId} />}
       {state.error === "invalid" && <Alert tone="danger">{f("invalidForm")}</Alert>}
       {state.error === "notFound" && <Alert tone="danger">{c("notFound")}</Alert>}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -98,12 +100,14 @@ export function FuelForm({
   defaultUnit,
   lastKm,
   cancelHref,
+  photo,
 }: {
   vehicleId: string;
   initial?: Values;
   defaultUnit: FuelUnit;
   lastKm?: number | null;
   cancelHref?: string;
+  photo?: boolean;
 }) {
   const t = useTranslations("fuel");
   const c = useTranslations("common");
@@ -122,6 +126,7 @@ export function FuelForm({
   return (
     <form action={formAction} className="space-y-4" noValidate data-testid="fuel-form">
       <Hidden vehicleId={vehicleId} id={str(initial.id) || undefined} />
+      {photo && <DocumentPhotoReader kind="receipt" target="fuel" hint="fuel" vehicleId={vehicleId} />}
       {state.error === "invalid" && <Alert tone="danger">{f("invalidForm")}</Alert>}
       {state.error === "notFound" && <Alert tone="danger">{c("notFound")}</Alert>}
       <div className="grid gap-4 sm:grid-cols-2">

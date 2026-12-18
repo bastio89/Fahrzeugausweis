@@ -1217,5 +1217,43 @@
     "cardAdjust": "Im Steuerrechner genauer rechnen",
     "cardOpen": "Zum Steuerrechner",
     "firstYearPlaceholder": "z. B. 2019"
+  },
+  "docRead": {
+    "reading": "Wird gelesen …",
+    "button": {
+      "receipt": "Beleg fotografieren",
+      "policy": "Police fotografieren",
+      "mfkNotice": "MFK-Aufgebot fotografieren"
+    },
+    "keep": "Foto unter Dokumente ablegen",
+    "hint": {
+      "receipt": "Wir lesen Betrag, Datum und Anbieter aus, bei Tankbelegen auch die Menge. Das Foto geht dafür an unseren KI-Dienst. Prüfe die Werte vor dem Speichern.",
+      "policy": "Wir lesen Versicherung, Deckung, Jahresprämie, Ablauf und Kündigungsfrist aus. Das Foto geht dafür an unseren KI-Dienst. Prüfe die Werte vor dem Speichern.",
+      "mfkNotice": "Wir lesen den Prüftermin oder die Frist aus dem Aufgebot aus. Das Foto geht dafür an unseren KI-Dienst. Prüfe das Datum vor dem Speichern."
+    },
+    "filled": "{count, plural, one {# Wert übernommen} other {# Werte übernommen}} – bitte prüfen und dann speichern.",
+    "stored": "Das Foto liegt unter Dokumente.",
+    "storeQuota": "Das Foto konnte nicht abgelegt werden: Dein Speicherplatz ist voll.",
+    "storeFailed": "Das Foto konnte nicht abgelegt werden.",
+    "names": {
+      "receipt": "Beleg",
+      "policy": "Police",
+      "mfkNotice": "MFK-Aufgebot"
+    },
+    "titles": {
+      "receipt": "Beleg",
+      "policy": "Versicherungspolice",
+      "mfkNotice": "MFK-Aufgebot"
+    },
+    "errors": {
+      "limit": "Dein Scan-Kontingent für diesen Monat ist aufgebraucht.",
+      "rateLimited": "Zu viele Fotos in kurzer Zeit. Versuche es in einer Stunde wieder.",
+      "invalidImage": "Das Bild konnte nicht gelesen werden. Bitte nimm ein Foto als JPG, PNG oder HEIC.",
+      "tooLarge": "Das Foto ist zu gross (höchstens 10 MB).",
+      "notADocument": "{kind} nicht erkannt. Fotografiere das ganze Dokument gerade und gut beleuchtet.",
+      "nothingFound": "Wir konnten keine passenden Werte lesen. Bitte trag sie von Hand ein.",
+      "failed": "Das Auslesen hat nicht geklappt. Versuche es nochmals oder trag die Werte von Hand ein.",
+      "aiUnavailable": "Das Auslesen per Foto ist gerade nicht verfügbar."
+    }
   }
 }
