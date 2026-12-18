@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CircleCheck, Pencil, Plus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
-import { getVehicle, latestOdometer } from "@/lib/vehicles/service";
+import { latestOdometer } from "@/lib/vehicles/service";
 import { listFuel, listOdometer, readingsFor } from "@/lib/costs/service";
 import { readingSeries } from "@/lib/costs/summary";
 import { consumptionSegments, defaultFuelUnit, fuelStats, type FuelUnit } from "@/lib/fuel/consumption";
@@ -18,6 +18,7 @@ import { StatTile } from "@/components/logbook/stat-tile";
 import { LineChart } from "@/components/charts/line-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 import { aiMode } from "@/lib/scan";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/fuel">): Promise<Metadata> {
   const { locale } = await params;
@@ -29,14 +30,14 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   if (!v) notFound();
   const t = await getTranslations("fuel");
   const c = await getTranslations("common");
 
   const [entries, odometer, readings, lastKm] = await Promise.all([
-    listFuel(user.id, v.id),
-    listOdometer(user.id, v.id),
+    listFuel(v.userId, v.id),
+    listOdometer(v.userId, v.id),
     readingsFor(v.id),
     latestOdometer(v.id),
   ]);

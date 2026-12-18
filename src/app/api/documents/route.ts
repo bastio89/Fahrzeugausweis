@@ -3,7 +3,7 @@ import { getSession } from "@/lib/session";
 import { rateLimit } from "@/lib/rate-limit";
 import { isSameOrigin } from "@/lib/request";
 import { storage } from "@/lib/storage";
-import { getVehicle } from "@/lib/vehicles/service";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 import { DocumentError, MAX_DOCUMENT_BYTES, isOwnUploadKey, storeDocument } from "@/lib/documents";
 import { documentMetaSchema } from "@/lib/documents/meta";
 
@@ -53,13 +53,15 @@ export async function POST(request: Request) {
   try {
     const meta = documentMetaSchema.safeParse(fields);
     if (!meta.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
-    if (!(await getVehicle(userId, meta.data.vehicleId))) return NextResponse.json({ error: "notFound" }, { status: 404 });
+    // Owner or household member; the document belongs to the owner's account and quota
+    const vehicle = await getAccessibleVehicle(userId, meta.data.vehicleId);
+    if (!vehicle) return NextResponse.json({ error: "notFound" }, { status: 404 });
     if (directKey) {
       const obj = await storage().get(directKey);
       if (!obj) return NextResponse.json({ error: "invalid" }, { status: 400 });
       buffer = obj.body;
     }
-    const doc = await storeDocument(userId, meta.data.vehicleId, {
+    const doc = await storeDocument(vehicle.userId, vehicle.id, {
       buffer: buffer!,
       fileName,
       category: meta.data.category,

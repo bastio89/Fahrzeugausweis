@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Plus, Sparkles } from "lucide-react";
 import { requireUser } from "@/lib/session";
 import { listReminders } from "@/lib/reminders/service";
-import { getVehicle, vehicleName } from "@/lib/vehicles/service";
+import { vehicleName } from "@/lib/vehicles/service";
+import { getVehicleAccess } from "@/lib/vehicles/access";
 import { setupDefaultsAction } from "@/app/[locale]/app/reminders/actions";
 import { Button } from "@/components/ui/button";
 import { ReminderList } from "@/components/reminders/reminder-list";
@@ -21,8 +22,10 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
-  if (!v) notFound();
+  const access = await getVehicleAccess(user.id, id);
+  if (!access) notFound();
+  // Reminders are personal: a household member sees and creates their own for this vehicle.
+  const { vehicle: v, role } = access;
   const t = await getTranslations("reminder");
   const vt = await getTranslations("vehicle");
   const [open, done] = await Promise.all([
@@ -32,11 +35,13 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
   const hasTires = [...open, ...done].some((r) => r.type === "tires");
   const hasVignette = [...open, ...done].some((r) => r.type === "vignette");
   const returnTo = `/app/vehicles/${v.id}/reminders`;
-  const offers = new Map([...windowOffers(await loadOfferContext(user), [v], "reminder", locale)].map(([vid, o]) => [vid, o.link]));
+  const offers = new Map(
+    role === "owner" ? [...windowOffers(await loadOfferContext(user), [v], "reminder", locale)].map(([vid, o]) => [vid, o.link]) : [],
+  );
 
   return (
     <div className="max-w-4xl space-y-6">
-      {(!hasTires || !hasVignette) && (
+      {role === "owner" && (!hasTires || !hasVignette) && (
         <form action={setupDefaultsAction} className="flex flex-wrap items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
           <input type="hidden" name="vehicleId" value={v.id} />
           <input type="hidden" name="locale" value={locale} />

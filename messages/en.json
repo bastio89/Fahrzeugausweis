@@ -204,7 +204,8 @@
     "faqTitle": "Questions about subscriptions and payment",
     "perMonthShort": "/ mo.",
     "switchToYearly": "Switch to yearly",
-    "switchToMonthly": "Switch to monthly"
+    "switchToMonthly": "Switch to monthly",
+    "household": "Share vehicles with up to {count} people in your household"
   },
   "guide": {
     "title": "The registration document explained: what's where?",
@@ -427,7 +428,8 @@
     "leasingEnd": "End of lease",
     "code178Title": "Code 178 in field 14: change of holder prohibited",
     "code178Text": "The car can only be registered to another person once whoever had the entry made – usually the leasing company – has it removed.",
-    "code178More": "More about field 14"
+    "code178More": "More about field 14",
+    "sharedBy": "Shared by {name}"
   },
   "vehicleTypes": {
     "pw": "Car",
@@ -928,7 +930,12 @@
     "offerText": "Before the insurance for {vehicle} renews: compare premiums at {partner}. Last day to cancel: {date}.",
     "offerLink": "Compare premiums",
     "offerDisclosure": "We receive a commission if you sign up through this link. You are getting this note because you allowed partner offers by email.",
-    "offerUnsubscribe": "No more partner offers by email"
+    "offerUnsubscribe": "No more partner offers by email",
+    "inviteSubject": "{owner} is sharing a vehicle with you",
+    "inviteText": "{owner} invites you to keep the vehicle «{vehicle}» together in {brand}: fill-ups, costs, service, tyres and documents.",
+    "inviteAccount": "The invitation is valid for {days} days for the address {email}. If you don't have an account yet, create one with this address and open the link again.",
+    "inviteButton": "View invitation",
+    "inviteFooter": "You are receiving this email because {owner} invited you. If you weren't expecting it, you can ignore it."
   },
   "pwa": {
     "install": "Install app",
@@ -1353,5 +1360,47 @@
     "inactiveText": "The link has expired or was deleted. Ask the seller for a new link.",
     "poweredBy": "Made with {brand}: registration document, MFK dates and costs in one place.",
     "poweredByCta": "Learn more"
+  },
+  "household": {
+    "title": "Household",
+    "ownerText": "Share the vehicle with people who use it too. They record fill-ups, costs, service, tyres and documents. Vehicle data, photo, holder data and the sale dossier stay with you.",
+    "memberText": "{name} shares this vehicle with you. You can record fill-ups, costs, service, tyres and documents; they belong to {name}'s account. Reminders are personal: create your own under «Reminders».",
+    "leave": "Stop using this vehicle",
+    "leaveConfirm": "Remove the vehicle from your list? Your entries stay with the owner.",
+    "upsell": "With Plus you can share a vehicle with up to 3 people, with Pro up to 5.",
+    "upsellCta": "Change plan",
+    "inviteLabel": "Invite someone by email",
+    "invitePlaceholder": "name@example.com",
+    "invite": "Invite",
+    "invited": "Invitation sent to {email}.",
+    "errors": {
+      "invalidEmail": "Please enter a valid email address.",
+      "self": "That's your own address.",
+      "already": "This person already uses the vehicle.",
+      "limit": "All places in your plan are taken.",
+      "plan": "Your plan doesn't include household sharing.",
+      "rateLimited": "Too many invitations. Please try again later.",
+      "notFound": "The vehicle was not found."
+    },
+    "pending": "Invited, valid until {date}",
+    "revoke": "Withdraw",
+    "remove": "Remove",
+    "removeConfirm": "Remove {name}? The entries stay with you.",
+    "full": "All places are taken.",
+    "slots": "{used} of {max} places taken",
+    "sharedWithYou": "Shared with you",
+    "sharedByShort": "Shared by {name}",
+    "inviteTitle": "Vehicle invitation",
+    "inviteSummary": "{owner} wants to share «{vehicle}» with you.",
+    "inviteExplain": "You'll see the vehicle data and can record fill-ups, costs, service, tyres and documents. Your entries belong to the owner's account. You can leave at any time.",
+    "accept": "Accept invitation",
+    "toDashboard": "Go to overview",
+    "acceptErrors": {
+      "invalid": "This invitation has expired or was withdrawn. Ask for a new one.",
+      "wrongEmail": "The invitation is for {email}, but you're signed in as {current}. Sign in with the invited address.",
+      "own": "This is your own vehicle.",
+      "plan": "The owner's plan no longer includes household sharing.",
+      "limit": "All places for this vehicle are taken."
+    }
   }
 }

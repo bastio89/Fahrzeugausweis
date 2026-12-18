@@ -5,6 +5,7 @@ import { getSession } from "@/lib/session";
 import { decrypt } from "@/lib/crypto";
 import { toCsv } from "@/lib/csv";
 import { todayIso } from "@/lib/utils";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export const dynamic = "force-dynamic";
 
@@ -22,8 +23,18 @@ export async function GET(request: NextRequest) {
   ]);
 
   if (format === "csv") {
-    // Optional: only one vehicle (link on the costs tab)
+    // Optional: only one vehicle (link on the costs tab), also one shared with the user
     const only = request.nextUrl.searchParams.get("vehicle");
+    const shared = only && !names.has(only) ? await getAccessibleVehicle(userId, only) : null;
+    if (shared) {
+      names.set(shared.id, shared.nickname || shared.makeModel || shared.id);
+      const [sharedCosts, sharedFuel] = await Promise.all([
+        db.select().from(schema.costEntry).where(eq(schema.costEntry.vehicleId, shared.id)),
+        db.select().from(schema.fuelEntry).where(eq(schema.fuelEntry.vehicleId, shared.id)),
+      ]);
+      costs.push(...sharedCosts);
+      fuel.push(...sharedFuel);
+    }
     const keep = (vehicleId: string) => !only || (vehicleId === only && names.has(only));
     const rows = [
       ...costs.filter((c) => keep(c.vehicleId)).map((c) => ({ type: "cost", vehicle: names.get(c.vehicleId), date: c.date, category: c.category, amount_chf: c.amountChf, quantity: "", unit: "", odometer_km: c.odometerKm, note: c.note })),
@@ -41,7 +52,7 @@ export async function GET(request: NextRequest) {
 
   const vehicleIds = vehicles.map((v) => v.id);
   const [user] = await db.select().from(schema.user).where(eq(schema.user.id, userId));
-  const [reminders, documents, odometer, holders, sub, clicks, services, tires, shares] = await Promise.all([
+  const [reminders, documents, odometer, holders, sub, clicks, services, tires, shares, memberships, invites] = await Promise.all([
     db.select().from(schema.reminder).where(eq(schema.reminder.userId, userId)),
     db.select().from(schema.document).where(eq(schema.document.userId, userId)),
     db.select().from(schema.odometerEntry).where(eq(schema.odometerEntry.userId, userId)),
@@ -51,6 +62,11 @@ export async function GET(request: NextRequest) {
     db.select().from(schema.serviceEntry).where(eq(schema.serviceEntry.userId, userId)),
     db.select().from(schema.tireSet).where(eq(schema.tireSet.userId, userId)),
     db.select().from(schema.shareLink).where(eq(schema.shareLink.userId, userId)),
+    db.select().from(schema.vehicleMember).where(eq(schema.vehicleMember.userId, userId)),
+    db
+      .select({ vehicleId: schema.vehicleInvite.vehicleId, email: schema.vehicleInvite.email, createdAt: schema.vehicleInvite.createdAt, expiresAt: schema.vehicleInvite.expiresAt })
+      .from(schema.vehicleInvite)
+      .where(eq(schema.vehicleInvite.invitedBy, userId)),
   ]);
   const holderByVehicle = new Map(
     holders.map((h) => {
@@ -91,6 +107,9 @@ export async function GET(request: NextRequest) {
     tireSets: tires.map((x) => ({ ...x, userId: undefined })),
     // Sale dossier links without the secret token
     shareLinks: shares.map((x) => ({ ...x, userId: undefined, token: undefined })),
+    // Household: vehicles others share with this account, and invitations it sent
+    sharedWithMe: memberships.map((m) => ({ vehicleId: m.vehicleId, since: m.createdAt })),
+    invitationsSent: invites,
     // Clicks on partner offers: date, partner and the names of the fields handed over (docs/AFFILIATE.md 5.8)
     offerClicks: clicks.map((c) => ({
       date: c.createdAt,

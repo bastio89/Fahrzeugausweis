@@ -119,6 +119,13 @@ export async function getDocument(userId: string, id: string) {
   return doc ?? null;
 }
 
+/** A document by id, whoever owns it; callers check access to its vehicle. */
+export async function getDocumentById(id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const [doc] = await db.select().from(schema.document).where(eq(schema.document.id, id)).limit(1);
+  return doc ?? null;
+}
+
 export async function updateDocument(userId: string, id: string, meta: DocumentMeta) {
   await db
     .update(schema.document)

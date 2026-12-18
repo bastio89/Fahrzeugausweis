@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { CsvImport } from "@/components/import/csv-import";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/import">): Promise<Metadata> {
   const { locale } = await params;
@@ -15,7 +15,7 @@ export default async function ImportPage({ params }: PageProps<"/[locale]/app/ve
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   if (!v) notFound();
   const t = await getTranslations("import");
   return (

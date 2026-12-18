@@ -204,7 +204,8 @@
     "faqTitle": "Domande su abbonamento e pagamento",
     "perMonthShort": "/ mese",
     "switchToYearly": "Passa all'annuale",
-    "switchToMonthly": "Passa al mensile"
+    "switchToMonthly": "Passa al mensile",
+    "household": "Condividere i veicoli con fino a {count} persone dell'economia domestica"
   },
   "guide": {
     "title": "La licenza di circolazione spiegata: cosa si trova dove?",
@@ -427,7 +428,8 @@
     "leasingEnd": "Fine del contratto",
     "code178Title": "Codice 178 nel campo 14: cambiamento del detentore vietato",
     "code178Text": "Il veicolo può essere immatricolato a nome di un'altra persona solo dopo che chi ha richiesto l'iscrizione – di solito la società di leasing – la fa cancellare.",
-    "code178More": "Di più sul campo 14"
+    "code178More": "Di più sul campo 14",
+    "sharedBy": "Condiviso da {name}"
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -928,7 +930,12 @@
     "offerText": "Prima che l'assicurazione di {vehicle} si rinnovi: confronta i premi su {partner}. Ultimo giorno utile per disdire: {date}.",
     "offerLink": "Confronta i premi",
     "offerDisclosure": "Riceviamo una provvigione se stipuli tramite questo link. Ricevi questo messaggio perché hai acconsentito alle offerte di partner per e-mail.",
-    "offerUnsubscribe": "Non ricevere più offerte di partner per e-mail"
+    "offerUnsubscribe": "Non ricevere più offerte di partner per e-mail",
+    "inviteSubject": "{owner} condivide un veicolo con te",
+    "inviteText": "{owner} ti invita a gestire insieme il veicolo «{vehicle}» in {brand}: rifornimenti, costi, servizi, pneumatici e documenti.",
+    "inviteAccount": "L'invito è valido {days} giorni per l'indirizzo {email}. Se non hai ancora un account, crealo con questo indirizzo e poi apri di nuovo il link.",
+    "inviteButton": "Vedi l'invito",
+    "inviteFooter": "Ricevi questa e-mail perché {owner} ti ha invitato. Se non te l'aspettavi, puoi ignorarla."
   },
   "pwa": {
     "install": "Installa l'app",
@@ -1353,5 +1360,47 @@
     "inactiveText": "Il link è scaduto o è stato eliminato. Chiedi un nuovo link al venditore.",
     "poweredBy": "Creato con {brand}: licenza di circolazione, collaudi e costi in un unico posto.",
     "poweredByCta": "Scopri di più"
+  },
+  "household": {
+    "title": "Economia domestica",
+    "ownerText": "Condividi il veicolo con chi lo usa insieme a te. Registrano rifornimenti, costi, servizi, pneumatici e documenti. Dati del veicolo, foto, dati del detentore e dossier di vendita restano a te.",
+    "memberText": "{name} condivide questo veicolo con te. Puoi registrare rifornimenti, costi, servizi, pneumatici e documenti; appartengono all'account di {name}. I promemoria sono personali: crea i tuoi in «Promemoria».",
+    "leave": "Non usare più questo veicolo",
+    "leaveConfirm": "Rimuovere il veicolo dalla tua lista? Le tue registrazioni restano al proprietario.",
+    "upsell": "Con Plus condividi un veicolo con fino a 3 persone, con Pro fino a 5.",
+    "upsellCta": "Cambia piano",
+    "inviteLabel": "Invita una persona via e-mail",
+    "invitePlaceholder": "nome@esempio.ch",
+    "invite": "Invita",
+    "invited": "Invito inviato a {email}.",
+    "errors": {
+      "invalidEmail": "Inserisci un indirizzo e-mail valido.",
+      "self": "È il tuo indirizzo.",
+      "already": "Questa persona usa già il veicolo.",
+      "limit": "Tutti i posti del tuo piano sono occupati.",
+      "plan": "Il tuo piano non include la condivisione in famiglia.",
+      "rateLimited": "Troppi inviti. Riprova più tardi.",
+      "notFound": "Il veicolo non è stato trovato."
+    },
+    "pending": "Invitato, valido fino al {date}",
+    "revoke": "Ritira",
+    "remove": "Rimuovi",
+    "removeConfirm": "Rimuovere {name}? Le registrazioni restano a te.",
+    "full": "Tutti i posti sono occupati.",
+    "slots": "{used} posti su {max} occupati",
+    "sharedWithYou": "Condivisi con te",
+    "sharedByShort": "Condiviso da {name}",
+    "inviteTitle": "Invito al veicolo",
+    "inviteSummary": "{owner} vuole condividere «{vehicle}» con te.",
+    "inviteExplain": "Vedrai i dati del veicolo e potrai registrare rifornimenti, costi, servizi, pneumatici e documenti. Le tue registrazioni appartengono all'account del proprietario. Puoi uscire in qualsiasi momento.",
+    "accept": "Accetta l'invito",
+    "toDashboard": "Alla panoramica",
+    "acceptErrors": {
+      "invalid": "Questo invito è scaduto o è stato ritirato. Chiedine uno nuovo.",
+      "wrongEmail": "L'invito vale per {email}, ma hai effettuato l'accesso come {current}. Accedi con l'indirizzo invitato.",
+      "own": "È il tuo veicolo.",
+      "plan": "Il piano del proprietario non include più la condivisione in famiglia.",
+      "limit": "Tutti i posti per questo veicolo sono occupati."
+    }
   }
 }

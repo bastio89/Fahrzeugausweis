@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 import { DocumentError, storeDocument, type DocumentCategory } from "@/lib/documents";
 import { isDocKind, type DocReading } from "@/lib/scan/documents";
 import { MAX_DOC_PHOTO_BYTES, readVehicleDocument, type DocReadOutcome } from "@/lib/scan/read-document";
@@ -30,7 +30,7 @@ export async function readDocumentAction(formData: FormData): Promise<ReadDocume
   if (!isDocKind(kind) || !(photo instanceof File) || photo.size === 0) return { ok: false, error: "invalidImage" };
   if (photo.size > MAX_DOC_PHOTO_BYTES) return { ok: false, error: "tooLarge" };
   const vehicleIdRaw = String(formData.get("vehicleId") ?? "");
-  const vehicle = vehicleIdRaw ? await getVehicle(userId, vehicleIdRaw) : null;
+  const vehicle = vehicleIdRaw ? await getAccessibleVehicle(userId, vehicleIdRaw) : null;
   if (vehicleIdRaw && !vehicle) return { ok: false, error: "failed" };
   const hintRaw = String(formData.get("hint") ?? "");
   const hint = (HINTS as readonly string[]).includes(hintRaw) ? (hintRaw as (typeof HINTS)[number]) : undefined;
@@ -45,7 +45,8 @@ export async function readDocumentAction(formData: FormData): Promise<ReadDocume
   const r = outcome.reading;
   const vendor = r.kind === "receipt" ? r.data.vendor : r.kind === "policy" ? r.data.insurer : null;
   try {
-    await storeDocument(userId, vehicle.id, {
+    // A household member reads with their own scan quota; the photo goes to the owner's documents
+    await storeDocument(vehicle.userId, vehicle.id, {
       buffer,
       fileName: photo.name || `${kind}.jpg`,
       category: documentCategory(r),

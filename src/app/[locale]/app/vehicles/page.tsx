@@ -5,10 +5,12 @@ import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { getLimits } from "@/lib/limits";
 import { listVehicles } from "@/lib/vehicles/service";
+import { listSharedVehicles } from "@/lib/vehicles/access";
 import { PageTitle } from "@/components/app/page-title";
 import { buttonClasses } from "@/components/ui/button";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { EmptyState } from "@/components/app/empty-state";
+import { SharedVehicles } from "@/components/vehicles/shared-vehicles";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,7 +22,7 @@ export default async function VehiclesPage({ params }: PageProps<"/[locale]/app/
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const [vehicles, { limits }] = await Promise.all([listVehicles(user.id), getLimits(user.id)]);
+  const [vehicles, shared, { limits }] = await Promise.all([listVehicles(user.id), listSharedVehicles(user.id), getLimits(user.id)]);
   const t = await getTranslations("vehicle");
   const a = await getTranslations("app");
 
@@ -42,9 +44,9 @@ export default async function VehiclesPage({ params }: PageProps<"/[locale]/app/
           </>
         }
       />
-      {vehicles.length === 0 ? (
+      {vehicles.length === 0 && shared.length === 0 ? (
         <EmptyState title={a("noVehicles")} text={a("noVehiclesText")} />
-      ) : (
+      ) : vehicles.length === 0 ? null : (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 2xl:grid-cols-3">
           {vehicles.map((v) => (
             <li key={v.id}>
@@ -53,6 +55,7 @@ export default async function VehiclesPage({ params }: PageProps<"/[locale]/app/
           ))}
         </ul>
       )}
+      <SharedVehicles vehicles={shared} locale={locale} />
     </div>
   );
 }

@@ -73,6 +73,7 @@ export function PricingTable({
             t("csvExport"),
             ...(plan.limits.pdfExport ? [t("pdfExport")] : []),
             ...(plan.limits.shareLinks ? [t("shareLinks")] : []),
+            ...(plan.limits.householdMembers > 0 ? [t("household", { count: plan.limits.householdMembers })] : []),
             ...(plan.limits.prioritySupport ? [t("prioritySupport")] : []),
           ];
           const samePlan = currentPlan === id;

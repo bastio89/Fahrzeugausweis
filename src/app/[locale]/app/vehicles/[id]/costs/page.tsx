@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { listCosts, listFuel, readingsFor } from "@/lib/costs/service";
 import { combineCosts, inYear, kmInYear, kmTracked, monthKeys, monthlyTotals, perKm, totalsFor } from "@/lib/costs/summary";
 import { cn, formatChf, formatDate, formatNumber, localeTag, todayIso } from "@/lib/utils";
@@ -18,6 +17,7 @@ import { ColumnChart } from "@/components/charts/column-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 import { BarList } from "@/components/charts/bar-list";
 import { aiMode } from "@/lib/scan";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/costs">): Promise<Metadata> {
   const { locale } = await params;
@@ -30,12 +30,12 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
   const sp = await searchParams;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   if (!v) notFound();
   const t = await getTranslations("costs");
   const c = await getTranslations("common");
 
-  const [costs, fuel, readings] = await Promise.all([listCosts(user.id, v.id), listFuel(user.id, v.id), readingsFor(v.id)]);
+  const [costs, fuel, readings] = await Promise.all([listCosts(v.userId, v.id), listFuel(v.userId, v.id), readingsFor(v.id)]);
   const today = todayIso();
   const currentYear = Number(today.slice(0, 4));
   const years = [...new Set([currentYear, ...costs.map((x) => Number(x.date.slice(0, 4))), ...fuel.map((x) => Number(x.date.slice(0, 4)))])]

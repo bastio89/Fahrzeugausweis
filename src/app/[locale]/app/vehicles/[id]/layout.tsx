@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Users } from "lucide-react";
 import { requireUser } from "@/lib/session";
-import { getVehicle, vehicleName } from "@/lib/vehicles/service";
+import { vehicleName } from "@/lib/vehicles/service";
+import { getVehicleAccess } from "@/lib/vehicles/access";
 import { Plate } from "@/components/vehicles/plate";
 import { VehicleTabs } from "@/components/vehicles/vehicle-tabs";
 import { PhotoUpload } from "@/components/vehicles/photo-upload";
@@ -13,8 +14,9 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
-  if (!v) notFound();
+  const access = await getVehicleAccess(user.id, id);
+  if (!access) notFound();
+  const { vehicle: v, role } = access;
   const t = await getTranslations("vehicle");
   const vt = await getTranslations("vehicleTypes");
 
@@ -39,10 +41,17 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
           <div>
             <Plate canton={v.plateCanton} number={v.plateNumber} className="block h-11 sm:h-12" />
           </div>
-          <PhotoUpload vehicleId={v.id} hasPhoto={!!v.photoKey} />
+          {role === "owner" ? (
+            <PhotoUpload vehicleId={v.id} hasPhoto={!!v.photoKey} />
+          ) : (
+            <p className="inline-flex items-center gap-1.5 text-sm text-ink-500" data-testid="shared-by">
+              <Users className="h-4 w-4" aria-hidden="true" />
+              {t("sharedBy", { name: access.ownerName })}
+            </p>
+          )}
         </div>
       </div>
-      <VehicleTabs vehicleId={v.id} />
+      <VehicleTabs vehicleId={v.id} owner={role === "owner"} />
       {children}
     </div>
   );

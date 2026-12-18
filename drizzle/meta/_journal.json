@@ -57,6 +57,13 @@
       "when": 1797617215628,
       "tag": "0007_share_links",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797617934003,
+      "tag": "0008_household",
+      "breakpoints": true
     }
   ]
 }

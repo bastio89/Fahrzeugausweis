@@ -18,6 +18,8 @@ import { OffersConsentPrompt } from "@/components/offers/consent-prompt";
 import { offersEnabled } from "@/lib/offers/config";
 import { loadOfferContext, windowOffers } from "@/lib/offers/service";
 import { OfferBox } from "@/components/offers/offer-box";
+import { listSharedVehicles } from "@/lib/vehicles/access";
+import { SharedVehicles } from "@/components/vehicles/shared-vehicles";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app">): Promise<Metadata> {
   const { locale } = await params;
@@ -48,8 +50,9 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
   const s = await getTranslations("scan");
   const c = await getTranslations("common");
   const year = Number(todayIso().slice(0, 4));
-  const [vehicles, reminders, { plan, limits }, storage, scans, costs] = await Promise.all([
+  const [vehicles, shared, reminders, { plan, limits }, storage, scans, costs] = await Promise.all([
     listVehicles(user.id),
+    listSharedVehicles(user.id),
     listReminders(user.id, { status: "open", limit: 5 }),
     getLimits(user.id),
     storageUsed(user.id),
@@ -82,7 +85,7 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
     <div className="max-w-6xl">
       <PageTitle title={t("welcome", { name: user.name })} subtitle={t("dashboardSubtitle")} actions={vehicles.length ? actions : undefined} />
       {offersEnabled() && !user.offersEmailAskedAt && <OffersConsentPrompt />}
-      {vehicles.length === 0 ? (
+      {vehicles.length === 0 && shared.length === 0 ? (
         <EmptyState title={t("noVehicles")} text={t("noVehiclesText")} testId="dashboard-empty">
           {actions}
         </EmptyState>
@@ -115,32 +118,35 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
                 )}
               </CardContent>
             </Card>
-            <section>
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink-950">{t("yourVehicles")}</h2>
-                <Link href="/app/vehicles" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
-                  {v("listTitle")}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4" data-testid="dashboard-vehicles">
-                {vehicles.map((x) => (
-                  <li key={x.id}>
-                    <VehicleCard
-                      vehicle={x}
-                      locale={locale}
-                      footer={
-                        costs.has(x.id) && (
-                          <>
-                            {t("costsThisYear", { year })}: <span className="font-semibold text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
-                          </>
-                        )
-                      }
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {vehicles.length > 0 && (
+              <section>
+                <div className="mb-3 flex items-center justify-between">
+                  <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink-950">{t("yourVehicles")}</h2>
+                  <Link href="/app/vehicles" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                    {v("listTitle")}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4" data-testid="dashboard-vehicles">
+                  {vehicles.map((x) => (
+                    <li key={x.id}>
+                      <VehicleCard
+                        vehicle={x}
+                        locale={locale}
+                        footer={
+                          costs.has(x.id) && (
+                            <>
+                              {t("costsThisYear", { year })}: <span className="font-semibold text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
+                            </>
+                          )
+                        }
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <SharedVehicles vehicles={shared} locale={locale} className="" />
           </div>
           <aside className="space-y-6">
             {dashboardOffer && offerVehicle && (

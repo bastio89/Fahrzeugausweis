@@ -5,7 +5,6 @@ import { and, eq, ne } from "drizzle-orm";
 import { redirect } from "@/i18n/navigation";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { readingsFor } from "@/lib/costs/service";
 import { odometerConflict } from "@/lib/costs/summary";
 import { parseKm } from "@/lib/numbers";
@@ -14,6 +13,7 @@ import { getServiceEntry, getTireSet } from "@/lib/service/service";
 import { SERVICE_COST_CATEGORY, parseServiceForm, parseTireForm } from "@/lib/service/validation";
 import { validDate } from "@/lib/costs/validation";
 import type { EntryFormState } from "./logbook-actions";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 const KEYS = ["id", "kind", "date", "odometerKm", "workshop", "work", "amount", "nextDate", "season", "label", "size", "dot", "treadMm", "treadMeasuredAt", "storage", "notes"];
 
@@ -26,9 +26,10 @@ function readValues(formData: FormData) {
 async function context(formData: FormData) {
   const session = await getSession();
   if (!session) return null;
-  const vehicle = await getVehicle(session.user.id, String(formData.get("vehicleId") ?? ""));
+  // Owner or household member; entries belong to the owner's account
+  const vehicle = await getAccessibleVehicle(session.user.id, String(formData.get("vehicleId") ?? ""));
   if (!vehicle) return null;
-  return { userId: session.user.id, vehicle };
+  return { userId: vehicle.userId, vehicle };
 }
 
 function done(formData: FormData, vehicleId: string) {

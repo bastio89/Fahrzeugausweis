@@ -4,10 +4,10 @@ import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { rateLimit } from "@/lib/rate-limit";
 import { routing } from "@/i18n/routing";
 import { IMPORT_FIELDS, MAX_IMPORT_BYTES, buildRows, entryKey, parseCsv, type ImportKind, type ImportMapping } from "@/lib/import/csv";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export type ImportResult =
   | { ok: true; fuel: number; cost: number; duplicates: number; invalid: number }
@@ -19,11 +19,10 @@ const KINDS: ImportKind[] = ["auto", "fuel", "cost"];
 export async function importEntriesAction(input: { vehicleId: string; locale: string; csv: string; mapping: ImportMapping; kind: ImportKind }): Promise<ImportResult> {
   const session = await getSession();
   if (!session) return { ok: false, error: "notFound" };
-  const userId = session.user.id;
-  const vehicle = await getVehicle(userId, String(input.vehicleId));
+  const vehicle = await getAccessibleVehicle(session.user.id, String(input.vehicleId));
   if (!vehicle) return { ok: false, error: "notFound" };
   if (typeof input.csv !== "string" || input.csv.length > MAX_IMPORT_BYTES) return { ok: false, error: "tooLarge" };
-  if (!(await rateLimit(`import:${userId}`, 20, 3600))) return { ok: false, error: "rateLimited" };
+  if (!(await rateLimit(`import:${session.user.id}`, 20, 3600))) return { ok: false, error: "rateLimited" };
 
   const table = parseCsv(input.csv);
   if (table.length < 2) return { ok: false, error: "empty" };
@@ -61,8 +60,8 @@ export async function importEntriesAction(input: { vehicleId: string; locale: st
       continue;
     }
     seen.add(key);
-    if (r.kind === "fuel") newFuel.push({ ...r.data, userId, vehicleId: vehicle.id });
-    else newCosts.push({ ...r.data, userId, vehicleId: vehicle.id });
+    if (r.kind === "fuel") newFuel.push({ ...r.data, userId: vehicle.userId, vehicleId: vehicle.id });
+    else newCosts.push({ ...r.data, userId: vehicle.userId, vehicleId: vehicle.id });
   }
 
   await db.transaction(async (tx) => {

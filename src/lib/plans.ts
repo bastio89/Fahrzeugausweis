@@ -7,6 +7,8 @@ export type PlanLimits = {
   storageBytes: number;
   scansPerMonth: number;
   shareLinks: boolean;
+  /** People per vehicle who can use it together with the owner (household sharing). */
+  householdMembers: number;
   pdfExport: boolean;
   csvExport: boolean;
   prioritySupport: boolean;
@@ -24,6 +26,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       storageBytes: 200 * MB,
       scansPerMonth: 10,
       shareLinks: false,
+      householdMembers: 0,
       pdfExport: false,
       csvExport: true,
       prioritySupport: false,
@@ -37,6 +40,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       storageBytes: 5 * GB,
       scansPerMonth: 50,
       shareLinks: true,
+      householdMembers: 3,
       pdfExport: true,
       csvExport: true,
       prioritySupport: false,
@@ -50,6 +54,7 @@ export const PLANS: Record<PlanId, { priceMonthly: number; priceYearly: number; 
       storageBytes: 25 * GB,
       scansPerMonth: 150,
       shareLinks: true,
+      householdMembers: 5,
       pdfExport: true,
       csvExport: true,
       prioritySupport: true,

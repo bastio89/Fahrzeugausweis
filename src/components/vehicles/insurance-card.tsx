@@ -8,8 +8,8 @@ import { formatChf, formatDate } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonClasses } from "@/components/ui/button";
 
-/** Insurance summary on the vehicle overview. `children` is the slot for a partner offer. */
-export async function InsuranceCard({ v, locale, children }: { v: Vehicle; locale: string; children?: ReactNode }) {
+/** Insurance summary on the vehicle overview. `children` is the slot for a partner offer; `editable` is false for household members. */
+export async function InsuranceCard({ v, locale, children, editable = true }: { v: Vehicle; locale: string; children?: ReactNode; editable?: boolean }) {
   const t = await getTranslations("vehicle");
   const ct = await getTranslations("insuranceCoverages");
   const editHref = `/app/vehicles/${v.id}/edit#insurance`;
@@ -24,9 +24,11 @@ export async function InsuranceCard({ v, locale, children }: { v: Vehicle; local
             {t("insuranceTitle")}
           </p>
           <p className="text-sm text-ink-600">{t("insuranceEmpty")}</p>
-          <Link href={editHref} className={buttonClasses("outline", "sm")} data-testid="insurance-add">
-            {t("insuranceAdd")}
-          </Link>
+          {editable && (
+            <Link href={editHref} className={buttonClasses("outline", "sm")} data-testid="insurance-add">
+              {t("insuranceAdd")}
+            </Link>
+          )}
           {children}
         </CardContent>
       </Card>
@@ -48,9 +50,11 @@ export async function InsuranceCard({ v, locale, children }: { v: Vehicle; local
           <ShieldCheck className="h-5 w-5 text-violet-600" aria-hidden="true" />
           {t("insuranceTitle")}
         </CardTitle>
-        <Link href={editHref} className={buttonClasses("ghost", "sm")} aria-label={t("insuranceEdit")}>
-          <Pencil className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {editable && (
+          <Link href={editHref} className={buttonClasses("ghost", "sm")} aria-label={t("insuranceEdit")}>
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         <dl className="space-y-3 text-sm">

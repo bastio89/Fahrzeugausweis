@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AlertTriangle, Pencil, Plus, Trash2, Warehouse } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
-import { getVehicle, latestOdometer } from "@/lib/vehicles/service";
+import { latestOdometer } from "@/lib/vehicles/service";
 import { listServiceEntries, listTireSets, type TireSet } from "@/lib/service/service";
 import { tireAgeYears, tireWarnings, type TireWarning } from "@/lib/service/tires";
 import { cn, formatChf, formatDate, formatNumber, todayIso } from "@/lib/utils";
@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/form";
 import { StatTile } from "@/components/logbook/stat-tile";
 import { ServiceForm, TireForm } from "@/components/service/service-forms";
 import { aiMode } from "@/lib/scan";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/service">): Promise<Metadata> {
   const { locale } = await params;
@@ -38,12 +39,12 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/app/v
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   if (!v) notFound();
   const t = await getTranslations("service");
   const c = await getTranslations("common");
 
-  const [entries, tires, lastKm] = await Promise.all([listServiceEntries(user.id, v.id), listTireSets(user.id, v.id), latestOdometer(v.id)]);
+  const [entries, tires, lastKm] = await Promise.all([listServiceEntries(v.userId, v.id), listTireSets(v.userId, v.id), latestOdometer(v.id)]);
   const today = todayIso();
   const lastService = entries.find((e) => e.kind === "service");
   const mounted = tires.find((x) => x.mounted);

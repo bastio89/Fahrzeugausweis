@@ -426,6 +426,43 @@ export const calendarFeed = pgTable("calendar_feed", {
 });
 
 /**
+ * Household sharing: people who use a vehicle together with its owner. Members record
+ * fuel, costs, service and documents; the data stays the owner's (quota, export, deletion).
+ */
+export const vehicleMember = pgTable(
+  "vehicle_member",
+  {
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.vehicleId, t.userId] }), index().on(t.userId)],
+);
+
+/** Open invitation to a vehicle, sent by email. Only the hash of the token is stored. */
+export const vehicleInvite = pgTable(
+  "vehicle_invite",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    invitedBy: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    email: text().notNull(),
+    tokenHash: text().notNull().unique(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId), uniqueIndex().on(t.vehicleId, t.email)],
+);
+
+/**
  * Secret link to a vehicle's sale dossier (one per vehicle). Like the calendar link, the token
  * is the only credential and is stored as is; it expires and can be replaced or deleted.
  */

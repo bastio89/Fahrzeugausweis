@@ -5,7 +5,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { isSameOrigin } from "@/lib/request";
 import { hasStorageFor } from "@/lib/limits";
 import { storage } from "@/lib/storage";
-import { getVehicle } from "@/lib/vehicles/service";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 import { DOCUMENT_TYPES, MAX_DOCUMENT_BYTES, uploadKey } from "@/lib/documents";
 
 const bodySchema = z.object({
@@ -26,10 +26,11 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const { vehicleId, size, contentType } = parsed.data;
-  if (!(await getVehicle(userId, vehicleId))) return NextResponse.json({ error: "notFound" }, { status: 404 });
+  const vehicle = await getAccessibleVehicle(userId, vehicleId);
+  if (!vehicle) return NextResponse.json({ error: "notFound" }, { status: 404 });
   if (size > MAX_DOCUMENT_BYTES) return NextResponse.json({ error: "tooLarge" }, { status: 413 });
   if (!(DOCUMENT_TYPES as readonly string[]).includes(contentType)) return NextResponse.json({ error: "wrongType" }, { status: 415 });
-  if (!(await hasStorageFor(userId, size))) return NextResponse.json({ error: "quotaExceeded" }, { status: 403 });
+  if (!(await hasStorageFor(vehicle.userId, size))) return NextResponse.json({ error: "quotaExceeded" }, { status: 403 });
   if (!(await rateLimit(`doc-upload:${userId}`, 60, 3600))) return NextResponse.json({ error: "rateLimited" }, { status: 429 });
 
   const key = uploadKey(userId);

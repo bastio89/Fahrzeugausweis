@@ -8,6 +8,7 @@ import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { todayIso } from "@/lib/utils";
 import { getVehicle } from "@/lib/vehicles/service";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 import { REMINDER_TYPES, REPEAT_OPTIONS } from "@/lib/reminders/schedule";
 import { completeReminder, deleteReminder, getReminder, reopenReminder, setupDefaultReminders } from "@/lib/reminders/service";
 import { createOrResetFeed, deleteFeed } from "@/lib/calendar/feed";
@@ -65,7 +66,8 @@ export async function saveReminder(_prev: ReminderFormState, formData: FormData)
   if (parsed.success && parsed.data.type === "custom" && !parsed.data.title) fieldErrors.push("title");
   if (!parsed.success || fieldErrors.length) return { error: "invalid", fieldErrors, values: raw };
   const data = parsed.data;
-  if (data.vehicleId && !(await getVehicle(userId, data.vehicleId))) return { error: "invalid", fieldErrors: ["vehicleId"], values: raw };
+  // Own reminders, also for a vehicle shared with the user
+  if (data.vehicleId && !(await getAccessibleVehicle(userId, data.vehicleId))) return { error: "invalid", fieldErrors: ["vehicleId"], values: raw };
 
   if (id) {
     await db

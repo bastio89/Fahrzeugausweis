@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Download, ExternalLink, FileText, Pencil, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { DOCUMENT_CATEGORIES, listDocuments } from "@/lib/documents";
 import { getLimits, storageUsed } from "@/lib/limits";
 import { cn, formatBytes, formatDate } from "@/lib/utils";
@@ -15,6 +14,7 @@ import { Button, buttonClasses } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { DocumentUpload } from "@/components/documents/document-upload";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/documents">): Promise<Metadata> {
   const { locale } = await params;
@@ -27,12 +27,12 @@ export default async function DocumentsPage({ params, searchParams }: PageProps<
   const sp = await searchParams;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   if (!v) notFound();
   const t = await getTranslations("documents");
   const c = await getTranslations("common");
 
-  const [docs, used, { limits }] = await Promise.all([listDocuments(user.id, v.id), storageUsed(user.id), getLimits(user.id)]);
+  const [docs, used, { limits }] = await Promise.all([listDocuments(v.userId, v.id), storageUsed(v.userId), getLimits(v.userId)]);
   const counts = new Map<string, number>();
   for (const d of docs) counts.set(d.category, (counts.get(d.category) ?? 0) + 1);
   const filter = typeof sp.category === "string" && counts.has(sp.category) ? sp.category : null;
@@ -163,7 +163,8 @@ export default async function DocumentsPage({ params, searchParams }: PageProps<
             <div className="h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
               <div className={cn("h-full rounded-full", share > 0.9 ? "bg-red-500" : "bg-brand-600")} style={{ width: `${Math.max(share * 100, used > 0 ? 1 : 0)}%` }} />
             </div>
-            {share > 0.8 && (
+            {/* Members cannot upgrade the owner's plan */}
+            {share > 0.8 && v.userId === user.id && (
               <Link href="/app/settings?upgrade=plus#billing" className="inline-block font-medium text-brand-700 hover:underline">
                 {c("upgrade")}
               </Link>

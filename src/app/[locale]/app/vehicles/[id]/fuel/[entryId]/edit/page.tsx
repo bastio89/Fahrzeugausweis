@@ -5,12 +5,16 @@ import { getFuel } from "@/lib/costs/service";
 import type { FuelUnit } from "@/lib/fuel/consumption";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FuelForm } from "@/components/logbook/entry-forms";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export default async function EditFuelPage({ params }: PageProps<"/[locale]/app/vehicles/[id]/fuel/[entryId]/edit">) {
   const { locale, id, entryId } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const e = await getFuel(user.id, entryId);
+  // Owner or household member; entries belong to the owner's account
+  const v = await getAccessibleVehicle(user.id, id);
+  if (!v) notFound();
+  const e = await getFuel(v.userId, entryId);
   if (!e || e.vehicleId !== id) notFound();
   const t = await getTranslations("fuel");
   return (

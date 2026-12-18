@@ -204,7 +204,8 @@
     "faqTitle": "Questions sur l'abonnement et le paiement",
     "perMonthShort": "/ mois",
     "switchToYearly": "Passer à l'annuel",
-    "switchToMonthly": "Passer au mensuel"
+    "switchToMonthly": "Passer au mensuel",
+    "household": "Partager les véhicules avec jusqu'à {count} personnes du ménage"
   },
   "guide": {
     "title": "Le permis de circulation expliqué : où trouver quoi ?",
@@ -427,7 +428,8 @@
     "leasingEnd": "Fin du contrat",
     "code178Title": "Code 178 au champ 14 : changement de détenteur interdit",
     "code178Text": "Le véhicule ne peut être immatriculé au nom d'une autre personne qu'après la radiation de l'inscription par celui qui l'a demandée – en général la société de leasing.",
-    "code178More": "En savoir plus sur le champ 14"
+    "code178More": "En savoir plus sur le champ 14",
+    "sharedBy": "Partagé par {name}"
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -928,7 +930,12 @@
     "offerText": "Avant le renouvellement de l'assurance de {vehicle} : comparez les primes chez {partner}. Dernier jour pour résilier : {date}.",
     "offerLink": "Comparer les primes",
     "offerDisclosure": "Nous recevons une commission si vous concluez via ce lien. Vous recevez ce message parce que vous avez accepté les offres de partenaires par e-mail.",
-    "offerUnsubscribe": "Ne plus recevoir d'offres de partenaires par e-mail"
+    "offerUnsubscribe": "Ne plus recevoir d'offres de partenaires par e-mail",
+    "inviteSubject": "{owner} partage un véhicule avec toi",
+    "inviteText": "{owner} t'invite à gérer ensemble le véhicule « {vehicle} » dans {brand} : pleins, frais, entretien, pneus et documents.",
+    "inviteAccount": "L'invitation est valable {days} jours pour l'adresse {email}. Si tu n'as pas encore de compte, crée-le avec cette adresse, puis ouvre à nouveau le lien.",
+    "inviteButton": "Voir l'invitation",
+    "inviteFooter": "Tu reçois cet e-mail suite à une invitation de {owner}. Si tu ne l'attendais pas, tu peux l'ignorer."
   },
   "pwa": {
     "install": "Installer l'app",
@@ -1353,5 +1360,47 @@
     "inactiveText": "Le lien a expiré ou a été supprimé. Demandez un nouveau lien au vendeur.",
     "poweredBy": "Créé avec {brand} : permis de circulation, expertises et frais au même endroit.",
     "poweredByCta": "En savoir plus"
+  },
+  "household": {
+    "title": "Ménage",
+    "ownerText": "Partage le véhicule avec les personnes qui l'utilisent aussi. Elles saisissent pleins, frais, entretien, pneus et documents. Les données du véhicule, la photo, les données du détenteur et le dossier de vente restent chez toi.",
+    "memberText": "{name} partage ce véhicule avec toi. Tu peux saisir pleins, frais, entretien, pneus et documents ; ils appartiennent au compte de {name}. Les rappels sont personnels : crée les tiens sous « Rappels ».",
+    "leave": "Ne plus utiliser ce véhicule",
+    "leaveConfirm": "Retirer le véhicule de ta liste ? Tes saisies restent chez le propriétaire.",
+    "upsell": "Avec Plus, tu partages un véhicule avec jusqu'à 3 personnes, avec Pro jusqu'à 5.",
+    "upsellCta": "Changer de plan",
+    "inviteLabel": "Inviter une personne par e-mail",
+    "invitePlaceholder": "nom@exemple.ch",
+    "invite": "Inviter",
+    "invited": "Invitation envoyée à {email}.",
+    "errors": {
+      "invalidEmail": "Saisis une adresse e-mail valide.",
+      "self": "C'est ta propre adresse.",
+      "already": "Cette personne utilise déjà le véhicule.",
+      "limit": "Toutes les places de ton plan sont prises.",
+      "plan": "Ton plan n'inclut pas le partage au sein du ménage.",
+      "rateLimited": "Trop d'invitations. Réessaie plus tard.",
+      "notFound": "Le véhicule est introuvable."
+    },
+    "pending": "Invitation valable jusqu'au {date}",
+    "revoke": "Retirer",
+    "remove": "Retirer",
+    "removeConfirm": "Retirer {name} ? Les saisies restent chez toi.",
+    "full": "Toutes les places sont prises.",
+    "slots": "{used} places sur {max} occupées",
+    "sharedWithYou": "Partagés avec toi",
+    "sharedByShort": "Partagé par {name}",
+    "inviteTitle": "Invitation au véhicule",
+    "inviteSummary": "{owner} souhaite partager « {vehicle} » avec toi.",
+    "inviteExplain": "Tu verras alors les données du véhicule et pourras saisir pleins, frais, entretien, pneus et documents. Tes saisies appartiennent au compte du propriétaire. Tu peux te retirer à tout moment.",
+    "accept": "Accepter l'invitation",
+    "toDashboard": "Vers l'aperçu",
+    "acceptErrors": {
+      "invalid": "Cette invitation a expiré ou a été retirée. Demande-en une nouvelle.",
+      "wrongEmail": "L'invitation est valable pour {email}, mais ton compte actuel est {current}. Connecte-toi avec l'adresse invitée.",
+      "own": "C'est ton propre véhicule.",
+      "plan": "Le plan du propriétaire n'inclut plus le partage au sein du ménage.",
+      "limit": "Toutes les places pour ce véhicule sont prises."
+    }
   }
 }

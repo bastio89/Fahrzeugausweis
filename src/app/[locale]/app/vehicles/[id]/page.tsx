@@ -6,7 +6,9 @@ import { CircleHelp, Pencil, ScanLine, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { db, schema } from "@/lib/db";
-import { getVehicle, latestOdometerReading, nextMfk, rowToRegistration, vehicleName } from "@/lib/vehicles/service";
+import { latestOdometerReading, nextMfk, rowToRegistration, vehicleName } from "@/lib/vehicles/service";
+import { getAccessibleVehicle, getVehicleAccess } from "@/lib/vehicles/access";
+import { HouseholdCard } from "@/components/vehicles/household-card";
 import { VEHICLE_FIELDS, localized } from "@/lib/registration/fields";
 import { toFieldTexts, validateRegistration } from "@/lib/registration/validation";
 import { kwToPs } from "@/lib/registration/normalize";
@@ -31,7 +33,7 @@ import { deleteHolderData } from "./holder-actions";
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
+  const v = await getAccessibleVehicle(user.id, id);
   const t = await getTranslations({ locale, namespace: "vehicle" });
   return { title: v ? vehicleName(v, t("unnamed")) : t("listTitle") };
 }
@@ -40,8 +42,11 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const { locale, id } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const v = await getVehicle(user.id, id);
-  if (!v) notFound();
+  const access = await getVehicleAccess(user.id, id);
+  if (!access) notFound();
+  // Household members see the vehicle and keep its logbook; data, offers and deletion stay with the owner.
+  const { vehicle: v, role } = access;
+  const owner = role === "owner";
   const t = await getTranslations("vehicle");
   const c = await getTranslations("common");
   const it = await getTranslations("issues");
@@ -52,12 +57,14 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const texts = toFieldTexts(registration);
   const warnings = validateRegistration(registration);
   const mfk = nextMfk(v);
-  const [holder] = await db.select({ id: schema.holderData.id }).from(schema.holderData).where(eq(schema.holderData.vehicleId, v.id)).limit(1);
+  const [holder] = owner
+    ? await db.select({ id: schema.holderData.id }).from(schema.holderData).where(eq(schema.holderData.vehicleId, v.id)).limit(1)
+    : [];
   const year = Number(todayIso().slice(0, 4));
-  const [reading, costsYear] = await Promise.all([latestOdometerReading(v.id), costsByVehicleInYear(user.id, year)]);
+  const [reading, costsYear] = await Promise.all([latestOdometerReading(v.id), costsByVehicleInYear(v.userId, year)]);
   const odometer = reading?.km ?? null;
   const ct = await getTranslations("costs");
-  const offerCtx = await loadOfferContext(user);
+  const offerCtx = owner ? await loadOfferContext(user) : null;
   const offer = vehicleOffer(offerCtx, v);
   const askSwitch = offerCtx?.offersInApp ? await switchPromptVisible(user.id, v.id) : false;
 
@@ -119,16 +126,18 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
             <CardTitle>{t("registrationData")}</CardTitle>
-            <div className="flex flex-wrap gap-2">
-              <Link href={`/app/scan?vehicle=${v.id}`} className={buttonClasses("ghost", "sm")}>
-                <ScanLine className="h-4 w-4" aria-hidden="true" />
-                {s("rescan")}
-              </Link>
-              <Link href={`/app/vehicles/${v.id}/edit`} className={buttonClasses("outline", "sm")}>
-                <Pencil className="h-4 w-4" aria-hidden="true" />
-                {c("edit")}
-              </Link>
-            </div>
+            {owner && (
+              <div className="flex flex-wrap gap-2">
+                <Link href={`/app/scan?vehicle=${v.id}`} className={buttonClasses("ghost", "sm")}>
+                  <ScanLine className="h-4 w-4" aria-hidden="true" />
+                  {s("rescan")}
+                </Link>
+                <Link href={`/app/vehicles/${v.id}/edit`} className={buttonClasses("outline", "sm")}>
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                  {c("edit")}
+                </Link>
+              </div>
+            )}
           </CardHeader>
           <CardContent>
             <p className="mb-3 text-xs text-ink-500">
@@ -195,7 +204,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             <OdometerForm vehicleId={v.id} />
           </CardContent>
         </Card>
-        <InsuranceCard v={v} locale={locale}>
+        <InsuranceCard v={v} locale={locale} editable={owner}>
           {offerCtx && (offer.kind === "window" || offer.kind === "link") && (
             <OfferBox
               state={offer}
@@ -206,7 +215,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             />
           )}
         </InsuranceCard>
-        <LeasingCard v={v} reading={reading} locale={locale} />
+        <LeasingCard v={v} reading={reading} locale={locale} editable={owner} />
         <TaxCard v={v} locale={locale} />
         <Card>
           <CardHeader>
@@ -241,18 +250,21 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             </CardContent>
           </Card>
         )}
-        <form action={deleteVehicleAction}>
-          <input type="hidden" name="id" value={v.id} />
-          <input type="hidden" name="locale" value={locale} />
-          <details className="rounded-xl border border-red-200 bg-white p-4">
-            <summary className="cursor-pointer text-sm font-medium text-red-700">{t("deleteVehicle")}</summary>
-            <p className="mt-2 text-sm text-ink-600">{t("deleteConfirm")}</p>
-            <Button type="submit" variant="danger" size="sm" className="mt-3">
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
-              {c("delete")}
-            </Button>
-          </details>
-        </form>
+        <HouseholdCard access={access} locale={locale} />
+        {owner && (
+          <form action={deleteVehicleAction}>
+            <input type="hidden" name="id" value={v.id} />
+            <input type="hidden" name="locale" value={locale} />
+            <details className="rounded-xl border border-red-200 bg-white p-4">
+              <summary className="cursor-pointer text-sm font-medium text-red-700">{t("deleteVehicle")}</summary>
+              <p className="mt-2 text-sm text-ink-600">{t("deleteConfirm")}</p>
+              <Button type="submit" variant="danger" size="sm" className="mt-3">
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                {c("delete")}
+              </Button>
+            </details>
+          </form>
+        )}
       </div>
     </div>
   );

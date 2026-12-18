@@ -5,10 +5,10 @@ import { and, eq } from "drizzle-orm";
 import { redirect } from "@/i18n/navigation";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { getVehicle } from "@/lib/vehicles/service";
 import { getCost, getFuel, readingsFor } from "@/lib/costs/service";
 import { odometerConflict } from "@/lib/costs/summary";
 import { parseCostForm, parseFuelForm, parseOdometerForm, type FieldErrors } from "@/lib/costs/validation";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export type EntryFormState = { error?: "invalid" | "notFound"; fieldErrors?: FieldErrors; values?: Record<string, string> };
 
@@ -29,9 +29,10 @@ function done(formData: FormData, vehicleId: string, tab: "costs" | "fuel" | "")
 async function context(formData: FormData) {
   const session = await getSession();
   if (!session) return null;
-  const vehicle = await getVehicle(session.user.id, String(formData.get("vehicleId") ?? ""));
+  // Owner or household member; entries belong to the owner's account
+  const vehicle = await getAccessibleVehicle(session.user.id, String(formData.get("vehicleId") ?? ""));
   if (!vehicle) return null;
-  return { userId: session.user.id, vehicle };
+  return { userId: vehicle.userId, vehicle };
 }
 
 async function checkReading(vehicleId: string, date: string, km: number | null, excludeId?: string): Promise<string | null> {

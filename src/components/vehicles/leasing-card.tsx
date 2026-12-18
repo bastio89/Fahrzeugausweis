@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 
 /** Km budget of a leased vehicle on the overview; renders nothing without contract data. */
-export async function LeasingCard({ v, reading, locale }: { v: Vehicle; reading: OdometerReading | null; locale: string }) {
+export async function LeasingCard({ v, reading, locale, editable = true }: { v: Vehicle; reading: OdometerReading | null; locale: string; editable?: boolean }) {
   if (!v.leasingStartDate || !v.leasingEndDate || !v.leasingKmPerYear) return null;
   const t = await getTranslations("leasing");
   const today = todayIso();
@@ -36,9 +36,11 @@ export async function LeasingCard({ v, reading, locale }: { v: Vehicle; reading:
           <Gauge className="h-5 w-5 text-brand-700" aria-hidden="true" />
           {t("title")}
         </CardTitle>
-        <Link href={`/app/vehicles/${v.id}/edit#leasing`} className={buttonClasses("ghost", "sm")} aria-label={t("edit")}>
-          <Pencil className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {editable && (
+          <Link href={`/app/vehicles/${v.id}/edit#leasing`} className={buttonClasses("ghost", "sm")} aria-label={t("edit")}>
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         {b.drivenKm === null ? (

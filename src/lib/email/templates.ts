@@ -137,3 +137,20 @@ export async function contactNotificationEmail(p: { name: string; email: string;
     ...layout({ greeting: `${p.name} <${p.email}>`, lines: p.message.split(/\n+/), footer: brand.name }),
   };
 }
+
+/** Invitation to use a vehicle together (household sharing); the recipient may not have an account yet. */
+export async function vehicleInviteEmail(p: { ownerName: string; vehicle: string; email: string; url: string; days: number; locale?: string | null }) {
+  const tr = await t(p.locale);
+  return {
+    subject: tr("inviteSubject", { owner: p.ownerName }),
+    ...layout({
+      greeting: tr("greeting", { name: "" }).replace(/\s+$/, ""),
+      lines: [
+        tr("inviteText", { owner: p.ownerName, vehicle: p.vehicle, brand: brand.name }),
+        tr("inviteAccount", { email: p.email, days: p.days }),
+      ],
+      button: { label: tr("inviteButton"), url: p.url },
+      footer: tr("inviteFooter", { owner: p.ownerName }),
+    }),
+  };
+}

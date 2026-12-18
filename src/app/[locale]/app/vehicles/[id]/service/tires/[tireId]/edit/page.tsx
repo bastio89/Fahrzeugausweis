@@ -4,12 +4,16 @@ import { requireUser } from "@/lib/session";
 import { getTireSet } from "@/lib/service/service";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TireForm } from "@/components/service/service-forms";
+import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export default async function EditTirePage({ params }: PageProps<"/[locale]/app/vehicles/[id]/service/tires/[tireId]/edit">) {
   const { locale, id, tireId } = await params;
   setRequestLocale(locale);
   const user = await requireUser(locale);
-  const set = await getTireSet(user.id, tireId);
+  // Owner or household member; entries belong to the owner's account
+  const v = await getAccessibleVehicle(user.id, id);
+  if (!v) notFound();
+  const set = await getTireSet(v.userId, tireId);
   if (!set || set.vehicleId !== id) notFound();
   const t = await getTranslations("service");
   return (

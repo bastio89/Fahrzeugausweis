@@ -204,7 +204,8 @@
     "faqTitle": "Fragen zu Abo und Zahlung",
     "perMonthShort": "/ Mt.",
     "switchToYearly": "Auf jährlich wechseln",
-    "switchToMonthly": "Auf monatlich wechseln"
+    "switchToMonthly": "Auf monatlich wechseln",
+    "household": "Fahrzeuge mit bis zu {count} Personen im Haushalt teilen"
   },
   "guide": {
     "title": "Fahrzeugausweis erklärt: Was steht wo?",
@@ -427,7 +428,8 @@
     "leasingEnd": "Vertragsende",
     "code178Title": "Code 178 im Feld 14: Halterwechsel verboten",
     "code178Text": "Das Fahrzeug kann erst auf eine andere Person eingelöst werden, wenn die Stelle, die den Eintrag veranlasst hat – meist die Leasinggesellschaft –, ihn löschen lässt.",
-    "code178More": "Mehr zu Feld 14"
+    "code178More": "Mehr zu Feld 14",
+    "sharedBy": "Geteilt von {name}"
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -928,7 +930,12 @@
     "offerText": "Bevor sich die Versicherung für {vehicle} verlängert: Vergleiche die Prämien bei {partner}. Letzter Kündigungstag: {date}.",
     "offerLink": "Prämien vergleichen",
     "offerDisclosure": "Wir erhalten eine Provision, wenn du über diesen Link abschliesst. Du erhältst diesen Hinweis, weil du Partnerangebote per E-Mail erlaubt hast.",
-    "offerUnsubscribe": "Keine Partnerangebote mehr per E-Mail"
+    "offerUnsubscribe": "Keine Partnerangebote mehr per E-Mail",
+    "inviteSubject": "{owner} teilt ein Fahrzeug mit dir",
+    "inviteText": "{owner} lädt dich ein, das Fahrzeug «{vehicle}» gemeinsam in {brand} zu führen: Tankfüllungen, Kosten, Service, Reifen und Dokumente.",
+    "inviteAccount": "Die Einladung gilt {days} Tage für die Adresse {email}. Hast du noch kein Konto, erstelle es mit dieser Adresse und öffne den Link danach noch einmal.",
+    "inviteButton": "Einladung ansehen",
+    "inviteFooter": "Du erhältst diese E-Mail, weil {owner} dich eingeladen hat. Erwartest du sie nicht, kannst du sie ignorieren."
   },
   "pwa": {
     "install": "App installieren",
@@ -1353,5 +1360,47 @@
     "inactiveText": "Der Link ist abgelaufen oder wurde gelöscht. Frag beim Verkäufer nach einem neuen Link.",
     "poweredBy": "Erstellt mit {brand}: Fahrzeugausweis, MFK-Termine und Kosten an einem Ort.",
     "poweredByCta": "Mehr erfahren"
+  },
+  "household": {
+    "title": "Haushalt",
+    "ownerText": "Teile das Fahrzeug mit Personen, die es mitbenutzen. Sie erfassen Tankfüllungen, Kosten, Service, Reifen und Dokumente. Fahrzeugdaten, Foto, Halterdaten und das Verkaufsdossier bleiben bei dir.",
+    "memberText": "{name} teilt dieses Fahrzeug mit dir. Du kannst Tankfüllungen, Kosten, Service, Reifen und Dokumente erfassen; sie gehören zum Konto von {name}. Erinnerungen sind persönlich: Lege dir unter «Erinnerungen» eigene an.",
+    "leave": "Fahrzeug nicht mehr mitbenutzen",
+    "leaveConfirm": "Fahrzeug aus deiner Liste entfernen? Deine Einträge bleiben beim Besitzer.",
+    "upsell": "Mit Plus teilst du ein Fahrzeug mit bis zu 3 Personen, mit Pro mit bis zu 5.",
+    "upsellCta": "Plan wechseln",
+    "inviteLabel": "Person per E-Mail einladen",
+    "invitePlaceholder": "name@beispiel.ch",
+    "invite": "Einladen",
+    "invited": "Einladung an {email} verschickt.",
+    "errors": {
+      "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "self": "Das ist deine eigene Adresse.",
+      "already": "Diese Person benutzt das Fahrzeug schon mit.",
+      "limit": "Alle Plätze deines Plans sind belegt.",
+      "plan": "Dein Plan enthält das Teilen im Haushalt nicht.",
+      "rateLimited": "Zu viele Einladungen. Bitte versuch es später wieder.",
+      "notFound": "Das Fahrzeug wurde nicht gefunden."
+    },
+    "pending": "Eingeladen, gültig bis {date}",
+    "revoke": "Zurückziehen",
+    "remove": "Entfernen",
+    "removeConfirm": "{name} entfernen? Die Einträge bleiben bei dir.",
+    "full": "Alle Plätze sind belegt.",
+    "slots": "{used} von {max} Plätzen belegt",
+    "sharedWithYou": "Mit dir geteilt",
+    "sharedByShort": "Geteilt von {name}",
+    "inviteTitle": "Einladung zum Fahrzeug",
+    "inviteSummary": "{owner} möchte «{vehicle}» mit dir teilen.",
+    "inviteExplain": "Du siehst dann die Fahrzeugdaten und kannst Tankfüllungen, Kosten, Service, Reifen und Dokumente erfassen. Deine Einträge gehören zum Konto des Besitzers. Du kannst jederzeit wieder austreten.",
+    "accept": "Einladung annehmen",
+    "toDashboard": "Zur Übersicht",
+    "acceptErrors": {
+      "invalid": "Diese Einladung ist abgelaufen oder wurde zurückgezogen. Bitte um eine neue.",
+      "wrongEmail": "Die Einladung gilt für {email}, du bist aber als {current} angemeldet. Melde dich mit der eingeladenen Adresse an.",
+      "own": "Das ist dein eigenes Fahrzeug.",
+      "plan": "Der Plan des Besitzers enthält das Teilen im Haushalt nicht mehr.",
+      "limit": "Alle Plätze für dieses Fahrzeug sind belegt."
+    }
   }
 }

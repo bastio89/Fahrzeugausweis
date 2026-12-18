@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/session";
 import { getReminder } from "@/lib/reminders/service";
 import { reminderTitle } from "@/lib/reminders/titles";
 import { listVehicles, vehicleName } from "@/lib/vehicles/service";
+import { listSharedVehicles } from "@/lib/vehicles/access";
 import { formatDate } from "@/lib/utils";
 import { PageTitle } from "@/components/app/page-title";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +29,8 @@ export default async function EditReminderPage({ params, searchParams }: PagePro
   const v = await getTranslations("vehicle");
   const sp = await searchParams;
   const returnTo = typeof sp.returnTo === "string" && /^\/app(\/[\w/-]*)?$/.test(sp.returnTo) ? sp.returnTo : "/app/reminders";
-  const vehicles = (await listVehicles(user.id)).map((x) => ({ id: x.id, name: vehicleName(x, v("unnamed")) }));
+  const [own, shared] = await Promise.all([listVehicles(user.id), listSharedVehicles(user.id)]);
+  const vehicles = [...own, ...shared].map((x) => ({ id: x.id, name: vehicleName(x, v("unnamed")) }));
   let autoSummary: string | undefined;
   if (r.autoManaged) {
     const [veh] = r.vehicleId
