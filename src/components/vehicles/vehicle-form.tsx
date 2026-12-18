@@ -107,16 +107,19 @@ export function VehicleForm({
         </CardContent>
       </Card>
 
-      <Card id="insurance" className="scroll-mt-24">
+      <Card id="insurance" className="@container scroll-mt-24">
         <CardHeader>
           <CardTitle>{t("insuranceTitle")}</CardTitle>
           <CardDescription>{t("insuranceIntro")}</CardDescription>
         </CardHeader>
-        <CardContent className="field-grid grid grid-cols-2 gap-x-4 sm:grid-cols-4">
-          <Field label={t("insuranceCompany")} htmlFor="insuranceCompany" className="col-span-2">
+        {/* The layout follows the card's width, not the window's: the sidebar narrows the card on laptops.
+            Four columns only once the date field gets enough room to show the whole date; on the
+            narrowest phones the date gets a line of its own. */}
+        <CardContent className="field-grid grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-4 @min-[36rem]:grid-cols-2 @min-[50rem]:grid-cols-4">
+          <Field label={t("insuranceCompany")} htmlFor="insuranceCompany" className="col-span-2 @min-[36rem]:col-span-1 @min-[50rem]:col-span-2">
             <Input id="insuranceCompany" name="insuranceCompany" maxLength={120} defaultValue={extras.insuranceCompany} />
           </Field>
-          <Field label={t("insuranceCoverage")} htmlFor="insuranceCoverage" className="col-span-2">
+          <Field label={t("insuranceCoverage")} htmlFor="insuranceCoverage" className="col-span-2 @min-[36rem]:col-span-1 @min-[50rem]:col-span-2">
             <Select id="insuranceCoverage" name="insuranceCoverage" defaultValue={extras.insuranceCoverage}>
               <option value="">–</option>
               {INSURANCE_COVERAGES.map((v) => (
@@ -160,10 +163,10 @@ export function VehicleForm({
               defaultValue={extras.insurancePremiumChf}
             />
           </Field>
-          <Field label={t("insuranceRenewalDate")} htmlFor="insuranceRenewalDate">
+          <Field label={t("insuranceRenewalDate")} htmlFor="insuranceRenewalDate" className="@max-[20rem]:col-span-2">
             <Input id="insuranceRenewalDate" name="insuranceRenewalDate" type="date" defaultValue={extras.insuranceRenewalDate} />
           </Field>
-          <Field label={t("insuranceNoticeMonths")} htmlFor="insuranceNoticeMonths">
+          <Field label={t("insuranceNoticeMonths")} htmlFor="insuranceNoticeMonths" className="@max-[20rem]:col-span-2">
             <Input
               id="insuranceNoticeMonths"
               name="insuranceNoticeMonths"
