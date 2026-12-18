@@ -4,12 +4,13 @@ import { Link } from "@/i18n/navigation";
 import type { Vehicle } from "@/lib/vehicles/service";
 import { TAX_BASIS, cantonName, isCanton } from "@/lib/tax/cantons";
 import { computeVehicleTax, driveFromFuel } from "@/lib/tax/compute";
-import { formatChf, todayIso } from "@/lib/utils";
+import { loadTypeDataOnce, typeCo2 } from "@/lib/type-data/service";
+import { formatChf, formatNumber, todayIso } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonClasses } from "@/components/ui/button";
 
-/** Link to the tax calculator with the vehicle's registration values filled in. */
-export function taxCalculatorHref(v: Vehicle): string {
+/** Link to the tax calculator with the vehicle's registration values (and the type's CO2) filled in. */
+export function taxCalculatorHref(v: Vehicle, co2: number | null = null): string {
   const q = new URLSearchParams();
   if (isCanton(v.plateCanton)) q.set("canton", v.plateCanton);
   q.set("drive", driveFromFuel(v.fuelType));
@@ -18,6 +19,7 @@ export function taxCalculatorHref(v: Vehicle): string {
   if (v.curbWeightKg) q.set("curb", String(v.curbWeightKg));
   if (v.powerKw) q.set("kw", String(Number(v.powerKw)));
   if (v.firstRegistration) q.set("first", v.firstRegistration.slice(0, 4));
+  if (co2 !== null) q.set("co2", String(co2));
   return `/tools/vehicle-tax?${q.toString()}`;
 }
 
@@ -27,6 +29,9 @@ export async function TaxCard({ v, locale }: { v: Vehicle; locale: string }) {
   const t = await getTranslations("tax");
   const canton = isCanton(v.plateCanton) ? v.plateCanton : null;
   const year = Number(todayIso().slice(0, 4));
+  // CO2 is not on the registration document; ASTRA's type data has it for types since about 2018.
+  const typeData = await loadTypeDataOnce(v.typeApproval, locale);
+  const co2 = typeCo2(typeData.status === "ok" ? typeData.data : null);
   const result = canton
     ? computeVehicleTax({
         canton,
@@ -36,6 +41,7 @@ export async function TaxCard({ v, locale }: { v: Vehicle; locale: string }) {
         curbWeightKg: v.curbWeightKg,
         powerKw: v.powerKw === null ? null : Number(v.powerKw),
         firstRegistration: v.firstRegistration,
+        co2,
         year,
       })
     : null;
@@ -59,6 +65,11 @@ export async function TaxCard({ v, locale }: { v: Vehicle; locale: string }) {
               {t("cardAmount", { amount: formatChf(result.amount, locale, { whole: true }) })}
             </p>
             {result.notes.includes("evExempt") && <p className="mt-1 text-ink-600">{t("notes.evExempt")}</p>}
+            {co2 !== null && (
+              <p className="mt-1 text-ink-600" data-testid="tax-card-co2">
+                {t("cardCo2", { co2: formatNumber(co2, locale) })}
+              </p>
+            )}
             {refine && <p className="mt-1 text-ink-600">{t("cardRefine")}</p>}
           </div>
         )}
@@ -67,7 +78,7 @@ export async function TaxCard({ v, locale }: { v: Vehicle; locale: string }) {
           <p className="text-ink-600">{t("guideBasis", { canton: name, basis: t(`basis.${TAX_BASIS[canton]}`) })}</p>
         )}
         {!result && <p className="text-ink-600">{t("cardNoCanton")}</p>}
-        <Link href={taxCalculatorHref(v)} className={buttonClasses("outline", "sm")} data-testid="tax-card-link">
+        <Link href={taxCalculatorHref(v, co2)} className={buttonClasses("outline", "sm")} data-testid="tax-card-link">
           {result?.status === "ok" ? t("cardAdjust") : t("cardOpen")}
         </Link>
       </CardContent>

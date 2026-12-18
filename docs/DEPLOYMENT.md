@@ -166,6 +166,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `ERROR_WEBHOOK_URL` | optional | |
 | `OFFERS_ENABLED`, `OFFERS_*` | `false`, bis ein Partnervertrag vorliegt | **Nie** `OFFERS_CAR_INSURANCE_PARTNER=mock` in Produktion. Siehe [AFFILIATE.md](AFFILIATE.md) |
 | `NEXT_PUBLIC_ANALYTICS_*` | optional | Wird beim Build gesetzt |
+| `TYPE_DATA_SOURCE` | nicht setzen (= `astra`) | Ruft die Typendaten zu Feld 24 bei `opendata.astra.admin.ch` ab (nur die Nummer, Ergebnis 30 Tage in `type_data_cache`). `mock` nur für Tests, `off` schaltet die Karte ab |
 | `AUTH_RATE_LIMIT` | **nicht setzen** | `off` schaltet die Login-Bremse ab; nur für E2E-Tests |
 
 ---

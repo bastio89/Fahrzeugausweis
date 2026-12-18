@@ -121,7 +121,18 @@ export function ServiceForm({
   );
 }
 
-export function TireForm({ vehicleId, initial = {}, cancelHref }: { vehicleId: string; initial?: Values; cancelHref?: string }) {
+export function TireForm({
+  vehicleId,
+  initial = {},
+  cancelHref,
+  sizes = [],
+}: {
+  vehicleId: string;
+  initial?: Values;
+  cancelHref?: string;
+  /** Sizes approved for the type (ASTRA type data), offered as suggestions. */
+  sizes?: string[];
+}) {
   const t = useTranslations("service");
   const c = useTranslations("common");
   const f = useTranslations("form");
@@ -143,8 +154,28 @@ export function TireForm({ vehicleId, initial = {}, cancelHref }: { vehicleId: s
         <Field label={`${t("tireLabel")} (${c("optional")})`} htmlFor="label">
           <Input id="label" name="label" maxLength={80} placeholder="Michelin Alpin 6" defaultValue={v.label} key={`l-${v.label}`} />
         </Field>
-        <Field label={`${t("size")} (${c("optional")})`} htmlFor="size" hint={t("sizeHint")}>
-          <Input id="size" name="size" maxLength={40} placeholder="205/55 R16 91H" autoCapitalize="characters" defaultValue={v.size} key={`z-${v.size}`} />
+        <Field
+          label={`${t("size")} (${c("optional")})`}
+          htmlFor="size"
+          hint={sizes.length ? t("sizeHintApproved", { sizes: sizes.slice(0, 3).join(", ") + (sizes.length > 3 ? " …" : "") }) : t("sizeHint")}
+        >
+          <Input
+            id="size"
+            name="size"
+            maxLength={40}
+            placeholder={sizes[0] ?? "205/55 R16 91H"}
+            autoCapitalize="characters"
+            list={sizes.length ? "tire-sizes" : undefined}
+            defaultValue={v.size}
+            key={`z-${v.size}`}
+          />
+          {sizes.length > 0 && (
+            <datalist id="tire-sizes">
+              {sizes.map((s) => (
+                <option key={s} value={s} />
+              ))}
+            </datalist>
+          )}
         </Field>
         <Field label={`${t("dot")} (${c("optional")})`} htmlFor="dot" error={err("dot")} hint={t("dotHint")}>
           <Input id="dot" name="dot" inputMode="numeric" maxLength={5} placeholder="2321" defaultValue={v.dot} key={`d-${v.dot}`} aria-invalid={!!err("dot")} />

@@ -1,0 +1,74 @@
+[
+  {
+    "chTypeApprovalNumber": "1ZA239",
+    "languageCode": "de",
+    "vehicleCategoryCode": "M1",
+    "makeName": "ZEEKR",
+    "commercialName": "7X AWD",
+    "type": "G00",
+    "driveType": "A",
+    "dateOfApproval": "2026-11-23T12:22:24.304029Z",
+    "maximumNetPower": 500,
+    "engineSpeedMaximumNetPower": 7000,
+    "maximumTorque": 790,
+    "engineSpeedMaximumTorque": 5500,
+    "maximumSpeedMechanicGearboxFrom": 210,
+    "lengthMinimum": 4787,
+    "lengthMaximum": 4800,
+    "widthMinimum": 1920,
+    "widthMaximum": 1930,
+    "heightMinimum": 1650,
+    "axleSpacingMinimum12": 2900,
+    "chNrOfSeatingPositionsMinimum": 5,
+    "chNrOfDoors": "4+1",
+    "chMassOfTheVehicleInRunningOrderMinimum": 2505,
+    "chMassOfTheVehicleInRunningOrderMaximum": 2526,
+    "technicallyPermissibleMaximumLadenMassMinimum": 2990,
+    "chTechPermTowMassBrakedTrailMech": 2000,
+    "chTechPermTowMassUnbrTrailerMech": 750,
+    "chTechPermMaxStatVertMassCouplPtMech": 85,
+    "chTyreRims": "255/50R19 107V;  8.0x19 ET43.5\n265/45R20 108W;  9.0x20 ET43.5\n265/40R21 105V;  9.0x21 ET43.5",
+    "gearboxes": [
+      {
+        "electricEnergyConsumptionWltp": 205,
+        "electricDriveModeRangeFromWltp": 545
+      }
+    ]
+  },
+  {
+    "chTypeApprovalNumber": "1ZA239",
+    "languageCode": "fr",
+    "vehicleCategoryCode": "M1",
+    "makeName": "ZEEKR",
+    "commercialName": "7X AWD",
+    "type": "G00",
+    "driveType": "intégral",
+    "dateOfApproval": "2026-11-23T12:22:24.296724Z",
+    "maximumNetPower": 500,
+    "engineSpeedMaximumNetPower": 7000,
+    "maximumTorque": 790,
+    "engineSpeedMaximumTorque": 5500,
+    "maximumSpeedMechanicGearboxFrom": 210,
+    "lengthMinimum": 4787,
+    "lengthMaximum": 4800,
+    "widthMinimum": 1920,
+    "widthMaximum": 1930,
+    "heightMinimum": 1650,
+    "axleSpacingMinimum12": 2900,
+    "chNrOfSeatingPositionsMinimum": 5,
+    "chNrOfDoors": "4+1",
+    "chMassOfTheVehicleInRunningOrderMinimum": 2505,
+    "chMassOfTheVehicleInRunningOrderMaximum": 2526,
+    "technicallyPermissibleMaximumLadenMassMinimum": 2990,
+    "chTechPermTowMassBrakedTrailMech": 2000,
+    "chTechPermTowMassUnbrTrailerMech": 750,
+    "chTechPermMaxStatVertMassCouplPtMech": 85,
+    "chTyreRims": "255/50R19 107V;  8.0x19 ET43.5\n265/45R20 108W;  9.0x20 ET43.5\n265/40R21 105V;  9.0x21 ET43.5",
+    "gearboxes": [
+      {
+        "electricEnergyConsumptionWltp": 205,
+        "electricDriveModeRangeFromWltp": 545
+      }
+    ]
+  }
+]

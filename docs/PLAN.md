@@ -57,7 +57,7 @@ Vorbild ist fahrzeugschein.de. Wir übernehmen die **Idee und das Geschäftsmode
 | Steuer | Bundeseinheitliche Kfz-Steuer | **Kantonale Motorfahrzeugsteuer**, 26 verschiedene Berechnungsgrundlagen (Hubraum, Gewicht, kW, CO₂ …). St. Gallen z. B. stellt 2026 auf Gesamtgewicht und Leistung um. |
 | Autobahn | Keine Vignette | **Vignette** CHF 40, als E-Vignette an das Kontrollschild gebunden, gültig vom 1.12. des Vorjahres bis 31.1. des Folgejahres |
 | Digitaler Ausweis | i-Kfz-App (amtlich) | Es gibt **noch keinen digitalen Fahrzeugausweis** (Stand Nov. 2026). Das Original muss weiter mitgeführt werden. ASTRA digitalisiert seit 2026 die Zulassungsdaten (eCoC/IVZ), aber nicht das Dokument. |
-| Offene Daten | KBA | **ASTRA Open Data:** Typengenehmigungsdaten (TARGA/TAS) ermöglichen die Anreicherung über Feld 24 (prüfen, siehe 7.6) |
+| Offene Daten | KBA | **ASTRA Open Data:** Typengenehmigungsdaten (TARGA/TAS) ermöglichen die Anreicherung über Feld 24 (umgesetzt, siehe 7.6) |
 | Sprachen | DE | **DE, FR, IT** (dazu EN) |
 | Geld | EUR, 19 % USt. | **CHF, MWST 8.1 %**. Steuerpflicht erst ab CHF 100'000 Umsatz. |
 | Zahlung | SEPA, PayPal, Karte | **TWINT** (Pflicht in CH), Karte, Apple Pay, Google Pay, PostFinance. Stripe unterstützt TWINT inzwischen auch für Abos. |
@@ -251,12 +251,33 @@ User ─┬─ Session / Account (Auth)
   - Läuft bei jeder Prompt-, Modell- oder Anbieteränderung als Regressionstest.
 - **Zielwerte:** ≥ 97 % korrekte Felder bei guten Fotos; ≥ 99 % bei Stammnummer, VIN und Typengenehmigung nach der Prüfmaske. Ob das erreicht ist, zeigt erst die Live-Messung.
 
-### 7.6 ASTRA-Typengenehmigungsdaten (V1)
-- ASTRA veröffentlicht Typengenehmigungsdaten als Open Data:
-  - TARGA: Basisdaten ab 1995.
-  - TAS: neuere Genehmigungen, CSV.
-- Die Verzeichnisse wurden 2026 umgebaut, und für manche Daten verlangt ASTRA eine Nutzungserklärung oder einen Vertrag. **Lizenz, Format und Aktualisierung vor V1 klären.**
-- Danach importieren wir die Daten in eine eigene Tabelle mit periodischem Update. Über Feld 24 werden die Fahrzeugdaten angereichert.
+### 7.6 ASTRA-Typengenehmigungsdaten (geprüft und umgesetzt am 18.12.2026)
+- **Quelle:** ASTRA-Datenplattform `opendata.astra.admin.ch/ivzod/`, Ordner `4000-Typengenehmigungen_TAS`.
+  - Pro Typengenehmigung der 3. Generation (über 200 000; Nummern wie `1AH831` oder, seit Kurzem, `AXK125`) gibt es eine JSON-Datei mit einem deutschen und einem französischen Eintrag: `4100-json-Files/MV_1AH831.json`. MV steht für Motorwagen, MB für Motorräder, TR für Anhänger; die Felder unterscheiden sich je Gruppe.
+  - Dazu Gesamtdatensätze als CSV und XLSB in `4300-Datensaetze` (allein die Automobil-CSV rund 340 MB). Aktualisierung monatlich.
+  - Typengenehmigungen vor 1995 (`2000-Typengenehmigungen_TG_TARGA`, zum Teil nur als PDF-Scan) und CoC-Fahrzeuge (`IVI`) haben keine JSON-Datei.
+- **Nutzungsbedingungen:**
+  - Die ASTRA-Übersicht «Informationsprodukte Fahrzeugdaten» (1.7.2026) führt die Typengenehmigungsdaten als «frei verfügbar (Open Data)». Als Verwendungszweck nennt sie unter anderem die «Modellidentifikation für Fahrzeug- und Teilehandel», also auch eine kommerzielle Nutzung.
+  - Eine eigene Lizenz (etwa Creative Commons oder die Bedingungen von opendata.swiss) nennt keine der ASTRA-Seiten. Einzige Bedingung: «Datennutzer verpflichten sich zu einem sorgsamen und fachgerechten Umgang mit den Dateninhalten.» Rechtsgrundlage ist die IVZV (SR 741.58).
+  - Gebührenpflichtig und nur mit Rahmenvertrag: Fahrzeugbestände mit PLZ und Ort sowie die Zuordnung von Kontrollschildern zu Fahrzeugtypen. Den Inhabercode einer Typengenehmigung gibt ASTRA nicht heraus, Fahrgestellnummern und Halteradressen ebenfalls nicht.
+- **Folgerung:** Abruf und Anzeige sind zulässig, mit Quellenangabe und dem Hinweis, dass der Fahrzeugausweis massgebend ist. Vor dem Launch lassen wir uns von ASTRA schriftlich bestätigen, dass die Nutzung in einer kostenpflichtigen App in Ordnung ist (Abschnitt 14, offener Punkt 8).
+- **Umsetzung:**
+  - Kein Import der Gesamtdatensätze. Beim ersten Aufruf der Fahrzeugübersicht holt die App die JSON-Datei zur Nummer aus Feld 24. Übertragen wird nur die Nummer, mit 6 Sekunden Timeout.
+  - Die App behält nur die benötigten Felder (rund 2.5 statt 40 KB) und speichert sie in `type_data_cache`: 30 Tage, unbekannte Nummern 7 Tage. Ist ASTRA nicht erreichbar, zeigt sie die letzte Kopie.
+  - Die Karte lädt in einem eigenen Suspense-Bereich, die übrige Seite wartet nicht. Schalter: `TYPE_DATA_SOURCE=astra|mock|off`.
+  - Code: `src/lib/type-data/`, Karte `src/components/vehicles/type-data-card.tsx`.
+- **Anzeige:** Die Karte «Technische Daten» zeigt:
+  - Motor: Hubraum, Leistung, Drehmoment, Höchstgeschwindigkeit, Antrieb.
+  - Verbrauch und CO₂: WLTP, sonst NEFZ; Strom in kWh/100 km und Reichweite.
+  - Gewichte und Lasten: Anhängelast, Stützlast, Dachlast.
+  - Abmessungen und die zulässigen Reifen und Felgen.
+- **Weitere Nutzung:**
+  - Der WLTP-CO₂-Wert fliesst in die Steuerschätzung (CO₂-Bonus/-Malus in der Waadt, Rabatte), wenn alle Varianten denselben Wert haben.
+  - Die Reifengrössen erscheinen als Vorschläge im Reifenformular.
+- **Bewusst nicht umgesetzt:**
+  - Ausweisfelder automatisch füllen: Die Typendaten enthalten Bereiche über mehrere Varianten.
+  - Suche nach Marke und Modell ohne Nummer.
+  - Daten vor 1995.
 
 ---
 
@@ -399,7 +420,7 @@ Jeder Meilenstein endet mit lauffähigem, getestetem Stand und einem Commit/Push
 | **M7** | Abo | Stripe-Produkte/Preise in CHF, Checkout (TWINT), Webhooks, Kundenportal, Plan-Limits durchgesetzt |
 | **M8** | Admin und Betrieb | Admin-Dashboard, Monitoring, Rate-Limits, Security-Härtung, Backups, E2E-Tests der Kernabläufe, Deployment-Anleitung |
 | → | **MVP-Beta** | Live auf Vercel + Supabase Zürich, in DE/FR/IT, mit Testnutzern |
-| **V1** | EN, Beleg-OCR, ASTRA-Anreicherung, Steuerrechner, Teilen-Link, PDF-Dossier, Reifen, CSV | |
+| **V1** | EN, Beleg-OCR, ASTRA-Anreicherung, Steuerrechner, Teilen-Link, PDF-Dossier, Reifen, CSV | ✅ umgesetzt (Stand in Abschnitt 16), dazu Kalender-Abo, Servicebuch und Haushalt |
 | **V2** | B2B-API, Teams, Flotten, native Apps, Partner | |
 
 **Definition of Done für das MVP:**
@@ -477,6 +498,7 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 5. **E-Mail-Anbieter** für den Versand (Bestätigungen, Erinnerungen).
 6. **Markenprüfung für «Veholio»** auf Swissreg, danach `veholio.ch` registrieren.
 7. **Rechtstexte** von einer Fachperson prüfen lassen.
+8. **ASTRA-Typendaten:** Bei ASTRA (Fahrzeugdaten) schriftlich bestätigen lassen, dass die Anzeige der Open-Data-Typendaten in einer kostenpflichtigen App so in Ordnung ist. Die Datenschutzerklärung nennt den Abruf bereits.
 
 ## 15. Quellen
 
@@ -485,6 +507,7 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 - [typenscheine.com: Fahrzeugausweis-Felder erklärt](https://typenscheine.com/ratgeber/fahrzeugausweis-felder) (Layout, Stand digitaler Ausweis)
 - [ASTRA: Infoblatt Fahrzeugausweis IVI](https://www.astra.admin.ch/dam/astra/de/dokumente/abteilung_strassenverkehrallgemein/infoblatt-fahrzeugausweis-ivi.pdf.download.pdf/Infoblatt%20Fahrzeugausweis%20IVI.pdf)
 - [ASTRA Open Data: TARGA-Dokumentation](https://opendata.astra.admin.ch/ivzod/2000-Typengenehmigungen_TG_TARGA/2100-Dokumentation_und_Uebersichtstabelle/%5b711584087%5d%20Dokumentation%20TARGA%20Daten.pdf), [ASTRA Fahrzeugdaten](https://www.astra.admin.ch/fahrzeugdaten), [Newsletter Fahrzeugdaten 2/2026](https://www.astra.admin.ch/dam/de/sd-web/YZ5OtKJr5yXO/Newsletter_Fahrzeugdaten_2_2026_DE.pdf)
+- [ASTRA: Übersicht Informationsprodukte Fahrzeugdaten (1.7.2026)](https://www.astra.admin.ch/dam/de/sd-web/BakiDqfaJMx8/01%20%C3%9Cbersicht%20Informationsprodukte%20Fahrzeugdaten-20260701.pdf), [ASTRA: FAQ Fahrzeugdaten](https://www.astra.admin.ch/de/faq-fahrzeugdaten), [ASTRA: Rechtliche Grundlagen Informationsprodukte](https://www.astra.admin.ch/de/rechtliche-grundlagen-informationsprodukte), [ASTRA-Datenplattform (TAS-Typengenehmigungen)](https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/)
 - [Kanton Basel-Landschaft: Prüfintervalle nach Fahrzeugart](https://www.baselland.ch/politik-und-behorden/direktionen/sicherheitsdirektion/motorfahrzeugkontrolle/fahrzeugzulassung/vorfuehren-von-fahrzeugen/intervalle-der-verschiedenen-fahrzeugarten), [TCS: Amtliche Nachprüfung MFK](https://www.tcs.ch/de/auto-zweirad/kontrollen-unterhalt/amtliche-nachpruefung-mfk/)
 - [Kanton St. Gallen: Neue Motorfahrzeugabgabe ab 2026](https://www.sg.ch/verkehr/strassenverkehr/rechnung_gebuehren/neue-motorfahrzeugabgabe-ab-2026.html)
 - [Stripe: TWINT](https://docs.stripe.com/payments/twint), [Stripe: TWINT für Abos](https://docs.stripe.com/billing/subscriptions/twint)
@@ -534,12 +557,31 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | ESLint/Prettier | **Nur ESLint** | Prettier lässt sich später ohne Codeänderung ergänzen |
 | Scan auch aus PDF | **Scan nur aus Fotos** (JPG, PNG, WebP, HEIC). PDFs gehören in die Dokumentenablage. | Die Bildaufbereitung (Drehen, Verkleinern, Schwärzen) läuft im Browser. PDF-Seiten zu rendern bräuchte eine zusätzliche Bibliothek. |
 | Übersetzte URL-Pfade | **Englische Pfade mit Sprachpräfix** (`/de/pricing`, `/fr/guide/field/24`), mit hreflang und Canonical | Übersichtlicher Code. Übersetzte Pfade lassen sich mit `pathnames` von next-intl nachrüsten. |
-| Englisch vorbereitet | **Drei Sprachen aktiv.** Englisch kommt mit `messages/en.json` und einem Eintrag in `src/i18n/routing.ts` dazu. | Wie geplant für V1 |
+| Englisch vorbereitet | **Vier Sprachen aktiv** (seit 18.12.2026 auch Englisch) | Wie geplant für V1 |
 | Dateien über signierte URLs | **Direkt-Upload** in den Bucket. Scheitert er, z. B. wegen CORS, gehen Dateien bis 4 MB über die App. | Vercel begrenzt Anfragen an Funktionen auf rund 4.5 MB |
 | Backups 30 Tage | **Supabase Pro hält 7 Tage**, Dateien im Storage sind nicht enthalten. Längere Aufbewahrung und Datei-Backup sind in DEPLOYMENT.md, Abschnitt 7, beschrieben. | Leistungsumfang von Supabase |
 | Queue für Erinnerungen | **Vercel Cron ohne Queue.** Der Versandstatus steht beim Termin. So wird derselbe Termin nicht mehrfach gemeldet. | Wie in Abschnitt 8 vorgesehen, ohne zusätzlichen Dienst |
 | Admin-Rechte | **`ADMIN_EMAILS` gilt erst nach bestätigter Adresse**, zusätzlich zur Rolle `admin` | Absicherung |
 | Scan nur über KI | **Zuerst Texterkennung im Browser (Tesseract), KI nur als Rückfall** (Abschnitt 7.7) | Datenschutz (Foto bleibt meist auf dem Gerät), Kosten, Betrieb ohne KI möglich |
+| ASTRA-Daten importieren und periodisch aktualisieren | **Abruf pro Nummer bei Bedarf**, 30 Tage zwischengespeichert (Abschnitt 7.6) | Die Gesamtdatensätze sind Hunderte MB gross; Nutzer brauchen nur die Typen ihrer Fahrzeuge |
+| Familien-Konten (V2) | **Teilen pro Fahrzeug** in V1: Plus bis 3, Pro bis 5 Personen pro Fahrzeug, per Einladungslink | Deckt den häufigsten Fall (Paar, Familie) ohne Organisationen und Rollen |
+
+### V1 (Stand 18.12.2026)
+
+| Funktion | Stand | Commit |
+|---|---|---|
+| Englisch als vierte Sprache (Website, App, E-Mails, Rechtstexte) | ✅ | `51d4196` |
+| Kalender-Abo (ICS) für alle Erinnerungen | ✅ | `87170db` |
+| Servicebuch und Reifenverwaltung (Sätze, Lagerort, DOT, Profil) | ✅ | `3487742` |
+| E-Vignette-Link und Leasing-Kilometerbudget | ✅ | `6aca4fa` |
+| Steuerrechner pro Kanton und Erklärer für Feld 14 (Codes, Halterwechselsperre 178) | ✅ | `fb2561a` |
+| Belege, Versicherungspolice und MFK-Aufgebot per Foto auslesen | ✅ | `08ea26c` |
+| CSV-Import für Tankbuch und Kosten | ✅ | `343dad9` |
+| Verkaufsdossier mit Teilen-Link, QR-Code und Druckansicht | ✅ | `d0be52b` |
+| Fahrzeuge im Haushalt teilen | ✅ | `4cf7521` |
+| Technische Daten aus den ASTRA-Typendaten | ✅ | dieser Stand |
+
+Alle Funktionen haben Unit- und Playwright-Tests (Desktop und Handy). Die Typendaten laufen in den Tests über `TYPE_DATA_SOURCE=mock`; der echte Abruf bei ASTRA wurde am 18.12.2026 von Hand mit Motorwagen, Motorrad, Anhänger und einer unbekannten Nummer geprüft.
 
 ### Was nicht automatisch getestet ist
 

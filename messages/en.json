@@ -146,7 +146,7 @@
   },
   "features": {
     "title": "Features",
-    "subtitle": "Everything you need to manage your vehicles – today and in the future.",
+    "subtitle": "Everything you need to manage your vehicles.",
     "scanTitle": "Registration scan",
     "scanText": "Take or upload a photo, let the fields be recognised automatically, confirm the values on the review screen.",
     "garageTitle": "Digital garage",
@@ -170,9 +170,23 @@
     "pwaTitle": "Just like an app",
     "pwaText": "Install it on your phone's home screen, with camera and push notifications – no app store needed.",
     "toolsTitle": "Free tools",
-    "toolsText": "MFK calculator and kW to hp converter – no account needed.",
-    "comingTitle": "Coming soon",
-    "comingText": "Read receipts automatically, technical data from the type approval, motor vehicle tax by canton, a share link and PDF dossier for selling."
+    "toolsText": "MFK calculator, vehicle tax calculator and kW to hp converter – no account needed.",
+    "serviceTitle": "Service book and tyres",
+    "serviceText": "Record services, repairs and tyre changes with the odometer reading, and manage tyre sets with storage place, tread depth and DOT.",
+    "typeDataTitle": "Technical data",
+    "typeDataText": "Power, towing capacity, roof load, approved tyres and CO2 – automatically from the Federal Roads Office's type data.",
+    "dossierTitle": "Sale dossier",
+    "dossierText": "Registration data, MFK, service book and tyres in a clear dossier – to print, or to share by link and QR code with prospective buyers.",
+    "householdTitle": "Share with your household",
+    "householdText": "Share vehicles with family or flatmates: everyone sees the data and records refuelling, costs and service.",
+    "receiptsTitle": "Read receipts",
+    "receiptsText": "Take a photo of a receipt, insurance policy or MFK notice: amount, date and deadlines are suggested.",
+    "taxTitle": "Vehicle tax",
+    "taxText": "Your canton's estimated tax right on the vehicle, calculated from the registration data.",
+    "calendarTitle": "Calendar subscription",
+    "calendarText": "All dates as a subscription in Apple, Google or Outlook calendars – always up to date.",
+    "importTitle": "Import from spreadsheets",
+    "importText": "Bring your fuel log and costs over from a CSV file or another app."
   },
   "pricing": {
     "title": "Pricing",
@@ -193,8 +207,8 @@
     "allReminders": "All reminders (email and push)",
     "costsFuel": "Costs and fuel log",
     "csvExport": "Data export (CSV/JSON)",
-    "pdfExport": "PDF vehicle dossier (coming soon)",
-    "shareLinks": "Share link for selling and the garage (coming soon)",
+    "pdfExport": "Sale dossier to print or save as PDF",
+    "shareLinks": "Share link with QR code for prospective buyers",
     "prioritySupport": "Priority support",
     "ctaFree": "Start for free",
     "ctaPaid": "Choose {plan}",
@@ -1105,7 +1119,8 @@
     "warnTreadLow": "Tread {tread} mm: the TCS recommends replacing them from {recommended} mm.",
     "warnAgeReplace": "{years} years old: replacement is recommended from 8 years, even with enough tread, because the rubber hardens.",
     "warnAgeCheck": "{years} years old: have them checked for cracks at the next change.",
-    "tiresNote": "The legal minimum is 1.6 mm. The TCS recommends replacing summer tyres from 3 mm and winter tyres from 4 mm."
+    "tiresNote": "The legal minimum is 1.6 mm. The TCS recommends replacing summer tyres from 3 mm and winter tyres from 4 mm.",
+    "sizeHintApproved": "Shown on the tyre sidewall. Approved per type approval: {sizes}"
   },
   "leasing": {
     "title": "Lease mileage",
@@ -1225,7 +1240,8 @@
     "cardNoCanton": "Without the plate's canton (field 15) we cannot estimate the tax.",
     "cardAdjust": "Refine in the tax calculator",
     "cardOpen": "Open the tax calculator",
-    "firstYearPlaceholder": "e.g. 2019"
+    "firstYearPlaceholder": "e.g. 2019",
+    "cardCo2": "Using {co2} g/km CO2 from FEDRO's type data."
   },
   "docRead": {
     "reading": "Reading…",
@@ -1402,5 +1418,60 @@
       "plan": "The owner's plan no longer includes household sharing.",
       "limit": "All places for this vehicle are taken."
     }
+  },
+  "typeData": {
+    "title": "Technical data",
+    "approval": "Type approval {number}",
+    "approvedOn": "granted on {date}",
+    "missing": "FEDRO has not published any data for type approval {number}. Is the number in field 24 correct?",
+    "error": "FEDRO's type data cannot be reached right now. Please try again later.",
+    "powerValue": "{kw} kW ({ps} PS)",
+    "atRpm": "at {rpm} rpm",
+    "drive": {
+      "front": "Front-wheel drive",
+      "rear": "Rear-wheel drive",
+      "all": "All-wheel drive"
+    },
+    "groups": {
+      "engine": "Engine and performance",
+      "consumption": "Consumption and CO2 ({cycle})",
+      "weights": "Weights and loads",
+      "dimensions": "Dimensions",
+      "tires": "Tyres and rims per type approval"
+    },
+    "cycle": {
+      "wltp": "WLTP",
+      "nedc": "NEDC"
+    },
+    "labels": {
+      "displacement": "Displacement",
+      "power": "Power",
+      "torque": "Torque",
+      "cylinders": "Cylinders",
+      "maxSpeed": "Top speed",
+      "drive": "Drive",
+      "fuel": "Fuel",
+      "electric": "Electricity",
+      "co2": "CO2 emissions",
+      "range": "Electric range",
+      "massRunning": "Mass in running order",
+      "massEmpty": "Empty weight",
+      "maxLaden": "Gross weight (technical)",
+      "towBraked": "Towing capacity, braked",
+      "towUnbraked": "Towing capacity, unbraked",
+      "couplingLoad": "Coupling load",
+      "roofLoad": "Roof load",
+      "length": "Length",
+      "width": "Width",
+      "height": "Height",
+      "wheelbase": "Wheelbase",
+      "seats": "Seats",
+      "doors": "Doors",
+      "category": "Vehicle category"
+    },
+    "rim": "Rim {rim}",
+    "tiresHint": "For other sizes, check with your garage or the cantonal road traffic office whether an entry in the registration document is needed.",
+    "note": "The figures apply to the vehicle type, and ranges cover several variants. For your vehicle, the registration document and any entries in it are authoritative.",
+    "source": "Source: Federal Roads Office FEDRO, <link>type approval data (open data)</link>, retrieved on {date}."
   }
 }

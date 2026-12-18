@@ -1,0 +1,62 @@
+[
+  {
+    "chTypeApprovalNumber": "6ZB702",
+    "languageCode": "de",
+    "vehicleCategoryCode": "L3e-A2",
+    "makeName": "ZXMOTO",
+    "commercialName": "500RR",
+    "type": "ZX500RR-A2",
+    "dateOfApproval": "2026-07-10T07:32:30.207438Z",
+    "engineCapacity": 470,
+    "maximumNetPower": 33.8,
+    "engineSpeedMaximumNetPower": 11000,
+    "maximumTorque": 33.4,
+    "engineSpeedMaximumTorque": 9000,
+    "numberOfCylinders": 4,
+    "maximumSpeedFrom": 180,
+    "lengthMinimum": 2005,
+    "widthMinimum": 705,
+    "heightMinimum": 1125,
+    "axleSpacingMinimum12": 1390,
+    "axleSpacingMaximum12": 1395,
+    "chEmptyWeightMinimum": 245,
+    "techPermMaxLadenMassMin": 320,
+    "chTyreRims": "v= 120/70ZR17;  3.50x17\nh= 180/55ZR17;  5.50x17\nmin.-Index: v= 39V / h= 50V",
+    "gearboxes": [
+      {
+        "primaryFuelConsumption": 5,
+        "primaryEmissionCo2": 117
+      }
+    ]
+  },
+  {
+    "chTypeApprovalNumber": "6ZB702",
+    "languageCode": "fr",
+    "vehicleCategoryCode": "L3e-A2",
+    "makeName": "ZXMOTO",
+    "commercialName": "500RR",
+    "type": "ZX500RR-A2",
+    "dateOfApproval": "2026-07-10T07:32:30.262138Z",
+    "engineCapacity": 470,
+    "maximumNetPower": 33.8,
+    "engineSpeedMaximumNetPower": 11000,
+    "maximumTorque": 33.4,
+    "engineSpeedMaximumTorque": 9000,
+    "numberOfCylinders": 4,
+    "maximumSpeedFrom": 180,
+    "lengthMinimum": 2005,
+    "widthMinimum": 705,
+    "heightMinimum": 1125,
+    "axleSpacingMinimum12": 1390,
+    "axleSpacingMaximum12": 1395,
+    "chEmptyWeightMinimum": 245,
+    "techPermMaxLadenMassMin": 320,
+    "chTyreRims": "av= 120/70ZR17;  3.50x17\nar= 180/55ZR17;  5.50x17\nindex-min.: AV= 39V / AR= 50V\n",
+    "gearboxes": [
+      {
+        "primaryFuelConsumption": 5,
+        "primaryEmissionCo2": 117
+      }
+    ]
+  }
+]

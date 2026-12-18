@@ -146,7 +146,7 @@
   },
   "features": {
     "title": "Fonctionnalités",
-    "subtitle": "Tout ce dont vous avez besoin pour gérer vos véhicules – aujourd'hui et demain.",
+    "subtitle": "Tout ce dont vous avez besoin pour gérer vos véhicules.",
     "scanTitle": "Scan du permis",
     "scanText": "Prenez ou importez une photo, laissez reconnaître les champs automatiquement, confirmez les valeurs dans le formulaire de contrôle.",
     "garageTitle": "Garage numérique",
@@ -170,9 +170,23 @@
     "pwaTitle": "Comme une app",
     "pwaText": "Installable sur l'écran d'accueil du téléphone, avec caméra et notifications push – sans App Store.",
     "toolsTitle": "Outils gratuits",
-    "toolsText": "Calculateur d'expertise et convertisseur kW-ch – utilisables sans compte.",
-    "comingTitle": "Bientôt",
-    "comingText": "Lecture automatique des justificatifs, données techniques via la réception par type, impôt sur les véhicules par canton, lien de partage et dossier PDF pour la vente."
+    "toolsText": "Calculateur d'expertise, calculateur d'impôt et convertisseur kW-ch – utilisables sans compte.",
+    "serviceTitle": "Carnet d'entretien et pneus",
+    "serviceText": "Notez services, réparations et changements de pneus avec le kilométrage, et gérez vos jeux de pneus avec lieu de stockage, profondeur de sculpture et DOT.",
+    "typeDataTitle": "Données techniques",
+    "typeDataText": "Puissance, charge remorquable, charge sur le toit, pneus admis et CO2 – automatiquement depuis les données de type de l'Office fédéral des routes.",
+    "dossierTitle": "Dossier de vente",
+    "dossierText": "Données du permis, expertise, carnet d'entretien et pneus dans un dossier clair – à imprimer ou à partager par lien et code QR avec les personnes intéressées.",
+    "householdTitle": "Partager en famille",
+    "householdText": "Partagez vos véhicules avec votre famille ou votre colocation : les personnes invitées voient les données et saisissent pleins, coûts et entretien.",
+    "receiptsTitle": "Lire les justificatifs",
+    "receiptsText": "Photographiez une quittance, une police d'assurance ou une convocation à l'expertise : montant, date et échéances sont proposés.",
+    "taxTitle": "Impôt sur les véhicules",
+    "taxText": "L'impôt estimé de votre canton directement sur la fiche du véhicule, calculé à partir du permis de circulation.",
+    "calendarTitle": "Abonnement calendrier",
+    "calendarText": "Toutes les échéances en abonnement dans Apple, Google ou Outlook – toujours à jour.",
+    "importTitle": "Import depuis un tableur",
+    "importText": "Reprenez votre carnet de carburant et vos coûts depuis un fichier CSV ou une autre app."
   },
   "pricing": {
     "title": "Prix",
@@ -193,8 +207,8 @@
     "allReminders": "Tous les rappels (e-mail et push)",
     "costsFuel": "Coûts et carnet de carburant",
     "csvExport": "Export des données (CSV/JSON)",
-    "pdfExport": "Dossier véhicule PDF (bientôt)",
-    "shareLinks": "Lien de partage pour la vente et le garage (bientôt)",
+    "pdfExport": "Dossier de vente à imprimer ou en PDF",
+    "shareLinks": "Lien de partage avec code QR pour les acheteurs",
     "prioritySupport": "Support prioritaire",
     "ctaFree": "Commencer gratuitement",
     "ctaPaid": "Choisir {plan}",
@@ -1105,7 +1119,8 @@
     "warnTreadLow": "Sculpture de {tread} mm : le TCS recommande de remplacer dès {recommended} mm.",
     "warnAgeReplace": "{years} ans : un remplacement est recommandé dès 8 ans, même avec assez de sculpture, car la gomme durcit.",
     "warnAgeCheck": "{years} ans : faites vérifier l'absence de fissures au prochain changement.",
-    "tiresNote": "Le minimum légal est de 1,6 mm. Le TCS recommande de remplacer les pneus d'été dès 3 mm et ceux d'hiver dès 4 mm."
+    "tiresNote": "Le minimum légal est de 1,6 mm. Le TCS recommande de remplacer les pneus d'été dès 3 mm et ceux d'hiver dès 4 mm.",
+    "sizeHintApproved": "Indiquée sur le flanc du pneu. Admises selon la réception par type : {sizes}"
   },
   "leasing": {
     "title": "Kilomètres du leasing",
@@ -1225,7 +1240,8 @@
     "cardNoCanton": "Sans canton de la plaque (champ 15), nous ne pouvons pas estimer l'impôt.",
     "cardAdjust": "Affiner dans le calculateur",
     "cardOpen": "Ouvrir le calculateur",
-    "firstYearPlaceholder": "p. ex. 2019"
+    "firstYearPlaceholder": "p. ex. 2019",
+    "cardCo2": "Avec {co2} g/km de CO2 selon les données de type de l'OFROU."
   },
   "docRead": {
     "reading": "Lecture en cours…",
@@ -1402,5 +1418,60 @@
       "plan": "Le plan du propriétaire n'inclut plus le partage au sein du ménage.",
       "limit": "Toutes les places pour ce véhicule sont prises."
     }
+  },
+  "typeData": {
+    "title": "Données techniques",
+    "approval": "Réception par type {number}",
+    "approvedOn": "délivrée le {date}",
+    "missing": "L'OFROU n'a publié aucune donnée pour la réception par type {number}. Le numéro du champ 24 est-il correct ?",
+    "error": "Les données de type de l'OFROU ne sont pas accessibles pour le moment. Réessaie plus tard.",
+    "powerValue": "{kw} kW ({ps} ch)",
+    "atRpm": "à {rpm} tr/min",
+    "drive": {
+      "front": "Traction avant",
+      "rear": "Propulsion",
+      "all": "Transmission intégrale"
+    },
+    "groups": {
+      "engine": "Moteur et performances",
+      "consumption": "Consommation et CO2 ({cycle})",
+      "weights": "Poids et charges",
+      "dimensions": "Dimensions",
+      "tires": "Pneus et jantes selon la réception par type"
+    },
+    "cycle": {
+      "wltp": "WLTP",
+      "nedc": "NEDC"
+    },
+    "labels": {
+      "displacement": "Cylindrée",
+      "power": "Puissance",
+      "torque": "Couple",
+      "cylinders": "Cylindres",
+      "maxSpeed": "Vitesse maximale",
+      "drive": "Transmission",
+      "fuel": "Carburant",
+      "electric": "Électricité",
+      "co2": "Émissions de CO2",
+      "range": "Autonomie électrique",
+      "massRunning": "Masse en ordre de marche",
+      "massEmpty": "Poids à vide",
+      "maxLaden": "Poids total (technique)",
+      "towBraked": "Charge remorquable freinée",
+      "towUnbraked": "Charge remorquable non freinée",
+      "couplingLoad": "Charge d'appui",
+      "roofLoad": "Charge sur le toit",
+      "length": "Longueur",
+      "width": "Largeur",
+      "height": "Hauteur",
+      "wheelbase": "Empattement",
+      "seats": "Places assises",
+      "doors": "Portes",
+      "category": "Catégorie de véhicule"
+    },
+    "rim": "Jante {rim}",
+    "tiresHint": "Pour d'autres dimensions, vérifie avec ton garage ou le service des automobiles si une inscription dans le permis de circulation est nécessaire.",
+    "note": "Les indications valent pour le type de véhicule, les fourchettes couvrent plusieurs variantes. Pour ton véhicule, le permis de circulation et ses éventuelles inscriptions font foi.",
+    "source": "Source : Office fédéral des routes OFROU, <link>données de réception par type (open data)</link>, consultées le {date}."
   }
 }

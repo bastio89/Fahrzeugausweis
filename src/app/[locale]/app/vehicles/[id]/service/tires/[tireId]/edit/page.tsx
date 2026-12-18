@@ -5,6 +5,8 @@ import { getTireSet } from "@/lib/service/service";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TireForm } from "@/components/service/service-forms";
 import { getAccessibleVehicle } from "@/lib/vehicles/access";
+import { cachedTypeData } from "@/lib/type-data/service";
+import { approvedTireSizes } from "@/lib/type-data/astra";
 
 export default async function EditTirePage({ params }: PageProps<"/[locale]/app/vehicles/[id]/service/tires/[tireId]/edit">) {
   const { locale, id, tireId } = await params;
@@ -16,6 +18,8 @@ export default async function EditTirePage({ params }: PageProps<"/[locale]/app/
   const set = await getTireSet(v.userId, tireId);
   if (!set || set.vehicleId !== id) notFound();
   const t = await getTranslations("service");
+  // Suggestions from the type data the overview already loaded (no request to ASTRA here).
+  const sizes = approvedTireSizes(await cachedTypeData(v.typeApproval, locale));
   return (
     <Card className="max-w-2xl">
       <CardHeader>
@@ -25,6 +29,7 @@ export default async function EditTirePage({ params }: PageProps<"/[locale]/app/
         <TireForm
           vehicleId={id}
           cancelHref={`/app/vehicles/${id}/service`}
+          sizes={sizes}
           initial={{
             id: set.id,
             season: set.season,

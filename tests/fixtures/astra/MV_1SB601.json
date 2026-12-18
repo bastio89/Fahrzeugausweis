@@ -1,0 +1,74 @@
+[
+  {
+    "chTypeApprovalNumber": "1SB601",
+    "languageCode": "de",
+    "vehicleCategoryCode": "M1",
+    "makeName": "SEAT",
+    "commercialName": "Inca",
+    "type": "9KS-1Y-2",
+    "driveType": "V",
+    "dateOfApproval": "1995-12-22T00:00:00.001Z",
+    "engineCapacity": 1896,
+    "maximumNetPower": 47,
+    "engineSpeedMaximumNetPower": 4400,
+    "maximumTorque": 124,
+    "engineSpeedMaximumTorque": 2200,
+    "numberOfCylinders": 4,
+    "maximumSpeedMechanicGearboxFrom": 144,
+    "lengthMinimum": 4207,
+    "widthMinimum": 1695,
+    "heightMinimum": 1836,
+    "axleSpacingMinimum12": 2601,
+    "chNrOfSeatingPositionsMinimum": 5,
+    "chNrOfDoors": "2+1",
+    "chMassOfTheVehicleInRunningOrderMinimum": 1210,
+    "chMassOfTheVehicleInRunningOrderMaximum": 1240,
+    "technicallyPermissibleMaximumLadenMassMinimum": 1760,
+    "chTechnicallyPermMassRoof": 75,
+    "chTechPermTowMassBrakedTrailMech": 1000,
+    "chTechPermTowMassUnbrTrailerMech": 500,
+    "chTyreRims": "175/65R14; 185/60R 14;\n5 1/2x14 ET35; 6x14 ET38; Stahl oder Leichtmetall SEAT",
+    "gearboxes": [
+      {
+        "primaryFuelConsumption": 7.6,
+        "primaryEmissionCo2": 203
+      }
+    ]
+  },
+  {
+    "chTypeApprovalNumber": "1SB601",
+    "languageCode": "fr",
+    "vehicleCategoryCode": "M1",
+    "makeName": "SEAT",
+    "commercialName": "Inca",
+    "type": "9KS-1Y-2",
+    "driveType": "AV",
+    "dateOfApproval": "1995-12-22T00:00:00.001Z",
+    "engineCapacity": 1896,
+    "maximumNetPower": 47,
+    "engineSpeedMaximumNetPower": 4400,
+    "maximumTorque": 124,
+    "engineSpeedMaximumTorque": 2200,
+    "numberOfCylinders": 4,
+    "maximumSpeedMechanicGearboxFrom": 144,
+    "lengthMinimum": 4207,
+    "widthMinimum": 1695,
+    "heightMinimum": 1836,
+    "axleSpacingMinimum12": 2601,
+    "chNrOfSeatingPositionsMinimum": 5,
+    "chNrOfDoors": "2+1",
+    "chMassOfTheVehicleInRunningOrderMinimum": 1210,
+    "chMassOfTheVehicleInRunningOrderMaximum": 1240,
+    "technicallyPermissibleMaximumLadenMassMinimum": 1760,
+    "chTechnicallyPermMassRoof": 75,
+    "chTechPermTowMassBrakedTrailMech": 1000,
+    "chTechPermTowMassUnbrTrailerMech": 500,
+    "chTyreRims": "175/65R14; 185/60R14;\n5 1/2x14 DP35; 6x14 DP38; acier ou alliage léger SEAT",
+    "gearboxes": [
+      {
+        "primaryFuelConsumption": 7.6,
+        "primaryEmissionCo2": 203
+      }
+    ]
+  }
+]

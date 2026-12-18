@@ -107,6 +107,12 @@ export const PRIVACY: LegalDoc = {
           "Economia domestica: se condividi un veicolo, inviamo all'indirizzo invitato un'e-mail con il tuo nome e il nome del veicolo. Le persone che accettano l'invito vedono i dati di questo veicolo (senza i dati del detentore) con costi, registro dei rifornimenti, libretto di servizio, pneumatici e documenti e possono registrare voci; queste appartengono al tuo account. Puoi ritirare inviti e rimuovere persone in qualsiasi momento; anche loro possono uscire. Gli inviti aperti scadono dopo 14 giorni.",
           "Household: if you share a vehicle, we send the invited address an email with your name and the vehicle's name. People who accept the invitation see this vehicle's data (without holder data) with costs, fuel log, service book, tyres and documents and can add entries; these belong to your account. You can withdraw invitations and remove people at any time, and they can leave themselves. Open invitations expire after 14 days.",
         ),
+        L(
+          "Typendaten: Steht in Feld 24 eine Typengenehmigungsnummer, ruft Veholio beim Bundesamt für Strassen (ASTRA) die öffentlich zugänglichen Typendaten zu dieser Nummer ab (opendata.astra.admin.ch). Dabei übermitteln wir nur die Nummer, keine Angaben zu dir oder deinem Fahrzeug. Die Typendaten speichern wir ohne Bezug zu deinem Konto bis zu 30 Tage zwischen.",
+          "Données de type : si le champ 24 contient un numéro de réception par type, Veholio consulte les données de type publiques correspondantes auprès de l'Office fédéral des routes (OFROU) (opendata.astra.admin.ch). Nous ne transmettons que le numéro, aucune donnée vous concernant ou concernant votre véhicule. Nous conservons les données de type jusqu'à 30 jours en cache, sans lien avec votre compte.",
+          "Dati del tipo: se nel campo 24 figura un numero di approvazione del tipo, Veholio consulta i dati del tipo pubblici relativi a questo numero presso l'Ufficio federale delle strade (USTRA) (opendata.astra.admin.ch). Trasmettiamo solo il numero, nessun dato su di te o sul tuo veicolo. Conserviamo i dati del tipo in una memoria temporanea per al massimo 30 giorni, senza legame con il tuo account.",
+          "Type data: if field 24 contains a type approval number, Veholio retrieves the public type data for this number from the Federal Roads Office (FEDRO) (opendata.astra.admin.ch). We only send the number, no information about you or your vehicle. We cache the type data for up to 30 days without any link to your account.",
+        ),
       ],
     },
     {

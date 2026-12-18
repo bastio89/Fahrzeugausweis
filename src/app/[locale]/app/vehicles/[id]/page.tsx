@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -21,6 +22,7 @@ import { OdometerForm } from "@/components/logbook/entry-forms";
 import { InsuranceCard } from "@/components/vehicles/insurance-card";
 import { LeasingCard } from "@/components/vehicles/leasing-card";
 import { TaxCard } from "@/components/vehicles/tax-card";
+import { TypeDataCard, TypeDataSkeleton } from "@/components/vehicles/type-data-card";
 import { Alert } from "@/components/ui/alert";
 import { hasOwnerChangeBan } from "@/lib/registration/codes";
 import { OfferBox } from "@/components/offers/offer-box";
@@ -177,6 +179,11 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             </ul>
           </CardContent>
         </Card>
+
+        {/* The first visit asks ASTRA (up to a few seconds); the rest of the page does not wait for it. */}
+        <Suspense fallback={<TypeDataSkeleton />}>
+          <TypeDataCard typeApproval={v.typeApproval} locale={locale} />
+        </Suspense>
       </div>
 
       <div className="space-y-6">
@@ -216,7 +223,9 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
           )}
         </InsuranceCard>
         <LeasingCard v={v} reading={reading} locale={locale} editable={owner} />
-        <TaxCard v={v} locale={locale} />
+        <Suspense fallback={null}>
+          <TaxCard v={v} locale={locale} />
+        </Suspense>
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>

@@ -598,6 +598,16 @@ export const offerImpressionDaily = pgTable(
   (t) => [primaryKey({ columns: [t.day, t.partnerId, t.placement] })],
 );
 
+/**
+ * Cache of ASTRA type data (open data, no personal reference), keyed by type approval number.
+ * entries is null when ASTRA has no file for the number.
+ */
+export const typeDataCache = pgTable("type_data_cache", {
+  number: text().primaryKey(),
+  entries: jsonb().$type<Array<Record<string, unknown>>>(),
+  fetchedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
 export type User = typeof user.$inferSelect;
 export type Vehicle = typeof vehicle.$inferSelect;
 export type NewVehicle = typeof vehicle.$inferInsert;

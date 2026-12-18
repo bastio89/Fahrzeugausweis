@@ -146,7 +146,7 @@
   },
   "features": {
     "title": "Funzioni",
-    "subtitle": "Tutto ciò che ti serve per gestire i tuoi veicoli – oggi e domani.",
+    "subtitle": "Tutto ciò che ti serve per gestire i tuoi veicoli.",
     "scanTitle": "Scansione della licenza",
     "scanText": "Scatta o carica una foto, lascia riconoscere i campi automaticamente, conferma i valori nel modulo di verifica.",
     "garageTitle": "Garage digitale",
@@ -170,9 +170,23 @@
     "pwaTitle": "Come un'app",
     "pwaText": "Installabile sulla schermata home dello smartphone, con fotocamera e notifiche push – senza App Store.",
     "toolsTitle": "Strumenti gratuiti",
-    "toolsText": "Calcolatore del collaudo e convertitore kW-CV – utilizzabili senza account.",
-    "comingTitle": "Prossimamente",
-    "comingText": "Lettura automatica delle ricevute, dati tecnici tramite l'approvazione del tipo, imposta di circolazione per cantone, link di condivisione e dossier PDF per la vendita."
+    "toolsText": "Calcolatore del collaudo, calcolatore dell'imposta e convertitore kW-CV – utilizzabili senza account.",
+    "serviceTitle": "Libretto di servizio e pneumatici",
+    "serviceText": "Registra servizi, riparazioni e cambi di pneumatici con il chilometraggio e gestisci i treni di pneumatici con luogo di deposito, profondità del battistrada e DOT.",
+    "typeDataTitle": "Dati tecnici",
+    "typeDataText": "Potenza, carico rimorchiabile, carico sul tetto, pneumatici ammessi e CO2 – automaticamente dai dati del tipo dell'Ufficio federale delle strade.",
+    "dossierTitle": "Dossier di vendita",
+    "dossierText": "Dati della licenza, collaudo, libretto di servizio e pneumatici in un dossier chiaro – da stampare o da condividere con link e codice QR con chi è interessato.",
+    "householdTitle": "Condividere in famiglia",
+    "householdText": "Condividi i veicoli con la famiglia o con chi vive con te: tutti vedono i dati e registrano rifornimenti, costi e manutenzione.",
+    "receiptsTitle": "Leggere le ricevute",
+    "receiptsText": "Fotografa una ricevuta, una polizza assicurativa o una convocazione al collaudo: importo, data e scadenze vengono proposti.",
+    "taxTitle": "Imposta di circolazione",
+    "taxText": "L'imposta stimata del tuo cantone direttamente sul veicolo, calcolata dai dati della licenza di circolazione.",
+    "calendarTitle": "Abbonamento al calendario",
+    "calendarText": "Tutte le scadenze in abbonamento nel calendario Apple, Google o Outlook – sempre aggiornate.",
+    "importTitle": "Importazione da tabelle",
+    "importText": "Riprendi il registro carburante e i costi da un file CSV o da un'altra app."
   },
   "pricing": {
     "title": "Prezzi",
@@ -193,8 +207,8 @@
     "allReminders": "Tutti i promemoria (e-mail e push)",
     "costsFuel": "Costi e registro carburante",
     "csvExport": "Esportazione dati (CSV/JSON)",
-    "pdfExport": "Dossier veicolo PDF (prossimamente)",
-    "shareLinks": "Link di condivisione per vendita e garage (prossimamente)",
+    "pdfExport": "Dossier di vendita da stampare o in PDF",
+    "shareLinks": "Link di condivisione con codice QR per chi è interessato all'acquisto",
     "prioritySupport": "Supporto prioritario",
     "ctaFree": "Inizia gratis",
     "ctaPaid": "Scegli {plan}",
@@ -1105,7 +1119,8 @@
     "warnTreadLow": "Battistrada di {tread} mm: il TCS consiglia di sostituire a partire da {recommended} mm.",
     "warnAgeReplace": "{years} anni: dagli 8 anni si consiglia la sostituzione, anche con battistrada sufficiente, perché la gomma si indurisce.",
     "warnAgeCheck": "{years} anni: fai controllare eventuali crepe al prossimo cambio.",
-    "tiresNote": "Il minimo legale è di 1,6 mm. Il TCS consiglia di sostituire i pneumatici estivi da 3 mm e quelli invernali da 4 mm."
+    "tiresNote": "Il minimo legale è di 1,6 mm. Il TCS consiglia di sostituire i pneumatici estivi da 3 mm e quelli invernali da 4 mm.",
+    "sizeHintApproved": "Indicata sul fianco del pneumatico. Ammesse secondo l'approvazione del tipo: {sizes}"
   },
   "leasing": {
     "title": "Chilometri del leasing",
@@ -1225,7 +1240,8 @@
     "cardNoCanton": "Senza cantone della targa (campo 15) non possiamo stimare l'imposta.",
     "cardAdjust": "Affinare nel calcolatore",
     "cardOpen": "Apri il calcolatore",
-    "firstYearPlaceholder": "p. es. 2019"
+    "firstYearPlaceholder": "p. es. 2019",
+    "cardCo2": "Con {co2} g/km di CO2 secondo i dati del tipo dell'USTRA."
   },
   "docRead": {
     "reading": "Lettura in corso…",
@@ -1402,5 +1418,60 @@
       "plan": "Il piano del proprietario non include più la condivisione in famiglia.",
       "limit": "Tutti i posti per questo veicolo sono occupati."
     }
+  },
+  "typeData": {
+    "title": "Dati tecnici",
+    "approval": "Approvazione del tipo {number}",
+    "approvedOn": "rilasciata il {date}",
+    "missing": "L'USTRA non ha pubblicato dati per l'approvazione del tipo {number}. Il numero nel campo 24 è corretto?",
+    "error": "I dati del tipo dell'USTRA non sono raggiungibili al momento. Riprova più tardi.",
+    "powerValue": "{kw} kW ({ps} CV)",
+    "atRpm": "a {rpm} giri/min",
+    "drive": {
+      "front": "Trazione anteriore",
+      "rear": "Trazione posteriore",
+      "all": "Trazione integrale"
+    },
+    "groups": {
+      "engine": "Motore e prestazioni",
+      "consumption": "Consumo e CO2 ({cycle})",
+      "weights": "Pesi e carichi",
+      "dimensions": "Dimensioni",
+      "tires": "Pneumatici e cerchi secondo l'approvazione del tipo"
+    },
+    "cycle": {
+      "wltp": "WLTP",
+      "nedc": "NEDC"
+    },
+    "labels": {
+      "displacement": "Cilindrata",
+      "power": "Potenza",
+      "torque": "Coppia",
+      "cylinders": "Cilindri",
+      "maxSpeed": "Velocità massima",
+      "drive": "Trazione",
+      "fuel": "Carburante",
+      "electric": "Elettricità",
+      "co2": "Emissioni di CO2",
+      "range": "Autonomia elettrica",
+      "massRunning": "Massa in ordine di marcia",
+      "massEmpty": "Peso a vuoto",
+      "maxLaden": "Peso totale (tecnico)",
+      "towBraked": "Carico rimorchiabile frenato",
+      "towUnbraked": "Carico rimorchiabile non frenato",
+      "couplingLoad": "Carico d'appoggio",
+      "roofLoad": "Carico sul tetto",
+      "length": "Lunghezza",
+      "width": "Larghezza",
+      "height": "Altezza",
+      "wheelbase": "Passo",
+      "seats": "Posti a sedere",
+      "doors": "Porte",
+      "category": "Categoria del veicolo"
+    },
+    "rim": "Cerchio {rim}",
+    "tiresHint": "Per altre misure verifica con il garage o con l'ufficio della circolazione se serve un'iscrizione nella licenza di circolazione.",
+    "note": "I dati valgono per il tipo di veicolo, gli intervalli comprendono più varianti. Per il tuo veicolo fanno stato la licenza di circolazione e le eventuali iscrizioni.",
+    "source": "Fonte: Ufficio federale delle strade USTRA, <link>dati di approvazione del tipo (open data)</link>, consultati il {date}."
   }
 }

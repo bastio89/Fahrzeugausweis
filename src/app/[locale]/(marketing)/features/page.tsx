@@ -49,10 +49,6 @@ export default async function FeaturesPage({ params }: PageProps<"/[locale]/feat
             </section>
           ))}
         </div>
-        <section className="mt-5 rounded-[1.75rem] bg-night-900 p-6 text-white sm:p-8">
-          <h2 className="text-lg font-semibold tracking-[-0.015em]">{t("comingTitle")}</h2>
-          <p className="mt-2 max-w-3xl leading-relaxed text-white/70">{t("comingText")}</p>
-        </section>
         <div className="mt-12 pb-8 text-center">
           <Link href="/register" className={buttonClasses("primary", "lg")}>
             {nav("register")}

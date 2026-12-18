@@ -136,10 +136,12 @@ export function normalizeTypeApproval(raw: unknown): string | null {
   return s.toUpperCase().replace(/\s+/g, " ");
 }
 
-/** Swiss type approval numbers (e.g. "3AA2 32", "1VB4 12 M") or IVI/IVIX. */
+/** Swiss type approval numbers (e.g. "3AA2 32", "1VB4 12 M", "AXK1 25") or IVI/IVIX. */
 export function isValidTypeApproval(value: string | null): boolean {
   if (!value) return false;
   if (/^IVIX?$/.test(value)) return true;
+  // Newer approvals start with three letters.
+  if (/^[A-Z]{3}[0-9]{3}M?$/.test(value.replace(/\s/g, ""))) return true;
   return /^[0-9][A-Z0-9]{2,4}(\s?[A-Z0-9]{1,4}){0,2}(\s?M)?$/.test(value);
 }
 

@@ -16,6 +16,8 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Input } from "@/components/ui/form";
 import { StatTile } from "@/components/logbook/stat-tile";
 import { ServiceForm, TireForm } from "@/components/service/service-forms";
+import { cachedTypeData } from "@/lib/type-data/service";
+import { approvedTireSizes } from "@/lib/type-data/astra";
 import { aiMode } from "@/lib/scan";
 import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
@@ -44,7 +46,14 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/app/v
   const t = await getTranslations("service");
   const c = await getTranslations("common");
 
-  const [entries, tires, lastKm] = await Promise.all([listServiceEntries(v.userId, v.id), listTireSets(v.userId, v.id), latestOdometer(v.id)]);
+  // Tyre size suggestions come from the type data the overview already loaded (no request to ASTRA here).
+  const [entries, tires, lastKm, typeData] = await Promise.all([
+    listServiceEntries(v.userId, v.id),
+    listTireSets(v.userId, v.id),
+    latestOdometer(v.id),
+    cachedTypeData(v.typeApproval, locale),
+  ]);
+  const tireSizes = approvedTireSizes(typeData);
   const today = todayIso();
   const lastService = entries.find((e) => e.kind === "service");
   const mounted = tires.find((x) => x.mounted);
@@ -215,7 +224,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/app/v
               {t("addTire")}
             </summary>
             <div className="border-t border-ink-100 px-4 py-4">
-              <TireForm vehicleId={v.id} />
+              <TireForm vehicleId={v.id} sizes={tireSizes} />
             </div>
           </details>
           <p className="text-xs text-ink-500">{t("tiresNote")}</p>

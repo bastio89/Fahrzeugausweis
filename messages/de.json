@@ -146,7 +146,7 @@
   },
   "features": {
     "title": "Funktionen",
-    "subtitle": "Alles, was du für die Verwaltung deiner Fahrzeuge brauchst – heute und in Zukunft.",
+    "subtitle": "Alles, was du für die Verwaltung deiner Fahrzeuge brauchst.",
     "scanTitle": "Ausweis-Scan",
     "scanText": "Foto aufnehmen oder hochladen, Felder automatisch erkennen lassen, Werte in der Prüfmaske bestätigen.",
     "garageTitle": "Digitale Garage",
@@ -170,9 +170,23 @@
     "pwaTitle": "Wie eine App",
     "pwaText": "Auf dem Handy-Startbildschirm installierbar, mit Kamera und Push-Nachrichten – ohne App Store.",
     "toolsTitle": "Gratis-Tools",
-    "toolsText": "MFK-Rechner und kW-PS-Umrechner – ohne Konto nutzbar.",
-    "comingTitle": "Demnächst",
-    "comingText": "Belege automatisch auslesen, technische Daten über die Typengenehmigung, Motorfahrzeugsteuer pro Kanton, Teilen-Link und PDF-Dossier für den Verkauf."
+    "toolsText": "MFK-Rechner, Steuerrechner und kW-PS-Umrechner – ohne Konto nutzbar.",
+    "serviceTitle": "Servicebuch und Reifen",
+    "serviceText": "Service, Reparaturen und Reifenwechsel mit Kilometerstand festhalten, Reifensätze mit Lagerort, Profiltiefe und DOT verwalten.",
+    "typeDataTitle": "Technische Daten",
+    "typeDataText": "Leistung, Anhängelast, Dachlast, zulässige Reifen und CO2 – automatisch aus den Typendaten des Bundesamts für Strassen.",
+    "dossierTitle": "Verkaufsdossier",
+    "dossierText": "Ausweisdaten, MFK, Servicebuch und Reifen als übersichtliches Dossier – zum Drucken oder per Link und QR-Code für Kaufinteressierte.",
+    "householdTitle": "Im Haushalt teilen",
+    "householdText": "Fahrzeuge mit Familie oder Mitbewohnenden teilen: Alle sehen die Daten und erfassen Tankfüllungen, Kosten und Service.",
+    "receiptsTitle": "Belege auslesen",
+    "receiptsText": "Quittung, Versicherungspolice oder MFK-Aufgebot fotografieren: Betrag, Datum und Termine werden vorgeschlagen.",
+    "taxTitle": "Motorfahrzeugsteuer",
+    "taxText": "Die geschätzte Steuer deines Kantons direkt beim Fahrzeug, berechnet aus den Ausweisdaten.",
+    "calendarTitle": "Kalender-Abo",
+    "calendarText": "Alle Termine als Abo im Apple-, Google- oder Outlook-Kalender – immer aktuell.",
+    "importTitle": "Import aus Tabellen",
+    "importText": "Tankbuch und Kosten aus einer CSV-Datei oder einer anderen App übernehmen."
   },
   "pricing": {
     "title": "Preise",
@@ -193,8 +207,8 @@
     "allReminders": "Alle Erinnerungen (E-Mail und Push)",
     "costsFuel": "Kosten und Tankbuch",
     "csvExport": "Datenexport (CSV/JSON)",
-    "pdfExport": "PDF-Fahrzeugdossier (demnächst)",
-    "shareLinks": "Teilen-Link für Verkauf und Garage (demnächst)",
+    "pdfExport": "Verkaufsdossier zum Drucken oder als PDF",
+    "shareLinks": "Teilen-Link mit QR-Code für Kaufinteressierte",
     "prioritySupport": "Priorisierter Support",
     "ctaFree": "Gratis starten",
     "ctaPaid": "{plan} wählen",
@@ -1105,7 +1119,8 @@
     "warnTreadLow": "Profil {tread} mm: Der TCS empfiehlt, ab {recommended} mm zu ersetzen.",
     "warnAgeReplace": "{years} Jahre alt: Ab 8 Jahren wird Ersatz empfohlen, auch mit genug Profil, weil der Gummi aushärtet.",
     "warnAgeCheck": "{years} Jahre alt: beim nächsten Wechsel auf Risse prüfen lassen.",
-    "tiresNote": "Gesetzlich gelten 1.6 mm Profil. Der TCS empfiehlt, Sommerreifen ab 3 mm und Winterreifen ab 4 mm zu ersetzen."
+    "tiresNote": "Gesetzlich gelten 1.6 mm Profil. Der TCS empfiehlt, Sommerreifen ab 3 mm und Winterreifen ab 4 mm zu ersetzen.",
+    "sizeHintApproved": "Steht auf der Reifenflanke. Zulässig laut Typengenehmigung: {sizes}"
   },
   "leasing": {
     "title": "Leasing-Kilometer",
@@ -1225,7 +1240,8 @@
     "cardNoCanton": "Ohne Kanton im Kontrollschild (Feld 15) können wir die Steuer nicht schätzen.",
     "cardAdjust": "Im Steuerrechner genauer rechnen",
     "cardOpen": "Zum Steuerrechner",
-    "firstYearPlaceholder": "z. B. 2019"
+    "firstYearPlaceholder": "z. B. 2019",
+    "cardCo2": "Mit {co2} g/km CO2 aus den Typendaten des ASTRA."
   },
   "docRead": {
     "reading": "Wird gelesen …",
@@ -1402,5 +1418,60 @@
       "plan": "Der Plan des Besitzers enthält das Teilen im Haushalt nicht mehr.",
       "limit": "Alle Plätze für dieses Fahrzeug sind belegt."
     }
+  },
+  "typeData": {
+    "title": "Technische Daten",
+    "approval": "Typengenehmigung {number}",
+    "approvedOn": "erteilt am {date}",
+    "missing": "Zur Typengenehmigung {number} hat das ASTRA keine Daten veröffentlicht. Stimmt die Nummer in Feld 24?",
+    "error": "Die Typendaten des ASTRA sind gerade nicht erreichbar. Versuch es später nochmals.",
+    "powerValue": "{kw} kW ({ps} PS)",
+    "atRpm": "bei {rpm}/min",
+    "drive": {
+      "front": "Vorderradantrieb",
+      "rear": "Hinterradantrieb",
+      "all": "Allradantrieb"
+    },
+    "groups": {
+      "engine": "Motor und Fahrleistung",
+      "consumption": "Verbrauch und CO2 ({cycle})",
+      "weights": "Gewichte und Lasten",
+      "dimensions": "Abmessungen",
+      "tires": "Reifen und Felgen laut Typengenehmigung"
+    },
+    "cycle": {
+      "wltp": "WLTP",
+      "nedc": "NEFZ"
+    },
+    "labels": {
+      "displacement": "Hubraum",
+      "power": "Leistung",
+      "torque": "Drehmoment",
+      "cylinders": "Zylinder",
+      "maxSpeed": "Höchstgeschwindigkeit",
+      "drive": "Antrieb",
+      "fuel": "Treibstoff",
+      "electric": "Strom",
+      "co2": "CO2-Ausstoss",
+      "range": "Elektrische Reichweite",
+      "massRunning": "Masse fahrbereit",
+      "massEmpty": "Leergewicht",
+      "maxLaden": "Gesamtgewicht (technisch)",
+      "towBraked": "Anhängelast gebremst",
+      "towUnbraked": "Anhängelast ungebremst",
+      "couplingLoad": "Stützlast",
+      "roofLoad": "Dachlast",
+      "length": "Länge",
+      "width": "Breite",
+      "height": "Höhe",
+      "wheelbase": "Radstand",
+      "seats": "Sitzplätze",
+      "doors": "Türen",
+      "category": "Fahrzeugklasse"
+    },
+    "rim": "Felge {rim}",
+    "tiresHint": "Für andere Grössen klärst du am besten mit der Garage oder dem Strassenverkehrsamt, ob eine Eintragung im Fahrzeugausweis nötig ist.",
+    "note": "Die Angaben gelten für den Fahrzeugtyp, Bereiche umfassen mehrere Varianten. Massgebend für dein Fahrzeug sind der Fahrzeugausweis und allfällige Eintragungen.",
+    "source": "Quelle: Bundesamt für Strassen ASTRA, <link>Typengenehmigungsdaten (Open Data)</link>, abgerufen am {date}."
   }
 }
