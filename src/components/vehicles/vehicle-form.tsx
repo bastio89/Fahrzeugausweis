@@ -58,7 +58,7 @@ export function VehicleForm({
         </Alert>
       )}
       <Card>
-        <CardContent className="grid gap-4 sm:grid-cols-3">
+        <CardContent className="field-grid grid gap-x-4 sm:grid-cols-3">
           <Field label={t("nickname")} htmlFor="nickname">
             <Input id="nickname" name="nickname" maxLength={80} defaultValue={extras.nickname} />
           </Field>
@@ -97,7 +97,7 @@ export function VehicleForm({
         <CardHeader>
           <CardTitle>{t("datesTitle")}</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
+        <CardContent className="field-grid grid gap-x-4 sm:grid-cols-2">
           <Field label={t("nextInspectionDate")} htmlFor="nextInspectionDate" hint={t("nextInspectionHint")}>
             <Input id="nextInspectionDate" name="nextInspectionDate" type="date" defaultValue={extras.nextInspectionDate} />
           </Field>
@@ -112,11 +112,11 @@ export function VehicleForm({
           <CardTitle>{t("insuranceTitle")}</CardTitle>
           <CardDescription>{t("insuranceIntro")}</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field label={t("insuranceCompany")} htmlFor="insuranceCompany">
+        <CardContent className="field-grid grid grid-cols-2 gap-x-4 sm:grid-cols-4">
+          <Field label={t("insuranceCompany")} htmlFor="insuranceCompany" className="col-span-2">
             <Input id="insuranceCompany" name="insuranceCompany" maxLength={120} defaultValue={extras.insuranceCompany} />
           </Field>
-          <Field label={t("insuranceCoverage")} htmlFor="insuranceCoverage">
+          <Field label={t("insuranceCoverage")} htmlFor="insuranceCoverage" className="col-span-2">
             <Select id="insuranceCoverage" name="insuranceCoverage" defaultValue={extras.insuranceCoverage}>
               <option value="">–</option>
               {INSURANCE_COVERAGES.map((v) => (
@@ -129,6 +129,7 @@ export function VehicleForm({
           <Field
             label={t("insurancePremium")}
             htmlFor="insurancePremiumChf"
+            className="col-span-2"
             error={state.extrasErrors?.includes("insurancePremiumChf") ? t("insurancePremiumInvalid") : undefined}
             hint={
               premiumSuggestion !== null && !extras.insurancePremiumChf ? (
@@ -159,21 +160,19 @@ export function VehicleForm({
               defaultValue={extras.insurancePremiumChf}
             />
           </Field>
-          <div className="grid grid-cols-2 gap-4">
-            <Field label={t("insuranceRenewalDate")} htmlFor="insuranceRenewalDate">
-              <Input id="insuranceRenewalDate" name="insuranceRenewalDate" type="date" defaultValue={extras.insuranceRenewalDate} />
-            </Field>
-            <Field label={t("insuranceNoticeMonths")} htmlFor="insuranceNoticeMonths">
-              <Input
-                id="insuranceNoticeMonths"
-                name="insuranceNoticeMonths"
-                type="number"
-                min={0}
-                max={24}
-                defaultValue={extras.insuranceNoticeMonths || "3"}
-              />
-            </Field>
-          </div>
+          <Field label={t("insuranceRenewalDate")} htmlFor="insuranceRenewalDate">
+            <Input id="insuranceRenewalDate" name="insuranceRenewalDate" type="date" defaultValue={extras.insuranceRenewalDate} />
+          </Field>
+          <Field label={t("insuranceNoticeMonths")} htmlFor="insuranceNoticeMonths">
+            <Input
+              id="insuranceNoticeMonths"
+              name="insuranceNoticeMonths"
+              type="number"
+              min={0}
+              max={24}
+              defaultValue={extras.insuranceNoticeMonths || "3"}
+            />
+          </Field>
         </CardContent>
       </Card>
 

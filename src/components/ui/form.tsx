@@ -14,7 +14,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
 
 export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(fieldBase, "h-11 pr-9", className)} {...props}>
+    <select className={cn(fieldBase, "select-chevron h-11 pr-9", className)} {...props}>
       {children}
     </select>
   );

@@ -119,6 +119,42 @@ body {
   }
 }
 
+/* ---------- Dropdowns ----------
+ * Chrome draws its own arrow tight against the border, off from where Safari and Firefox put it.
+ * Every browser gets the same chevron instead, set in from the edge and centred in the field.
+ */
+@utility select-chevron {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7587' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem 1rem;
+}
+
+/* ---------- Form grids ----------
+ * Fields side by side keep their inputs in one line, even when one label wraps to two lines:
+ * every field spans three rows of the grid (label, input, hint) that the whole line shares, and
+ * a label sits right above its input. The space between lines comes from the fields themselves,
+ * so a line without hints is no taller than before; the grid takes the last line's space back.
+ * Only for grids whose children are all <Field>s.
+ */
+@utility field-grid {
+  row-gap: 0;
+  margin-bottom: -1rem;
+
+  & > * {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    padding-bottom: 1rem;
+  }
+
+  & > * > label {
+    align-self: end;
+  }
+}
+
 /* ---------- Typography: tracking and leading follow the size ---------- */
 
 @utility text-display {
