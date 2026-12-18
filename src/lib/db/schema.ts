@@ -425,6 +425,33 @@ export const calendarFeed = pgTable("calendar_feed", {
   lastFetchedAt: timestamp({ withTimezone: true }),
 });
 
+/**
+ * Secret link to a vehicle's sale dossier (one per vehicle). Like the calendar link, the token
+ * is the only credential and is stored as is; it expires and can be replaced or deleted.
+ */
+export const shareLink = pgTable(
+  "share_link",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .unique()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    token: text().notNull().unique(),
+    showIdentifiers: boolean().notNull().default(false), // Stammnummer and VIN
+    showPhoto: boolean().notNull().default(false),
+    note: text(), // e.g. price and contact, written by the owner
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    viewCount: integer().notNull().default(0),
+    lastViewedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
 export const emailOutbox = pgTable("email_outbox", {
   id: uuid().primaryKey().defaultRandom(),
   to: text().notNull(),

@@ -396,6 +396,10 @@ html:has(#mobile-menu:not([hidden])) .site-header {
   }
 }
 
+@page {
+  margin: 14mm;
+}
+
 /* Inputs filled from a photo (document reader) until the user edits them again. */
 @layer utilities {
   [data-filled="true"]:not(:focus) {

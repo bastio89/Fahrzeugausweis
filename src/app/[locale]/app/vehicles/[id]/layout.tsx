@@ -20,13 +20,13 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
 
   return (
     <div className="space-y-6">
-      <nav>
+      <nav className="no-print">
         <Link href="/app/vehicles" className="pressable -ml-2 inline-flex h-9 items-center gap-0.5 rounded-full pr-3 pl-1.5 text-[0.9375rem] font-medium text-brand-700 hover:bg-brand-50">
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           {t("listTitle")}
         </Link>
       </nav>
-      <div className="overflow-hidden rounded-[2rem] border border-ink-200/60 bg-white shadow-soft sm:flex">
+      <div className="no-print overflow-hidden rounded-[2rem] border border-ink-200/60 bg-white shadow-soft sm:flex">
         {v.photoKey && <VehiclePhoto photoKey={v.photoKey} className="aspect-[16/9] sm:aspect-auto sm:min-h-56 sm:w-[46%]" />}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">

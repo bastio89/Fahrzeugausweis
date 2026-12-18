@@ -39,7 +39,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
   const initials = initialsOf(user.name);
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-ink-50 lg:pl-[17rem]">
+    <div className="flex min-h-full flex-1 flex-col bg-ink-50 lg:pl-[17rem] print:bg-white print:pl-0">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[17rem] flex-col border-r border-ink-200/70 bg-ink-100/70 px-3.5 pt-5 pb-4 lg:flex no-print">
         <Link href="/app" aria-label="Home" className="pressable mb-6 self-start rounded-xl px-2">
@@ -69,7 +69,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
         </div>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-14">
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-14 print:max-w-none print:p-0">
         {children}
       </main>
       <BottomNav />

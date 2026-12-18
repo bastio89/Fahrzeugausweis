@@ -11,6 +11,7 @@ const tabs = [
   { key: "fuel", path: "/fuel" },
   { key: "service", path: "/service" },
   { key: "reminders", path: "/reminders" },
+  { key: "dossier", path: "/dossier" },
 ] as const;
 
 export function VehicleTabs({ vehicleId }: { vehicleId: string }) {
@@ -18,7 +19,7 @@ export function VehicleTabs({ vehicleId }: { vehicleId: string }) {
   const pathname = usePathname();
   const base = `/app/vehicles/${vehicleId}`;
   return (
-    <nav aria-label="Vehicle" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <nav aria-label="Vehicle" className="no-print no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul className="inline-flex min-w-max gap-1 rounded-full bg-ink-900/[0.05] p-1">
         {tabs.map((tab) => {
           const href = `${base}${tab.path}`;
