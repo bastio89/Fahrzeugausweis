@@ -10,6 +10,7 @@ const tabs = [
   { key: "costs", path: "/costs" },
   { key: "fuel", path: "/fuel" },
   { key: "reminders", path: "/reminders" },
+  { key: "dossier", path: "/dossier" },
 ] as const;
 
 export function VehicleTabs({ vehicleId }: { vehicleId: string }) {

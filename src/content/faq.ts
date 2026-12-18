@@ -105,6 +105,20 @@ export const FAQ: FaqItem[] = [
     },
   },
   {
+    id: "dossier",
+    category: "app",
+    q: {
+      de: "Kann ich für den Verkauf ein Fahrzeugdossier erstellen?",
+      fr: "Puis-je créer un dossier du véhicule pour la vente ?",
+      it: "Posso creare un dossier del veicolo per la vendita?",
+    },
+    a: {
+      de: "Ja, ab Plus. Im Fahrzeug unter «Dossier» erfasst du Preis, Beschreibung und Kontakt und wählst, was sichtbar ist. Daraus entsteht ein PDF im Stil eines Inserats und auf Wunsch ein Teilen-Link mit QR-Code, den Interessierte ohne Konto öffnen können. Kontrollschild, Stammnummer, VIN und Kosten sind zu Beginn ausgeblendet, Halterdaten und Versicherung erscheinen nie. Den Link kannst du jederzeit neu erzeugen oder abschalten.",
+      fr: "Oui, dès Plus. Dans le véhicule, sous « Dossier », vous saisissez le prix, la description et le contact et choisissez ce qui est visible. Vous obtenez un PDF présenté comme une annonce et, si vous le souhaitez, un lien de partage avec code QR que les personnes intéressées peuvent ouvrir sans compte. Plaque, numéro matricule, VIN et coûts sont masqués au départ ; les données du détenteur et l'assurance n'apparaissent jamais. Vous pouvez renouveler ou désactiver le lien à tout moment.",
+      it: "Sì, da Plus. Nel veicolo, alla voce «Dossier», inserisci prezzo, descrizione e contatto e scegli cosa è visibile. Ne risulta un PDF impaginato come un annuncio e, se vuoi, un link di condivisione con codice QR che gli interessati possono aprire senza account. Targa, numero di matricola, VIN e costi sono nascosti all'inizio; i dati del detentore e l'assicurazione non compaiono mai. Puoi rinnovare o disattivare il link in qualsiasi momento.",
+    },
+  },
+  {
     id: "holder-data",
     category: "privacy",
     q: {

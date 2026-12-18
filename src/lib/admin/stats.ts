@@ -185,8 +185,8 @@ export async function latestUsers(limit = 20): Promise<AdminUserRow[]> {
 }
 
 export async function latestContactMessages(limit = 10) {
-  const rows = await db.execute<{ id: string; name: string; email: string; message: string; created_at: Date }>(sql`
-    select id, name, email, message, created_at from contact_message order by created_at desc limit ${limit}`);
+  const rows = await db.execute<{ id: string; name: string; email: string; message: string; plan: string | null; priority: boolean; created_at: Date }>(sql`
+    select id, name, email, message, plan, priority, created_at from contact_message order by created_at desc limit ${limit}`);
   return rows.map((r) => ({ ...r, createdAt: new Date(r.created_at) }));
 }
 

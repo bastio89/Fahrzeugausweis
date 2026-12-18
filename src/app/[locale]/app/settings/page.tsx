@@ -13,6 +13,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { PushToggle } from "@/components/reminders/push-toggle";
 import { isPushConfigured } from "@/lib/push";
 import { BillingSection, billingParams } from "./billing-section";
+import { getLimits } from "@/lib/limits";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/settings">): Promise<Metadata> {
   const { locale } = await params;
@@ -26,6 +27,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   setRequestLocale(locale);
   const user = await requireUser(locale);
   const t = await getTranslations("settings");
+  const { limits } = await getLimits(user.id);
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -94,6 +96,21 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           </CardContent>
         </Card>
       )}
+
+      <Card id="support">
+        <CardHeader>
+          <CardTitle>{t("support")}</CardTitle>
+          <CardDescription>{limits.prioritySupport ? t("supportPriority") : t("supportText")}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-3">
+          <Link href="/contact" className={buttonClasses("outline", "md")}>
+            {t("supportContact")}
+          </Link>
+          <Link href="/faq" className={buttonClasses("ghost", "md")}>
+            {t("supportFaq")}
+          </Link>
+        </CardContent>
+      </Card>
 
       <Card id="data">
         <CardHeader>

@@ -12,6 +12,7 @@ import { BarList } from "@/components/charts/bar-list";
 import { adminOverview, latestContactMessages, latestUsers, scanStats, systemStatus } from "@/lib/admin/stats";
 import { offerStats } from "@/lib/offers/stats";
 import { buttonClasses } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { REGISTRATION_FIELDS, type Localized } from "@/lib/registration/fields";
 import { formatBytes, formatChf, formatDate, formatNumber, localeTag } from "@/lib/utils";
 
@@ -422,11 +423,17 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
           {messages.length ? (
             <ul className="space-y-4" data-testid="admin-messages">
               {messages.map((m) => (
-                <li key={m.id} className="border-b border-ink-100 pb-4 last:border-0 last:pb-0">
-                  <p className="text-sm font-medium text-ink-900">
-                    {m.name} · <a className="text-brand-700 hover:underline" href={`mailto:${m.email}`}>{m.email}</a>
+                <li key={m.id} className="border-b border-ink-100 pb-4 last:border-0 last:pb-0" data-priority={m.priority ? "true" : undefined}>
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink-900">
+                    {m.priority && <Badge tone="warning">{t("messagePriority")}</Badge>}
+                    <span>
+                      {m.name} · <a className="text-brand-700 hover:underline" href={`mailto:${m.email}`}>{m.email}</a>
+                    </span>
                   </p>
-                  <p className="text-xs text-ink-500">{formatDate(m.createdAt, locale)}</p>
+                  <p className="text-xs text-ink-500">
+                    {formatDate(m.createdAt, locale)}
+                    {m.plan && ` · ${t("messagePlan", { plan: m.plan })}`}
+                  </p>
                   <p className="mt-1 whitespace-pre-line break-words text-sm text-ink-700">{m.message}</p>
                 </li>
               ))}

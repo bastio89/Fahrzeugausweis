@@ -142,7 +142,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 - **Beleg-OCR:** Tankquittungen und Werkstattrechnungen werden automatisch zu Kosteneinträgen.
 - **Anreicherung über die Typengenehmigung** (Feld 24) mit ASTRA-Open-Data: Treibstoff, Abmessungen, Verbrauch, CO₂ und Reifen, soweit vorhanden.
 - **Motorfahrzeugsteuer-Rechner pro Kanton:** zuerst die grossen Kantone (ZH, BE, VD, AG, SG, GE, LU, TI), dann alle 26. Regeln als versionierte Datentabellen.
-- **Teilen-Link und QR-Code** mit Sichtbarkeitssteuerung (für Verkauf oder Garage) und **PDF-Fahrzeugdossier** (z. B. für den Occasionsverkauf).
+- **Teilen-Link und QR-Code** mit Sichtbarkeitssteuerung (für Verkauf oder Garage) und **PDF-Fahrzeugdossier** (z. B. für den Occasionsverkauf). Umgesetzt am 18.12.2026, siehe Abschnitt 16.
 - **Reifenverwaltung** (Sommer/Winter, DOT-Alter, Profiltiefe, Einlagerungsort).
 - **CSV-Import und -Export** (Tankbuch).
 - **Code-Erklärer** für Feld 14 (Auflagen und Codes der Behörde). Dafür ist Recherche nötig.
@@ -510,6 +510,21 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | M8 | ✅ | Admin-Dashboard, Health-Check, Aufräum-Cron mit Löschfristen, Fehlermeldungen per Webhook, Seed-Daten, Test des Gesamtablaufs, Deployment-Anleitung |
 | MVP-Beta | ⏳ | Noch nicht deployt. Wartet auf deine Freigabe und die Zugangsdaten (KI-Anbieter, Stripe, SMTP, Domain). |
 
+### V1-Funktionen
+
+| Funktion | Stand | Inhalt |
+|---|---|---|
+| PDF-Fahrzeugdossier | ✅ 18.12.2026 | Ab Plus. Aufbau wie ein Inserat bei AutoScout24 oder mobile.de: Titel und Preis, Foto, Kontakt, QR-Code, Eckdaten (Kilometer, 1. Inverkehrsetzung, Leistung, Treibstoff, nächste MFK), Beschreibung, technische Daten aus dem Ausweis, Verbrauch aus dem Tankbuch, MFK und Service, Belege (nur Titel und Datum), Kilometerverlauf, optional Kosten. In DE/FR/IT. Erzeugt mit `@react-pdf/renderer` (`src/lib/listing/pdf.tsx`). |
+| Teilen-Link und QR-Code | ✅ 18.12.2026 | Ab Plus. Öffentliche Seite `/v/<token>` (32 Zeichen, zufällig) mit denselben Abschnitten, PDF-Download, Anrufen und E-Mail. `noindex`, Aufrufzähler ohne IP, Link neu erzeugen oder abschalten, Audit-Einträge. Ohne Plus oder Pro ist der Link pausiert und kommt mit einem Upgrade zurück. |
+| Sichtbarkeit | ✅ | Pro Fahrzeug wählbar: Foto, Kilometerstand, MFK und Service, Verbrauch, Kosten mit Beträgen, Kontrollschild, Stammnummer und VIN. Die letzten drei und die Kosten sind zu Beginn aus. Halterdaten, Versicherung und Dateien sind nie sichtbar. |
+| Priorisierter Support (Pro) | ✅ 18.12.2026 | Das Kontaktformular erkennt angemeldete Nutzer, füllt Name und E-Mail vor und speichert Konto und Plan. Pro-Anfragen tragen im Betreff `[Priorität · Pro]` und im Admin-Bereich das Abzeichen «Priorität». Einstellungen haben eine Karte «Hilfe und Support». |
+| Beleg-OCR | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| ASTRA-Anreicherung (Typengenehmigung) | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| Motorfahrzeugsteuer pro Kanton | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| Englisch, Reifenverwaltung, CSV-Import | ⏳ | Nicht angekündigt |
+
+Tests: `tests/e2e/dossier.spec.ts`, `tests/e2e/support.spec.ts`, `tests/unit/listing.test.ts`. Migration: `drizzle/0003_listing.sql`.
+
 ### Definition of Done
 
 | Kriterium | Stand |
@@ -539,6 +554,7 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | Queue für Erinnerungen | **Vercel Cron ohne Queue.** Der Versandstatus steht beim Termin. So wird derselbe Termin nicht mehrfach gemeldet. | Wie in Abschnitt 8 vorgesehen, ohne zusätzlichen Dienst |
 | Admin-Rechte | **`ADMIN_EMAILS` gilt erst nach bestätigter Adresse**, zusätzlich zur Rolle `admin` | Absicherung |
 | Scan nur über KI | **Zuerst Texterkennung im Browser (Tesseract), KI nur als Rückfall** (Abschnitt 7.7) | Datenschutz (Foto bleibt meist auf dem Gerät), Kosten, Betrieb ohne KI möglich |
+| PDF-Dossier | **Standardschrift Helvetica** im PDF, keine eingebettete Schrift. Zeichen ausserhalb von Windows-1252 erscheinen ohne Akzent (z. B. «ć» als «c»). | Kleine Dateien, keine Schriftdateien im Deployment; Deutsch, Französisch und Italienisch sind vollständig abgedeckt |
 
 ### Was nicht automatisch getestet ist
 

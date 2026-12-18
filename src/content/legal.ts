@@ -12,7 +12,7 @@ const L = (de: string, fr: string, it: string): Localized => ({ de, fr, it });
 
 export const PRIVACY: LegalDoc = {
   title: L("Datenschutzerklärung", "Déclaration de protection des données", "Informativa sulla protezione dei dati"),
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   sections: [
     {
       heading: L("1. Verantwortliche Stelle", "1. Responsable du traitement", "1. Titolare del trattamento"),
@@ -60,6 +60,11 @@ export const PRIVACY: LegalDoc = {
           "Contenuti che inserisci: documenti, costi, rifornimenti, chilometraggi, promemoria e note.",
         ),
         L(
+          "Angaben für einen Verkauf (ab Plus): Preis, Beschreibung, Kontaktangaben und deine Auswahl, welche Fahrzeugdaten im Dossier und hinter dem Teilen-Link sichtbar sind.",
+          "Indications pour une vente (dès Plus) : prix, description, coordonnées et votre choix des données du véhicule visibles dans le dossier et derrière le lien de partage.",
+          "Dati per una vendita (da Plus): prezzo, descrizione, dati di contatto e la tua scelta di quali dati del veicolo sono visibili nel dossier e dietro il link di condivisione.",
+        ),
+        L(
           "Technische Daten: IP-Adresse und Browserangaben in Sitzungs- und Server-Logs, zur Sicherheit und Fehlersuche.",
           "Données techniques : adresse IP et informations du navigateur dans les journaux de session et de serveur, pour la sécurité et le dépannage.",
           "Dati tecnici: indirizzo IP e informazioni sul browser nei log di sessione e del server, per sicurezza e risoluzione dei problemi.",
@@ -78,6 +83,16 @@ export const PRIVACY: LegalDoc = {
           "Wir verwenden die Daten, um die App bereitzustellen (Konto, Fahrzeugverwaltung, Texterkennung, Erinnerungen per E-Mail und Push), Abos abzurechnen, Partnerangebote anzuzeigen und Provisionen abzurechnen (Abschnitt 6), Anfragen zu beantworten, Missbrauch zu verhindern und die Erkennungsqualität zu messen (nur anhand von Korrekturstatistiken, ohne Inhalte weiterzugeben). Wir verkaufen keine Daten und verwenden keine Werbe-Tracker.",
           "Nous utilisons les données pour fournir l'app (compte, gestion des véhicules, reconnaissance du texte, rappels par e-mail et push), facturer les abonnements, afficher des offres de partenaires et décompter les commissions (section 6), répondre aux demandes, prévenir les abus et mesurer la qualité de la reconnaissance (uniquement à partir de statistiques de corrections, sans transmettre de contenus). Nous ne vendons pas de données et n'utilisons pas de traceurs publicitaires.",
           "Utilizziamo i dati per fornire l'app (account, gestione dei veicoli, riconoscimento del testo, promemoria via e-mail e push), fatturare gli abbonamenti, mostrare offerte dei partner e conteggiare le provvigioni (sezione 6), rispondere alle richieste, prevenire abusi e misurare la qualità del riconoscimento (solo tramite statistiche sulle correzioni, senza trasmettere contenuti). Non vendiamo dati e non utilizziamo tracker pubblicitari.",
+        ),
+        L(
+          "Erstellst du einen Teilen-Link, kann jede Person, die den Link kennt, die von dir freigegebenen Angaben ohne Konto ansehen und als PDF herunterladen. Kontrollschild, Stammnummer, Fahrgestellnummer und Kosten sind zu Beginn ausgeblendet; Halterdaten, Versicherungsdaten und die Dateien deiner Dokumente sind nie Teil davon. Wir zählen nur die Anzahl Aufrufe, ohne IP-Adresse oder Profil, und weisen Suchmaschinen an, die Seite nicht aufzunehmen. Du kannst den Link jederzeit ersetzen oder deaktivieren; ohne Plus- oder Pro-Plan ist er pausiert.",
+          "Si vous créez un lien de partage, toute personne qui connaît le lien peut consulter sans compte les indications que vous avez libérées et les télécharger en PDF. Plaques, numéro matricule, numéro de châssis et coûts sont masqués au départ ; les données du détenteur, les données d'assurance et les fichiers de vos documents n'en font jamais partie. Nous comptons uniquement le nombre de consultations, sans adresse IP ni profil, et demandons aux moteurs de recherche de ne pas indexer la page. Vous pouvez remplacer ou désactiver le lien à tout moment ; sans formule Plus ou Pro, il est suspendu.",
+          "Se crei un link di condivisione, chiunque conosca il link può vedere senza account i dati che hai reso visibili e scaricarli in PDF. Targa, numero di matricola, numero di telaio e costi sono nascosti all'inizio; i dati del detentore, i dati assicurativi e i file dei tuoi documenti non ne fanno mai parte. Contiamo solo il numero di visite, senza indirizzo IP né profilo, e chiediamo ai motori di ricerca di non indicizzare la pagina. Puoi sostituire o disattivare il link in qualsiasi momento; senza piano Plus o Pro è sospeso.",
+        ),
+        L(
+          "Sendest du eine Kontaktanfrage, während du angemeldet bist, verknüpfen wir sie mit deinem Konto und deinem Plan, damit wir Anfragen mit Pro-Plan bevorzugt bearbeiten können.",
+          "Si vous envoyez une demande de contact en étant connecté à votre compte, nous la relions à votre compte et à votre formule afin de traiter en priorité les demandes avec la formule Pro.",
+          "Se invii una richiesta di contatto mentre hai effettuato l'accesso, la colleghiamo al tuo account e al tuo piano, per trattare con priorità le richieste con piano Pro.",
         ),
       ],
     },
@@ -209,7 +224,7 @@ export const PRIVACY: LegalDoc = {
 
 export const TERMS: LegalDoc = {
   title: L("Allgemeine Geschäftsbedingungen", "Conditions générales", "Condizioni generali"),
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   sections: [
     {
       heading: L("1. Geltungsbereich", "1. Champ d'application", "1. Campo d'applicazione"),
@@ -293,6 +308,11 @@ export const TERMS: LegalDoc = {
           "Deine Daten und Dokumente gehören dir. Du räumst uns nur die Rechte ein, die nötig sind, um die App zu betreiben. Du darfst keine rechtswidrigen Inhalte hochladen.",
           "Vos données et documents vous appartiennent. Vous ne nous accordez que les droits nécessaires à l'exploitation de l'app. Vous ne pouvez pas télécharger de contenus illicites.",
           "I tuoi dati e documenti ti appartengono. Ci concedi solo i diritti necessari per gestire l'app. Non puoi caricare contenuti illeciti.",
+        ),
+        L(
+          "Mit dem Dossier und dem Teilen-Link machst du die von dir gewählten Angaben Dritten zugänglich. Für die Richtigkeit dieser Angaben und für den Verkauf selbst bist du verantwortlich; wir sind nicht Partei eines Kaufvertrags. Teile keine Daten anderer Personen ohne deren Einverständnis.",
+          "Avec le dossier et le lien de partage, vous rendez accessibles à des tiers les indications que vous avez choisies. Vous êtes responsable de leur exactitude et de la vente elle-même ; nous ne sommes pas partie à un contrat de vente. Ne partagez pas de données d'autres personnes sans leur accord.",
+          "Con il dossier e il link di condivisione rendi accessibili a terzi i dati che hai scelto. Sei responsabile della loro correttezza e della vendita stessa; non siamo parte di un contratto di compravendita. Non condividere dati di altre persone senza il loro consenso.",
         ),
       ],
     },
