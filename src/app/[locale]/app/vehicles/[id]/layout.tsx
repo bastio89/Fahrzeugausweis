@@ -6,7 +6,7 @@ import { getVehicle, plateText, vehicleName } from "@/lib/vehicles/service";
 import { Plate } from "@/components/vehicles/plate";
 import { VehicleTabs } from "@/components/vehicles/vehicle-tabs";
 import { PhotoUpload } from "@/components/vehicles/photo-upload";
-import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
+import { VehiclePhoto } from "@/components/vehicles/vehicle-photo";
 import { Link } from "@/i18n/navigation";
 
 export default async function VehicleLayout({ children, params }: LayoutProps<"/[locale]/app/vehicles/[id]">) {
@@ -27,7 +27,7 @@ export default async function VehicleLayout({ children, params }: LayoutProps<"/
         </Link>
       </nav>
       <div className="overflow-hidden rounded-[2rem] border border-ink-200/60 bg-white shadow-soft sm:flex">
-        <VehicleVisual photoKey={v.photoKey} type={v.vehicleType} priority className="aspect-[16/9] sm:aspect-auto sm:w-[46%] sm:min-h-56" />
+        {v.photoKey && <VehiclePhoto photoKey={v.photoKey} className="aspect-[16/9] sm:aspect-auto sm:min-h-56 sm:w-[46%]" />}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
             <span className="font-medium">{vt(v.vehicleType)}</span>

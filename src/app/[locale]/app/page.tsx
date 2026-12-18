@@ -5,16 +5,14 @@ import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { getLimits, scansThisMonth, storageUsed } from "@/lib/limits";
 import { listReminders } from "@/lib/reminders/service";
-import { listVehicles, nextMfk, plateText, vehicleName } from "@/lib/vehicles/service";
+import { listVehicles, vehicleName } from "@/lib/vehicles/service";
 import { formatBytes, formatChf, todayIso } from "@/lib/utils";
 import { costsByVehicleInYear } from "@/lib/costs/service";
 import { PageTitle } from "@/components/app/page-title";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plate } from "@/components/vehicles/plate";
-import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { ReminderItem } from "@/components/reminders/reminder-item";
-import { VehicleVisual } from "@/components/vehicles/vehicle-visual";
+import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { OffersConsentPrompt } from "@/components/offers/consent-prompt";
 import { offersEnabled } from "@/lib/offers/config";
@@ -125,27 +123,20 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-              <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
-                {vehicles.map((x, i) => (
-                  <li key={x.id} className="w-[82%] shrink-0 snap-center sm:w-auto">
-                    <Link
-                      href={`/app/vehicles/${x.id}`}
-                      className="pressable flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-200/60 bg-white shadow-soft hover:shadow-lift"
-                    >
-                      <VehicleVisual photoKey={x.photoKey} type={x.vehicleType} priority={i === 0} className="aspect-[16/10]" />
-                      <div className="flex flex-1 flex-col gap-3 p-5">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="min-w-0 truncate text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink-950">{vehicleName(x, v("unnamed"))}</p>
-                          <Plate text={plateText(x)} className="shrink-0 text-xs" />
-                        </div>
-                        <MfkBadge result={nextMfk(x)} locale={locale} />
-                        {costs.has(x.id) && (
-                          <p className="mt-auto text-xs text-ink-500">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4" data-testid="dashboard-vehicles">
+                {vehicles.map((x) => (
+                  <li key={x.id}>
+                    <VehicleCard
+                      vehicle={x}
+                      locale={locale}
+                      footer={
+                        costs.has(x.id) && (
+                          <>
                             {t("costsThisYear", { year })}: <span className="font-semibold text-ink-700">{formatChf(costs.get(x.id), locale)}</span>
-                          </p>
-                        )}
-                      </div>
-                    </Link>
+                          </>
+                        )
+                      }
+                    />
                   </li>
                 ))}
               </ul>
