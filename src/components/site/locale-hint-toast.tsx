@@ -8,13 +8,17 @@ import { LOCALE_CHOICE_KEY, isPlainClick, rememberLocaleChoice, useLocaleSwitch 
 
 export type HintCopy = { text: string; action: string; dismiss: string };
 
-/** First browser language the site offers, e.g. "fr" for ["en-GB", "fr-CH", "de"]. */
-function browserLocale(): Locale | null {
-  for (const tag of navigator.languages ?? [navigator.language]) {
-    const base = tag.toLowerCase().split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return null;
+/**
+ * First browser language the site offers, e.g. "fr" for ["fr-CH", "de"], or null when the
+ * visitor also reads the page's language: many people here keep their phone in English but
+ * read German, French or Italian just as well, and do not need the hint.
+ */
+function browserLocale(current: Locale): Locale | null {
+  const offered = (navigator.languages ?? [navigator.language])
+    .map((tag) => tag.toLowerCase().split("-")[0])
+    .filter(isLocale);
+  if (offered.includes(current)) return null;
+  return offered[0] ?? null;
 }
 
 export function LocaleHintToast({ copy }: { copy: Record<Locale, HintCopy> }) {
@@ -29,7 +33,7 @@ export function LocaleHintToast({ copy }: { copy: Record<Locale, HintCopy> }) {
     } catch {
       return;
     }
-    const preferred = browserLocale();
+    const preferred = browserLocale(locale as Locale);
     if (decided || !preferred || preferred === locale) return;
     // Let the page settle first; the hint is an offer, not the first thing to read
     const timer = setTimeout(() => setSuggest(preferred), 900);

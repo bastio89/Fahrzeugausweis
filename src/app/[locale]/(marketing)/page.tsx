@@ -43,7 +43,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     operatingSystem: "Web, iOS, Android",
     description: meta("description"),
     url: appUrl(`/${locale}`),
-    inLanguage: ["de-CH", "fr-CH", "it-CH"],
+    inLanguage: ["de-CH", "fr-CH", "it-CH", "en-CH"],
     offers: [
       { "@type": "Offer", name: "Free", price: "0", priceCurrency: "CHF" },
       { "@type": "Offer", name: "Plus", price: PLANS.plus.priceMonthly.toFixed(2), priceCurrency: "CHF" },

@@ -90,3 +90,37 @@ test.describe("Sprach-Hinweis", () => {
     await expect(page).toHaveURL(/\/de\/faq$/);
   });
 });
+
+test.describe("Englisch", () => {
+  test.use({ locale: "en-GB" });
+
+  test("ganze Website auf Englisch, mit Hinweis nur für Besucher ohne Landessprache", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en-CH");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Your vehicle registration");
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en$/);
+
+    await page.goto("/en/guide/field/18");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vehicle ID number");
+
+    // On a German page, an English-only browser is offered English
+    await page.goto("/de/faq");
+    const hint = page.getByRole("complementary", { name: "Veholio is also available in English." });
+    await hint.getByRole("link", { name: "Switch to English" }).click();
+    await expect(page).toHaveURL(/\/en\/faq$/);
+    await expect(page.getByText("Does the app replace the registration document?")).toBeVisible();
+  });
+});
+
+test.describe("Englisches Telefon, Deutsch als zweite Sprache", () => {
+  test.use({ locale: "en-GB", extraHTTPHeaders: { "Accept-Language": "en-GB,de-CH;q=0.9" } });
+
+  test("kein Hinweis, wenn die Seitensprache auch im Browser steht", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "languages", { get: () => ["en-GB", "de-CH"] });
+    });
+    await page.goto("/de/pricing");
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole("complementary", { name: /also available/ })).toHaveCount(0);
+  });
+});

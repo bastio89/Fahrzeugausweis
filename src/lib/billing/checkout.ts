@@ -73,7 +73,7 @@ export async function startCheckout(user: BillingUser, plan: PaidPlan, interval:
     line_items: [{ price, quantity: 1 }],
     subscription_data: { metadata: { userId: user.id } },
     allow_promotion_codes: true,
-    locale: (["de", "fr", "it"].includes(locale) ? locale : "auto") as "de" | "fr" | "it" | "auto",
+    locale: (["de", "fr", "it", "en"].includes(locale) ? locale : "auto") as "de" | "fr" | "it" | "en" | "auto",
     success_url: appUrl(`${settingsPath(locale, "checkout=success&session_id={CHECKOUT_SESSION_ID}")}`),
     cancel_url: appUrl(settingsPath(locale, "checkout=canceled")),
   });
@@ -105,7 +105,7 @@ export async function portalUrl(userId: string, locale: string): Promise<string 
   const session = await stripe().billingPortal.sessions.create({
     customer: row.stripeCustomerId,
     return_url: appUrl(settingsPath(locale, "portal=1")),
-    locale: (["de", "fr", "it"].includes(locale) ? locale : "auto") as "de" | "fr" | "it" | "auto",
+    locale: (["de", "fr", "it", "en"].includes(locale) ? locale : "auto") as "de" | "fr" | "it" | "en" | "auto",
     ...(process.env.STRIPE_PORTAL_CONFIGURATION ? { configuration: process.env.STRIPE_PORTAL_CONFIGURATION } : {}),
   });
   return session.url;

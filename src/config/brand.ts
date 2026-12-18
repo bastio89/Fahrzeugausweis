@@ -12,10 +12,10 @@ export const brand = {
   company: {
     // Angaben wie im Impressum von fascis.eu (Stand 13.11.2026)
     name: "Sebastian Oczachowski",
-    legalForm: { de: "Einzelfirma", fr: "entreprise individuelle", it: "ditta individuale" },
+    legalForm: { de: "Einzelfirma", fr: "entreprise individuelle", it: "ditta individuale", en: "sole proprietorship" },
     street: "Risistrasse 19",
     city: "5737 Menziken",
-    country: { de: "Schweiz", fr: "Suisse", it: "Svizzera" },
+    country: { de: "Schweiz", fr: "Suisse", it: "Svizzera", en: "Switzerland" },
     email: "support@fascis.eu",
     /** Keine UID angegeben; bei einem Eintrag im UID-Register hier ergänzen (CHE-xxx.xxx.xxx). */
     uid: null as string | null,

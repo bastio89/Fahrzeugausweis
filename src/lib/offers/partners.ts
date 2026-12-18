@@ -32,7 +32,7 @@ function mockPartner(): Partner {
     name: "Muster-Vergleich",
     category: "car_insurance",
     network: "mock",
-    urls: { de: url("de"), fr: url("fr"), it: url("it") },
+    urls: { de: url("de"), fr: url("fr"), it: url("it"), en: url("en") },
     subIdParam: "subid",
     prefill: {
       makeModel: "make_model",

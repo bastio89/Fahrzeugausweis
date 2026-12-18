@@ -27,6 +27,9 @@ test.describe("Mobile Darstellung", () => {
       "/de/tools/kw-ps",
       "/de/contact",
       "/de/privacy",
+      "/en",
+      "/en/features",
+      "/en/terms",
     ]) {
       await page.goto(path);
       await expectNoHorizontalOverflow(page);

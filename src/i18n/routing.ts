@@ -1,11 +1,11 @@
 import { defineRouting } from "next-intl/routing";
 
-// Active languages at launch: DE, FR, IT. English is prepared (add "en" here, in localeNames and messages/en.json).
-export const locales = ["de", "fr", "it"] as const;
+// The three national languages plus English for people who live in Switzerland without speaking one of them.
+export const locales = ["de", "fr", "it", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 /** Each language in its own words: what people look for, whatever the page language is. */
-export const localeNames: Record<Locale, string> = { de: "Deutsch", fr: "Français", it: "Italiano" };
+export const localeNames: Record<Locale, string> = { de: "Deutsch", fr: "Français", it: "Italiano", en: "English" };
 
 export function isLocale(value: unknown): value is Locale {
   return (locales as readonly unknown[]).includes(value);
