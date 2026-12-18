@@ -18,7 +18,7 @@ import { StatTile } from "@/components/logbook/stat-tile";
 import { ServiceForm, TireForm } from "@/components/service/service-forms";
 import { cachedTypeData } from "@/lib/type-data/service";
 import { approvedTireSizes } from "@/lib/type-data/astra";
-import { aiMode } from "@/lib/scan";
+import { canReadDocuments } from "@/lib/scan/read-document";
 import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/service">): Promise<Metadata> {
@@ -95,7 +95,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/app/v
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <ServiceForm vehicleId={v.id} lastKm={lastKm} photo={aiMode() !== "none"} />
+          <ServiceForm vehicleId={v.id} lastKm={lastKm} photo={await canReadDocuments(v.userId)} />
         </div>
       </details>
 

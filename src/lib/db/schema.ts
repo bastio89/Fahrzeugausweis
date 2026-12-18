@@ -278,9 +278,11 @@ export const costEntry = pgTable(
     date: date().notNull(),
     odometerKm: integer(),
     note: text(),
+    /** Receipt kept as a document (Beleg-Scan) */
+    documentId: uuid().references(() => document.id, { onDelete: "set null" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId), index().on(t.userId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId), index().on(t.documentId)],
 );
 
 export const fuelEntry = pgTable(
@@ -300,9 +302,11 @@ export const fuelEntry = pgTable(
     odometerKm: integer().notNull(),
     fullTank: boolean().notNull().default(true),
     note: text(),
+    /** Receipt kept as a document (Beleg-Scan) */
+    documentId: uuid().references(() => document.id, { onDelete: "set null" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.vehicleId), index().on(t.userId)],
+  (t) => [index().on(t.vehicleId), index().on(t.userId), index().on(t.documentId)],
 );
 
 export const odometerEntry = pgTable(
@@ -380,7 +384,7 @@ export const scanJob = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     vehicleId: uuid().references(() => vehicle.id, { onDelete: "set null" }),
-    kind: text().notNull().default("registration"), // registration | receipt | policy | mfkNotice
+    kind: text().notNull().default("registration"), // registration | receipt | serviceInvoice | policy | mfkNotice
     status: text().notNull().default("processing"), // processing | done | failed | confirmed | discarded
     imageKey: text(),
     provider: text().notNull(),
@@ -462,33 +466,6 @@ export const vehicleInvite = pgTable(
   (t) => [index().on(t.vehicleId), uniqueIndex().on(t.vehicleId, t.email)],
 );
 
-/**
- * Secret link to a vehicle's sale dossier (one per vehicle). Like the calendar link, the token
- * is the only credential and is stored as is; it expires and can be replaced or deleted.
- */
-export const shareLink = pgTable(
-  "share_link",
-  {
-    id: uuid().primaryKey().defaultRandom(),
-    userId: text()
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-    vehicleId: uuid()
-      .notNull()
-      .unique()
-      .references(() => vehicle.id, { onDelete: "cascade" }),
-    token: text().notNull().unique(),
-    showIdentifiers: boolean().notNull().default(false), // Stammnummer and VIN
-    showPhoto: boolean().notNull().default(false),
-    note: text(), // e.g. price and contact, written by the owner
-    expiresAt: timestamp({ withTimezone: true }).notNull(),
-    viewCount: integer().notNull().default(0),
-    lastViewedAt: timestamp({ withTimezone: true }),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [index().on(t.userId)],
-);
-
 export const emailOutbox = pgTable("email_outbox", {
   id: uuid().primaryKey().defaultRandom(),
   to: text().notNull(),
@@ -522,8 +499,52 @@ export const contactMessage = pgTable("contact_message", {
   name: text().notNull(),
   email: text().notNull(),
   message: text().notNull(),
+  /** Set when the sender was logged in; plan at the time of sending decides the priority. */
+  userId: text().references(() => user.id, { onDelete: "set null" }),
+  plan: text(),
+  priority: boolean().notNull().default(false),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
+
+/* ------------------------------------------------------------------ */
+/* Vehicle dossier and share link (Plus/Pro)                            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * What the owner wants to show in the PDF dossier and on the public page behind the
+ * share link. One row per vehicle, created on first save. Personal identifiers (plate,
+ * Stammnummer, VIN) and costs are off by default.
+ */
+export const vehicleListing = pgTable(
+  "vehicle_listing",
+  {
+    vehicleId: uuid()
+      .primaryKey()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    askingPriceChf: integer(),
+    description: text(),
+    contactName: text(),
+    contactPhone: text(),
+    contactEmail: text(),
+    showPhoto: boolean().notNull().default(true),
+    showPlate: boolean().notNull().default(false),
+    showIdentifiers: boolean().notNull().default(false),
+    showHistory: boolean().notNull().default(true),
+    showOdometer: boolean().notNull().default(true),
+    showConsumption: boolean().notNull().default(true),
+    showCosts: boolean().notNull().default(false),
+    /** Capability token of the public page; null = no active link. */
+    shareToken: text().unique(),
+    shareCreatedAt: timestamp({ withTimezone: true }),
+    shareViews: integer().notNull().default(0),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
 
 /* ------------------------------------------------------------------ */
 /* Partner offers (affiliate, docs/AFFILIATE.md)                        */

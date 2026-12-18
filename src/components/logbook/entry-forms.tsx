@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { saveCost, saveFuel, saveOdometer, type EntryFormState } from "@/app/[locale]/app/vehicles/[id]/logbook-actions";
 import { COST_CATEGORIES } from "@/lib/costs/summary";
@@ -11,18 +11,44 @@ import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { Link } from "@/i18n/navigation";
-import { DocumentPhotoReader } from "@/components/scan/document-photo-reader";
 
 type Values = Record<string, string | number | boolean | null | undefined>;
 
-function useEntryForm(action: (s: EntryFormState, f: FormData) => Promise<EntryFormState>) {
-  const [state, formAction, pending] = useActionState<EntryFormState, FormData>(action, {});
+type Action = (s: EntryFormState, f: FormData) => Promise<EntryFormState>;
+
+/** Used by the receipt scan: adds the photo before sending, extra fields and notes per field. */
+export type EntryFormExtras = {
+  /** Called with the form data right before it is sent */
+  prepare?: (fd: FormData) => void;
+  /** Rendered above the buttons (inside the form) */
+  extra?: ReactNode;
+  /** Notes under single fields, e.g. "please check" */
+  attention?: Partial<Record<string, string>>;
+};
+
+function useEntryForm(action: Action, prepare?: (fd: FormData) => void) {
+  const run: Action = prepare
+    ? (s, fd) => {
+        prepare(fd);
+        return action(s, fd);
+      }
+    : action;
+  const [state, formAction, pending] = useActionState<EntryFormState, FormData>(run, {});
   const t = useTranslations("form");
   const err = (k: string) => {
     const code = state.fieldErrors?.[k];
     return code ? t(code as "required") : undefined;
   };
   return { state, formAction, pending, err };
+}
+
+/** Note under a field the receipt scan could not read reliably */
+const mark = (text?: string) => (text ? <span className="font-medium text-amber-700">{text}</span> : undefined);
+
+function ReceiptError({ state }: { state: EntryFormState }) {
+  const r = useTranslations("receipts");
+  if (state.error !== "receipt") return null;
+  return <Alert tone="danger">{r(`saveErrors.${state.receiptError ?? "invalidImage"}`)}</Alert>;
 }
 
 function Hidden({ vehicleId, id }: { vehicleId: string; id?: string }) {
@@ -54,20 +80,27 @@ function Actions({ pending, cancelHref }: { pending: boolean; cancelHref?: strin
 
 const str = (v: Values[string]) => (v === null || v === undefined ? "" : String(v));
 
-export function CostForm({ vehicleId, initial = {}, cancelHref, photo }: { vehicleId: string; initial?: Values; cancelHref?: string; photo?: boolean }) {
+export function CostForm({
+  vehicleId,
+  initial = {},
+  cancelHref,
+  prepare,
+  extra,
+  attention = {},
+}: { vehicleId: string; initial?: Values; cancelHref?: string } & EntryFormExtras) {
   const t = useTranslations("costs");
   const c = useTranslations("common");
   const f = useTranslations("form");
-  const { state, formAction, pending, err } = useEntryForm(saveCost);
+  const { state, formAction, pending, err } = useEntryForm(saveCost, prepare);
   const v = { ...Object.fromEntries(Object.entries(initial).map(([k, x]) => [k, str(x)])), ...state.values };
   return (
     <form action={formAction} className="space-y-4" noValidate data-testid="cost-form">
       <Hidden vehicleId={vehicleId} id={str(initial.id) || undefined} />
-      {photo && <DocumentPhotoReader kind="receipt" target="cost" hint="cost" vehicleId={vehicleId} />}
       {state.error === "invalid" && <Alert tone="danger">{f("invalidForm")}</Alert>}
       {state.error === "notFound" && <Alert tone="danger">{c("notFound")}</Alert>}
+      <ReceiptError state={state} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("category")} htmlFor="category" error={err("category")}>
+        <Field label={t("category")} htmlFor="category" error={err("category")} hint={mark(attention.category)}>
           <Select id="category" name="category" defaultValue={v.category || "service"} key={`cat-${v.category}`}>
             {COST_CATEGORIES.map((k) => (
               <option key={k} value={k}>
@@ -76,10 +109,10 @@ export function CostForm({ vehicleId, initial = {}, cancelHref, photo }: { vehic
             ))}
           </Select>
         </Field>
-        <Field label={t("amount")} htmlFor="amount" error={err("amount")}>
+        <Field label={t("amount")} htmlFor="amount" error={err("amount")} hint={mark(attention.amount)}>
           <Input id="amount" name="amount" inputMode="decimal" autoComplete="off" placeholder="120.00" defaultValue={v.amount} key={`a-${v.amount}`} aria-invalid={!!err("amount")} />
         </Field>
-        <Field label={c("date")} htmlFor="date" error={err("date")}>
+        <Field label={c("date")} htmlFor="date" error={err("date")} hint={mark(attention.date)}>
           <Input id="date" name="date" type="date" defaultValue={v.date || todayIso()} key={`d-${v.date}`} aria-invalid={!!err("date")} />
         </Field>
         <Field label={`${t("odometer")} (${c("optional")})`} htmlFor="odometerKm" error={err("odometerKm")}>
@@ -89,6 +122,7 @@ export function CostForm({ vehicleId, initial = {}, cancelHref, photo }: { vehic
       <Field label={`${c("note")} (${c("optional")})`} htmlFor="note">
         <Textarea id="note" name="note" maxLength={500} defaultValue={v.note} key={`n-${v.note}`} className="min-h-16" />
       </Field>
+      {extra}
       <Actions pending={pending} cancelHref={cancelHref} />
     </form>
   );
@@ -100,20 +134,21 @@ export function FuelForm({
   defaultUnit,
   lastKm,
   cancelHref,
-  photo,
+  prepare,
+  extra,
+  attention = {},
 }: {
   vehicleId: string;
   initial?: Values;
   defaultUnit: FuelUnit;
   lastKm?: number | null;
   cancelHref?: string;
-  photo?: boolean;
-}) {
+} & EntryFormExtras) {
   const t = useTranslations("fuel");
   const c = useTranslations("common");
   const f = useTranslations("form");
   const locale = useLocale();
-  const { state, formAction, pending, err } = useEntryForm(saveFuel);
+  const { state, formAction, pending, err } = useEntryForm(saveFuel, prepare);
   const v = { ...Object.fromEntries(Object.entries(initial).map(([k, x]) => [k, str(x)])), ...state.values };
   const [qty, setQty] = useState(v.quantity ?? "");
   const [total, setTotal] = useState(v.totalChf ?? "");
@@ -126,17 +161,28 @@ export function FuelForm({
   return (
     <form action={formAction} className="space-y-4" noValidate data-testid="fuel-form">
       <Hidden vehicleId={vehicleId} id={str(initial.id) || undefined} />
-      {photo && <DocumentPhotoReader kind="receipt" target="fuel" hint="fuel" vehicleId={vehicleId} />}
       {state.error === "invalid" && <Alert tone="danger">{f("invalidForm")}</Alert>}
       {state.error === "notFound" && <Alert tone="danger">{c("notFound")}</Alert>}
+      <ReceiptError state={state} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={c("date")} htmlFor="date" error={err("date")}>
+        <Field label={c("date")} htmlFor="date" error={err("date")} hint={mark(attention.date)}>
           <Input id="date" name="date" type="date" max={todayIso()} defaultValue={v.date || todayIso()} key={`d-${v.date}`} aria-invalid={!!err("date")} />
         </Field>
-        <Field label={t("odometer")} htmlFor="odometerKm" error={err("odometerKm")} hint={lastKm ? t("lastKm", { km: new Intl.NumberFormat(localeTag(locale)).format(lastKm) }) : undefined}>
+        <Field
+          label={t("odometer")}
+          htmlFor="odometerKm"
+          error={err("odometerKm")}
+          hint={
+            attention.odometerKm ? (
+              mark(attention.odometerKm)
+            ) : lastKm ? (
+              t("lastKm", { km: new Intl.NumberFormat(localeTag(locale)).format(lastKm) })
+            ) : undefined
+          }
+        >
           <Input id="odometerKm" name="odometerKm" inputMode="numeric" autoComplete="off" defaultValue={v.odometerKm} key={`k-${v.odometerKm}`} aria-invalid={!!err("odometerKm")} />
         </Field>
-        <Field label={t("quantity")} htmlFor="quantity" error={err("quantity") ?? err("unit")}>
+        <Field label={t("quantity")} htmlFor="quantity" error={err("quantity") ?? err("unit")} hint={mark(attention.quantity)}>
           <div className="flex gap-2">
             <Input id="quantity" name="quantity" inputMode="decimal" autoComplete="off" value={qty} onChange={(e) => setQty(e.target.value)} aria-invalid={!!err("quantity")} />
             <Select name="unit" aria-label={t("unit")} value={unit} onChange={(e) => setUnit(e.target.value)} className="w-24 shrink-0">
@@ -152,7 +198,16 @@ export function FuelForm({
           label={t("total")}
           htmlFor="totalChf"
           error={err("totalChf")}
-          hint={price !== null ? t("pricePerUnitValue", { price: new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(price), unit: t(`units.${unit as FuelUnit}`) }) : undefined}
+          hint={
+            attention.totalChf ? (
+              mark(attention.totalChf)
+            ) : price !== null ? (
+              t("pricePerUnitValue", {
+                price: new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(price),
+                unit: t(`units.${unit as FuelUnit}`),
+              })
+            ) : undefined
+          }
         >
           <Input id="totalChf" name="totalChf" inputMode="decimal" autoComplete="off" value={total} onChange={(e) => setTotal(e.target.value)} aria-invalid={!!err("totalChf")} />
         </Field>
@@ -167,6 +222,7 @@ export function FuelForm({
       <Field label={`${c("note")} (${c("optional")})`} htmlFor="note">
         <Input id="note" name="note" maxLength={500} defaultValue={v.note} key={`n-${v.note}`} />
       </Field>
+      {extra}
       <Actions pending={pending} cancelHref={cancelHref} />
     </form>
   );

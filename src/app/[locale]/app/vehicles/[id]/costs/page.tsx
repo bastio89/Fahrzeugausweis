@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Paperclip, Pencil, Plus, ReceiptText, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { listCosts, listFuel, readingsFor } from "@/lib/costs/service";
@@ -16,7 +16,6 @@ import { StatTile } from "@/components/logbook/stat-tile";
 import { ColumnChart } from "@/components/charts/column-chart";
 import { ChartTable } from "@/components/charts/chart-table";
 import { BarList } from "@/components/charts/bar-list";
-import { aiMode } from "@/lib/scan";
 import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/costs">): Promise<Metadata> {
@@ -34,6 +33,7 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
   if (!v) notFound();
   const t = await getTranslations("costs");
   const c = await getTranslations("common");
+  const r = await getTranslations("receipts");
 
   const [costs, fuel, readings] = await Promise.all([listCosts(v.userId, v.id), listFuel(v.userId, v.id), readingsFor(v.id)]);
   const today = todayIso();
@@ -85,6 +85,10 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
           ))}
         </nav>
         <div className="flex flex-wrap gap-2">
+          <Link href={`/app/vehicles/${v.id}/receipt?from=costs`} className={buttonClasses("primary", "sm")} data-testid="receipt-scan-link">
+            <ReceiptText className="h-4 w-4" aria-hidden="true" />
+            {r("scanCta")}
+          </Link>
           <Link href={`/app/vehicles/${v.id}/import`} className={buttonClasses("ghost", "sm")}>
             {t("importCsv")}
           </Link>
@@ -142,7 +146,7 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <CostForm vehicleId={v.id} photo={aiMode() !== "none"} />
+          <CostForm vehicleId={v.id} />
         </div>
       </details>
 
@@ -163,6 +167,21 @@ export default async function CostsPage({ params, searchParams }: PageProps<"/[l
                     {formatDate(e.date, locale)}
                     {e.odometerKm !== null && ` · ${formatNumber(e.odometerKm, locale)} km`}
                     {e.note && ` · ${e.note}`}
+                    {e.receiptKey && (
+                      <>
+                        {" · "}
+                        <a
+                          href={`/api/files/${e.receiptKey}`}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
+                          data-testid="cost-receipt"
+                        >
+                          <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
+                          {r("receipt")}
+                        </a>
+                      </>
+                    )}
                   </p>
                   <div className="-mr-2 flex shrink-0 items-center justify-end">
                     <Link href={`/app/vehicles/${v.id}/costs/${e.id}/edit`} className={buttonClasses("ghost", "icon")} aria-label={c("edit")}>

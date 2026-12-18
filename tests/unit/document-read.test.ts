@@ -43,14 +43,7 @@ describe("Werte ins Formular übernehmen", () => {
   const invoice = toDocReadResult("receipt", { isDocument: true, data: MOCK_READINGS.invoice }).reading;
   const fuel = toDocReadResult("receipt", { isDocument: true, data: MOCK_READINGS.fuel }).reading;
 
-  it("Rechnung der Garage für Kosten und Servicebuch", () => {
-    expect(formValuesFor("cost", invoice)).toEqual({
-      category: "service",
-      amount: "486.35",
-      date: "2026-03-14",
-      odometerKm: "84500",
-      note: "Garage Muster AG – Jahresservice mit Ölwechsel",
-    });
+  it("Rechnung der Garage fürs Servicebuch", () => {
     expect(formValuesFor("service", invoice)).toEqual({
       kind: "service",
       date: "2026-03-14",
@@ -61,9 +54,8 @@ describe("Werte ins Formular übernehmen", () => {
     });
   });
 
-  it("Tankquittung fürs Tankbuch; ohne Kilometer bleibt das Feld leer", () => {
-    expect(formValuesFor("fuel", fuel)).toEqual({ date: "2026-03-14", quantity: "42.5", unit: "l", totalChf: "80.75", note: "Tankstelle Muster" });
-    expect(formValuesFor("cost", fuel)).toMatchObject({ category: "fuel", amount: "80.75" });
+  it("Tankquittung im Servicebuch: ohne Kilometer und Art bleiben die Felder leer", () => {
+    expect(formValuesFor("service", fuel)).toEqual({ date: "2026-03-14", amount: "80.75", workshop: "Tankstelle Muster", work: "Bleifrei 95" });
   });
 
   it("Police und MFK-Aufgebot", () => {

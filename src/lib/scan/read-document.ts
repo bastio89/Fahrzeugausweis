@@ -25,12 +25,19 @@ const READS_PER_HOUR = 30;
 
 export type DocReadOutcome =
   | { ok: true; reading: DocReading }
-  | { ok: false; error: "limit" | "rateLimited" | "invalidImage" | "notADocument" | "nothingFound" | "failed" | "aiUnavailable" };
+  | { ok: false; error: "notAllowed" | "limit" | "rateLimited" | "invalidImage" | "notADocument" | "nothingFound" | "failed" | "aiUnavailable" };
+
+/** Whether this user may read service invoices, policies and MFK notices: needs AI and, like the receipt scan, Plus or Pro. */
+export async function canReadDocuments(userId: string): Promise<boolean> {
+  if (!documentReader()) return false;
+  const { limits } = await getLimits(userId);
+  return limits.receiptScan;
+}
 
 /**
- * Reads a receipt, policy or MFK notice. Counts towards the monthly scan quota
- * like a registration scan; the photo itself is not kept here (only if the
- * user stores it as a document).
+ * Reads a service invoice, policy or MFK notice (Plus and Pro, like the receipt scan).
+ * Counts towards the monthly scan quota of the account (the owner's, on a shared vehicle); the photo itself is not
+ * kept here (only if the user stores it as a document).
  */
 export async function readVehicleDocument(
   userId: string,
@@ -40,6 +47,7 @@ export async function readVehicleDocument(
   const r = documentReader();
   if (!r) return { ok: false, error: "aiUnavailable" };
   const [{ limits }, used] = await Promise.all([getLimits(userId), scansThisMonth(userId)]);
+  if (!limits.receiptScan) return { ok: false, error: "notAllowed" };
   if (used >= limits.scansPerMonth) return { ok: false, error: "limit" };
   if (!(await rateLimit(`docread:${userId}`, READS_PER_HOUR, 3600))) return { ok: false, error: "rateLimited" };
 
@@ -55,7 +63,8 @@ export async function readVehicleDocument(
     db.insert(schema.scanJob).values({
       userId,
       vehicleId,
-      kind: input.kind,
+      // "receipt" is taken by the receipt scan (lib/receipts), which has its own statistics
+      kind: input.kind === "receipt" ? "serviceInvoice" : input.kind,
       provider: r.name,
       model: r.model,
       durationMs: Date.now() - started,

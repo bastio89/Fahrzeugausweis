@@ -25,6 +25,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1191.0",
     "@aws-sdk/s3-request-presigner": "^3.1191.0",
+    "@react-pdf/renderer": "^4.9.2",
     "@tesseract.js-data/deu": "^1.0.0",
     "@tesseract.js-data/fra": "^1.0.0",
     "@tesseract.js-data/ita": "^1.0.0",

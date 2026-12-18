@@ -1,19 +1,11 @@
-import type { CostCategory } from "@/lib/costs/summary";
 import type { ServiceKind } from "@/lib/service/validation";
 import type { DocReading, ReceiptType } from "./documents";
 
-/** The forms a reading can fill. */
-export type FillTarget = "cost" | "fuel" | "service" | "insurance" | "mfk";
-
-const COST_CATEGORY: Record<ReceiptType, CostCategory> = {
-  fuel: "fuel",
-  service: "service",
-  repair: "service",
-  tires: "tires",
-  parking: "parking",
-  wash: "cleaning",
-  other: "other",
-};
+/**
+ * The forms a reading can fill. Costs and fuel have their own receipt scan (lib/receipts);
+ * this reader fills the service book, the insurance and the MFK date.
+ */
+export type FillTarget = "service" | "insurance" | "mfk";
 
 const SERVICE_KIND: Partial<Record<ReceiptType, ServiceKind>> = { service: "service", repair: "repair", tires: "tires" };
 
@@ -28,20 +20,7 @@ export function formValuesFor(target: FillTarget, reading: DocReading): Record<s
   const out: Record<string, string | null> = {};
   if (reading.kind === "receipt") {
     const r = reading.data;
-    if (target === "cost") {
-      out.category = r.type ? COST_CATEGORY[r.type] : null;
-      out.amount = chf(r.totalChf);
-      out.date = r.date;
-      out.odometerKm = int(r.odometerKm);
-      out.note = [r.vendor, r.description].filter(Boolean).join(" – ") || null;
-    } else if (target === "fuel") {
-      out.date = r.date;
-      out.quantity = r.quantity === null ? null : String(r.quantity);
-      out.unit = r.quantity === null ? null : r.unit;
-      out.totalChf = chf(r.totalChf);
-      out.odometerKm = int(r.odometerKm);
-      out.note = r.vendor;
-    } else if (target === "service") {
+    if (target === "service") {
       out.kind = (r.type && SERVICE_KIND[r.type]) || null;
       out.date = r.date;
       out.odometerKm = int(r.odometerKm);

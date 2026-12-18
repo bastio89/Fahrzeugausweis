@@ -8,7 +8,7 @@ import { VehicleForm } from "@/components/vehicles/vehicle-form";
 import { vehicleFieldDefs } from "@/components/vehicles/field-defs";
 import { insuranceCostsLastYear } from "@/lib/costs/service";
 import { todayIso } from "@/lib/utils";
-import { aiMode } from "@/lib/scan";
+import { canReadDocuments } from "@/lib/scan/read-document";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/edit">): Promise<Metadata> {
   const { locale } = await params;
@@ -30,7 +30,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/[locale]/a
         fields={vehicleFieldDefs(locale)}
         cancelHref={`/app/vehicles/${v.id}`}
         premiumSuggestion={premiumSuggestion}
-        photo={aiMode() !== "none"}
+        photo={await canReadDocuments(user.id)}
         initial={{
           id: v.id,
           values: toFieldTexts(rowToRegistration(v)),

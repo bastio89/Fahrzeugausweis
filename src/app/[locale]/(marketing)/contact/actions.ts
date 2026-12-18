@@ -7,8 +7,13 @@ import { contactNotificationEmail } from "@/lib/email/templates";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import { brand } from "@/config/brand";
+import { getLimits } from "@/lib/limits";
+import { getSession } from "@/lib/session";
 
 export type ContactState = { status: "idle" | "success" | "error"; message?: "rateLimit" | "invalid" | "error" };
+
+/** Plan names for the (German) support notification. */
+const PLAN_NAMES = { free: "Gratis", plus: "Plus", pro: "Pro" } as const;
 
 const schemaInput = z.object({
   name: z.string().trim().min(1).max(120),
@@ -33,8 +38,19 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   if (!(await rateLimit(`contact:${ip}`, 5, 3600))) return { status: "error", message: "rateLimit" };
   try {
     const { name, email, message } = parsed.data;
-    await db.insert(schema.contactMessage).values({ name, email, message });
-    const mail = await contactNotificationEmail({ name, email, message });
+    // Logged in: the plan at the time of sending decides the priority (Pro: priority support).
+    const session = await getSession();
+    const account = session ? { userId: session.user.id, email: session.user.email, ...(await getLimits(session.user.id)) } : null;
+    const priority = account?.limits.prioritySupport ?? false;
+    const plan = account?.plan ?? null;
+    await db.insert(schema.contactMessage).values({ name, email, message, userId: account?.userId ?? null, plan, priority });
+    const mail = await contactNotificationEmail({
+      name,
+      email,
+      message,
+      priority,
+      account: account ? { email: account.email, plan: PLAN_NAMES[account.plan] } : null,
+    });
     await sendEmail({ to: brand.supportEmail, replyTo: email, ...mail });
     return { status: "success" };
   } catch (err) {

@@ -130,11 +130,19 @@ export async function accountDeletedEmail(p: { name: string; locale?: string | n
   };
 }
 
-export async function contactNotificationEmail(p: { name: string; email: string; message: string }) {
+export async function contactNotificationEmail(p: {
+  name: string;
+  email: string;
+  message: string;
+  priority?: boolean;
+  account?: { email: string; plan: string } | null;
+}) {
   const tr = await t("de");
+  const subject = tr("contactSubject", { name: p.name });
+  const accountLine = p.account ? tr("contactAccount", { email: p.account.email, plan: p.account.plan }) : tr("contactNoAccount");
   return {
-    subject: tr("contactSubject", { name: p.name }),
-    ...layout({ greeting: `${p.name} <${p.email}>`, lines: p.message.split(/\n+/), footer: brand.name }),
+    subject: p.priority ? `${tr("contactPriorityPrefix")} ${subject}` : subject,
+    ...layout({ greeting: `${p.name} <${p.email}>`, lines: [...p.message.split(/\n+/), accountLine], footer: brand.name }),
   };
 }
 

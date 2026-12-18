@@ -61,11 +61,13 @@ E-Mails im Testmodus: `select subject, text from email_outbox order by created_a
 src/
   app/[locale]/            Website (Start, Funktionen, Preise, Ratgeber, Tools, FAQ, Rechtliches)
   app/[locale]/(auth)/     Registrierung, Anmeldung (Passwort oder Magic Link), 2FA, Passwort, E-Mail-Bestätigung
-  app/[locale]/app/        App: Übersicht, Fahrzeuge (Ausweis, Dokumente, Kosten, Tankbuch, Erinnerungen),
+  app/[locale]/app/        App: Übersicht, Fahrzeuge (Ausweis, Dokumente, Kosten, Tankbuch, Erinnerungen, Dossier),
                            Scan, Erinnerungen, Einstellungen (inkl. Abo), Admin
-  app/api/                 Auth, Dateien, Dokument-Upload, Export, Push, Stripe-Webhook, Cron, Health
-  lib/                     Fachlogik: registration (Felder, Validierung), scan (OCR-Auswertung, KI), reminders, mfk, costs, fuel,
-                           documents, billing, storage, email, admin, cleanup
+  app/[locale]/v/[token]   Öffentliche Seite hinter dem Teilen-Link (noindex)
+  app/api/                 Auth, Dateien, Dokument-Upload, Export, Push, Stripe-Webhook, Cron, Health, Dossier-PDF, Teilen-Link
+  lib/                     Fachlogik: registration (Felder, Validierung), scan (OCR-Auswertung, KI), receipts (Beleg-Scan),
+                           reminders, mfk, costs, fuel, documents, listing (Dossier, PDF, Teilen-Link), billing, storage,
+                           email, admin, cleanup
   config/brand.ts          Name, Kontakt, Impressum: vor dem Launch ausfüllen
 messages/{de,fr,it}.json   Alle Texte
 drizzle/                   SQL-Migrationen
@@ -84,10 +86,21 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl,
 
 Jeder Scan zählt fürs Monatskontingent, egal ob mit oder ohne KI.
 
+### Beleg-Scan (ab Plus)
+
+Tankquittungen, Ladebelege und Werkstattrechnungen werden zu Einträgen im Tankbuch oder bei den Kosten (`/app/vehicles/<id>/receipt`).
+
+1. Tesseract liest das Foto im Browser als eine Textspalte; `src/lib/receipts/parse.ts` sucht Datum, Endbetrag inkl. MWST, Liter oder kWh, Preis pro Einheit, Kategorie und Tankstelle (DE/FR/IT). Menge × Preis muss zum Total passen.
+2. `judgeReceipt` (Browser und Server) entscheidet: Art, Datum und Betrag (bei Tankfüllungen auch die Menge) sicher erkannt, Währung nicht Euro. Dann gehen nur diese Werte an den Server.
+3. Sonst liest die KI das Foto (eigener Prompt und Schema in `src/lib/receipts`), Lücken füllen die Werte vom Gerät. Das Foto wird dafür nicht gespeichert.
+4. Der Nutzer prüft im vorbelegten Formular (Hinweise bei fehlenden oder unsicheren Feldern), ergänzt den Kilometerstand und speichert. Auf Wunsch wird das Foto als Dokument abgelegt und mit dem Eintrag verknüpft (`document_id`).
+
+Belege zählen zum selben Scan-Kontingent und Stundenlimit wie der Ausweis (`scan_job.kind = 'receipt'`); der Admin-Bereich zeigt sie getrennt.
+
 ## Tests
 
-- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, OCR-Auswertung und Scan-Weg, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung.
-- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Texterkennung im Browser (ohne Upload) und KI-Rückfall, Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
+- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, OCR-Auswertung und Scan-Weg, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung, Fahrzeugdossier (Daten, Formular, Teilen-Token), Beleg-Parser (Tankquittungen und Rechnungen in DE/FR/IT), KI-Antwort und Browser-Daten für Belege.
+- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Texterkennung im Browser (ohne Upload) und KI-Rückfall, Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Fahrzeugdossier als PDF und Teilen-Link, Beleg-Scan (auf dem Gerät, KI-Rückfall, Beleg als Dokument, Gratis-Sperre), priorisierter Support, Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
 - **Optional gegen Ersatzdienste:** `billing-stripe.spec.ts` gegen [stripe-mock](https://github.com/stripe/stripe-mock) (läuft in der CI), `s3-upload.spec.ts` gegen MinIO oder moto. Die Kommentare am Anfang der Dateien beschreiben den Aufruf.
 
 Die CI (`.github/workflows/ci.yml`) führt Lint, Typecheck, Unit-Tests, Build, alle E2E-Tests und den Stripe-Ablauf gegen stripe-mock aus.

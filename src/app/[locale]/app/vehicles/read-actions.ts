@@ -12,7 +12,7 @@ export type ReadDocumentState =
   | { ok: true; reading: DocReading; stored: boolean; storeError?: "quota" | "failed" }
   | { ok: false; error: Extract<DocReadOutcome, { ok: false }>["error"] | "tooLarge" };
 
-const HINTS = ["fuel", "cost", "service"] as const;
+const HINTS = ["service"] as const;
 
 function documentCategory(r: DocReading): DocumentCategory {
   if (r.kind === "policy") return "insurance";
@@ -36,7 +36,8 @@ export async function readDocumentAction(formData: FormData): Promise<ReadDocume
   const hint = (HINTS as readonly string[]).includes(hintRaw) ? (hintRaw as (typeof HINTS)[number]) : undefined;
 
   const buffer = Buffer.from(await photo.arrayBuffer());
-  const outcome = await readVehicleDocument(userId, vehicle?.id ?? null, { kind, photo: buffer, hint });
+  // On a shared vehicle the owner's plan and scan quota apply
+  const outcome = await readVehicleDocument(vehicle?.userId ?? userId, vehicle?.id ?? null, { kind, photo: buffer, hint });
   if (!outcome.ok) return outcome;
 
   if (formData.get("keep") !== "1" || !vehicle) return { ok: true, reading: outcome.reading, stored: false };
@@ -45,7 +46,7 @@ export async function readDocumentAction(formData: FormData): Promise<ReadDocume
   const r = outcome.reading;
   const vendor = r.kind === "receipt" ? r.data.vendor : r.kind === "policy" ? r.data.insurer : null;
   try {
-    // A household member reads with their own scan quota; the photo goes to the owner's documents
+    // On a shared vehicle the photo goes to the owner's documents
     await storeDocument(vehicle.userId, vehicle.id, {
       buffer,
       fileName: photo.name || `${kind}.jpg`,

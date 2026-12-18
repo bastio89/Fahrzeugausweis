@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
 
-export function ContactForm() {
+export function ContactForm({ defaults }: { defaults?: { name: string; email: string } }) {
   const t = useTranslations("contact");
   const c = useTranslations("common");
   const a = useTranslations("auth");
@@ -21,10 +21,10 @@ export function ContactForm() {
         <Alert tone="danger">{state.message === "rateLimit" ? a("errorRateLimit") : c("error")}</Alert>
       )}
       <Field label={t("name")} htmlFor="c-name">
-        <Input id="c-name" name="name" required maxLength={120} autoComplete="name" />
+        <Input id="c-name" name="name" required maxLength={120} autoComplete="name" defaultValue={defaults?.name} />
       </Field>
       <Field label={t("email")} htmlFor="c-email">
-        <Input id="c-email" name="email" type="email" required maxLength={200} autoComplete="email" />
+        <Input id="c-email" name="email" type="email" required maxLength={200} autoComplete="email" defaultValue={defaults?.email} />
       </Field>
       <Field label={t("message")} htmlFor="c-message">
         <Textarea id="c-message" name="message" required minLength={5} maxLength={5000} rows={6} />

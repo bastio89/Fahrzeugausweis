@@ -232,6 +232,32 @@ describe("OpenAI-compatible provider (fake server)", () => {
     ).rejects.toMatchObject({ code: "timeout" });
   });
 
+  it("reads a receipt with its own prompt and schema", async () => {
+    replies.push({
+      content: JSON.stringify({
+        isReceipt: true,
+        kind: "fuel",
+        date: "2026-12-12",
+        total: 85.44,
+        currency: "CHF",
+        quantity: 45.23,
+        unit: "l",
+        pricePerUnit: 1.889,
+        vendor: "Shell",
+        category: "fuel",
+        odometerKm: null,
+        confidence: { kind: 0.98, date: 0.95, total: 0.97, quantity: 0.9, category: 0.9 },
+      }),
+    });
+    const run = await new OpenAiCompatibleProvider(config()).readReceipt({ image: IMAGE, mimeType: "image/jpeg", today: "2026-12-18" });
+    expect(run.result.isReceipt).toBe(true);
+    expect(run.result.fields).toMatchObject({ kind: "fuel", date: "2026-12-12", total: 85.44, quantity: 45.23, unit: "l", vendor: "Shell" });
+    expect(run.result.confidence.total).toBe(0.97);
+    const body = requests[0].body as { response_format: { json_schema: { name: string; strict: boolean } }; messages: { content: string }[] };
+    expect(body.response_format.json_schema).toMatchObject({ name: "beleg", strict: true });
+    expect(body.messages[0].content).toContain("Today is 2026-12-18");
+  });
+
   it("refuses to start without key or model", () => {
     expect(() => new OpenAiCompatibleProvider(config({ apiKey: "" }))).toThrow(ExtractionError);
   });

@@ -1,27 +1,24 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { sharedPhotoKey } from "@/lib/dossier/service";
+import { NextResponse } from "next/server";
+import { sharedVehicle } from "@/lib/listing/service";
+import { normalizeImage } from "@/lib/images";
 import { storage } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-/** The vehicle photo of a sale dossier, only while the link is valid and the owner shares the photo. */
-export async function GET(_request: NextRequest, ctx: RouteContext<"/api/share/[token]/photo">) {
+/** Vehicle photo on the public page, only when the owner shows it. Re-encoded, no metadata. */
+export async function GET(_request: Request, ctx: RouteContext<"/api/share/[token]/photo">) {
   const { token } = await ctx.params;
-  const key = await sharedPhotoKey(token);
-  if (!key) return NextResponse.json({ error: "not found" }, { status: 404 });
-
-  const noStore = { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer" };
-  const signed = await storage().signedUrl(key, { inline: true });
-  if (signed) return NextResponse.redirect(signed, { status: 302, headers: noStore });
-
-  const obj = await storage().get(key);
+  const shared = await sharedVehicle(token);
+  if (!shared || !shared.listing.showPhoto || !shared.vehicle.photoKey) return NextResponse.json({ error: "not found" }, { status: 404 });
+  const obj = await storage().get(shared.vehicle.photoKey);
   if (!obj) return NextResponse.json({ error: "not found" }, { status: 404 });
-  return new NextResponse(new Uint8Array(obj.body), {
+  const { body, contentType } = await normalizeImage(obj.body, { maxEdge: 1600, format: "webp" });
+  return new NextResponse(new Uint8Array(body), {
     headers: {
-      ...noStore,
-      "Content-Type": obj.contentType,
+      "Content-Type": contentType,
+      "Cache-Control": "private, max-age=300",
       "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "default-src 'none'; sandbox",
+      "X-Robots-Tag": "noindex",
     },
   });
 }

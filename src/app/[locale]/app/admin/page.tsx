@@ -12,6 +12,7 @@ import { BarList } from "@/components/charts/bar-list";
 import { adminOverview, latestContactMessages, latestUsers, scanStats, systemStatus } from "@/lib/admin/stats";
 import { offerStats } from "@/lib/offers/stats";
 import { buttonClasses } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { REGISTRATION_FIELDS, type Localized } from "@/lib/registration/fields";
 import { formatBytes, formatChf, formatDate, formatNumber, localeTag } from "@/lib/utils";
 
@@ -53,9 +54,10 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
 
   const t = await getTranslations("admin");
   const p = await getTranslations("pricing");
-  const [overview, scans, users, messages, offers] = await Promise.all([
+  const [overview, scans, receipts, users, messages, offers] = await Promise.all([
     adminOverview(),
     scanStats(30),
+    scanStats(30, new Date(), "receipt"),
     latestUsers(20),
     latestContactMessages(10),
     offerStats(30),
@@ -212,6 +214,33 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
                 )}
               </ul>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("receiptsTitle", { days: receipts.days })}</CardTitle>
+          <CardDescription>{t("receiptsHint")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <StatTile testId="admin-receipts" label={t("scans")} value={formatNumber(receipts.total, locale)} hint={t("confirmedHint", { count: receipts.confirmed })} />
+            <StatTile label={t("scanSuccess")} value={pct(receipts.successRate, locale)} hint={t("scanSuccessHint")} />
+            <StatTile label={t("withoutAi")} value={pct(receipts.withoutAi.rate, locale)} hint={t("withoutAiHint", { count: receipts.withoutAi.count })} />
+            <StatTile
+              label={t("avgCorrections")}
+              value={receipts.avgCorrections === null ? "–" : formatNumber(receipts.avgCorrections, locale, 2)}
+              hint={
+                receipts.fieldCorrections.length
+                  ? receipts.fieldCorrections
+                      .slice(0, 3)
+                      .map((f) => `${t(`receiptField.${f.field}` as "receiptField.total")} ${pct(f.rate, locale)}`)
+                      .join(" · ")
+                  : t("avgCorrectionsHint")
+              }
+            />
+            <StatTile label={t("avgCost")} value={receipts.avgCostUsd === null ? "–" : usd(receipts.avgCostUsd, locale)} hint={sys.aiPriced ? undefined : t("costUnknown")} />
           </div>
         </CardContent>
       </Card>
@@ -422,11 +451,17 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
           {messages.length ? (
             <ul className="space-y-4" data-testid="admin-messages">
               {messages.map((m) => (
-                <li key={m.id} className="border-b border-ink-100 pb-4 last:border-0 last:pb-0">
-                  <p className="text-sm font-medium text-ink-900">
-                    {m.name} · <a className="text-brand-700 hover:underline" href={`mailto:${m.email}`}>{m.email}</a>
+                <li key={m.id} className="border-b border-ink-100 pb-4 last:border-0 last:pb-0" data-priority={m.priority ? "true" : undefined}>
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink-900">
+                    {m.priority && <Badge tone="warning">{t("messagePriority")}</Badge>}
+                    <span>
+                      {m.name} · <a className="text-brand-700 hover:underline" href={`mailto:${m.email}`}>{m.email}</a>
+                    </span>
                   </p>
-                  <p className="text-xs text-ink-500">{formatDate(m.createdAt, locale)}</p>
+                  <p className="text-xs text-ink-500">
+                    {formatDate(m.createdAt, locale)}
+                    {m.plan && ` · ${t("messagePlan", { plan: m.plan })}`}
+                  </p>
                   <p className="mt-1 whitespace-pre-line break-words text-sm text-ink-700">{m.message}</p>
                 </li>
               ))}

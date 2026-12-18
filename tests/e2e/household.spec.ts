@@ -86,10 +86,17 @@ test.describe("Haushalt teilen", () => {
     await fuelForm.getByRole("button", { name: "Speichern" }).click();
     await expect.poll(async () => (await sql`select user_id from fuel_entry where vehicle_id = ${v.id}`).map((r) => r.user_id)).toEqual([ownerId]);
 
+    // The partner has no plan of their own: on the shared vehicle the owner's Plus applies
     await partner.goto(`${detail}/costs`);
-    const costForm = partner.getByTestId("cost-form");
-    await costForm.getByTestId("doc-reader-input").setInputFiles(PHOTO);
-    await expect(costForm.getByTestId("doc-reader-result")).toContainText("Das Foto liegt unter Dokumente.");
+    await expect(partner.getByTestId("receipt-scan-link")).toBeVisible();
+    await partner.goto(`${detail}/receipt?from=costs`);
+    await expect(partner.getByTestId("receipt-upgrade")).toHaveCount(0);
+    await partner.goto(`${detail}/service`);
+    const serviceForm = partner.getByTestId("service-form");
+    await serviceForm.getByTestId("doc-reader-input").setInputFiles(PHOTO);
+    await expect(serviceForm.getByTestId("doc-reader-result")).toContainText("Das Foto liegt unter Dokumente.");
+    // The reading counts towards the owner's scans
+    expect((await sql`select user_id from scan_job where vehicle_id = ${v.id}`).map((r) => r.user_id)).toEqual([ownerId]);
     const [doc] = await sql<{ user_id: string; file_key: string }[]>`select user_id, file_key from document where vehicle_id = ${v.id}`;
     expect(doc.user_id).toBe(ownerId);
     expect((await partner.request.get(`/api/files/${doc.file_key}`, { maxRedirects: 0 })).status()).toBeLessThan(400);

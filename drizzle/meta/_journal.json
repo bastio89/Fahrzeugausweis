@@ -26,50 +26,22 @@
     {
       "idx": 3,
       "version": "7",
-      "when": 1797598045652,
-      "tag": "0003_calendar_feed",
+      "when": 1797588536988,
+      "tag": "0003_listing",
       "breakpoints": true
     },
     {
       "idx": 4,
       "version": "7",
-      "when": 1797599190936,
-      "tag": "0004_service_book",
+      "when": 1797599820019,
+      "tag": "0004_receipts",
       "breakpoints": true
     },
     {
       "idx": 5,
       "version": "7",
-      "when": 1797599331347,
-      "tag": "0005_leasing_budget",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "7",
-      "when": 1797616257645,
-      "tag": "0006_document_reads",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "7",
-      "when": 1797617215628,
-      "tag": "0007_share_links",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "7",
-      "when": 1797617934003,
-      "tag": "0008_household",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "7",
-      "when": 1797619193762,
-      "tag": "0009_type_data_cache",
+      "when": 1797621823029,
+      "tag": "0005_v1_features",
       "breakpoints": true
     }
   ]

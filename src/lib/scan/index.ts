@@ -9,7 +9,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { storage, userPrefix } from "@/lib/storage";
 import { MockProvider } from "./mock-provider";
 import { OpenAiCompatibleProvider, openAiConfigFromEnv } from "./openai-provider";
-import { ExtractionError, type ExtractionProvider } from "./provider";
+import { ExtractionError, type ExtractionProvider, type ReceiptProvider } from "./provider";
 import { cleanOcrFields, judgeOcr, OCR_FIELDS, type OcrFields, type OcrVerdict } from "./ocr";
 import { reviewIssues, reviewValues } from "./review";
 import { scanCostUsd } from "./cost";
@@ -17,7 +17,8 @@ import { scanCostUsd } from "./cost";
 export { ExtractionError } from "./provider";
 export { scanCostUsd } from "./cost";
 
-let provider: ExtractionProvider | null | undefined;
+type Provider = ExtractionProvider & ReceiptProvider;
+let provider: Provider | null | undefined;
 
 export type AiMode = "openai" | "mock" | "none";
 
@@ -28,7 +29,7 @@ export function aiMode(): AiMode {
 }
 
 /** The configured extraction provider, or null without AI (AI_PROVIDER=none). */
-export function scanProvider(): ExtractionProvider | null {
+export function scanProvider(): Provider | null {
   if (provider === undefined) {
     const mode = aiMode();
     provider = mode === "openai" ? new OpenAiCompatibleProvider(openAiConfigFromEnv()) : mode === "mock" ? new MockProvider() : null;
@@ -41,7 +42,7 @@ export function isMockScan() {
 }
 
 export const MAX_SCAN_UPLOAD_BYTES = 10 * 1024 * 1024;
-const SCANS_PER_HOUR = 20;
+export const SCANS_PER_HOUR = 20;
 const MAX_OCR_PAYLOAD_CHARS = 20_000;
 
 export type ScanOutcome =
@@ -79,9 +80,9 @@ export function parseOcrPayload(input: unknown): OcrPayload | null {
 
 export type ScanInput = { image: Buffer | null; ocr: OcrPayload | null };
 
-type NormalizedImage = { body: Buffer; contentType: string };
+export type NormalizedImage = { body: Buffer; contentType: string };
 
-async function normalizeScanImage(upload: Buffer): Promise<NormalizedImage | null> {
+export async function normalizeScanImage(upload: Buffer): Promise<NormalizedImage | null> {
   try {
     return await normalizeImage(upload, { maxEdge: Number(process.env.AI_MAX_IMAGE_EDGE ?? 2048), format: "jpeg", quality: 88 });
   } catch {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CircleCheck, Pencil, Plus, Trash2 } from "lucide-react";
+import { CircleCheck, Paperclip, Pencil, Plus, ReceiptText, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { latestOdometer } from "@/lib/vehicles/service";
@@ -17,7 +17,6 @@ import { FuelForm, OdometerForm } from "@/components/logbook/entry-forms";
 import { StatTile } from "@/components/logbook/stat-tile";
 import { LineChart } from "@/components/charts/line-chart";
 import { ChartTable } from "@/components/charts/chart-table";
-import { aiMode } from "@/lib/scan";
 import { getAccessibleVehicle } from "@/lib/vehicles/access";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/vehicles/[id]/fuel">): Promise<Metadata> {
@@ -34,6 +33,7 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
   if (!v) notFound();
   const t = await getTranslations("fuel");
   const c = await getTranslations("common");
+  const r = await getTranslations("receipts");
 
   const [entries, odometer, readings, lastKm] = await Promise.all([
     listFuel(v.userId, v.id),
@@ -93,13 +93,23 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
         </Card>
       )}
 
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-brand-100 bg-brand-50/60 px-5 py-4">
+        <p className="flex min-w-0 flex-1 items-start gap-3 text-sm text-ink-700">
+          <ReceiptText className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" aria-hidden="true" />
+          <span>{r("fuelHint")}</span>
+        </p>
+        <Link href={`/app/vehicles/${v.id}/receipt?from=fuel`} className={buttonClasses("primary", "sm")} data-testid="receipt-scan-link">
+          {r("scanCta")}
+        </Link>
+      </div>
+
       <details className="group rounded-3xl border border-ink-200/70 bg-white shadow-soft" data-testid="new-fuel" open={entries.length === 0}>
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium text-brand-800 [&::-webkit-details-marker]:hidden">
           <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
           {t("add")}
         </summary>
         <div className="border-t border-ink-100 px-5 py-5">
-          <FuelForm vehicleId={v.id} defaultUnit={main?.unit ?? defaultFuelUnit(v.fuelType)} lastKm={lastKm} photo={aiMode() !== "none"} />
+          <FuelForm vehicleId={v.id} defaultUnit={main?.unit ?? defaultFuelUnit(v.fuelType)} lastKm={lastKm} />
         </div>
       </details>
 
@@ -134,6 +144,18 @@ export default async function FuelPage({ params }: PageProps<"/[locale]/app/vehi
                         <td className="py-2 pl-5 sm:pl-0">
                           {formatDate(e.date, locale)}
                           {e.note && <span className="block text-xs text-ink-500">{e.note}</span>}
+                          {e.receiptKey && (
+                            <a
+                              href={`/api/files/${e.receiptKey}`}
+                              target="_blank"
+                              rel="noopener"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:underline"
+                              data-testid="fuel-receipt"
+                            >
+                              <Paperclip className="h-3 w-3" aria-hidden="true" />
+                              {r("receipt")}
+                            </a>
+                          )}
                         </td>
                         <td className="py-2 text-right tabular-nums">{formatNumber(e.odometerKm, locale)} km</td>
                         <td className="py-2 text-right tabular-nums">

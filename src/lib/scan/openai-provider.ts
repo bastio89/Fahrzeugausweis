@@ -1,8 +1,18 @@
 import OpenAI from "openai";
 import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
+import { buildReceiptPrompt, RECEIPT_USER_INSTRUCTION } from "@/lib/receipts/prompt";
+import { receiptJsonSchema, toReceiptReading, type ReceiptReading } from "@/lib/receipts/schema";
 import { buildSystemPrompt, USER_INSTRUCTION } from "./prompt";
 import { extractionJsonSchema, toExtractionResult } from "./schema";
-import { ExtractionError, type ExtractionInput, type ExtractionProvider, type ExtractionRun } from "./provider";
+import {
+  ExtractionError,
+  type ExtractionInput,
+  type ExtractionProvider,
+  type ExtractionRun,
+  type ProviderRun,
+  type ReceiptInput,
+  type ReceiptProvider,
+} from "./provider";
 
 export type OpenAiProviderConfig = {
   baseURL?: string;
@@ -43,7 +53,7 @@ export function parseJsonAnswer(content: string): unknown {
  * Any provider with an OpenAI-compatible Chat Completions API and image input.
  * Answers are validated with Zod; one retry on an invalid answer.
  */
-export class OpenAiCompatibleProvider implements ExtractionProvider {
+export class OpenAiCompatibleProvider implements ExtractionProvider, ReceiptProvider {
   readonly name = "openai";
   readonly model: string;
   private client: OpenAI;
@@ -61,29 +71,26 @@ export class OpenAiCompatibleProvider implements ExtractionProvider {
     });
   }
 
-  private request(input: ExtractionInput): ChatCompletionCreateParamsNonStreaming {
+  private request(opts: { system: string; instruction: string; image: Buffer; mimeType: string; schemaName: string; schema: object }) {
     const { jsonMode } = this.config;
     const params: ChatCompletionCreateParamsNonStreaming = {
       model: this.model,
       messages: [
-        { role: "system", content: buildSystemPrompt({ includeHolder: input.includeHolder, jsonMode }) },
+        { role: "system", content: opts.system },
         {
           role: "user",
           content: [
-            { type: "text", text: USER_INSTRUCTION },
+            { type: "text", text: opts.instruction },
             {
               type: "image_url",
-              image_url: { url: `data:${input.mimeType};base64,${input.image.toString("base64")}`, detail: "high" },
+              image_url: { url: `data:${opts.mimeType};base64,${opts.image.toString("base64")}`, detail: "high" },
             },
           ],
         },
       ],
       response_format:
         jsonMode === "json_schema"
-          ? {
-              type: "json_schema",
-              json_schema: { name: "fahrzeugausweis", strict: true, schema: extractionJsonSchema(input.includeHolder) },
-            }
+          ? { type: "json_schema", json_schema: { name: opts.schemaName, strict: true, schema: opts.schema as Record<string, unknown> } }
           : { type: "json_object" },
     };
     if (this.config.temperature !== null) params.temperature = this.config.temperature;
@@ -91,8 +98,8 @@ export class OpenAiCompatibleProvider implements ExtractionProvider {
     return params;
   }
 
-  async extract(input: ExtractionInput): Promise<ExtractionRun> {
-    const params = this.request(input);
+  /** Sends the request; on an answer that does not parse, asks once more. */
+  private async complete<T>(params: ChatCompletionCreateParamsNonStreaming, parse: (json: unknown) => T): Promise<ProviderRun<T>> {
     let inputTokens = 0;
     let outputTokens = 0;
     let lastError = "";
@@ -110,9 +117,8 @@ export class OpenAiCompatibleProvider implements ExtractionProvider {
       }
       try {
         if (!content) throw new Error("empty answer");
-        const result = toExtractionResult(parseJsonAnswer(content), input.includeHolder);
         return {
-          result,
+          result: parse(parseJsonAnswer(content)),
           usage: { inputTokens: inputTokens || null, outputTokens: outputTokens || null },
           attempts: attempt,
           model: this.model,
@@ -122,5 +128,29 @@ export class OpenAiCompatibleProvider implements ExtractionProvider {
       }
     }
     throw new ExtractionError("invalid_response", `Invalid answer after 2 attempts: ${lastError}`);
+  }
+
+  async extract(input: ExtractionInput): Promise<ExtractionRun> {
+    const params = this.request({
+      system: buildSystemPrompt({ includeHolder: input.includeHolder, jsonMode: this.config.jsonMode }),
+      instruction: USER_INSTRUCTION,
+      image: input.image,
+      mimeType: input.mimeType,
+      schemaName: "fahrzeugausweis",
+      schema: extractionJsonSchema(input.includeHolder),
+    });
+    return this.complete(params, (json) => toExtractionResult(json, input.includeHolder));
+  }
+
+  async readReceipt(input: ReceiptInput): Promise<ProviderRun<ReceiptReading>> {
+    const params = this.request({
+      system: buildReceiptPrompt({ jsonMode: this.config.jsonMode, today: input.today }),
+      instruction: RECEIPT_USER_INSTRUCTION,
+      image: input.image,
+      mimeType: input.mimeType,
+      schemaName: "beleg",
+      schema: receiptJsonSchema(),
+    });
+    return this.complete(params, (json) => toReceiptReading(json, input.today));
   }
 }

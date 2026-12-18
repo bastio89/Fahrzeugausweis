@@ -118,6 +118,38 @@ export const FAQ: FaqItem[] = [
     },
   },
   {
+    id: "receipts",
+    category: "app",
+    q: {
+      de: "Kann ich Tankquittungen und Rechnungen scannen?",
+      fr: "Puis-je scanner les tickets de carburant et les factures ?",
+      it: "Posso scansionare scontrini di rifornimento e fatture?",
+      en: "Can I scan fuel receipts and invoices?",
+    },
+    a: {
+      de: "Ja, ab Plus. Im Fahrzeug unter «Tankbuch» oder «Kosten» tippst du auf «Beleg scannen» und fotografierst die Quittung. Datum, Betrag und bei Tankquittungen die Liter oder kWh werden ausgelesen, zuerst auf deinem Gerät. Nur wenn das nicht reicht, liest unsere KI das Foto. Du prüfst die Werte, ergänzt den Kilometerstand und speicherst. Auf Wunsch wird der Beleg bei den Dokumenten des Fahrzeugs abgelegt. Jeder Beleg zählt als ein Scan. Auch Versicherungspolice, MFK-Aufgebot und Servicerechnungen kannst du fotografieren und auslesen lassen.",
+      fr: "Oui, dès Plus. Dans le véhicule, sous « Carburant » ou « Coûts », touchez « Scanner un justificatif » et photographiez le ticket. La date, le montant et, pour les tickets de carburant, les litres ou kWh sont lus, d'abord sur votre appareil. Ce n'est que si cela ne suffit pas que notre IA lit la photo. Vous vérifiez les valeurs, complétez le kilométrage et enregistrez. Si vous le souhaitez, le justificatif est classé dans les documents du véhicule. Chaque justificatif compte comme un scan. Vous pouvez aussi photographier et faire lire la police d'assurance, la convocation à l'expertise et les factures d'entretien.",
+      it: "Sì, da Plus. Nel veicolo, sotto «Carburante» o «Costi», tocca «Scansiona ricevuta» e fotografa lo scontrino. Data, importo e, per i rifornimenti, i litri o kWh vengono letti, prima sul tuo dispositivo. Solo se non basta, la nostra IA legge la foto. Controlli i valori, aggiungi il chilometraggio e salvi. Se vuoi, la ricevuta viene archiviata nei documenti del veicolo. Ogni ricevuta conta come una scansione. Puoi anche fotografare e far leggere la polizza assicurativa, la convocazione al collaudo e le fatture di servizio.",
+      en: "Yes, from Plus. In the vehicle, under «Fuel» or «Costs», tap «Scan receipt» and photograph the receipt. The date, amount and, for fuel receipts, the litres or kWh are read, first on your device. Only if that is not enough does our AI read the photo. You check the values, add the mileage and save. If you like, the receipt is filed with the vehicle's documents. Each receipt counts as one scan. You can also photograph and have the insurance policy, the MFK notice and service invoices read.",
+    },
+  },
+  {
+    id: "dossier",
+    category: "app",
+    q: {
+      de: "Kann ich für den Verkauf ein Fahrzeugdossier erstellen?",
+      fr: "Puis-je créer un dossier du véhicule pour la vente ?",
+      it: "Posso creare un dossier del veicolo per la vendita?",
+      en: "Can I create a vehicle dossier for selling?",
+    },
+    a: {
+      de: "Ja, ab Plus. Im Fahrzeug unter «Dossier» erfasst du Preis, Beschreibung und Kontakt und wählst, was sichtbar ist. Daraus entsteht ein PDF im Stil eines Inserats und auf Wunsch ein Teilen-Link mit QR-Code, den Interessierte ohne Konto öffnen können. Kontrollschild, Stammnummer, VIN und Kosten sind zu Beginn ausgeblendet, Halterdaten und Versicherung erscheinen nie. Servicebuch und Reifen erscheinen ebenfalls. Der Link gilt 90 Tage; du kannst ihn jederzeit verlängern, neu erzeugen oder abschalten.",
+      fr: "Oui, dès Plus. Dans le véhicule, sous « Dossier », vous saisissez le prix, la description et le contact et choisissez ce qui est visible. Vous obtenez un PDF présenté comme une annonce et, si vous le souhaitez, un lien de partage avec code QR que les personnes intéressées peuvent ouvrir sans compte. Plaque, numéro matricule, VIN et coûts sont masqués au départ ; les données du détenteur et l'assurance n'apparaissent jamais. Le carnet d'entretien et les pneus y figurent aussi. Le lien est valable 90 jours ; vous pouvez le prolonger, le renouveler ou le désactiver à tout moment.",
+      it: "Sì, da Plus. Nel veicolo, alla voce «Dossier», inserisci prezzo, descrizione e contatto e scegli cosa è visibile. Ne risulta un PDF impaginato come un annuncio e, se vuoi, un link di condivisione con codice QR che gli interessati possono aprire senza account. Targa, numero di matricola, VIN e costi sono nascosti all'inizio; i dati del detentore e l'assicurazione non compaiono mai. Compaiono anche il libretto di servizio e i pneumatici. Il link è valido 90 giorni; puoi prorogarlo, rinnovarlo o disattivarlo in qualsiasi momento.",
+      en: "Yes, from Plus. In the vehicle, under «Dossier», you enter the price, description and contact details and choose what is visible. This gives you a PDF laid out like a listing and, if you like, a share link with a QR code that interested buyers can open without an account. The number plate, Stammnummer, VIN and costs are hidden at first; holder data and insurance never appear. The service book and tyres are included too. The link is valid for 90 days; you can extend, renew or deactivate it at any time.",
+    },
+  },
+  {
     id: "holder-data",
     category: "privacy",
     q: {

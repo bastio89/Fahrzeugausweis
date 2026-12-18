@@ -61,7 +61,7 @@ export function DocumentPhotoReader({
   kind: DocKind;
   target: FillTarget;
   vehicleId?: string;
-  hint?: "fuel" | "cost" | "service";
+  hint?: "service";
   className?: string;
 }) {
   const t = useTranslations("docRead");

@@ -110,6 +110,8 @@ test.describe("Betrieb", () => {
     const [{ id: adminId }] = await sql<{ id: string }[]>`select id from "user" where email = ${ADMIN_EMAIL}`;
     const marker = `Testanfrage ${randomUUID().slice(0, 8)}`;
     await sql`insert into contact_message (name, email, message) values ('Kim Kontakt', 'kim@example.ch', ${marker})`;
+    const proMarker = `Pro-Anfrage ${randomUUID().slice(0, 8)}`;
+    await sql`insert into contact_message (name, email, message, plan, priority) values ('Pia Pro', 'pia@example.ch', ${proMarker}, 'pro', true)`;
     await sql`insert into scan_job (user_id, status, provider, model, corrections, duration_ms)
       values (${adminId}, 'confirmed', 'mock', 'mock', ${sql.json(["18", "26"])}, 1200)`;
 
@@ -121,6 +123,10 @@ test.describe("Betrieb", () => {
     await expect(admin.getByTestId("admin-field-corrections")).toContainText("Feld 18");
     await expect(admin.getByTestId("admin-latest-users")).toContainText(ADMIN_EMAIL);
     await expect(admin.getByTestId("admin-messages")).toContainText(marker);
+    const proItem = admin.getByTestId("admin-messages").locator("li", { hasText: proMarker });
+    await expect(proItem).toContainText("Priorität");
+    await expect(proItem).toContainText("Plan: pro");
+    await expect(admin.getByTestId("admin-messages").locator("li", { hasText: marker })).not.toContainText("Priorität");
     const system = admin.getByTestId("admin-system");
     await expect(system).toContainText("Texterkennung");
     await expect(system).not.toContainText(process.env.CRON_SECRET!);

@@ -11,18 +11,29 @@ export type CostRow = {
   date: string;
   odometerKm: number | null;
   note: string | null;
+  /** File of the scanned receipt, if it was kept as a document */
+  receiptKey?: string | null;
 };
 
-export type FuelRow = FuelPoint & { note: string | null };
+export type FuelRow = FuelPoint & { note: string | null; receiptKey?: string | null };
 export type OdometerRow = { id: string; date: string; km: number };
 
 export async function listCosts(userId: string, vehicleId: string): Promise<CostRow[]> {
   const rows = await db
-    .select()
+    .select({ entry: schema.costEntry, receiptKey: schema.document.fileKey })
     .from(schema.costEntry)
+    .leftJoin(schema.document, eq(schema.document.id, schema.costEntry.documentId))
     .where(and(eq(schema.costEntry.userId, userId), eq(schema.costEntry.vehicleId, vehicleId)))
     .orderBy(desc(schema.costEntry.date), desc(schema.costEntry.createdAt));
-  return rows.map((r) => ({ id: r.id, category: r.category, amount: Number(r.amountChf), date: r.date, odometerKm: r.odometerKm, note: r.note }));
+  return rows.map(({ entry: r, receiptKey }) => ({
+    id: r.id,
+    category: r.category,
+    amount: Number(r.amountChf),
+    date: r.date,
+    odometerKm: r.odometerKm,
+    note: r.note,
+    receiptKey,
+  }));
 }
 
 export async function getCost(userId: string, id: string) {
@@ -36,11 +47,12 @@ export async function getCost(userId: string, id: string) {
 
 export async function listFuel(userId: string, vehicleId: string): Promise<FuelRow[]> {
   const rows = await db
-    .select()
+    .select({ entry: schema.fuelEntry, receiptKey: schema.document.fileKey })
     .from(schema.fuelEntry)
+    .leftJoin(schema.document, eq(schema.document.id, schema.fuelEntry.documentId))
     .where(and(eq(schema.fuelEntry.userId, userId), eq(schema.fuelEntry.vehicleId, vehicleId)))
     .orderBy(desc(schema.fuelEntry.date), desc(schema.fuelEntry.odometerKm));
-  return rows.map((r) => ({
+  return rows.map(({ entry: r, receiptKey }) => ({
     id: r.id,
     date: r.date,
     odometerKm: r.odometerKm,
@@ -49,6 +61,7 @@ export async function listFuel(userId: string, vehicleId: string): Promise<FuelR
     totalChf: Number(r.totalChf),
     fullTank: r.fullTank,
     note: r.note,
+    receiptKey,
   }));
 }
 

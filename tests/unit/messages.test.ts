@@ -38,6 +38,14 @@ describe("messages", () => {
     expect(Object.keys(files).sort()).toEqual([...locales].sort());
   });
 
+  it("nests keys instead of putting dots in them (next-intl reads dots as nesting)", () => {
+    for (const locale of locales) {
+      const dotted = (tree: Tree): string[] =>
+        Object.entries(tree).flatMap(([k, v]) => (k.includes(".") ? [k] : typeof v === "object" ? dotted(v as Tree) : []));
+      expect(dotted(files[locale]), locale).toEqual([]);
+    }
+  });
+
   const reference = leaves(files.de);
   for (const locale of locales.filter((l) => l !== "de")) {
     it(`${locale} has the same keys and placeholders as de`, () => {

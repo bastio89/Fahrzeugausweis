@@ -142,7 +142,7 @@ Der Treibstoff (Feld 63) steht im Prüfungsbericht, aber **nicht auf dem Ausweis
 - **Beleg-OCR:** Tankquittungen und Werkstattrechnungen werden automatisch zu Kosteneinträgen.
 - **Anreicherung über die Typengenehmigung** (Feld 24) mit ASTRA-Open-Data: Treibstoff, Abmessungen, Verbrauch, CO₂ und Reifen, soweit vorhanden.
 - **Motorfahrzeugsteuer-Rechner pro Kanton:** zuerst die grossen Kantone (ZH, BE, VD, AG, SG, GE, LU, TI), dann alle 26. Regeln als versionierte Datentabellen.
-- **Teilen-Link und QR-Code** mit Sichtbarkeitssteuerung (für Verkauf oder Garage) und **PDF-Fahrzeugdossier** (z. B. für den Occasionsverkauf).
+- **Teilen-Link und QR-Code** mit Sichtbarkeitssteuerung (für Verkauf oder Garage) und **PDF-Fahrzeugdossier** (z. B. für den Occasionsverkauf). Umgesetzt am 18.12.2026, siehe Abschnitt 16.
 - **Reifenverwaltung** (Sommer/Winter, DOT-Alter, Profiltiefe, Einlagerungsort).
 - **CSV-Import und -Export** (Tankbuch).
 - **Code-Erklärer** für Feld 14 (Auflagen und Codes der Behörde). Dafür ist Recherche nötig.
@@ -534,6 +534,21 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | M8 | ✅ | Admin-Dashboard, Health-Check, Aufräum-Cron mit Löschfristen, Fehlermeldungen per Webhook, Seed-Daten, Test des Gesamtablaufs, Deployment-Anleitung |
 | MVP-Beta | ⏳ | Noch nicht deployt. Wartet auf deine Freigabe und die Zugangsdaten (KI-Anbieter, Stripe, SMTP, Domain). |
 
+### V1-Funktionen
+
+| Funktion | Stand | Inhalt |
+|---|---|---|
+| PDF-Fahrzeugdossier | ✅ 18.12.2026 | Ab Plus. Aufbau wie ein Inserat bei AutoScout24 oder mobile.de: Titel und Preis, Foto, Kontakt, QR-Code, Eckdaten (Kilometer, 1. Inverkehrsetzung, Leistung, Treibstoff, nächste MFK), Beschreibung, technische Daten aus dem Ausweis, Verbrauch aus dem Tankbuch, MFK und Service, Belege (nur Titel und Datum), Kilometerverlauf, optional Kosten. In DE/FR/IT. Erzeugt mit `@react-pdf/renderer` (`src/lib/listing/pdf.tsx`). |
+| Teilen-Link und QR-Code | ✅ 18.12.2026 | Ab Plus. Öffentliche Seite `/v/<token>` (32 Zeichen, zufällig) mit denselben Abschnitten, PDF-Download, Anrufen und E-Mail. `noindex`, Aufrufzähler ohne IP, Link neu erzeugen oder abschalten, Audit-Einträge. Ohne Plus oder Pro ist der Link pausiert und kommt mit einem Upgrade zurück. |
+| Sichtbarkeit | ✅ | Pro Fahrzeug wählbar: Foto, Kilometerstand, MFK und Service, Verbrauch, Kosten mit Beträgen, Kontrollschild, Stammnummer und VIN. Die letzten drei und die Kosten sind zu Beginn aus. Halterdaten, Versicherung und Dateien sind nie sichtbar. |
+| Priorisierter Support (Pro) | ✅ 18.12.2026 | Das Kontaktformular erkennt angemeldete Nutzer, füllt Name und E-Mail vor und speichert Konto und Plan. Pro-Anfragen tragen im Betreff `[Priorität · Pro]` und im Admin-Bereich das Abzeichen «Priorität». Einstellungen haben eine Karte «Hilfe und Support». |
+| Beleg-OCR | ✅ 18.12.2026 | Ab Plus, in Tankbuch und Kosten («Beleg scannen»). Tankquittungen, Ladebelege und Rechnungen werden zuerst auf dem Gerät gelesen (Tesseract und Parser für DE/FR/IT), die KI nur, wenn Art, Datum, Betrag oder Menge fehlen oder unsicher sind; das Foto wird dafür nicht gespeichert. Vorbelegtes Formular mit Prüfhinweisen, Wechsel zwischen Tankfüllung und Kosten, Hinweis bei Euro-Belegen. Auf Wunsch wird der Beleg als Dokument abgelegt und am Eintrag verlinkt. Zählt zum Scan-Kontingent, Korrekturen fliessen in die Admin-Statistik. |
+| ASTRA-Anreicherung (Typengenehmigung) | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| Motorfahrzeugsteuer pro Kanton | ⏳ | Auf der Website als «Demnächst» angekündigt |
+| Englisch, Reifenverwaltung, CSV-Import | ⏳ | Nicht angekündigt |
+
+Tests: `tests/e2e/dossier.spec.ts`, `tests/e2e/support.spec.ts`, `tests/unit/listing.test.ts`. Migration: `drizzle/0003_listing.sql`.
+
 ### Definition of Done
 
 | Kriterium | Stand |
@@ -565,6 +580,12 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | Scan nur über KI | **Zuerst Texterkennung im Browser (Tesseract), KI nur als Rückfall** (Abschnitt 7.7) | Datenschutz (Foto bleibt meist auf dem Gerät), Kosten, Betrieb ohne KI möglich |
 | ASTRA-Daten importieren und periodisch aktualisieren | **Abruf pro Nummer bei Bedarf**, 30 Tage zwischengespeichert (Abschnitt 7.6) | Die Gesamtdatensätze sind Hunderte MB gross; Nutzer brauchen nur die Typen ihrer Fahrzeuge |
 | Familien-Konten (V2) | **Teilen pro Fahrzeug** in V1: Plus bis 3, Pro bis 5 Personen pro Fahrzeug, per Einladungslink | Deckt den häufigsten Fall (Paar, Familie) ohne Organisationen und Rollen |
+| Beleg-OCR «automatisch zu Kosteneinträgen» | **Vorbelegtes Formular, das der Nutzer bestätigt.** Belege nur als Foto, keine PDF-Rechnungen. | Beträge und Datum auf Quittungen sind oft verblasst; ein falscher Eintrag verfälscht Verbrauch und Kosten. PDF-Rechnungen gehören vorerst in die Dokumentenablage (wie beim Ausweis-Scan). |
+| PDF-Dossier | **Standardschrift Helvetica** im PDF, keine eingebettete Schrift. Zeichen ausserhalb von Windows-1252 erscheinen ohne Akzent (z. B. «ć» als «c»). | Kleine Dateien, keine Schriftdateien im Deployment; Deutsch, Französisch, Italienisch und Englisch sind vollständig abgedeckt |
+| Zwei Dossiers (Branch und `main`) | **Das PDF-Dossier von `main` bleibt**, das Dossier des Branches (`/share/…`, Tabelle `share_link`) entfällt. Übernommen wurden Servicebuch und Reifen als Quelle, der Hinweis auf Code 178 und der Ablauf des Links nach 90 Tagen (verlängerbar, Link und QR-Code bleiben gleich). | Preis, Beschreibung, Kontakt und echtes PDF passen besser zum Verkauf |
+| Zwei Wege, Belege auszulesen | **Tankbuch und Kosten nutzen den Beleg-Scan von `main`** (zuerst Texterkennung auf dem Gerät). Der Foto-Leser des Branches bleibt für Servicerechnung, Police und MFK-Aufgebot und gilt wie der Beleg-Scan ab Plus. Seine Scans heissen in `scan_job` `serviceInvoice`, `policy` und `mfkNotice`. | Ein Weg pro Formular; die Beleg-Statistik im Admin bleibt sauber |
+| Haushalt und Scans | **Auf einem geteilten Fahrzeug gelten Plan und Scan-Kontingent der Besitzerin bzw. des Besitzers**, auch wenn ein Mitglied scannt | Mitglieder brauchen kein eigenes Abo |
+| Migrationen | Die Migrationen des Branches (bisher 0003–0009) sind in **`0005_v1_features`** zusammengefasst, nach `0003_listing` und `0004_receipts` von `main`. Die lokale Datenbank wurde neu aufgesetzt. | Es war noch nichts produktiv migriert |
 
 ### V1 (Stand 18.12.2026)
 
@@ -575,11 +596,12 @@ Stand 16.12.2026, Branch `claude/loving-allen-tzga7d`. Setup und Befehle stehen 
 | Servicebuch und Reifenverwaltung (Sätze, Lagerort, DOT, Profil) | ✅ | `3487742` |
 | E-Vignette-Link und Leasing-Kilometerbudget | ✅ | `6aca4fa` |
 | Steuerrechner pro Kanton und Erklärer für Feld 14 (Codes, Halterwechselsperre 178) | ✅ | `fb2561a` |
-| Belege, Versicherungspolice und MFK-Aufgebot per Foto auslesen | ✅ | `08ea26c` |
+| Versicherungspolice, MFK-Aufgebot und Servicerechnung per Foto auslesen (ab Plus) | ✅ | `08ea26c`, angepasst beim Merge |
 | CSV-Import für Tankbuch und Kosten | ✅ | `343dad9` |
-| Verkaufsdossier mit Teilen-Link, QR-Code und Druckansicht | ✅ | `d0be52b` |
+| Verkaufsdossier: PDF und Teilen-Link aus `main` (`f649c7f`), ergänzt um Servicebuch, Reifen, Hinweis auf Code 178, Ablauf nach 90 Tagen und Englisch | ✅ | Merge |
+| Beleg-Scan für Tankbuch und Kosten aus `main` (`6af8999`), auch für Haushaltsmitglieder | ✅ | Merge |
 | Fahrzeuge im Haushalt teilen | ✅ | `4cf7521` |
-| Technische Daten aus den ASTRA-Typendaten | ✅ | dieser Stand |
+| Technische Daten aus den ASTRA-Typendaten | ✅ | `1f32236` |
 
 Alle Funktionen haben Unit- und Playwright-Tests (Desktop und Handy). Die Typendaten laufen in den Tests über `TYPE_DATA_SOURCE=mock`; der echte Abruf bei ASTRA wurde am 18.12.2026 von Hand mit Motorwagen, Motorrad, Anhänger und einer unbekannten Nummer geprüft.
 

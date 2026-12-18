@@ -52,16 +52,17 @@ export async function GET(request: NextRequest) {
 
   const vehicleIds = vehicles.map((v) => v.id);
   const [user] = await db.select().from(schema.user).where(eq(schema.user.id, userId));
-  const [reminders, documents, odometer, holders, sub, clicks, services, tires, shares, memberships, invites] = await Promise.all([
+  const [reminders, documents, odometer, holders, sub, clicks, listings, messages, services, tires, memberships, invites] = await Promise.all([
     db.select().from(schema.reminder).where(eq(schema.reminder.userId, userId)),
     db.select().from(schema.document).where(eq(schema.document.userId, userId)),
     db.select().from(schema.odometerEntry).where(eq(schema.odometerEntry.userId, userId)),
     vehicleIds.length ? db.select().from(schema.holderData).where(inArray(schema.holderData.vehicleId, vehicleIds)) : Promise.resolve([]),
     db.select().from(schema.subscription).where(eq(schema.subscription.userId, userId)),
     db.select().from(schema.offerClick).where(eq(schema.offerClick.userId, userId)),
+    db.select().from(schema.vehicleListing).where(eq(schema.vehicleListing.userId, userId)),
+    db.select().from(schema.contactMessage).where(eq(schema.contactMessage.userId, userId)),
     db.select().from(schema.serviceEntry).where(eq(schema.serviceEntry.userId, userId)),
     db.select().from(schema.tireSet).where(eq(schema.tireSet.userId, userId)),
-    db.select().from(schema.shareLink).where(eq(schema.shareLink.userId, userId)),
     db.select().from(schema.vehicleMember).where(eq(schema.vehicleMember.userId, userId)),
     db
       .select({ vehicleId: schema.vehicleInvite.vehicleId, email: schema.vehicleInvite.email, createdAt: schema.vehicleInvite.createdAt, expiresAt: schema.vehicleInvite.expiresAt })
@@ -103,10 +104,17 @@ export async function GET(request: NextRequest) {
     costs: costs.map((c) => ({ ...c, userId: undefined })),
     fuel: fuel.map((f) => ({ ...f, userId: undefined })),
     odometer: odometer.map((o) => ({ ...o, userId: undefined })),
+    // Dossier and share link per vehicle (the token is the access key, so it stays out of the file)
+    listings: listings.map((l) => ({
+      ...l,
+      userId: undefined,
+      shareToken: undefined,
+      vehicle: names.get(l.vehicleId),
+      shareLinkActive: !!l.shareToken,
+    })),
+    contactMessages: messages.map((m) => ({ date: m.createdAt, name: m.name, email: m.email, message: m.message, plan: m.plan, priority: m.priority })),
     serviceBook: services.map((e) => ({ ...e, userId: undefined })),
     tireSets: tires.map((x) => ({ ...x, userId: undefined })),
-    // Sale dossier links without the secret token
-    shareLinks: shares.map((x) => ({ ...x, userId: undefined, token: undefined })),
     // Household: vehicles others share with this account, and invitations it sent
     sharedWithMe: memberships.map((m) => ({ vehicleId: m.vehicleId, since: m.createdAt })),
     invitationsSent: invites,
