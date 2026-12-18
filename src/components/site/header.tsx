@@ -65,6 +65,7 @@ export async function SiteHeader() {
               ...links,
               { href: "/tools/mfk", label: t("mfkCalculator") },
               { href: "/tools/kw-ps", label: t("kwPsCalculator") },
+              { href: "/tools/vehicle-tax", label: t("taxCalculator") },
               { href: "/contact", label: t("contact") },
             ]}
             loginLabel={t("login")}

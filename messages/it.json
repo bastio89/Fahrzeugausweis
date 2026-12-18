@@ -59,7 +59,8 @@
     "admin": "Admin",
     "menu": "Menu",
     "skipToContent": "Vai al contenuto",
-    "account": "Account"
+    "account": "Account",
+    "taxCalculator": "Calcolatore imposta veicoli"
   },
   "footer": {
     "product": "Prodotto",
@@ -222,7 +223,13 @@
     "scanCta": "Scansiona la licenza e ottieni la spiegazione di tutti i campi",
     "notDocumentNote": "Le denominazioni sono spiegazioni semplificate, non il testo ufficiale. Fa fede la tua licenza di circolazione.",
     "numberingNote": "I numeri dei campi non sono consecutivi, perché non tutti i campi del rapporto di collaudo sottostante sono stampati sulla licenza.",
-    "privacyTip": "Consiglio: per la scansione basta la pagina destra. Così i tuoi dati personali restano sulla carta."
+    "privacyTip": "Consiglio: per la scansione basta la pagina destra. Così i tuoi dati personali restano sulla carta.",
+    "code178Title": "Codice 178: cambiamento del detentore vietato",
+    "code178Text": "Il codice più noto del campo 14. Finché è iscritto, l'ufficio della circolazione non rilascia una licenza a nome di un altro detentore.",
+    "code178Why": "Di solito viene iscritto per società di leasing o finanziatori, affinché il veicolo non sia venduto senza il loro consenso. Anche il detentore può richiederlo.",
+    "code178Delete": "Può farlo cancellare solo chi ha richiesto l'iscrizione – nel leasing la società di leasing alla fine del contratto. La tassa è stabilita dal cantone.",
+    "code178Buyer": "Chi compra un'occasione dovrebbe controllare il campo 14 e pagare solo dopo la cancellazione del codice.",
+    "code178Source": "Fonte, per esempio:"
   },
   "mfk": {
     "title": "Calcolatore del collaudo: quando è il prossimo controllo?",
@@ -416,7 +423,10 @@
     "leasingExcessHint": "Indicato nel contratto, p. es. 0.15",
     "leasingExcessInvalid": "Inserisci un importo tra 0 e 5 CHF.",
     "leasingDatesInvalid": "Indica inizio e fine; l’inizio deve precedere la fine.",
-    "leasingEnd": "Fine del contratto"
+    "leasingEnd": "Fine del contratto",
+    "code178Title": "Codice 178 nel campo 14: cambiamento del detentore vietato",
+    "code178Text": "Il veicolo può essere immatricolato a nome di un'altra persona solo dopo che chi ha richiesto l'iscrizione – di solito la società di leasing – la fa cancellare.",
+    "code178More": "Di più sul campo 14"
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -1109,5 +1119,103 @@
     "overChf": "A questo ritmo sono {km} km in più del previsto, circa {chf} per chilometri in più.",
     "maxPerMonth": "Per restare nel limite: al massimo {km} km al mese.",
     "basis": "Base: {kmPerYear} km all’anno, {months} mesi, consegna a {startKm} km."
+  },
+  "tax": {
+    "title": "Calcolare l'imposta di circolazione",
+    "intro": "Stima l'imposta annuale della tua automobile – con i dati della licenza di circolazione.",
+    "formLabel": "Dati del veicolo",
+    "canton": "Cantone (targa)",
+    "groupCalculated": "Con calcolo",
+    "groupGuide": "Solo panoramica",
+    "drive": "Propulsione",
+    "drives": {
+      "combustion": "Benzina o diesel",
+      "hybrid": "Ibrido (non plug-in)",
+      "plugin": "Ibrido plug-in",
+      "electric": "Elettrico"
+    },
+    "inputs": {
+      "displacementCcm": "Cilindrata",
+      "grossWeightKg": "Peso totale",
+      "curbWeightKg": "Peso a vuoto",
+      "powerKw": "Potenza",
+      "co2": "Emissioni di CO2"
+    },
+    "field": "campo {nr}",
+    "co2Hint": "Valore WLTP in g/km. Figura nel certificato di conformità (CoC) o sull'etichetta energetica, non nella licenza.",
+    "kwHybridHint": "Valore del campo 76. Per gli ibridi conta di regola la potenza del motore termico.",
+    "efficiency": "Etichetta energetica (categoria)",
+    "efficiencyHint": "Categoria alla prima immatricolazione, indicata sull'etichetta energetica.",
+    "efficiencyUnknown": "Sconosciuta",
+    "firstYear": "Anno della 1a messa in circolazione",
+    "zhEvInfo": "Per un'auto elettrica a Zurigo non servono altri dati.",
+    "resultLabel": "Imposta stimata, {canton}, {year}",
+    "perYear": "all'anno, arrotondato",
+    "breakdown": "Composizione dell'importo",
+    "total": "Totale",
+    "parts": {
+      "displacement": "Cilindrata",
+      "weight": "Peso totale",
+      "power": "Potenza",
+      "base": "Imposta di base",
+      "co2": "Quota CO2",
+      "curbWeight": "Supplemento peso a vuoto"
+    },
+    "adjustments": {
+      "electric": "Sconto propulsione elettrica",
+      "plugin": "Sconto ibrido plug-in",
+      "bonus": "Bonus efficienza energetica",
+      "malus": "Malus",
+      "co2": "Bonus/malus CO2"
+    },
+    "scopes": {
+      "weight": "sulla quota peso",
+      "power": "sulla quota potenza"
+    },
+    "notes": {
+      "evExempt": "Le auto elettriche non pagano l'imposta nel Canton Zurigo.",
+      "needEfficiency": "In base all'etichetta energetica alla prima immatricolazione è possibile uno sconto. Scegli la categoria se la conosci.",
+      "needCo2": "Lo sconto dipende anche dalle emissioni di CO2. Inseriscile per verificare se si applica.",
+      "needFirstRegistration": "Gli sconti valgono solo nei primi anni dopo la prima messa in circolazione. Inserisci l'anno del campo 36.",
+      "vdCo2": "Per le auto immatricolate dal 2021 Vaud applica un bonus o malus CO2. Senza valore CO2 qui manca; se il cantone non lo conosce, si applica un supplemento del 25 %.",
+      "geCap": "Per le auto immatricolate prima del 2025, a Ginevra l'imposta è limitata fino al 2027 al doppio di quella 2024. L'importo può quindi essere inferiore.",
+      "luEuro3": "Per le auto con norma Euro 3 o precedente Lucerna applica un supplemento del 15 %. Qui non è considerato.",
+      "sgNoLabel": "San Gallo concede uno sconto per le categorie A e B nei primi anni e applica un supplemento per F e G. Scegli la categoria se la conosci."
+    },
+    "missingTitle": "Per {canton} ci servono ancora:",
+    "guideTitle": "{canton}: panoramica invece del calcolo",
+    "guideBasis": "{canton} tassa le automobili in base a: {basis}.",
+    "guideFields": "I valori figurano nella licenza di circolazione: {fields}.",
+    "guideWhy": "Questa tariffa non la calcoliamo ancora. L'importo esatto lo indica l'ufficio della circolazione; molti cantoni offrono un proprio calcolatore.",
+    "tcsLink": "Panoramica TCS delle imposte di circolazione",
+    "basis": {
+      "displacement": "cilindrata",
+      "grossWeight": "peso totale",
+      "powerGrossWeight": "potenza e peso totale",
+      "displacementGrossWeight": "cilindrata e peso totale",
+      "power": "potenza",
+      "co2": "emissioni di CO2",
+      "curbWeightCo2": "peso a vuoto ed emissioni di CO2",
+      "curbWeightPower": "peso a vuoto e potenza",
+      "powerGrossWeightCo2": "potenza, peso totale ed emissioni di CO2"
+    },
+    "disclaimer": "Stima senza garanzia, tariffe 2026. Fa stato la fattura dell'ufficio della circolazione.",
+    "sourceLabel": "Fonte",
+    "overviewTitle": "Come i cantoni tassano le automobili",
+    "overviewIntro": "Ogni cantone ha una propria tariffa. Per sette cantoni calcoliamo l'imposta; per gli altri mostriamo su cosa si basa.",
+    "calculatedBadge": "calcolato",
+    "overviewSource": "Basi di calcolo secondo il TCS, stato febbraio 2026:",
+    "tcsBooklet": "Imposte e sussidi per veicoli (PDF, in tedesco)",
+    "appHint": "Con un account il calcolatore riprende cilindrata, peso e potenza direttamente dalla tua licenza scansionata.",
+    "appCta": "Registrarsi gratuitamente",
+    "cardTitle": "Imposta di circolazione",
+    "cardLabel": "Stima {canton}, {year}",
+    "cardAmount": "circa {amount} all'anno",
+    "cardRefine": "Calcolato senza etichetta energetica né valore CO2 – con questi dati l'importo può cambiare.",
+    "cardMissing": "Per una stima nel cantone {canton} mancano ancora dati della licenza.",
+    "cardNoCanton": "Senza cantone della targa (campo 15) non possiamo stimare l'imposta.",
+    "cardAdjust": "Affinare nel calcolatore",
+    "cardOpen": "Apri il calcolatore",
+    "firstYearPlaceholder": "p. es. 2019"
   }
 }

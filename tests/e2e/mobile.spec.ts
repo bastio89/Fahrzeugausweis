@@ -25,6 +25,8 @@ test.describe("Mobile Darstellung", () => {
       "/de/guide/field/18",
       "/de/tools/mfk",
       "/de/tools/kw-ps",
+      "/de/tools/vehicle-tax",
+      "/en/tools/vehicle-tax?canton=TI",
       "/de/contact",
       "/de/privacy",
       "/en",

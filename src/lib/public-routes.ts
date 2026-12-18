@@ -11,6 +11,7 @@ export function publicPaths(): string[] {
     ...REGISTRATION_FIELDS.map((f) => `/guide/field/${f.nr}`),
     "/tools/mfk",
     "/tools/kw-ps",
+    "/tools/vehicle-tax",
     "/how-we-earn",
     "/contact",
     "/imprint",

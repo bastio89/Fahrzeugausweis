@@ -59,7 +59,8 @@
     "admin": "Admin",
     "menu": "Menu",
     "skipToContent": "Skip to content",
-    "account": "Account"
+    "account": "Account",
+    "taxCalculator": "Vehicle tax calculator"
   },
   "footer": {
     "product": "Product",
@@ -222,7 +223,13 @@
     "scanCta": "Scan your document and get every field explained",
     "notDocumentNote": "The labels are simplified explanations, not the official wording. Your registration document is what counts.",
     "numberingNote": "The field numbers are not consecutive because not every field of the underlying inspection report is printed on the document.",
-    "privacyTip": "Tip: the right-hand side is enough for the scan. That way your personal details stay on paper."
+    "privacyTip": "Tip: the right-hand side is enough for the scan. That way your personal details stay on paper.",
+    "code178Title": "Code 178: change of holder prohibited",
+    "code178Text": "The best-known code in field 14. As long as it is entered, the road traffic office will not issue a vehicle registration to another holder.",
+    "code178Why": "It is usually entered for leasing companies or lenders, so the car cannot be sold without their consent. Holders can also request it themselves.",
+    "code178Delete": "Only whoever had it entered can have it removed – for a lease, the leasing company once the contract ends. The canton sets the fee.",
+    "code178Buyer": "When buying a used car, check field 14 and only pay once the code has been removed.",
+    "code178Source": "Source, for example:"
   },
   "mfk": {
     "title": "MFK calculator: when is the next vehicle inspection?",
@@ -416,7 +423,10 @@
     "leasingExcessHint": "Stated in the contract, e.g. 0.15",
     "leasingExcessInvalid": "Please enter an amount between CHF 0 and 5.",
     "leasingDatesInvalid": "Enter start and end; the start must be before the end.",
-    "leasingEnd": "End of lease"
+    "leasingEnd": "End of lease",
+    "code178Title": "Code 178 in field 14: change of holder prohibited",
+    "code178Text": "The car can only be registered to another person once whoever had the entry made – usually the leasing company – has it removed.",
+    "code178More": "More about field 14"
   },
   "vehicleTypes": {
     "pw": "Car",
@@ -1109,5 +1119,103 @@
     "overChf": "At this pace that is {km} km more than agreed, roughly {chf} in excess mileage.",
     "maxPerMonth": "To stay within it: at most {km} km per month.",
     "basis": "Based on {kmPerYear} km per year, {months} months, handover at {startKm} km."
+  },
+  "tax": {
+    "title": "Calculate your vehicle tax",
+    "intro": "Estimate the yearly vehicle tax for your passenger car – using the figures from your vehicle registration.",
+    "formLabel": "Vehicle details",
+    "canton": "Canton (number plate)",
+    "groupCalculated": "Calculated",
+    "groupGuide": "Overview only",
+    "drive": "Drive",
+    "drives": {
+      "combustion": "Petrol or diesel",
+      "hybrid": "Hybrid (no plug)",
+      "plugin": "Plug-in hybrid",
+      "electric": "Electric"
+    },
+    "inputs": {
+      "displacementCcm": "Engine size",
+      "grossWeightKg": "Gross weight",
+      "curbWeightKg": "Kerb weight",
+      "powerKw": "Power",
+      "co2": "CO2 emissions"
+    },
+    "field": "field {nr}",
+    "co2Hint": "WLTP value in g/km. It is on the certificate of conformity (CoC) or the energy label, not on the registration.",
+    "kwHybridHint": "Value from field 76. For hybrids, the combustion engine's power usually counts.",
+    "efficiency": "Energy label (efficiency class)",
+    "efficiencyHint": "Class at first registration, shown on the energy label.",
+    "efficiencyUnknown": "Unknown",
+    "firstYear": "Year first registered",
+    "zhEvInfo": "For an electric car in Zurich, nothing else is needed.",
+    "resultLabel": "Estimated vehicle tax, {canton}, {year}",
+    "perYear": "per year, rounded",
+    "breakdown": "How the amount is made up",
+    "total": "Total",
+    "parts": {
+      "displacement": "Engine size",
+      "weight": "Gross weight",
+      "power": "Power",
+      "base": "Base tax",
+      "co2": "CO2 part",
+      "curbWeight": "Kerb weight surcharge"
+    },
+    "adjustments": {
+      "electric": "Electric drive discount",
+      "plugin": "Plug-in hybrid discount",
+      "bonus": "Energy efficiency discount",
+      "malus": "Surcharge",
+      "co2": "CO2 bonus/malus"
+    },
+    "scopes": {
+      "weight": "on the weight part",
+      "power": "on the power part"
+    },
+    "notes": {
+      "evExempt": "Electric cars pay no vehicle tax in the canton of Zurich.",
+      "needEfficiency": "Depending on the energy label at first registration, a discount may apply. Choose the class if you know it.",
+      "needCo2": "The discount also depends on CO2 emissions. Enter them so we can check whether it applies.",
+      "needFirstRegistration": "Discounts only apply in the first years after first registration. Enter the year from field 36.",
+      "vdCo2": "For cars first registered from 2021, Vaud adds a CO2 bonus or malus. Without a CO2 value it is missing here; if the canton does not know the value, a 25 % surcharge applies.",
+      "geCap": "For cars registered before 2025, Geneva caps the tax until 2027 at twice the 2024 tax. The amount may therefore be lower.",
+      "luEuro3": "For cars meeting Euro 3 or older, Lucerne adds a 15 % surcharge. It is not included here.",
+      "sgNoLabel": "St. Gallen gives a discount for energy labels A and B in the first years and adds a surcharge for F and G. Choose the class if you know it."
+    },
+    "missingTitle": "For {canton} we still need:",
+    "guideTitle": "{canton}: overview instead of a calculation",
+    "guideBasis": "{canton} taxes passenger cars by {basis}.",
+    "guideFields": "You will find the values on your registration: {fields}.",
+    "guideWhy": "We do not calculate this tariff yet. The road traffic office gives the exact amount; many cantons offer their own calculator.",
+    "tcsLink": "TCS overview of vehicle taxes",
+    "basis": {
+      "displacement": "engine size",
+      "grossWeight": "gross weight",
+      "powerGrossWeight": "power and gross weight",
+      "displacementGrossWeight": "engine size and gross weight",
+      "power": "power",
+      "co2": "CO2 emissions",
+      "curbWeightCo2": "kerb weight and CO2 emissions",
+      "curbWeightPower": "kerb weight and power",
+      "powerGrossWeightCo2": "power, gross weight and CO2 emissions"
+    },
+    "disclaimer": "Estimate without guarantee, 2026 tariffs. The road traffic office's bill is binding.",
+    "sourceLabel": "Source",
+    "overviewTitle": "How the cantons tax passenger cars",
+    "overviewIntro": "Every canton has its own tariff. For seven cantons we calculate the tax; for the others we show what it is based on.",
+    "calculatedBadge": "calculated",
+    "overviewSource": "Tax bases according to the TCS, as of February 2026:",
+    "tcsBooklet": "Taxes and subsidies for motor vehicles (PDF, in German)",
+    "appHint": "With an account, the calculator fills in engine size, weight and power straight from your scanned registration.",
+    "appCta": "Sign up for free",
+    "cardTitle": "Vehicle tax",
+    "cardLabel": "Estimate {canton}, {year}",
+    "cardAmount": "about {amount} a year",
+    "cardRefine": "Calculated without energy label or CO2 value – with them the amount may change.",
+    "cardMissing": "Some registration details are still missing for an estimate in {canton}.",
+    "cardNoCanton": "Without the plate's canton (field 15) we cannot estimate the tax.",
+    "cardAdjust": "Refine in the tax calculator",
+    "cardOpen": "Open the tax calculator",
+    "firstYearPlaceholder": "e.g. 2019"
   }
 }

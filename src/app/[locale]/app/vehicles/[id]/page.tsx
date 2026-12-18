@@ -18,6 +18,9 @@ import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { OdometerForm } from "@/components/logbook/entry-forms";
 import { InsuranceCard } from "@/components/vehicles/insurance-card";
 import { LeasingCard } from "@/components/vehicles/leasing-card";
+import { TaxCard } from "@/components/vehicles/tax-card";
+import { Alert } from "@/components/ui/alert";
+import { hasOwnerChangeBan } from "@/lib/registration/codes";
 import { OfferBox } from "@/components/offers/offer-box";
 import { SwitchPrompt } from "@/components/offers/switch-prompt";
 import { loadOfferContext, offerLink, switchPromptVisible, vehicleOffer } from "@/lib/offers/service";
@@ -100,6 +103,18 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             </dl>
           </CardContent>
         </Card>
+
+        {hasOwnerChangeBan(v.rawFields?.["14"]) && (
+          <Alert tone="warning" data-testid="code-178">
+            <p className="font-medium">{t("code178Title")}</p>
+            <p className="mt-1">
+              {t("code178Text")}{" "}
+              <Link href="/guide/field/14" className="font-medium underline">
+                {t("code178More")}
+              </Link>
+            </p>
+          </Alert>
+        )}
 
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
@@ -192,6 +207,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
           )}
         </InsuranceCard>
         <LeasingCard v={v} reading={reading} locale={locale} />
+        <TaxCard v={v} locale={locale} />
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>

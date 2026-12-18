@@ -59,7 +59,8 @@
     "admin": "Admin",
     "menu": "Menü",
     "skipToContent": "Zum Inhalt springen",
-    "account": "Konto"
+    "account": "Konto",
+    "taxCalculator": "Steuerrechner"
   },
   "footer": {
     "product": "Produkt",
@@ -222,7 +223,13 @@
     "scanCta": "Ausweis scannen und alle Felder erklärt bekommen",
     "notDocumentNote": "Die Bezeichnungen sind vereinfachte Erklärungen, nicht der amtliche Wortlaut. Verbindlich ist dein Fahrzeugausweis.",
     "numberingNote": "Die Feldnummern sind nicht fortlaufend, weil nicht alle Felder des zugrunde liegenden Prüfungsberichts auf dem Ausweis gedruckt werden.",
-    "privacyTip": "Tipp: Für den Scan genügt die rechte Seite. So bleiben deine Personendaten auf dem Papier."
+    "privacyTip": "Tipp: Für den Scan genügt die rechte Seite. So bleiben deine Personendaten auf dem Papier.",
+    "code178Title": "Code 178: Halterwechsel verboten",
+    "code178Text": "Der bekannteste Code im Feld 14. Solange er eingetragen ist, stellt das Strassenverkehrsamt keinen Fahrzeugausweis auf eine andere Halterin oder einen anderen Halter aus.",
+    "code178Why": "Eingetragen wird er meist für Leasinggesellschaften oder Kreditgeber, damit das Fahrzeug nicht ohne ihre Zustimmung verkauft wird. Halterinnen und Halter können ihn auch selbst beantragen.",
+    "code178Delete": "Löschen lassen kann ihn nur, wer den Eintrag veranlasst hat – beim Leasing nach Vertragsende die Leasinggesellschaft. Die Gebühr legt der Kanton fest.",
+    "code178Buyer": "Wer eine Occasion kauft, sollte Feld 14 prüfen und erst zahlen, wenn der Code gelöscht ist.",
+    "code178Source": "Quelle, zum Beispiel:"
   },
   "mfk": {
     "title": "MFK-Rechner: Wann ist die nächste Fahrzeugprüfung?",
@@ -416,7 +423,10 @@
     "leasingExcessHint": "Steht im Vertrag, z. B. 0.15",
     "leasingExcessInvalid": "Bitte einen Betrag zwischen 0 und 5 CHF eingeben.",
     "leasingDatesInvalid": "Beginn und Ende angeben; der Beginn muss vor dem Ende liegen.",
-    "leasingEnd": "Vertragsende"
+    "leasingEnd": "Vertragsende",
+    "code178Title": "Code 178 im Feld 14: Halterwechsel verboten",
+    "code178Text": "Das Fahrzeug kann erst auf eine andere Person eingelöst werden, wenn die Stelle, die den Eintrag veranlasst hat – meist die Leasinggesellschaft –, ihn löschen lässt.",
+    "code178More": "Mehr zu Feld 14"
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -1109,5 +1119,103 @@
     "overChf": "Im jetzigen Tempo sind das {km} km mehr als vereinbart, rund {chf} für Mehrkilometer.",
     "maxPerMonth": "Damit es aufgeht: höchstens {km} km pro Monat.",
     "basis": "Basis: {kmPerYear} km pro Jahr, {months} Monate, Übernahme bei {startKm} km."
+  },
+  "tax": {
+    "title": "Motorfahrzeugsteuer berechnen",
+    "intro": "Schätze die jährliche Motorfahrzeugsteuer deines Personenwagens – mit den Werten aus dem Fahrzeugausweis.",
+    "formLabel": "Angaben zum Fahrzeug",
+    "canton": "Kanton (Kontrollschild)",
+    "groupCalculated": "Mit Berechnung",
+    "groupGuide": "Nur Übersicht",
+    "drive": "Antrieb",
+    "drives": {
+      "combustion": "Benzin oder Diesel",
+      "hybrid": "Hybrid (ohne Stecker)",
+      "plugin": "Plug-in-Hybrid",
+      "electric": "Elektro"
+    },
+    "inputs": {
+      "displacementCcm": "Hubraum",
+      "grossWeightKg": "Gesamtgewicht",
+      "curbWeightKg": "Leergewicht",
+      "powerKw": "Leistung",
+      "co2": "CO2-Ausstoss"
+    },
+    "field": "Feld {nr}",
+    "co2Hint": "WLTP-Wert in g/km. Steht im Konformitätszertifikat (CoC) oder auf der Energieetikette, nicht im Fahrzeugausweis.",
+    "kwHybridHint": "Wert aus Feld 76. Bei Hybriden zählt in der Regel die Leistung des Verbrennungsmotors.",
+    "efficiency": "Energieetikette (Effizienzkategorie)",
+    "efficiencyHint": "Kategorie bei der ersten Zulassung, steht auf der Energieetikette.",
+    "efficiencyUnknown": "Unbekannt",
+    "firstYear": "Jahr der 1. Inverkehrsetzung",
+    "zhEvInfo": "Für Elektroautos braucht es im Kanton Zürich keine weiteren Angaben.",
+    "resultLabel": "Geschätzte Motorfahrzeugsteuer {canton}, {year}",
+    "perYear": "pro Jahr, gerundet",
+    "breakdown": "So setzt sich der Betrag zusammen",
+    "total": "Total",
+    "parts": {
+      "displacement": "Hubraum",
+      "weight": "Gesamtgewicht",
+      "power": "Leistung",
+      "base": "Grundsteuer",
+      "co2": "CO2-Anteil",
+      "curbWeight": "Zuschlag Leergewicht"
+    },
+    "adjustments": {
+      "electric": "Rabatt Elektroantrieb",
+      "plugin": "Rabatt Plug-in-Hybrid",
+      "bonus": "Rabatt Energieeffizienz",
+      "malus": "Zuschlag",
+      "co2": "CO2-Bonus/-Malus"
+    },
+    "scopes": {
+      "weight": "auf Gewichtsanteil",
+      "power": "auf Leistungsanteil"
+    },
+    "notes": {
+      "evExempt": "Elektroautos zahlen im Kanton Zürich keine Verkehrsabgabe.",
+      "needEfficiency": "Mit der Energieetikette bei der ersten Zulassung kann ein Rabatt dazukommen. Wähle die Kategorie aus, falls du sie kennst.",
+      "needCo2": "Für den Rabatt zählt auch der CO2-Ausstoss. Trag ihn ein, damit wir prüfen können, ob er gilt.",
+      "needFirstRegistration": "Rabatte gelten nur in den ersten Jahren nach der ersten Inverkehrsetzung. Trag das Jahr aus Feld 36 ein.",
+      "vdCo2": "Für Autos ab Jahrgang 2021 rechnet die Waadt einen CO2-Bonus oder -Malus dazu. Ohne CO2-Wert fehlt er hier; kennt ihn der Kanton nicht, gilt ein Zuschlag von 25 %.",
+      "geCap": "Für Autos, die vor 2025 zugelassen wurden, ist die Steuer in Genf bis 2027 auf das Doppelte der Steuer 2024 begrenzt. Der Betrag kann daher tiefer sein.",
+      "luEuro3": "Für Autos mit Abgasnorm Euro 3 oder älter erhebt Luzern einen Zuschlag von 15 %. Er ist hier nicht berücksichtigt.",
+      "sgNoLabel": "St. Gallen gewährt für die Energieetikette A und B in den ersten Jahren einen Rabatt und erhebt für F und G einen Zuschlag. Wähle die Kategorie aus, falls du sie kennst."
+    },
+    "missingTitle": "Für {canton} brauchen wir noch:",
+    "guideTitle": "{canton}: Übersicht statt Berechnung",
+    "guideBasis": "{canton} besteuert Personenwagen nach {basis}.",
+    "guideFields": "Die Werte dazu stehen im Fahrzeugausweis: {fields}.",
+    "guideWhy": "Diesen Tarif rechnen wir noch nicht nach. Den genauen Betrag nennt das Strassenverkehrsamt; viele Kantone bieten einen eigenen Rechner an.",
+    "tcsLink": "TCS-Übersicht der Motorfahrzeugsteuern",
+    "basis": {
+      "displacement": "Hubraum",
+      "grossWeight": "Gesamtgewicht",
+      "powerGrossWeight": "Leistung und Gesamtgewicht",
+      "displacementGrossWeight": "Hubraum und Gesamtgewicht",
+      "power": "Leistung",
+      "co2": "CO2-Ausstoss",
+      "curbWeightCo2": "Leergewicht und CO2-Ausstoss",
+      "curbWeightPower": "Leergewicht und Leistung",
+      "powerGrossWeightCo2": "Leistung, Gesamtgewicht und CO2-Ausstoss"
+    },
+    "disclaimer": "Schätzung ohne Gewähr, Tarife Stand 2026. Massgebend ist die Rechnung des Strassenverkehrsamts.",
+    "sourceLabel": "Quelle",
+    "overviewTitle": "So besteuern die Kantone Personenwagen",
+    "overviewIntro": "Jeder Kanton hat einen eigenen Tarif. Für sieben Kantone rechnen wir die Steuer aus; für die übrigen zeigen wir, wonach besteuert wird.",
+    "calculatedBadge": "berechnet",
+    "overviewSource": "Bemessungsgrundlagen gemäss TCS, Stand Februar 2026:",
+    "tcsBooklet": "Steuern und Subventionen für Motorfahrzeuge (PDF)",
+    "appHint": "Mit einem Konto füllt der Rechner Hubraum, Gewicht und Leistung direkt aus deinem gescannten Fahrzeugausweis aus.",
+    "appCta": "Kostenlos registrieren",
+    "cardTitle": "Motorfahrzeugsteuer",
+    "cardLabel": "Schätzung {canton}, {year}",
+    "cardAmount": "rund {amount} pro Jahr",
+    "cardRefine": "Ohne Energieetikette und CO2-Wert gerechnet – damit kann sich der Betrag ändern.",
+    "cardMissing": "Für eine Schätzung im Kanton {canton} fehlen noch Angaben aus dem Fahrzeugausweis.",
+    "cardNoCanton": "Ohne Kanton im Kontrollschild (Feld 15) können wir die Steuer nicht schätzen.",
+    "cardAdjust": "Im Steuerrechner genauer rechnen",
+    "cardOpen": "Zum Steuerrechner",
+    "firstYearPlaceholder": "z. B. 2019"
   }
 }

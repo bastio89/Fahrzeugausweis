@@ -139,10 +139,10 @@ export const REGISTRATION_FIELDS: RegistrationFieldDef[] = [
       en: "Conditions and codes, e.g. on towing capacity or tyres.",
     },
     explanation: {
-      de: "Hier stehen Auflagen der Behörde, oft als Codes mit kurzem Text – zum Beispiel zulässige Reifen, Anhängelasten oder Ausnahmen. Die Auflagen gelten verbindlich. Bei Unklarheiten gibt das Strassenverkehrsamt Auskunft.",
-      fr: "Ce champ contient les conditions imposées par l'autorité, souvent sous forme de codes avec un court texte – par exemple les pneus admis, les charges remorquables ou des dérogations. Elles sont contraignantes. En cas de doute, l'office de la circulation renseigne.",
-      it: "Qui figurano le condizioni dell'autorità, spesso come codici con un breve testo – per esempio pneumatici ammessi, carichi rimorchiabili o deroghe. Sono vincolanti. In caso di dubbio l'ufficio della circolazione fornisce informazioni.",
-      en: "This field lists conditions set by the authority, often as codes with a short text – for example permitted tyres, towing capacities or exemptions. The conditions are binding. If anything is unclear, the road traffic office can help.",
+      de: "Hier stehen Auflagen der Behörde, oft als Codes mit kurzem Text – zum Beispiel zulässige Reifen, Anhängelasten oder Ausnahmen. Die Auflagen gelten verbindlich. Häufig bei Leasingfahrzeugen: Code 178 «Halterwechsel verboten» – das Auto kann dann erst auf jemand anderen eingelöst werden, wenn der Eintrag gelöscht ist. Bei Unklarheiten gibt das Strassenverkehrsamt Auskunft.",
+      fr: "Ce champ contient les conditions imposées par l'autorité, souvent sous forme de codes avec un court texte – par exemple les pneus admis, les charges remorquables ou des dérogations. Elles sont contraignantes. Fréquent pour les véhicules en leasing : le code 178 « Changement de détenteur interdit » – le véhicule ne peut alors être immatriculé au nom d'une autre personne qu'une fois l'inscription radiée. En cas de doute, l'office de la circulation renseigne.",
+      it: "Qui figurano le condizioni dell'autorità, spesso come codici con un breve testo – per esempio pneumatici ammessi, carichi rimorchiabili o deroghe. Sono vincolanti. Frequente per i veicoli in leasing: il codice 178 «Cambiamento del detentore vietato» – il veicolo può essere immatricolato a nome di un'altra persona solo dopo la cancellazione dell'iscrizione. In caso di dubbio l'ufficio della circolazione fornisce informazioni.",
+      en: "This field lists conditions set by the authority, often as codes with a short text – for example permitted tyres, towing capacities or exemptions. The conditions are binding. Common on leased cars: code 178 “change of holder prohibited” – the car can only be registered to someone else once the entry has been removed. If anything is unclear, the road traffic office can help.",
     },
   },
   {

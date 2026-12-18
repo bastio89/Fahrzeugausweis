@@ -59,7 +59,8 @@
     "admin": "Admin",
     "menu": "Menu",
     "skipToContent": "Aller au contenu",
-    "account": "Compte"
+    "account": "Compte",
+    "taxCalculator": "Calculateur d'impôt auto"
   },
   "footer": {
     "product": "Produit",
@@ -222,7 +223,13 @@
     "scanCta": "Scanner le permis et obtenir l'explication de tous les champs",
     "notDocumentNote": "Les désignations sont des explications simplifiées, pas le libellé officiel. Seul votre permis de circulation fait foi.",
     "numberingNote": "Les numéros ne se suivent pas, car tous les champs du rapport d'expertise sous-jacent ne figurent pas sur le permis.",
-    "privacyTip": "Astuce : la page de droite suffit pour le scan. Vos données personnelles restent ainsi sur le papier."
+    "privacyTip": "Astuce : la page de droite suffit pour le scan. Vos données personnelles restent ainsi sur le papier.",
+    "code178Title": "Code 178 : changement de détenteur interdit",
+    "code178Text": "Le code le plus connu du champ 14. Tant qu'il figure dans le permis, l'office de la circulation n'établit pas de permis au nom d'un autre détenteur.",
+    "code178Why": "Il est généralement inscrit à la demande d'une société de leasing ou d'un prêteur, pour que le véhicule ne soit pas vendu sans son accord. Le détenteur peut aussi le demander lui-même.",
+    "code178Delete": "Seul celui qui a demandé l'inscription peut la faire radier – pour un leasing, la société de leasing à la fin du contrat. L'émolument est fixé par le canton.",
+    "code178Buyer": "Lors de l'achat d'une occasion, vérifiez le champ 14 et ne payez qu'une fois le code radié.",
+    "code178Source": "Source, par exemple :"
   },
   "mfk": {
     "title": "Calculateur d'expertise : quand a lieu le prochain contrôle ?",
@@ -416,7 +423,10 @@
     "leasingExcessHint": "Figure dans le contrat, p. ex. 0.15",
     "leasingExcessInvalid": "Veuillez saisir un montant entre 0 et 5 CHF.",
     "leasingDatesInvalid": "Indiquez le début et la fin ; le début doit précéder la fin.",
-    "leasingEnd": "Fin du contrat"
+    "leasingEnd": "Fin du contrat",
+    "code178Title": "Code 178 au champ 14 : changement de détenteur interdit",
+    "code178Text": "Le véhicule ne peut être immatriculé au nom d'une autre personne qu'après la radiation de l'inscription par celui qui l'a demandée – en général la société de leasing.",
+    "code178More": "En savoir plus sur le champ 14"
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -1109,5 +1119,103 @@
     "overChf": "À ce rythme, cela fait {km} km de plus que prévu, soit environ {chf} de kilomètres supplémentaires.",
     "maxPerMonth": "Pour tenir le budget : au maximum {km} km par mois.",
     "basis": "Base : {kmPerYear} km par an, {months} mois, prise en charge à {startKm} km."
+  },
+  "tax": {
+    "title": "Calculer l'impôt sur les véhicules",
+    "intro": "Estimez l'impôt annuel de votre voiture de tourisme – avec les données du permis de circulation.",
+    "formLabel": "Données du véhicule",
+    "canton": "Canton (plaque)",
+    "groupCalculated": "Avec calcul",
+    "groupGuide": "Aperçu seulement",
+    "drive": "Propulsion",
+    "drives": {
+      "combustion": "Essence ou diesel",
+      "hybrid": "Hybride (non rechargeable)",
+      "plugin": "Hybride rechargeable",
+      "electric": "Électrique"
+    },
+    "inputs": {
+      "displacementCcm": "Cylindrée",
+      "grossWeightKg": "Poids total",
+      "curbWeightKg": "Poids à vide",
+      "powerKw": "Puissance",
+      "co2": "Émissions de CO2"
+    },
+    "field": "champ {nr}",
+    "co2Hint": "Valeur WLTP en g/km. Figure dans le certificat de conformité (CoC) ou sur l'étiquette-énergie, pas dans le permis.",
+    "kwHybridHint": "Valeur du champ 76. Pour les hybrides, c'est en général la puissance du moteur thermique qui compte.",
+    "efficiency": "Étiquette-énergie (catégorie)",
+    "efficiencyHint": "Catégorie lors de la première immatriculation, indiquée sur l'étiquette-énergie.",
+    "efficiencyUnknown": "Inconnue",
+    "firstYear": "Année de la 1re mise en circulation",
+    "zhEvInfo": "Pour une voiture électrique à Zurich, aucune autre donnée n'est nécessaire.",
+    "resultLabel": "Impôt estimé, {canton}, {year}",
+    "perYear": "par an, arrondi",
+    "breakdown": "Détail du montant",
+    "total": "Total",
+    "parts": {
+      "displacement": "Cylindrée",
+      "weight": "Poids total",
+      "power": "Puissance",
+      "base": "Taxe de base",
+      "co2": "Part CO2",
+      "curbWeight": "Supplément poids à vide"
+    },
+    "adjustments": {
+      "electric": "Rabais propulsion électrique",
+      "plugin": "Rabais hybride rechargeable",
+      "bonus": "Bonus efficacité énergétique",
+      "malus": "Malus",
+      "co2": "Bonus/malus CO2"
+    },
+    "scopes": {
+      "weight": "sur la part poids",
+      "power": "sur la part puissance"
+    },
+    "notes": {
+      "evExempt": "Les voitures électriques ne paient pas d'impôt dans le canton de Zurich.",
+      "needEfficiency": "Selon l'étiquette-énergie lors de la première immatriculation, un rabais est possible. Choisissez la catégorie si vous la connaissez.",
+      "needCo2": "Le rabais dépend aussi des émissions de CO2. Indiquez-les pour que nous puissions vérifier s'il s'applique.",
+      "needFirstRegistration": "Les rabais ne valent que les premières années après la première mise en circulation. Indiquez l'année du champ 36.",
+      "vdCo2": "Pour les voitures mises en circulation dès 2021, Vaud applique un bonus ou un malus CO2. Sans valeur CO2, il manque ici ; si le canton ne la connaît pas, une majoration de 25 % s'applique.",
+      "geCap": "Pour les voitures immatriculées avant 2025, l'impôt genevois est plafonné jusqu'en 2027 au double de l'impôt 2024. Le montant peut donc être plus bas.",
+      "luEuro3": "Pour les voitures de norme Euro 3 ou plus ancienne, Lucerne prélève une majoration de 15 %. Elle n'est pas prise en compte ici.",
+      "sgNoLabel": "Saint-Gall accorde un rabais pour les catégories A et B les premières années et prélève une majoration pour F et G. Choisissez la catégorie si vous la connaissez."
+    },
+    "missingTitle": "Pour {canton}, il nous faut encore :",
+    "guideTitle": "{canton} : aperçu au lieu d'un calcul",
+    "guideBasis": "{canton} impose les voitures de tourisme selon : {basis}.",
+    "guideFields": "Les valeurs figurent dans le permis de circulation : {fields}.",
+    "guideWhy": "Nous ne calculons pas encore ce tarif. L'office de la circulation indique le montant exact ; de nombreux cantons proposent leur propre calculateur.",
+    "tcsLink": "Aperçu du TCS des impôts sur les véhicules",
+    "basis": {
+      "displacement": "cylindrée",
+      "grossWeight": "poids total",
+      "powerGrossWeight": "puissance et poids total",
+      "displacementGrossWeight": "cylindrée et poids total",
+      "power": "puissance",
+      "co2": "émissions de CO2",
+      "curbWeightCo2": "poids à vide et émissions de CO2",
+      "curbWeightPower": "poids à vide et puissance",
+      "powerGrossWeightCo2": "puissance, poids total et émissions de CO2"
+    },
+    "disclaimer": "Estimation sans garantie, tarifs 2026. Seule la facture de l'office de la circulation fait foi.",
+    "sourceLabel": "Source",
+    "overviewTitle": "Comment les cantons imposent les voitures",
+    "overviewIntro": "Chaque canton a son propre tarif. Pour sept cantons, nous calculons l'impôt ; pour les autres, nous indiquons sur quoi il se base.",
+    "calculatedBadge": "calculé",
+    "overviewSource": "Bases de calcul selon le TCS, état février 2026 :",
+    "tcsBooklet": "Impôts et subventions pour véhicules (PDF, en allemand)",
+    "appHint": "Avec un compte, le calculateur reprend la cylindrée, le poids et la puissance directement de votre permis scanné.",
+    "appCta": "S'inscrire gratuitement",
+    "cardTitle": "Impôt sur le véhicule",
+    "cardLabel": "Estimation {canton}, {year}",
+    "cardAmount": "env. {amount} par an",
+    "cardRefine": "Calculé sans étiquette-énergie ni valeur CO2 – avec elles, le montant peut changer.",
+    "cardMissing": "Pour une estimation dans le canton {canton}, il manque des données du permis.",
+    "cardNoCanton": "Sans canton de la plaque (champ 15), nous ne pouvons pas estimer l'impôt.",
+    "cardAdjust": "Affiner dans le calculateur",
+    "cardOpen": "Ouvrir le calculateur",
+    "firstYearPlaceholder": "p. ex. 2019"
   }
 }

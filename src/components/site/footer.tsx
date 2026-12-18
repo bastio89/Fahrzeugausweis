@@ -25,6 +25,7 @@ export async function SiteFooter() {
         { href: "/guide", label: nav("guide") },
         { href: "/tools/mfk", label: nav("mfkCalculator") },
         { href: "/tools/kw-ps", label: nav("kwPsCalculator") },
+        { href: "/tools/vehicle-tax", label: nav("taxCalculator") },
         { href: "/faq", label: nav("faq") },
       ],
     },

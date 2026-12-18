@@ -9,6 +9,7 @@ import { REGISTRATION_FIELDS, getField, localized } from "@/lib/registration/fie
 import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { appUrl } from "@/lib/utils";
+import { CODE_178_SOURCE_URL } from "@/lib/registration/codes";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => REGISTRATION_FIELDS.map((f) => ({ locale, nr: f.nr })));
@@ -82,6 +83,25 @@ export default async function FieldPage({ params }: PageProps<"/[locale]/guide/f
           </dl>
         )}
       </div>
+      {nr === "14" && (
+        <section className="mt-6 rounded-3xl border border-amber-200 bg-amber-50/60 p-6" data-testid="code-178-guide" aria-labelledby="code-178">
+          <h2 id="code-178" className="text-lg font-semibold text-ink-950">
+            {t("code178Title")}
+          </h2>
+          <p className="mt-2 leading-relaxed text-ink-700">{t("code178Text")}</p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-700">
+            <li>{t("code178Why")}</li>
+            <li>{t("code178Delete")}</li>
+            <li>{t("code178Buyer")}</li>
+          </ul>
+          <p className="mt-4 text-xs text-ink-500">
+            {t("code178Source")}{" "}
+            <a href={CODE_178_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-800">
+              zh.ch
+            </a>
+          </p>
+        </section>
+      )}
       <p className="mt-4 text-sm text-ink-500">{t("notDocumentNote")}</p>
       <div className="mt-10 rounded-2xl bg-brand-50 p-6">
         <Link href="/register" className={buttonClasses("primary", "md", "h-auto min-h-10 whitespace-normal py-2 text-center")}>
