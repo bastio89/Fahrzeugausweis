@@ -98,7 +98,7 @@ test.describe("Mobile Darstellung", () => {
     await sql`insert into fuel_entry (user_id, vehicle_id, date, quantity, unit, total_chf, odometer_km, full_tank) values
       (${v.user_id}, ${vehicleId}, ${`${year}-01-02`}, 40, 'l', 76, 100000, true),
       (${v.user_id}, ${vehicleId}, ${`${year}-01-25`}, 38.5, 'l', 73.15, 100650, true)`;
-    for (const p of [detail, `${detail}/edit`, `${detail}/documents`, `${detail}/costs`, `${detail}/fuel`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan", "/de/app/reminders", `${detail}/reminders`]) {
+    for (const p of [detail, `${detail}/edit`, `${detail}/documents`, `${detail}/costs`, `${detail}/fuel`, `${detail}/service`, "/de/app/vehicles", "/de/app", "/de/app/settings", "/de/app/scan", "/de/app/reminders", `${detail}/reminders`]) {
       await page.goto(p);
       await expectNoHorizontalOverflow(page);
     }

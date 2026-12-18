@@ -41,13 +41,15 @@ export async function GET(request: NextRequest) {
 
   const vehicleIds = vehicles.map((v) => v.id);
   const [user] = await db.select().from(schema.user).where(eq(schema.user.id, userId));
-  const [reminders, documents, odometer, holders, sub, clicks] = await Promise.all([
+  const [reminders, documents, odometer, holders, sub, clicks, services, tires] = await Promise.all([
     db.select().from(schema.reminder).where(eq(schema.reminder.userId, userId)),
     db.select().from(schema.document).where(eq(schema.document.userId, userId)),
     db.select().from(schema.odometerEntry).where(eq(schema.odometerEntry.userId, userId)),
     vehicleIds.length ? db.select().from(schema.holderData).where(inArray(schema.holderData.vehicleId, vehicleIds)) : Promise.resolve([]),
     db.select().from(schema.subscription).where(eq(schema.subscription.userId, userId)),
     db.select().from(schema.offerClick).where(eq(schema.offerClick.userId, userId)),
+    db.select().from(schema.serviceEntry).where(eq(schema.serviceEntry.userId, userId)),
+    db.select().from(schema.tireSet).where(eq(schema.tireSet.userId, userId)),
   ]);
   const holderByVehicle = new Map(
     holders.map((h) => {
@@ -84,6 +86,8 @@ export async function GET(request: NextRequest) {
     costs: costs.map((c) => ({ ...c, userId: undefined })),
     fuel: fuel.map((f) => ({ ...f, userId: undefined })),
     odometer: odometer.map((o) => ({ ...o, userId: undefined })),
+    serviceBook: services.map((e) => ({ ...e, userId: undefined })),
+    tireSets: tires.map((x) => ({ ...x, userId: undefined })),
     // Clicks on partner offers: date, partner and the names of the fields handed over (docs/AFFILIATE.md 5.8)
     offerClicks: clicks.map((c) => ({
       date: c.createdAt,

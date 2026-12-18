@@ -147,13 +147,14 @@ export async function deleteVehicle(userId: string, id: string) {
   await db.delete(schema.vehicle).where(and(eq(schema.vehicle.id, id), eq(schema.vehicle.userId, userId)));
 }
 
-/** Highest known odometer reading from odometer, fuel and cost entries. */
+/** Highest known odometer reading from odometer, fuel, cost and service entries. */
 export async function latestOdometer(vehicleId: string): Promise<number | null> {
   const rows = await db.execute<{ km: number | null }>(sql`
     select max(km) as km from (
       select km from odometer_entry where vehicle_id = ${vehicleId}
       union all select odometer_km as km from fuel_entry where vehicle_id = ${vehicleId}
       union all select odometer_km as km from cost_entry where vehicle_id = ${vehicleId} and odometer_km is not null
+      union all select odometer_km as km from service_entry where vehicle_id = ${vehicleId} and odometer_km is not null
     ) t`);
   const km = rows[0]?.km;
   return km === null || km === undefined ? null : Number(km);

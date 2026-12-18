@@ -12,6 +12,7 @@ import {
   uniqueIndex,
   uuid,
   bigint,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
 /* ------------------------------------------------------------------ */
@@ -313,6 +314,56 @@ export const odometerEntry = pgTable(
     date: date().notNull(),
     km: integer().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId), index().on(t.userId)],
+);
+
+/** Service book: service, repairs, tyre changes, inspections. An amount lives in the linked cost entry. */
+export const serviceEntry = pgTable(
+  "service_entry",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    kind: text().notNull(), // service | repair | tires | inspection | bodywork | other
+    date: date().notNull(),
+    odometerKm: integer(),
+    workshop: text(),
+    work: text(),
+    costEntryId: uuid().references(() => costEntry.id, { onDelete: "set null" }),
+    tireSetId: uuid().references((): AnyPgColumn => tireSet.id, { onDelete: "set null" }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.vehicleId), index().on(t.userId), index().on(t.costEntryId)],
+);
+
+/** A set of tyres (summer, winter or all-season) with storage place and wear. */
+export const tireSet = pgTable(
+  "tire_set",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    vehicleId: uuid()
+      .notNull()
+      .references(() => vehicle.id, { onDelete: "cascade" }),
+    season: text().notNull(), // summer | winter | allseason
+    label: text(), // make and model, e.g. "Michelin Alpin 6"
+    size: text(), // e.g. "205/55 R16 91H"
+    dot: text(), // production week and year, e.g. "2321"
+    treadMm: numeric({ precision: 3, scale: 1 }),
+    treadMeasuredAt: date(),
+    storage: text(),
+    mounted: boolean().notNull().default(false),
+    notes: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index().on(t.vehicleId), index().on(t.userId)],
 );

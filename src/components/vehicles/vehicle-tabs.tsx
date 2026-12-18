@@ -9,6 +9,7 @@ const tabs = [
   { key: "documents", path: "/documents" },
   { key: "costs", path: "/costs" },
   { key: "fuel", path: "/fuel" },
+  { key: "service", path: "/service" },
   { key: "reminders", path: "/reminders" },
 ] as const;
 

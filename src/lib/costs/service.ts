@@ -70,12 +70,14 @@ export async function listOdometer(userId: string, vehicleId: string): Promise<O
 }
 
 /** All odometer readings of a vehicle (odometer, fuel and cost entries), optionally without one entry. */
-export async function readingsFor(vehicleId: string, excludeId?: string): Promise<Reading[]> {
+export async function readingsFor(vehicleId: string, exclude?: string | (string | null)[]): Promise<Reading[]> {
   const rows = await db.execute<{ id: string; date: string; km: number }>(sql`
     select id, to_char(date, 'YYYY-MM-DD') as date, km from odometer_entry where vehicle_id = ${vehicleId}
     union all select id, to_char(date, 'YYYY-MM-DD'), odometer_km from fuel_entry where vehicle_id = ${vehicleId}
-    union all select id, to_char(date, 'YYYY-MM-DD'), odometer_km from cost_entry where vehicle_id = ${vehicleId} and odometer_km is not null`);
-  return rows.filter((r) => r.id !== excludeId).map((r) => ({ date: r.date, km: Number(r.km) }));
+    union all select id, to_char(date, 'YYYY-MM-DD'), odometer_km from cost_entry where vehicle_id = ${vehicleId} and odometer_km is not null
+    union all select id, to_char(date, 'YYYY-MM-DD'), odometer_km from service_entry where vehicle_id = ${vehicleId} and odometer_km is not null`);
+  const skip = new Set((Array.isArray(exclude) ? exclude : [exclude]).filter(Boolean));
+  return rows.filter((r) => !skip.has(r.id)).map((r) => ({ date: r.date, km: Number(r.km) }));
 }
 
 /** Costs (cost entries and fuel log) of all vehicles of a user in a calendar year, per vehicle. */

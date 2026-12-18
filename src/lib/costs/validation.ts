@@ -8,7 +8,7 @@ type Result<T> = { ok: true; data: T } | { ok: false; fieldErrors: FieldErrors }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-function validDate(value: string, maxIso: string): boolean {
+export function validDate(value: string, maxIso: string): boolean {
   if (!ISO.test(value)) return false;
   const d = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value && value >= "1950-01-01" && value <= maxIso;
