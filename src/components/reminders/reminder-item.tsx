@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowUpRight, Bell, CalendarClock, CircleCheck, ClipboardCheck, FileText, Pencil, RefreshCw, RotateCcw, ShieldCheck, Sun, Snowflake, Ticket, Trash2, Wrench } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { completeReminderAction, deleteReminderAction, reopenReminderAction } from "@/app/[locale]/app/reminders/actions";
-import { dueState } from "@/lib/reminders/schedule";
+import { dueState, VIGNETTE_SHOP_URL } from "@/lib/reminders/schedule";
 import { reminderTitle } from "@/lib/reminders/titles";
 import type { ReminderRow } from "@/lib/reminders/service";
 import { vehicleName } from "@/lib/vehicles/service";
@@ -108,6 +108,15 @@ export async function ReminderItem({
             )}
           </p>
           {r.notes && <p className="mt-1 text-sm whitespace-pre-line text-ink-500">{r.notes}</p>}
+          {r.type === "vignette" && r.status === "open" && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <a href={VIGNETTE_SHOP_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "sm")} data-testid="vignette-shop">
+                {t("vignetteBuy")}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <span className="text-xs text-ink-500">{t("vignetteHint")}</span>
+            </div>
+          )}
           {showOffer && offer && (
             <div className="mt-2 space-y-1.5">
               <OfferCta link={offer} className={buttonClasses("primary", "sm")} testId="reminder-offer">

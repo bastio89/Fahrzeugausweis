@@ -17,6 +17,9 @@ export const DEFAULT_LEAD_DAYS: Record<ReminderType, number> = {
   custom: 7,
 };
 
+/** Official e-vignette shop of the BAZG («Via»); there are no official resellers. */
+export const VIGNETTE_SHOP_URL = "https://via.admin.ch/shop/";
+
 /**
  * Vignette: a vignette for year Y is valid from 1 Dec (Y-1) to 31 Jan (Y+1).
  * The reminder is due on the next 31 January on or after today.

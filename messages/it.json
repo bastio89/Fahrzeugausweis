@@ -402,7 +402,21 @@
     "insuranceAdd": "Registra l'assicurazione",
     "insuranceEdit": "Modifica l'assicurazione",
     "insuranceNoticeInfo": "Ultimo giorno per la disdetta: {date}. Te lo ricordiamo per tempo.",
-    "insuranceNoticeMissing": "Con la scadenza della polizza e il termine di disdetta calcoliamo l'ultimo giorno per la disdetta."
+    "insuranceNoticeMissing": "Con la scadenza della polizza e il termine di disdetta calcoliamo l'ultimo giorno per la disdetta.",
+    "leasingTitle": "Leasing",
+    "leasingIntro": "Facoltativo. Con i dati del contratto calcoliamo costantemente se rimani entro i chilometri previsti.",
+    "leasingStartDate": "Inizio del contratto",
+    "leasingKmPerYear": "Chilometri all’anno",
+    "leasingKmPerYearHint": "Secondo il contratto, p. es. 15'000",
+    "leasingKmPerYearInvalid": "Inserisci un numero tra 1'000 e 100'000.",
+    "leasingStartKm": "Chilometraggio alla consegna",
+    "leasingStartKmHint": "Lascia vuoto per un’auto nuova",
+    "leasingStartKmInvalid": "Inserisci un chilometraggio, p. es. 12'500.",
+    "leasingExcess": "Prezzo per chilometro in più (CHF)",
+    "leasingExcessHint": "Indicato nel contratto, p. es. 0.15",
+    "leasingExcessInvalid": "Inserisci un importo tra 0 e 5 CHF.",
+    "leasingDatesInvalid": "Indica inizio e fine; l’inizio deve precedere la fine.",
+    "leasingEnd": "Fine del contratto"
   },
   "vehicleTypes": {
     "pw": "Automobile",
@@ -577,7 +591,9 @@
     "pushDisable": "Disattiva le notifiche push su questo dispositivo",
     "leadInfo": "Promemoria {days} giorni prima",
     "openCount": "{count} aperti",
-    "vehicleEmpty": "Per questo veicolo non ci sono ancora promemoria."
+    "vehicleEmpty": "Per questo veicolo non ci sono ancora promemoria.",
+    "vignetteBuy": "Acquistare la e-vignetta",
+    "vignetteHint": "Shop ufficiale della Confederazione (UDSC), CHF 40. Altri siti non sono punti vendita ufficiali."
   },
   "documents": {
     "title": "Documenti",
@@ -1071,5 +1087,27 @@
     "warnAgeReplace": "{years} anni: dagli 8 anni si consiglia la sostituzione, anche con battistrada sufficiente, perché la gomma si indurisce.",
     "warnAgeCheck": "{years} anni: fai controllare eventuali crepe al prossimo cambio.",
     "tiresNote": "Il minimo legale è di 1,6 mm. Il TCS consiglia di sostituire i pneumatici estivi da 3 mm e quelli invernali da 4 mm."
+  },
+  "leasing": {
+    "title": "Chilometri del leasing",
+    "edit": "Modifica leasing",
+    "status": {
+      "ok": "In linea",
+      "tight": "Al limite",
+      "over": "Oltre il limite"
+    },
+    "noReading": "Inserisci un chilometraggio e calcoleremo se rimani entro il limite.",
+    "driven": "{driven} di {contract} km percorsi",
+    "barLabel": "Percorsi: {driven} km, previsti a oggi: {planned} km",
+    "planToday": "Previsti a oggi {planned} km",
+    "ahead": "{km} km in più",
+    "behind": "{km} km di riserva",
+    "ended": "Il contratto è scaduto il {date}.",
+    "tooEarly": "La proiezione appare dopo il primo mese.",
+    "projection": "Proiezione al {date}: {km} km",
+    "over": "A questo ritmo sono {km} km in più del previsto.",
+    "overChf": "A questo ritmo sono {km} km in più del previsto, circa {chf} per chilometri in più.",
+    "maxPerMonth": "Per restare nel limite: al massimo {km} km al mese.",
+    "basis": "Base: {kmPerYear} km all’anno, {months} mesi, consegna a {startKm} km."
   }
 }

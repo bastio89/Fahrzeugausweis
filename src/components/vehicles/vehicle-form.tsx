@@ -101,8 +101,52 @@ export function VehicleForm({
           <Field label={t("nextInspectionDate")} htmlFor="nextInspectionDate" hint={t("nextInspectionHint")}>
             <Input id="nextInspectionDate" name="nextInspectionDate" type="date" defaultValue={extras.nextInspectionDate} />
           </Field>
-          <Field label={t("leasingEndDate")} htmlFor="leasingEndDate">
+        </CardContent>
+      </Card>
+
+      <Card id="leasing" className="scroll-mt-24">
+        <CardHeader>
+          <CardTitle>{t("leasingTitle")}</CardTitle>
+          <CardDescription>{t("leasingIntro")}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 sm:grid-cols-2">
+          <Field
+            label={t("leasingStartDate")}
+            htmlFor="leasingStartDate"
+            error={state.extrasErrors?.includes("leasingStartDate") ? t("leasingDatesInvalid") : undefined}
+          >
+            <Input id="leasingStartDate" name="leasingStartDate" type="date" defaultValue={extras.leasingStartDate} />
+          </Field>
+          <Field
+            label={t("leasingEnd")}
+            htmlFor="leasingEndDate"
+            error={state.extrasErrors?.includes("leasingEndDate") ? t("leasingDatesInvalid") : undefined}
+          >
             <Input id="leasingEndDate" name="leasingEndDate" type="date" defaultValue={extras.leasingEndDate} />
+          </Field>
+          <Field
+            label={t("leasingKmPerYear")}
+            htmlFor="leasingKmPerYear"
+            hint={t("leasingKmPerYearHint")}
+            error={state.extrasErrors?.includes("leasingKmPerYear") ? t("leasingKmPerYearInvalid") : undefined}
+          >
+            <Input id="leasingKmPerYear" name="leasingKmPerYear" inputMode="numeric" maxLength={12} placeholder="15'000" defaultValue={extras.leasingKmPerYear} />
+          </Field>
+          <Field
+            label={t("leasingStartKm")}
+            htmlFor="leasingStartKm"
+            hint={t("leasingStartKmHint")}
+            error={state.extrasErrors?.includes("leasingStartKm") ? t("leasingStartKmInvalid") : undefined}
+          >
+            <Input id="leasingStartKm" name="leasingStartKm" inputMode="numeric" maxLength={12} placeholder="0" defaultValue={extras.leasingStartKm} />
+          </Field>
+          <Field
+            label={t("leasingExcess")}
+            htmlFor="leasingExcessChfPerKm"
+            hint={t("leasingExcessHint")}
+            error={state.extrasErrors?.includes("leasingExcessChfPerKm") ? t("leasingExcessInvalid") : undefined}
+          >
+            <Input id="leasingExcessChfPerKm" name="leasingExcessChfPerKm" inputMode="decimal" maxLength={10} placeholder="0.15" defaultValue={extras.leasingExcessChfPerKm} />
           </Field>
         </CardContent>
       </Card>

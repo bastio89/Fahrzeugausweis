@@ -85,4 +85,48 @@ test.describe("Digitale Garage", () => {
     expect(file.status()).toBe(404);
     await other.close();
   });
+
+  test("Leasing: Kilometerbudget wird hochgerechnet; Anhänger bekommen eine Vignette", async ({ page }) => {
+    await registerAndVerify(page);
+    // A 48-month contract (1460 days) that started exactly 365 days ago
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
+    const shift = (days: number) => new Date(Date.parse(`${today}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+    const start = shift(-365);
+    const end = shift(-365 + 1460);
+
+    await page.goto("/de/app/vehicles/new");
+    await page.locator("#nickname").fill("Leasingauto");
+    await page.locator("#leasingStartDate").fill(end);
+    await page.locator("#leasingEndDate").fill(start);
+    await page.locator("#leasingKmPerYear").fill("15'000");
+    await page.getByRole("button", { name: "Speichern" }).click();
+    await expect(page.getByText("Beginn und Ende angeben; der Beginn muss vor dem Ende liegen.")).toBeVisible();
+
+    await page.locator("#leasingStartDate").fill(start);
+    await page.locator("#leasingEndDate").fill(end);
+    await page.locator("#leasingStartKm").fill("2'000");
+    await page.locator("#leasingExcessChfPerKm").fill("0.15");
+    await page.getByRole("button", { name: "Speichern" }).click();
+    await expect(page.getByTestId("vehicle-name")).toHaveText("Leasingauto");
+
+    const card = page.getByTestId("leasing-budget");
+    await expect(card).toContainText("Erfasse einen Kilometerstand");
+    await page.getByTestId("odometer-form").locator("#odo-km").fill("20000");
+    await page.getByTestId("odometer-form").getByRole("button").click();
+    // 18'000 km in one year at 15'000 a year: 72'000 instead of 60'000 km
+    await expect(card).toHaveAttribute("data-status", "over");
+    await expect(page.getByTestId("leasing-driven")).toHaveText(/18.000 von 60.000 km gefahren/);
+    await expect(page.getByTestId("leasing-projection")).toContainText(/72.000 km/);
+    await expect(page.getByTestId("leasing-warning")).toContainText(/12.000 km mehr als vereinbart, rund CHF\s?1.800/);
+    await expect(page.getByTestId("leasing-per-month")).toBeVisible();
+
+    // Trailers need a vignette of their own
+    await page.goto("/de/app/vehicles/new");
+    await page.locator("#nickname").fill("Veloanhänger");
+    await page.locator("#vehicleType").selectOption("anhaenger");
+    await page.getByRole("button", { name: "Speichern" }).click();
+    await expect(page.getByTestId("vehicle-name")).toHaveText("Veloanhänger");
+    await page.getByRole("link", { name: "Erinnerungen", exact: true }).last().click();
+    await expect(page.locator('[data-testid="reminder"][data-type="vignette"]')).toHaveCount(1);
+  });
 });

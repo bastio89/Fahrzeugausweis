@@ -42,7 +42,11 @@ export default async function EditVehiclePage({ params }: PageProps<"/[locale]/a
             insuranceNoticeMonths: s(v.insuranceNoticeMonths),
             insuranceCoverage: s(v.insuranceCoverage),
             insurancePremiumChf: s(v.insurancePremiumChf),
+            leasingStartDate: s(v.leasingStartDate),
             leasingEndDate: s(v.leasingEndDate),
+            leasingKmPerYear: s(v.leasingKmPerYear),
+            leasingStartKm: s(v.leasingStartKm),
+            leasingExcessChfPerKm: v.leasingExcessChfPerKm === null ? "" : String(Number(v.leasingExcessChfPerKm)),
           },
         }}
       />

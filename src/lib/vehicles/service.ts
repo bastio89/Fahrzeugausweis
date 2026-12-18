@@ -16,13 +16,20 @@ export type VehicleExtras = {
   insuranceNoticeMonths: number | null;
   insuranceCoverage: string | null;
   insurancePremiumChf: number | null;
+  leasingStartDate: string | null;
   leasingEndDate: string | null;
+  leasingKmPerYear: number | null;
+  leasingStartKm: number | null;
+  leasingExcessChfPerKm: number | null;
 };
 
 /** Numeric columns are written as strings. */
 function extrasToColumns<T extends Partial<VehicleExtras>>(e: T) {
-  const { insurancePremiumChf, ...rest } = e;
-  return insurancePremiumChf === undefined ? rest : { ...rest, insurancePremiumChf: insurancePremiumChf === null ? null : insurancePremiumChf.toFixed(2) };
+  const { insurancePremiumChf, leasingExcessChfPerKm, ...rest } = e;
+  const out: Omit<T, "insurancePremiumChf" | "leasingExcessChfPerKm"> & { insurancePremiumChf?: string | null; leasingExcessChfPerKm?: string | null } = rest;
+  if (insurancePremiumChf !== undefined) out.insurancePremiumChf = insurancePremiumChf === null ? null : insurancePremiumChf.toFixed(2);
+  if (leasingExcessChfPerKm !== undefined) out.leasingExcessChfPerKm = leasingExcessChfPerKm === null ? null : leasingExcessChfPerKm.toFixed(3);
+  return out;
 }
 
 /** Converts a vehicle row into RegistrationData (numerics come back as strings). */
@@ -111,7 +118,8 @@ export async function createVehicle(
       rawFields: source.rawFields,
     })
     .returning();
-  if (v.vehicleType !== "anhaenger") await createVignetteReminder(userId, v.id);
+  // Trailers need a vignette of their own too (BAZG); the towing vehicle’s does not cover them.
+  await createVignetteReminder(userId, v.id);
   await syncAutoReminders(v.id);
   return v;
 }
@@ -148,6 +156,19 @@ export async function deleteVehicle(userId: string, id: string) {
 }
 
 /** Highest known odometer reading from odometer, fuel, cost and service entries. */
+/** The highest odometer reading with the day it was recorded (first day it was reached). */
+export async function latestOdometerReading(vehicleId: string): Promise<{ km: number; date: string } | null> {
+  const rows = await db.execute<{ km: number; date: string }>(sql`
+    select km, date::text as date from (
+      select km, date from odometer_entry where vehicle_id = ${vehicleId}
+      union all select odometer_km, date from fuel_entry where vehicle_id = ${vehicleId}
+      union all select odometer_km, date from cost_entry where vehicle_id = ${vehicleId} and odometer_km is not null
+      union all select odometer_km, date from service_entry where vehicle_id = ${vehicleId} and odometer_km is not null
+    ) t order by km desc, date asc limit 1`);
+  const r = rows[0];
+  return r ? { km: Number(r.km), date: String(r.date) } : null;
+}
+
 export async function latestOdometer(vehicleId: string): Promise<number | null> {
   const rows = await db.execute<{ km: number | null }>(sql`
     select max(km) as km from (

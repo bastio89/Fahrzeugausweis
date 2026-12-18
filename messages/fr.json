@@ -402,7 +402,21 @@
     "insuranceAdd": "Saisir l'assurance",
     "insuranceEdit": "Modifier l'assurance",
     "insuranceNoticeInfo": "Dernier jour pour résilier : {date}. Nous te le rappelons à temps.",
-    "insuranceNoticeMissing": "Avec l'échéance de la police et le délai de résiliation, nous calculons le dernier jour pour résilier."
+    "insuranceNoticeMissing": "Avec l'échéance de la police et le délai de résiliation, nous calculons le dernier jour pour résilier.",
+    "leasingTitle": "Leasing",
+    "leasingIntro": "Facultatif. Avec les données du contrat, nous calculons en continu si vous restez dans le kilométrage prévu.",
+    "leasingStartDate": "Début du contrat",
+    "leasingKmPerYear": "Kilomètres par an",
+    "leasingKmPerYearHint": "Selon le contrat, p. ex. 15'000",
+    "leasingKmPerYearInvalid": "Veuillez saisir un nombre entre 1'000 et 100'000.",
+    "leasingStartKm": "Kilométrage à la prise en charge",
+    "leasingStartKmHint": "Laisser vide pour une voiture neuve",
+    "leasingStartKmInvalid": "Veuillez saisir un kilométrage, p. ex. 12'500.",
+    "leasingExcess": "Prix par kilomètre supplémentaire (CHF)",
+    "leasingExcessHint": "Figure dans le contrat, p. ex. 0.15",
+    "leasingExcessInvalid": "Veuillez saisir un montant entre 0 et 5 CHF.",
+    "leasingDatesInvalid": "Indiquez le début et la fin ; le début doit précéder la fin.",
+    "leasingEnd": "Fin du contrat"
   },
   "vehicleTypes": {
     "pw": "Voiture de tourisme",
@@ -577,7 +591,9 @@
     "pushDisable": "Désactiver les notifications push sur cet appareil",
     "leadInfo": "Rappel {days} jours avant",
     "openCount": "{count} en cours",
-    "vehicleEmpty": "Aucun rappel pour ce véhicule pour l'instant."
+    "vehicleEmpty": "Aucun rappel pour ce véhicule pour l'instant.",
+    "vignetteBuy": "Acheter l’e-vignette",
+    "vignetteHint": "Boutique officielle de la Confédération (OFDF), CHF 40. Les autres sites ne sont pas des points de vente officiels."
   },
   "documents": {
     "title": "Documents",
@@ -1071,5 +1087,27 @@
     "warnAgeReplace": "{years} ans : un remplacement est recommandé dès 8 ans, même avec assez de sculpture, car la gomme durcit.",
     "warnAgeCheck": "{years} ans : faites vérifier l'absence de fissures au prochain changement.",
     "tiresNote": "Le minimum légal est de 1,6 mm. Le TCS recommande de remplacer les pneus d'été dès 3 mm et ceux d'hiver dès 4 mm."
+  },
+  "leasing": {
+    "title": "Kilomètres du leasing",
+    "edit": "Modifier le leasing",
+    "status": {
+      "ok": "Dans les clous",
+      "tight": "Juste",
+      "over": "Dépassement"
+    },
+    "noReading": "Saisissez un kilométrage et nous calculerons si vous restez dans le budget.",
+    "driven": "{driven} km parcourus sur {contract}",
+    "barLabel": "Parcourus : {driven} km, prévu à ce jour : {planned} km",
+    "planToday": "Prévu à ce jour {planned} km",
+    "ahead": "{km} km de plus",
+    "behind": "{km} km de réserve",
+    "ended": "Le contrat a pris fin le {date}.",
+    "tooEarly": "La projection apparaît après le premier mois.",
+    "projection": "Projection au {date} : {km} km",
+    "over": "À ce rythme, cela fait {km} km de plus que prévu.",
+    "overChf": "À ce rythme, cela fait {km} km de plus que prévu, soit environ {chf} de kilomètres supplémentaires.",
+    "maxPerMonth": "Pour tenir le budget : au maximum {km} km par mois.",
+    "basis": "Base : {kmPerYear} km par an, {months} mois, prise en charge à {startKm} km."
   }
 }

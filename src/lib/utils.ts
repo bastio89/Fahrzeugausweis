@@ -27,10 +27,12 @@ export function formatDate(value: string | Date | null | undefined, locale: stri
   return new Intl.DateTimeFormat(localeTag(locale), { dateStyle: "medium", timeZone: "UTC" }).format(d);
 }
 
-export function formatChf(value: number | string | null | undefined, locale: string) {
+/** CHF amount; `whole` drops the Rappen for estimates («rund CHF 1'400»). */
+export function formatChf(value: number | string | null | undefined, locale: string, opts: { whole?: boolean } = {}) {
   const n = typeof value === "string" ? Number(value) : value;
   if (n === null || n === undefined || Number.isNaN(n)) return "–";
-  return new Intl.NumberFormat(localeTag(locale), { style: "currency", currency: "CHF" }).format(n);
+  const digits = opts.whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {};
+  return new Intl.NumberFormat(localeTag(locale), { style: "currency", currency: "CHF", ...digits }).format(n);
 }
 
 export function formatNumber(value: number | string | null | undefined, locale: string, digits = 0) {

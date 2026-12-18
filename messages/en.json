@@ -402,7 +402,21 @@
     "insuranceAdd": "Add insurance",
     "insuranceEdit": "Edit insurance",
     "insuranceNoticeInfo": "Last day to cancel: {date}. We will remind you in good time.",
-    "insuranceNoticeMissing": "With the policy expiry and notice period, we work out the last day to cancel."
+    "insuranceNoticeMissing": "With the policy expiry and notice period, we work out the last day to cancel.",
+    "leasingTitle": "Lease",
+    "leasingIntro": "Optional. With the details from your contract we keep projecting whether you stay within your mileage allowance.",
+    "leasingStartDate": "Start of lease",
+    "leasingKmPerYear": "Kilometres per year",
+    "leasingKmPerYearHint": "As in the contract, e.g. 15'000",
+    "leasingKmPerYearInvalid": "Please enter a number between 1'000 and 100'000.",
+    "leasingStartKm": "Odometer at handover",
+    "leasingStartKmHint": "Leave empty for a new car",
+    "leasingStartKmInvalid": "Please enter an odometer reading, e.g. 12'500.",
+    "leasingExcess": "Price per excess kilometre (CHF)",
+    "leasingExcessHint": "Stated in the contract, e.g. 0.15",
+    "leasingExcessInvalid": "Please enter an amount between CHF 0 and 5.",
+    "leasingDatesInvalid": "Enter start and end; the start must be before the end.",
+    "leasingEnd": "End of lease"
   },
   "vehicleTypes": {
     "pw": "Car",
@@ -577,7 +591,9 @@
     "pushDisable": "Turn off push notifications on this device",
     "leadInfo": "Reminder {days} days before",
     "openCount": "{count} open",
-    "vehicleEmpty": "There are no reminders for this vehicle yet."
+    "vehicleEmpty": "There are no reminders for this vehicle yet.",
+    "vignetteBuy": "Buy the e-vignette",
+    "vignetteHint": "Official federal shop (FOCBS), CHF 40. Other websites are not official sellers."
   },
   "documents": {
     "title": "Documents",
@@ -1071,5 +1087,27 @@
     "warnAgeReplace": "{years} years old: replacement is recommended from 8 years, even with enough tread, because the rubber hardens.",
     "warnAgeCheck": "{years} years old: have them checked for cracks at the next change.",
     "tiresNote": "The legal minimum is 1.6 mm. The TCS recommends replacing summer tyres from 3 mm and winter tyres from 4 mm."
+  },
+  "leasing": {
+    "title": "Lease mileage",
+    "edit": "Edit lease",
+    "status": {
+      "ok": "On track",
+      "tight": "Tight",
+      "over": "Over budget"
+    },
+    "noReading": "Add an odometer reading and we will project whether you stay within your allowance.",
+    "driven": "{driven} of {contract} km driven",
+    "barLabel": "Driven: {driven} km, planned to date: {planned} km",
+    "planToday": "Planned to date {planned} km",
+    "ahead": "{km} km over",
+    "behind": "{km} km in reserve",
+    "ended": "The lease ended on {date}.",
+    "tooEarly": "The projection appears after the first month.",
+    "projection": "Projection to {date}: {km} km",
+    "over": "At this pace that is {km} km more than agreed.",
+    "overChf": "At this pace that is {km} km more than agreed, roughly {chf} in excess mileage.",
+    "maxPerMonth": "To stay within it: at most {km} km per month.",
+    "basis": "Based on {kmPerYear} km per year, {months} months, handover at {startKm} km."
   }
 }

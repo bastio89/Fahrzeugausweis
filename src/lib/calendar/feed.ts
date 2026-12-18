@@ -5,6 +5,7 @@ import { brand } from "@/config/brand";
 import { db, schema } from "@/lib/db";
 import { routing } from "@/i18n/routing";
 import { listReminders } from "@/lib/reminders/service";
+import { VIGNETTE_SHOP_URL } from "@/lib/reminders/schedule";
 import { reminderTitle } from "@/lib/reminders/titles";
 import { vehicleName } from "@/lib/vehicles/service";
 import { appUrl } from "@/lib/utils";
@@ -78,7 +79,10 @@ export async function calendarForToken(token: string, now = new Date()): Promise
       uid: `reminder-${r.id}@${brand.domain}`,
       date: r.dueDate,
       summary: vehicle ? `${title} · ${vehicle}` : title,
-      description: c("eventDescription", { brand: brand.name, url: link }),
+      description:
+        r.type === "vignette"
+          ? `${c("eventDescription", { brand: brand.name, url: link })}\n${t("vignetteBuy")}: ${VIGNETTE_SHOP_URL}`
+          : c("eventDescription", { brand: brand.name, url: link }),
       url: link,
       alertDaysBefore: r.leadDays,
       updatedAt: r.updatedAt,

@@ -26,6 +26,10 @@ test.describe("Erinnerungen", () => {
     await page.goto("/de/app/reminders");
     await expect(page.locator('[data-testid="reminder"][data-type="mfk"]')).toHaveCount(1);
     await expect(page.locator('[data-testid="reminder"][data-type="vignette"]')).toHaveCount(1);
+    // The vignette reminder links to the official shop of the BAZG, in a new tab
+    const shop = page.locator('[data-testid="reminder"][data-type="vignette"]').getByTestId("vignette-shop");
+    await expect(shop).toHaveAttribute("href", "https://via.admin.ch/shop/");
+    await expect(shop).toHaveAttribute("target", "_blank");
 
     // Custom reminder needs a title
     await page.getByTestId("new-reminder").locator("summary").click();

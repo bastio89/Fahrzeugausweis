@@ -36,7 +36,7 @@ export default async function VehicleRemindersPage({ params }: PageProps<"/[loca
 
   return (
     <div className="max-w-4xl space-y-6">
-      {(!hasTires || (!hasVignette && v.vehicleType !== "anhaenger")) && (
+      {(!hasTires || !hasVignette) && (
         <form action={setupDefaultsAction} className="flex flex-wrap items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
           <input type="hidden" name="vehicleId" value={v.id} />
           <input type="hidden" name="locale" value={locale} />

@@ -402,7 +402,21 @@
     "insuranceAdd": "Versicherung erfassen",
     "insuranceEdit": "Versicherung bearbeiten",
     "insuranceNoticeInfo": "Letzter Kündigungstag: {date}. Wir erinnern dich rechtzeitig davor.",
-    "insuranceNoticeMissing": "Mit Ablauf der Police und Kündigungsfrist berechnen wir den letzten Kündigungstag."
+    "insuranceNoticeMissing": "Mit Ablauf der Police und Kündigungsfrist berechnen wir den letzten Kündigungstag.",
+    "leasingTitle": "Leasing",
+    "leasingIntro": "Optional. Mit den Angaben aus dem Vertrag rechnen wir laufend hoch, ob du im Kilometerbudget bleibst.",
+    "leasingStartDate": "Vertragsbeginn",
+    "leasingKmPerYear": "Kilometer pro Jahr",
+    "leasingKmPerYearHint": "Laut Vertrag, z. B. 15'000",
+    "leasingKmPerYearInvalid": "Bitte eine Zahl zwischen 1'000 und 100'000 eingeben.",
+    "leasingStartKm": "Kilometerstand bei Übernahme",
+    "leasingStartKmHint": "Leer lassen bei einem Neuwagen",
+    "leasingStartKmInvalid": "Bitte einen Kilometerstand eingeben, z. B. 12'500.",
+    "leasingExcess": "Preis pro Mehrkilometer (CHF)",
+    "leasingExcessHint": "Steht im Vertrag, z. B. 0.15",
+    "leasingExcessInvalid": "Bitte einen Betrag zwischen 0 und 5 CHF eingeben.",
+    "leasingDatesInvalid": "Beginn und Ende angeben; der Beginn muss vor dem Ende liegen.",
+    "leasingEnd": "Vertragsende"
   },
   "vehicleTypes": {
     "pw": "Personenwagen",
@@ -577,7 +591,9 @@
     "pushDisable": "Push-Nachrichten auf diesem Gerät ausschalten",
     "leadInfo": "Erinnerung {days} Tage vorher",
     "openCount": "{count} offen",
-    "vehicleEmpty": "Für dieses Fahrzeug gibt es noch keine Erinnerungen."
+    "vehicleEmpty": "Für dieses Fahrzeug gibt es noch keine Erinnerungen.",
+    "vignetteBuy": "E-Vignette kaufen",
+    "vignetteHint": "Offizieller Shop des Bundes (BAZG), CHF 40. Andere Websites sind keine offiziellen Verkaufsstellen."
   },
   "documents": {
     "title": "Dokumente",
@@ -1071,5 +1087,27 @@
     "warnAgeReplace": "{years} Jahre alt: Ab 8 Jahren wird Ersatz empfohlen, auch mit genug Profil, weil der Gummi aushärtet.",
     "warnAgeCheck": "{years} Jahre alt: beim nächsten Wechsel auf Risse prüfen lassen.",
     "tiresNote": "Gesetzlich gelten 1.6 mm Profil. Der TCS empfiehlt, Sommerreifen ab 3 mm und Winterreifen ab 4 mm zu ersetzen."
+  },
+  "leasing": {
+    "title": "Leasing-Kilometer",
+    "edit": "Leasing bearbeiten",
+    "status": {
+      "ok": "Im Plan",
+      "tight": "Knapp",
+      "over": "Über Budget"
+    },
+    "noReading": "Erfasse einen Kilometerstand, dann rechnen wir hoch, ob du im Budget bleibst.",
+    "driven": "{driven} von {contract} km gefahren",
+    "barLabel": "Gefahren: {driven} km, Soll bis heute: {planned} km",
+    "planToday": "Soll bis heute {planned} km",
+    "ahead": "{km} km darüber",
+    "behind": "{km} km Reserve",
+    "ended": "Der Vertrag ist am {date} ausgelaufen.",
+    "tooEarly": "Die Hochrechnung erscheint nach dem ersten Monat.",
+    "projection": "Hochrechnung bis {date}: {km} km",
+    "over": "Im jetzigen Tempo sind das {km} km mehr als vereinbart.",
+    "overChf": "Im jetzigen Tempo sind das {km} km mehr als vereinbart, rund {chf} für Mehrkilometer.",
+    "maxPerMonth": "Damit es aufgeht: höchstens {km} km pro Monat.",
+    "basis": "Basis: {kmPerYear} km pro Jahr, {months} Monate, Übernahme bei {startKm} km."
   }
 }

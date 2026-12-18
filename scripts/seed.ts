@@ -36,7 +36,11 @@ const VEHICLES: SeedVehicle[] = [
       insuranceCoverage: "partial",
       insurancePremiumChf: 1240,
       nextInspectionDate: null,
+      leasingStartDate: null,
       leasingEndDate: null,
+      leasingKmPerYear: null,
+      leasingStartKm: null,
+      leasingExcessChfPerKm: null,
     },
     raw: {
       "15": "AG 333444", "18": "12.345.678", "19": "Personenwagen", "21": "Classic 1.6 Kombi", "23": "WF0AXXGCDA1234567",
@@ -47,7 +51,7 @@ const VEHICLES: SeedVehicle[] = [
     fuel: { unit: "l", per100: 6.8, price: 1.89 },
   },
   {
-    extras: { nickname: "Elektro", vehicleType: "pw", fuelType: "elektrisch", insuranceCompany: null, insuranceRenewalDate: null, insuranceNoticeMonths: null, insuranceCoverage: null, insurancePremiumChf: null, nextInspectionDate: null, leasingEndDate: null },
+    extras: { nickname: "Elektro", vehicleType: "pw", fuelType: "elektrisch", insuranceCompany: null, insuranceRenewalDate: null, insuranceNoticeMonths: null, insuranceCoverage: null, insurancePremiumChf: null, nextInspectionDate: null, leasingStartDate: null, leasingEndDate: null, leasingKmPerYear: null, leasingStartKm: null, leasingExcessChfPerKm: null },
     raw: {
       "15": "TI 98765", "18": "555.123.456", "19": "Personenwagen", "21": "Elettra E5 Long Range", "23": "XMU5E5ABCPF012345",
       "24": "IVI", "25": "Limousine", "26": "weiss", "27": "5 / 2", "30": "1850", "31": "1000", "32": "420",
@@ -56,7 +60,7 @@ const VEHICLES: SeedVehicle[] = [
     fuel: { unit: "kwh", per100: 17.5, price: 0.32 },
   },
   {
-    extras: { nickname: "Töff", vehicleType: "motorrad", fuelType: "benzin", insuranceCompany: null, insuranceRenewalDate: null, insuranceNoticeMonths: null, insuranceCoverage: null, insurancePremiumChf: null, nextInspectionDate: null, leasingEndDate: null },
+    extras: { nickname: "Töff", vehicleType: "motorrad", fuelType: "benzin", insuranceCompany: null, insuranceRenewalDate: null, insuranceNoticeMonths: null, insuranceCoverage: null, insurancePremiumChf: null, nextInspectionDate: null, leasingStartDate: null, leasingEndDate: null, leasingKmPerYear: null, leasingStartKm: null, leasingExcessChfPerKm: null },
     raw: {
       "15": "BE 45678", "18": "987.654.321", "19": "Motorrad", "21": "Fantasia M 700", "23": "JYARN00E0PA012345",
       "24": "1MA123", "26": "rot", "27": "2", "30": "190", "32": "160", "33": "350", "36": "01.07.2021",

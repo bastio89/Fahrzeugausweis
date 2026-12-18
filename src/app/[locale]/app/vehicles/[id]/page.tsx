@@ -6,7 +6,7 @@ import { CircleHelp, Pencil, ScanLine, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { db, schema } from "@/lib/db";
-import { getVehicle, latestOdometer, nextMfk, rowToRegistration, vehicleName } from "@/lib/vehicles/service";
+import { getVehicle, latestOdometerReading, nextMfk, rowToRegistration, vehicleName } from "@/lib/vehicles/service";
 import { VEHICLE_FIELDS, localized } from "@/lib/registration/fields";
 import { toFieldTexts, validateRegistration } from "@/lib/registration/validation";
 import { kwToPs } from "@/lib/registration/normalize";
@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { MfkBadge } from "@/components/vehicles/mfk-badge";
 import { OdometerForm } from "@/components/logbook/entry-forms";
 import { InsuranceCard } from "@/components/vehicles/insurance-card";
+import { LeasingCard } from "@/components/vehicles/leasing-card";
 import { OfferBox } from "@/components/offers/offer-box";
 import { SwitchPrompt } from "@/components/offers/switch-prompt";
 import { loadOfferContext, offerLink, switchPromptVisible, vehicleOffer } from "@/lib/offers/service";
@@ -50,7 +51,8 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
   const mfk = nextMfk(v);
   const [holder] = await db.select({ id: schema.holderData.id }).from(schema.holderData).where(eq(schema.holderData.vehicleId, v.id)).limit(1);
   const year = Number(todayIso().slice(0, 4));
-  const [odometer, costsYear] = await Promise.all([latestOdometer(v.id), costsByVehicleInYear(user.id, year)]);
+  const [reading, costsYear] = await Promise.all([latestOdometerReading(v.id), costsByVehicleInYear(user.id, year)]);
+  const odometer = reading?.km ?? null;
   const ct = await getTranslations("costs");
   const offerCtx = await loadOfferContext(user);
   const offer = vehicleOffer(offerCtx, v);
@@ -189,6 +191,7 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             />
           )}
         </InsuranceCard>
+        <LeasingCard v={v} reading={reading} locale={locale} />
         <Card>
           <CardHeader>
             <CardTitle>{t("datesTitle")}</CardTitle>
@@ -197,7 +200,8 @@ export default async function VehicleOverviewPage({ params }: PageProps<"/[local
             <dl className="space-y-3 text-sm">
               {[
                 [t("nextInspectionDate"), formatDate(v.nextInspectionDate, locale)],
-                [t("leasingEndDate"), formatDate(v.leasingEndDate, locale)],
+                // With a km budget the leasing card shows the end date.
+                ...(v.leasingKmPerYear && v.leasingStartDate ? [] : [[t("leasingEndDate"), formatDate(v.leasingEndDate, locale)]]),
               ].map(([k, val]) => (
                 <div key={String(k)} className="flex justify-between gap-4">
                   <dt className="text-ink-500">{k}</dt>

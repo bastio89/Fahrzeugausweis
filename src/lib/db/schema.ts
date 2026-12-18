@@ -191,7 +191,11 @@ export const vehicle = pgTable(
     nextInspectionDate: date(), // from the canton's Aufgebot (overrides calculation)
     insuranceRenewalDate: date(),
     insuranceNoticeMonths: integer(),
+    leasingStartDate: date(),
     leasingEndDate: date(),
+    leasingKmPerYear: integer(), // contract km budget per year
+    leasingStartKm: integer(), // odometer at handover
+    leasingExcessChfPerKm: numeric({ precision: 6, scale: 3 }), // price per excess km
     insuranceCompany: text(),
     insuranceCoverage: text(), // liability | partial | full
     insurancePremiumChf: numeric({ precision: 10, scale: 2 }),
