@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { brand } from "@/config/brand";
 import { appUrl, localeTag } from "@/lib/utils";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, brandTitle } from "@/lib/seo";
 import { AnalyticsScript } from "@/components/site/analytics";
 import "../globals.css";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(appUrl()),
-    title: { default: t("title"), template: `%s | ${brand.name}` },
+    title: { default: brandTitle(t("tagline")), template: `%s | ${brand.name}` },
     description: t("description"),
     applicationName: brand.name,
     alternates: alternatesFor(locale, ""),

@@ -1,5 +1,7 @@
 # Deployment: Vercel + Supabase Zürich
 
+> **Geplant:** Umzug auf den eigenen Hetzner-Server neben fascis.eu, danach nichts mehr bei Vercel oder Supabase. Plan und Schritte: [UMZUG-HETZNER.md](UMZUG-HETZNER.md). Bis dahin gilt diese Anleitung.
+
 Diese Anleitung beschreibt den Weg vom Repo zum produktiven Betrieb. Grundlage sind die Entscheide in [PLAN.md](PLAN.md):
 - App auf Vercel in Frankfurt (`fra1`)
 - Datenbank und Dateien bei Supabase in Zürich (`eu-central-2`)

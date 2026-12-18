@@ -7,6 +7,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const nav = await getTranslations("nav");
+  const meta = await getTranslations("meta");
   const year = new Date().getFullYear();
   const cols = [
     {
@@ -42,7 +43,7 @@ export async function SiteFooter() {
     <footer className="border-t border-ink-200/70 bg-ink-100/60 no-print">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-4">
-          <Logo />
+          <Logo tagline={meta("tagline")} />
           <p className="max-w-xs text-sm leading-relaxed text-ink-500">{t("dataLocation")}</p>
           <LocaleSwitcher />
         </div>

@@ -1,8 +1,7 @@
 {
   "meta": {
-    "title": "Permis de circulation numérique – scan, rappel d'expertise et gestion de véhicules",
     "description": "Photographiez votre permis de circulation, chaque champ expliqué simplement, rappels pour l'expertise, la vignette et l'assurance. Gratuit jusqu'à 3 véhicules, données stockées dans l'UE.",
-    "tagline": "Votre permis de circulation, numérique et compréhensible"
+    "tagline": "Votre permis de circulation, numérique"
   },
   "common": {
     "save": "Enregistrer",

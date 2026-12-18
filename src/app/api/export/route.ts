@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(JSON.stringify(payload, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="fahrzeugausweis-export-${todayIso()}.json"`,
+      "Content-Disposition": `attachment; filename="veholio-export-${todayIso()}.json"`,
       "Cache-Control": "no-store",
     },
   });
