@@ -808,7 +808,7 @@
     "offersInAppHint": "Par exemple une comparaison de primes à l'approche de votre délai de résiliation.",
     "offersEmail": "Offres de partenaires par e-mail",
     "offersEmailHint": "Uniquement avec votre consentement. Vous pouvez le révoquer à tout moment.",
-    "offersEmailSince": "Consentement donné le {date}. Tu peux le révoquer à tout moment.",
+    "offersEmailSince": "Consentement donné le {date}. Vous pouvez le révoquer à tout moment.",
     "offersDataSharing": "Transmettre les données du véhicule au partenaire",
     "offersDataSharingHint": "Pour vous éviter de tout ressaisir, nous pouvons transmettre p. ex. la marque, le modèle et l'année. Nous ne transmettons jamais votre nom, votre e-mail, vos plaques ni le numéro matricule.",
     "offersDataSharingModes": {
@@ -1046,7 +1046,7 @@
     "unsubscribedTitle": "Désabonnement confirmé",
     "unsubscribedText": "Vous ne recevrez plus d'offres de partenaires par e-mail. Vous continuez à recevoir vos rappels.",
     "unsubscribeInvalidTitle": "Lien non valable",
-    "unsubscribeInvalidText": "Le lien de désabonnement est non valable ou incomplet. Tu peux aussi désactiver les offres de partenaires par e-mail dans les paramètres.",
+    "unsubscribeInvalidText": "Le lien de désabonnement est non valable ou incomplet. Vous pouvez aussi désactiver les offres de partenaires par e-mail dans les paramètres.",
     "unsubscribedSettings": "Vers les paramètres"
   },
   "howWeEarn": {
