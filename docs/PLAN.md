@@ -300,6 +300,7 @@ User ─┬─ Session / Account (Auth)
 | UI | **Tailwind CSS + shadcn/ui**, Lucide-Icons | Schnell, zugänglich und gut anpassbar für eine eigene Marke |
 | PWA | Manifest, Service Worker, Web-Push | Installierbar, Kamera und Push ohne App Store |
 | i18n | **next-intl**, Routen `/de` `/fr` `/it` `/en`, `hreflang` | Mehrsprachiges SEO von Anfang an |
+| Anrede | **Deutsch «du», Französisch «vous», Italienisch «tu», Englisch «you»** – auf der Website, in der App, in E-Mails und Rechtstexten gleich | Üblich im jeweiligen Sprachraum; eine Anrede pro Sprache |
 | Datenbank | **PostgreSQL + Prisma** (produktiv: Supabase Zürich) | Ausgereift, mit Migrationen, überall hostbar |
 | Auth | **Better Auth** (E-Mail/Passwort, Magic Link, 2FA, später Passkeys) | Daten in der eigenen DB, kein Vendor-Lock-in |
 | Dateien | **S3-kompatibler Speicher** (produktiv: Supabase Storage Zürich, lokal MinIO), private Buckets, signierte URLs | Gleicher Code lokal und produktiv |
