@@ -65,7 +65,7 @@ src/
                            Scan, Erinnerungen, Einstellungen (inkl. Abo), Admin
   app/[locale]/v/[token]   Öffentliche Seite hinter dem Teilen-Link (noindex)
   app/api/                 Auth, Dateien, Dokument-Upload, Export, Push, Stripe-Webhook, Cron, Health, Dossier-PDF, Teilen-Link
-  lib/                     Fachlogik: registration (Felder, Validierung), scan (OCR-Auswertung, KI), receipts (Beleg-Scan),
+  lib/                     Fachlogik: registration (Felder, Validierung), scan (Dokumenterkennung, OCR-Auswertung, KI), receipts (Beleg-Scan),
                            reminders, mfk, costs, fuel, documents, listing (Dossier, PDF, Teilen-Link), billing, storage,
                            email, admin, cleanup
   config/brand.ts          Name, Kontakt, Impressum: vor dem Launch ausfüllen
@@ -76,6 +76,16 @@ scripts/                   Migration, Seed, Muster-Ausweise, Eval, Stripe-Setup,
 ```
 
 Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl, Drizzle ORM mit PostgreSQL, Better Auth (Passwort, Magic Link, 2FA), Stripe, S3-kompatibler Speicher, Tesseract.js (Texterkennung im Browser), OpenAI-kompatible KI-Schnittstelle als Rückfall, Vitest, Playwright.
+
+### Kamera: nur das Dokument, ohne Hintergrund
+
+«Foto aufnehmen» (Ausweis) und «Beleg fotografieren» öffnen eine eigene Kamera (`src/components/scan/camera`). Alles läuft auf dem Gerät, ohne zusätzliche Bibliothek:
+
+1. `src/lib/scan/frame/detect.ts` sucht im Livebild (Web Worker, rund 64 000 Pixel pro Bild) nach vier Kanten, die zusammen ein Blatt ergeben. Der Rahmen rastet darauf ein und folgt ihm.
+2. `guide.ts` macht daraus den Hinweis: «Näher ran», «Etwas weiter weg», «Handy gerade darüber halten», «Mehr Licht, bitte» oder «Perfekt, ruhig halten». Passt alles 0,9 Sekunden lang und ist die Schrift scharf, löst die Kamera selbst aus. Der Auslöser funktioniert immer.
+3. `crop.ts` legt die Ecken im grossen Bild genau fest, schneidet das Blatt aus und stellt es gerade. Erst dieses Bild geht in die Texterkennung und bei Bedarf an die KI. Findet die Suche kein Blatt, bleibt das ganze Bild.
+
+Ohne Livebild (alter Browser, kein HTTPS, Zugriff verweigert) öffnet sich die Kamera-App des Handys. Hochgeladene Bilder und der Foto-Leser für Police, MFK-Aufgebot und Servicerechnung werden nicht zugeschnitten.
 
 ### Scan: zuerst auf dem Gerät, KI nur bei Bedarf
 
@@ -99,8 +109,8 @@ Belege zählen zum selben Scan-Kontingent und Stundenlimit wie der Ausweis (`sca
 
 ## Tests
 
-- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, OCR-Auswertung und Scan-Weg, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung, Fahrzeugdossier (Daten, Formular, Teilen-Token), Beleg-Parser (Tankquittungen und Rechnungen in DE/FR/IT), KI-Antwort und Browser-Daten für Belege.
-- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Texterkennung im Browser (ohne Upload) und KI-Rückfall, Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Fahrzeugdossier als PDF und Teilen-Link, Beleg-Scan (auf dem Gerät, KI-Rückfall, Beleg als Dokument, Gratis-Sperre), priorisierter Support, Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
+- **Unit** (`tests/unit`): Feldvalidierung und Normalisierung, OCR-Auswertung und Scan-Weg, MFK-Berechnung, Erinnerungen, Scan-Prüfmaske, Zahlen und Verbrauch, Kosten, Dokumentprüfung, Abo-Zuordnung, Fahrzeugdossier (Daten, Formular, Teilen-Token), Beleg-Parser (Tankquittungen und Rechnungen in DE/FR/IT), KI-Antwort und Browser-Daten für Belege, Dokumenterkennung der Kamera (Suche, Hinweise, Zuschnitt).
+- **E2E** (`tests/e2e`): Registrierung und Anmeldung (inkl. 2FA), Garage und Besitzerprüfung, Scan mit Texterkennung im Browser (ohne Upload) und KI-Rückfall, Prüfmaske und Datenschutz-Modus, Erinnerungen und Cron, Dokumente, Kosten, Tankbuch, Abo (Testmodus), Fahrzeugdossier als PDF und Teilen-Link, Beleg-Scan (auf dem Gerät, KI-Rückfall, Beleg als Dokument, Gratis-Sperre), Kamera mit Dokumenterkennung (simuliertes Kamerabild, `fake-camera.ts`), priorisierter Support, Admin, Health und Aufräum-Cron, mobile Darstellung sowie der Gesamtablauf von der Registrierung bis zum Plus-Abo (`journey.spec.ts`).
 - **Optional gegen Ersatzdienste:** `billing-stripe.spec.ts` gegen [stripe-mock](https://github.com/stripe/stripe-mock) (läuft in der CI), `s3-upload.spec.ts` gegen MinIO oder moto. Die Kommentare am Anfang der Dateien beschreiben den Aufruf.
 
 Die CI (`.github/workflows/ci.yml`) führt Lint, Typecheck, Unit-Tests, Build, alle E2E-Tests und den Stripe-Ablauf gegen stripe-mock aus.

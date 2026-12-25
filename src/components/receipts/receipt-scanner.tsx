@@ -13,6 +13,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/form";
 import { CostForm, FuelForm } from "@/components/logbook/entry-forms";
+import { DocumentCamera, hasLiveCamera } from "@/components/scan/camera/document-camera";
 import { prepareImage, PrepareImageError, type PreparedImage } from "@/components/scan/prepare-image";
 import { readReceiptOnDevice, type DeviceReceipt } from "./receipt-ocr";
 
@@ -60,6 +61,7 @@ export function ReceiptScanner({ vehicleId, from, maxEdge, scanLimit, scansUsed,
   const uploadRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<string | null>(null);
   const runRef = useRef(0);
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [prepared, setPrepared] = useState<PreparedImage | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -94,7 +96,10 @@ export function ReceiptScanner({ vehicleId, from, maxEdge, scanLimit, scansUsed,
   function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
     e.target.value = "";
-    if (!f) return;
+    if (f) read(f);
+  }
+
+  function read(f: File) {
     if (f.size > MAX_INPUT_BYTES) return setError("tooLarge");
     if (f.type && !f.type.startsWith("image/")) return setError("wrongType");
     const run = ++runRef.current;
@@ -252,7 +257,7 @@ export function ReceiptScanner({ vehicleId, from, maxEdge, scanLimit, scansUsed,
       )}
       {!pending && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <Button size="lg" onClick={() => cameraRef.current?.click()} className="h-auto min-h-14 py-3">
+          <Button size="lg" onClick={() => (hasLiveCamera() ? setCameraOpen(true) : cameraRef.current?.click())} className="h-auto min-h-14 py-3">
             <Camera className="h-5 w-5" aria-hidden="true" />
             {t("takePhoto")}
           </Button>
@@ -261,6 +266,22 @@ export function ReceiptScanner({ vehicleId, from, maxEdge, scanLimit, scansUsed,
             {t("upload")}
           </Button>
         </div>
+      )}
+      {cameraOpen && (
+        <DocumentCamera
+          subject="receipt"
+          maxEdge={maxEdge}
+          review // reading starts right away and counts as a scan
+          onCapture={(photo) => {
+            setCameraOpen(false);
+            read(photo);
+          }}
+          onClose={() => setCameraOpen(false)}
+          onFallback={() => {
+            setCameraOpen(false);
+            cameraRef.current?.click();
+          }}
+        />
       )}
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} onChange={onFile} aria-hidden="true" />
       <input ref={uploadRef} type="file" accept={ACCEPT} className="sr-only" tabIndex={-1} onChange={onFile} aria-label={t("upload")} data-testid="receipt-file" />

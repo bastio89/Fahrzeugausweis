@@ -1623,5 +1623,31 @@
       "invalidImage": "The receipt photo could not be saved. Untick «File the receipt» and save again.",
       "tooLarge": "The receipt photo is too large (max. 10 MB)."
     }
+  },
+  "camera": {
+    "title": {
+      "registration": "Photograph the registration document",
+      "receipt": "Photograph the receipt"
+    },
+    "search": {
+      "registration": "Fit the whole document in the picture",
+      "receipt": "Fit the whole receipt in the picture"
+    },
+    "closer": "Move closer",
+    "back": "Move back a little",
+    "flat": "Hold the phone flat above it",
+    "light": "More light, please",
+    "hold": "Perfect, hold still",
+    "starting": "Starting the camera …",
+    "cropping": "Cropping …",
+    "cropped": "Background removed",
+    "whole": "No document found, whole picture kept",
+    "shutter": "Take photo",
+    "close": "Close camera",
+    "retake": "Retake",
+    "use": "Use photo",
+    "denied": "The camera is blocked for this website. Allow access in your browser settings or use the camera app.",
+    "unavailable": "The camera can't be opened here. Take the photo with the camera app.",
+    "fallback": "Open the camera app"
   }
 }

@@ -1623,5 +1623,31 @@
       "invalidImage": "Das Foto des Belegs konnte nicht gespeichert werden. Entferne den Haken bei «Beleg ablegen» und speichere nochmals.",
       "tooLarge": "Das Foto des Belegs ist zu gross (max. 10 MB)."
     }
+  },
+  "camera": {
+    "title": {
+      "registration": "Fahrzeugausweis aufnehmen",
+      "receipt": "Beleg aufnehmen"
+    },
+    "search": {
+      "registration": "Ganzen Ausweis ins Bild nehmen",
+      "receipt": "Ganzen Beleg ins Bild nehmen"
+    },
+    "closer": "Näher ran",
+    "back": "Etwas weiter weg",
+    "flat": "Handy gerade darüber halten",
+    "light": "Mehr Licht, bitte",
+    "hold": "Perfekt, ruhig halten",
+    "starting": "Kamera wird gestartet …",
+    "cropping": "Wird zugeschnitten …",
+    "cropped": "Hintergrund entfernt",
+    "whole": "Kein Dokument erkannt, ganzes Bild übernommen",
+    "shutter": "Foto auslösen",
+    "close": "Kamera schliessen",
+    "retake": "Nochmals",
+    "use": "Verwenden",
+    "denied": "Die Kamera ist für diese Website gesperrt. Erlaube den Zugriff in den Browser-Einstellungen oder nimm die Kamera-App.",
+    "unavailable": "Die Kamera lässt sich hier nicht öffnen. Nimm das Foto mit der Kamera-App auf.",
+    "fallback": "Kamera-App öffnen"
   }
 }

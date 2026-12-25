@@ -1623,5 +1623,31 @@
       "invalidImage": "La photo du justificatif n'a pas pu être enregistrée. Décochez « Classer le justificatif » et enregistrez à nouveau.",
       "tooLarge": "La photo du justificatif est trop grande (max. 10 Mo)."
     }
+  },
+  "camera": {
+    "title": {
+      "registration": "Photographier le permis de circulation",
+      "receipt": "Photographier le justificatif"
+    },
+    "search": {
+      "registration": "Cadrez le permis en entier",
+      "receipt": "Cadrez le justificatif en entier"
+    },
+    "closer": "Rapprochez-vous",
+    "back": "Éloignez-vous un peu",
+    "flat": "Tenez le téléphone bien à plat au-dessus",
+    "light": "Il faut plus de lumière",
+    "hold": "Parfait, ne bougez plus",
+    "starting": "Démarrage de la caméra …",
+    "cropping": "Recadrage …",
+    "cropped": "Arrière-plan supprimé",
+    "whole": "Aucun document reconnu, image entière conservée",
+    "shutter": "Prendre la photo",
+    "close": "Fermer la caméra",
+    "retake": "Reprendre",
+    "use": "Utiliser",
+    "denied": "La caméra est bloquée pour ce site. Autorisez l'accès dans les réglages du navigateur ou utilisez l'application Appareil photo.",
+    "unavailable": "Impossible d'ouvrir la caméra ici. Prenez la photo avec l'application Appareil photo.",
+    "fallback": "Ouvrir l'appareil photo"
   }
 }

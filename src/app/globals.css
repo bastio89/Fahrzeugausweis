@@ -2,6 +2,8 @@
 
 /* Wide, tall-enough screens (laptops): copy can sit over a full-bleed photo */
 @custom-variant wide (@media (min-aspect-ratio: 3/2) and (min-height: 600px));
+/* Phones held sideways: little height for bars and controls */
+@custom-variant short (@media (orientation: landscape) and (max-height: 520px));
 
 @theme {
   --color-brand-50: #ecfdf8;

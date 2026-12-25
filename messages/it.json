@@ -1623,5 +1623,31 @@
       "invalidImage": "Non è stato possibile salvare la foto della ricevuta. Togli la spunta da «Archivia la ricevuta» e salva di nuovo.",
       "tooLarge": "La foto della ricevuta è troppo grande (max. 10 MB)."
     }
+  },
+  "camera": {
+    "title": {
+      "registration": "Fotografa la licenza di circolazione",
+      "receipt": "Fotografa la ricevuta"
+    },
+    "search": {
+      "registration": "Inquadra tutta la licenza",
+      "receipt": "Inquadra tutta la ricevuta"
+    },
+    "closer": "Avvicinati",
+    "back": "Allontanati un po'",
+    "flat": "Tieni il telefono dritto sopra il documento",
+    "light": "Serve più luce",
+    "hold": "Perfetto, resta fermo",
+    "starting": "Avvio della fotocamera …",
+    "cropping": "Ritaglio in corso …",
+    "cropped": "Sfondo rimosso",
+    "whole": "Nessun documento riconosciuto, immagine intera mantenuta",
+    "shutter": "Scatta la foto",
+    "close": "Chiudi la fotocamera",
+    "retake": "Ripeti",
+    "use": "Usa",
+    "denied": "La fotocamera è bloccata per questo sito. Consenti l'accesso nelle impostazioni del browser o usa l'app Fotocamera.",
+    "unavailable": "Qui non è possibile aprire la fotocamera. Scatta la foto con l'app Fotocamera.",
+    "fallback": "Apri l'app Fotocamera"
   }
 }

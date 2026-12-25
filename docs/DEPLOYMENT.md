@@ -208,6 +208,7 @@ Deshalb zusätzlich:
 - [ ] Vercel: alle Variablen gesetzt, Domain verbunden, `APP_URL` stimmt, Cron-Jobs sichtbar.
 - [ ] Direkt-Upload eines Dokuments über 4 MB im Browser geprüft (CORS, siehe [2.6](#2-supabase-zürich)).
 - [ ] Ausweis-Scan mit dem echten KI-Anbieter: `npm run eval`, danach ein Scan in der App.
+- [ ] Kamera auf einem iPhone und einem Android-Handy: Ausweis und Beleg fotografieren. Rahmen rastet ein, Hinweise passen, löst selbst aus, Ausschnitt ist scharf und gerade.
 - [ ] E-Mail: Registrierung, Magic Link und eine Erinnerung kommen an und landen nicht im Spam.
 - [ ] Web-Push auf Android und iOS (als installierte Web-App) getestet.
 - [ ] Stripe-Testmodus: Kauf mit TWINT und Karte, Wechsel zwischen Monat und Jahr, Kündigung im Kundenportal, Webhook-Zustellung im Dashboard sichtbar.

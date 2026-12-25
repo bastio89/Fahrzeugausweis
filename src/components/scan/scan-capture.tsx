@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/form";
 import { judgeOcr } from "@/lib/scan/ocr";
 import { recognizeOnDevice, type DeviceOcrResult } from "./browser-ocr";
+import { DocumentCamera, hasLiveCamera } from "./camera/document-camera";
 import { rememberScanImage } from "./local-scan-image";
 import { prepareImage, PrepareImageError, type PreparedImage } from "./prepare-image";
 
@@ -43,6 +44,7 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways, 
   const router = useRouter();
   const cameraRef = useRef<HTMLInputElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [mask, setMask] = useState(false);
   const [prepared, setPrepared] = useState<PreparedImage | null>(null);
@@ -91,7 +93,10 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways, 
   function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
     e.target.value = "";
-    if (!f) return;
+    if (f) choose(f);
+  }
+
+  function choose(f: File) {
     if (f.size > MAX_INPUT_BYTES) {
       setError("tooLarge");
       return;
@@ -163,7 +168,7 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways, 
       {!file && viewfinder}
       {!file && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <Button size="lg" onClick={() => cameraRef.current?.click()} className="h-auto min-h-14 py-3">
+          <Button size="lg" onClick={() => (hasLiveCamera() ? setCameraOpen(true) : cameraRef.current?.click())} className="h-auto min-h-14 py-3">
             <Camera className="h-5 w-5" aria-hidden="true" />
             {t("takePhoto")}
           </Button>
@@ -172,6 +177,21 @@ export function ScanCapture({ vehicleId, maxEdge, scanLimit, uploadImageAlways, 
             {t("uploadImage")}
           </Button>
         </div>
+      )}
+      {cameraOpen && (
+        <DocumentCamera
+          subject="registration"
+          maxEdge={maxEdge}
+          onCapture={(photo) => {
+            setCameraOpen(false);
+            choose(photo);
+          }}
+          onClose={() => setCameraOpen(false)}
+          onFallback={() => {
+            setCameraOpen(false);
+            cameraRef.current?.click();
+          }}
+        />
       )}
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} onChange={onFile} aria-hidden="true" />
       <input

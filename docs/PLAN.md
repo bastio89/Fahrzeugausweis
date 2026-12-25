@@ -199,7 +199,7 @@ User ─┬─ Session / Account (Auth)
 ## 7. Scan-Pipeline (das Herzstück)
 
 ### 7.1 Ablauf
-1. **Browser:** Kamera (`<input capture>` bzw. getUserMedia) mit Rahmen-Overlay und Hinweisen («flach hinlegen, ohne Plastikhülle, kein Blitz»).
+1. **Browser:** Livekamera (getUserMedia), die das Dokument selbst findet: Der Rahmen rastet auf das Blatt ein, Hinweise führen («Näher ran», «Etwas weiter weg», «Perfekt, ruhig halten»), ausgelöst wird automatisch. Weiter geht nur das Blatt, gerade gestellt und ohne Hintergrund (seit 25.12.2026, Aufbau im README). Rückfall ist die Kamera-App (`<input capture>`).
 2. **Browser:** HEIC wird zu JPEG umgewandelt, EXIF-Daten (inkl. GPS) entfernt, das Bild auf eine konfigurierbare lange Kante verkleinert (Standard 2048 px) und optional zugeschnitten.
 3. **Texterkennung auf dem Gerät (seit 17.12.2026):** Tesseract liest das Foto im Browser. `judgeOcr` prüft, ob Kontrollschild, Stammnummer, Marke, VIN und 1. Inverkehrsetzung gültig sind, mindestens 10 Felder erkannt wurden und keine Plausibilitätsfehler vorliegen. Reicht das, gehen nur die Feldwerte an den Server, kein Foto und kein KI-Aufruf (weiter mit Schritt 5). Details in 7.7.
 4. **Sonst Upload** in einen privaten, verschlüsselten Speicher und **Server:** Der Aufruf an das KI-Modell enthält das Bild, eine Beschreibung des Ausweis-Layouts und ein **JSON-Schema**. Zurück kommen alle Felder mit `wert`, `rohtext` und `konfidenz`.
@@ -603,6 +603,7 @@ Tests: `tests/e2e/dossier.spec.ts`, `tests/e2e/support.spec.ts`, `tests/unit/lis
 | Beleg-Scan für Tankbuch und Kosten aus `main` (`6af8999`), auch für Haushaltsmitglieder | ✅ | Merge |
 | Fahrzeuge im Haushalt teilen | ✅ | `4cf7521` |
 | Technische Daten aus den ASTRA-Typendaten | ✅ | `1f32236` |
+| Kamera findet Ausweis und Beleg, führt mit Hinweisen und übernimmt nur das Dokument (25.12.2026) | ✅ | |
 
 Alle Funktionen haben Unit- und Playwright-Tests (Desktop und Handy). Die Typendaten laufen in den Tests über `TYPE_DATA_SOURCE=mock`; der echte Abruf bei ASTRA wurde am 18.12.2026 von Hand mit Motorwagen, Motorrad, Anhänger und einer unbekannten Nummer geprüft.
 
@@ -610,6 +611,7 @@ Alle Funktionen haben Unit- und Playwright-Tests (Desktop und Handy). Die Typend
 
 Ohne echte Konten konnten diese Punkte nur mit Mocks oder Emulatoren geprüft werden:
 - echter KI-Anbieter
+- Livekamera mit Dokumenterkennung auf echten Handys (iPhone und Android: Schärfe, Tempo, Auflösung); getestet ist sie mit simuliertem Kamerabild in Chromium
 - Texterkennung auf echten Handys (Dauer, Speicher); getestet sind echte Ausweisfotos in Node und in Chromium mit Handy-Bildschirm
 - Web-Push-Zustellung auf Geräten
 - echtes Stripe inkl. TWINT
