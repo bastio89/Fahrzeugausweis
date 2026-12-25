@@ -80,12 +80,19 @@ test.describe("Kamera mit Dokumenterkennung", () => {
     expect(picture.width).toBeLessThan(CAMERA.width * 0.85); // the table around it is gone
     expect(picture.rim).toBeLessThan(45);
 
-    // The cropped photo is good enough for the text recognition on the device
+    // The device reads the right values from the cropped photo. Whether it is also sure enough to do
+    // without the AI depends on a confidence threshold: that is what scan.spec.ts is about.
+    await page.evaluate(() => {
+      const send = window.fetch;
+      window.fetch = (input, init) => {
+        if (init?.body instanceof FormData) for (const [, v] of init.body) if (typeof v === "string" && v.includes('"raw"')) document.body.dataset.read = v;
+        return send(input, init);
+      };
+    });
     await page.getByTestId("scan-analyze").click();
     await expect(page).toHaveURL(/\/de\/app\/scan\/[0-9a-f-]{36}$/, { timeout: 50_000 });
-    await expect(page.getByTestId("scan-image")).toHaveAttribute("data-source", "device");
-    await expect(page.locator("#f_23")).toHaveValue("WVWZZZ1KZAW000000");
-    await expect(page.locator("#f_18")).toHaveValue("123.456.789");
+    const read = JSON.parse((await page.locator("body").getAttribute("data-read")) ?? "{}");
+    expect(read.raw).toMatchObject({ "15": "ZH 123456", "18": "123.456.789", "21": "VW Golf", "23": "WVWZZZ1KZAW000000" });
   });
 
   test("ohne Dokument: Hinweis, und der Auslöser nimmt das ganze Bild", async ({ page, context }) => {
