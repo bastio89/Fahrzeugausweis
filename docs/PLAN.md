@@ -603,7 +603,7 @@ Tests: `tests/e2e/dossier.spec.ts`, `tests/e2e/support.spec.ts`, `tests/unit/lis
 | Beleg-Scan für Tankbuch und Kosten aus `main` (`6af8999`), auch für Haushaltsmitglieder | ✅ | Merge |
 | Fahrzeuge im Haushalt teilen | ✅ | `4cf7521` |
 | Technische Daten aus den ASTRA-Typendaten | ✅ | `1f32236` |
-| Kamera findet Ausweis und Beleg, führt mit Hinweisen und übernimmt nur das Dokument (25.12.2026) | ✅ | |
+| Kamera findet Ausweis und Beleg, führt mit Hinweisen und übernimmt nur das Dokument (25.12.2026) | ✅ | `fdd32e0` |
 
 Alle Funktionen haben Unit- und Playwright-Tests (Desktop und Handy). Die Typendaten laufen in den Tests über `TYPE_DATA_SOURCE=mock`; der echte Abruf bei ASTRA wurde am 18.12.2026 von Hand mit Motorwagen, Motorrad, Anhänger und einer unbekannten Nummer geprüft.
 

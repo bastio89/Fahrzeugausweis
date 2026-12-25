@@ -123,6 +123,25 @@ describe("Beleg-Parser", () => {
     expect(confidence.quantity).toBeLessThan(0.8);
   });
 
+  it("erkennt Liter, wenn das kleine l als 1, I oder | gelesen wird", () => {
+    for (const misread of ["1", "I", "|"]) {
+      const text = SHELL_DE.replace("45.23 l x 1.889 CHF/l", `45.23 ${misread} x 1.889 CHF/${misread}`);
+      const r = parseReceiptText(text, TODAY);
+      expect(r).toEqual(parseReceiptText(SHELL_DE, TODAY));
+      expect(judgeReceipt(r.fields, r.confidence).sufficient).toBe(true);
+    }
+    const only = (line: string) => parseReceiptText(`Tankstelle\n${line}`, TODAY).fields;
+    expect(only("45.23 1 x 1.89 CHF/1")).toMatchObject({ quantity: 45.23, unit: "l", pricePerUnit: 1.89 });
+    expect(only("Diesel 1.959/1")).toMatchObject({ pricePerUnit: 1.959 });
+  });
+
+  it("hält Stückzahlen und MWST-Codes nicht für Liter", () => {
+    const only = (line: string) => parseReceiptText(`Tankstelle\n${line}`, TODAY).fields;
+    expect(only("Scheibenreiniger 25.00 1 x 25.00").quantity).toBeNull();
+    expect(only("Total CHF 85.44 1")).toMatchObject({ total: 85.44, quantity: null });
+    expect(only("Beleg 12.12.2026/1 Kasse 1").pricePerUnit).toBeNull();
+  });
+
   it("verwirft Daten in der Zukunft und unsinnige Werte", () => {
     const { fields } = parseReceiptText("Datum 24.12.2027\nTotal CHF 50.00", TODAY);
     expect(fields.date).toBeNull();

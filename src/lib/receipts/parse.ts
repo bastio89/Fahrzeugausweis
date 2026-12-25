@@ -78,10 +78,25 @@ const BRANDS = [
 const NOT_A_VENDOR =
   /(quittung|beleg|rechnung|kassenbon|receipt|re[çc]u|ricevuta|scontrino|facture|fattura|willkommen|bienvenue|benvenut|merci|danke|grazie|datum|date|total|mwst|tva|iva|kasse|caisse|cassa|\bnr\b|str\.|strasse|rue\b|via\b|^\d{4}\s|tel|www\.|@)/i;
 
+/** «CHF/1», «1.889/1»: Nach dem Preis pro Einheit kann nur ein l stehen. */
+const LITRE_AFTER_PRICE = /((?<![a-z])(?:chf|sfr|fr\.?)\s*\/\s*|\d[.,]\d{3}\s*\/\s*)[1I|](?![\w.,])/gi;
+/** «45.23 1 x 1.889»: Menge mal Preis, der Preis mit drei Stellen oder «CHF/l» dahinter. */
+const LITRE_BEFORE_PRICE = /(\d[.,]\d{1,3})(?:\s+1|\s*[I|])(?=\s*[x×*]\s*\d{1,2}[.,](?:\d{3}(?!\d)|\d{2}\s*(?:chf|sfr|fr\.?)?\s*\/\s*l\b))/gi;
+
+/**
+ * In manchen Kassenschriften liest die Texterkennung das kleine l als 1, I oder |.
+ * Ersetzt wird es nur dort, wo eine Einheit stehen muss: Eine einzelne 1 nach
+ * einem Betrag ist sonst meist der MWST-Code («85.44 1») oder eine Stückzahl
+ * («25.00 1 x 25.00»).
+ */
+function repairLitres(line: string): string {
+  return line.replace(LITRE_AFTER_PRICE, "$1l").replace(LITRE_BEFORE_PRICE, "$1 l");
+}
+
 function lines(text: string): Line[] {
   return text
     .split(/\r?\n/)
-    .map((l) => l.replace(/[\u00a0\u202f\t]/g, " ").replace(/\s{2,}/g, " ").trim())
+    .map((l) => repairLitres(l.replace(/[\u00a0\u202f\t]/g, " ").replace(/\s{2,}/g, " ").trim()))
     .map((t, index) => ({ text: t, index }))
     .filter((l) => l.text.length > 0);
 }
