@@ -1,18 +1,69 @@
 /**
  * Rechtstexte als VORLAGEN. Sie müssen vor dem Launch von einer Fachperson
- * geprüft und mit den echten Angaben (Firma, Dienstleister) ergänzt werden.
- * Platzhalter stehen in eckigen Klammern.
+ * geprüft werden. Firma und Dienstleister kommen aus src/config/brand.ts.
+ * Was von der Konfiguration abhängt (Beta, KI), wird beim Build eingesetzt:
+ * Nach einer Änderung von BILLING_MODE oder AI_PROVIDER neu deployen.
+ * Bei MWST-Pflicht in den AGB, Abschnitt 4, «inklusive MWST» ergänzen.
  */
+import { brand } from "@/config/brand";
+import { isBeta } from "@/lib/billing/mode";
 import type { Localized } from "@/lib/registration/fields";
+import { aiMode } from "@/lib/scan/ai-mode";
 
 export type LegalSection = { heading: Localized; paragraphs: Localized[]; list?: Localized[] };
 export type LegalDoc = { title: Localized; updated: string; sections: LegalSection[] };
 
 const L = (de: string, fr: string, it: string, en: string): Localized => ({ de, fr, it, en });
 
-export const PRIVACY: LegalDoc = {
+/** Email service for the list in section 5 of the privacy policy. */
+function emailProcessor(): Localized {
+  const { name, country } = brand.processors.email;
+  return L(
+    `E-Mail-Versand: ${name}, ${country.de}.`,
+    `Envoi d'e-mails : ${name}, ${country.fr}.`,
+    `Invio di e-mail: ${name}, ${country.it}.`,
+    `Email sending: ${name}, ${country.en}.`,
+  );
+}
+
+/** AI provider for the same list; without AI it says that no photos are passed on. */
+function aiProcessor(): Localized {
+  if (aiMode() !== "openai") {
+    return L(
+      "KI-Texterkennung: zurzeit nicht im Einsatz. Es gehen keine Fotos an einen KI-Dienstleister.",
+      "Reconnaissance du texte par IA : actuellement pas utilisée. Aucune photo n'est transmise à un prestataire d'IA.",
+      "Riconoscimento del testo con IA: attualmente non in uso. Nessuna foto viene trasmessa a un fornitore di IA.",
+      "AI text recognition: currently not in use. No photos are passed on to an AI provider.",
+    );
+  }
+  const ai = brand.processors.ai;
+  const who = ai
+    ? L(`${ai.name}, ${ai.country.de}.`, `${ai.name}, ${ai.country.fr}.`, `${ai.name}, ${ai.country.it}.`, `${ai.name}, ${ai.country.en}.`)
+    : L(
+        "ein externer KI-Dienstleister. Name und Standort teilen wir dir auf Anfrage mit.",
+        "un prestataire d'IA externe. Nous vous communiquons son nom et son lieu sur demande.",
+        "un fornitore di IA esterno. Su richiesta ti comunichiamo nome e sede.",
+        "an external AI provider. We will tell you its name and location on request.",
+      );
+  const training = ai?.noTraining
+    ? L(
+        " Die Daten werden nicht für das Training verwendet.",
+        " Les données ne sont pas utilisées pour l'entraînement.",
+        " I dati non vengono utilizzati per l'addestramento.",
+        " The data is not used for training.",
+      )
+    : L("", "", "", "");
+  return L(
+    `KI-Texterkennung (beim Ausweis nur, wenn die Erkennung auf dem Gerät nicht reicht, und beim Auslesen von Belegen, Policen und MFK-Aufgeboten): ${who.de}${training.de}`,
+    `Reconnaissance du texte par IA (pour le permis uniquement si la reconnaissance sur l'appareil ne suffit pas, et pour la lecture de justificatifs, polices et convocations) : ${who.fr}${training.fr}`,
+    `Riconoscimento del testo con IA (per la licenza solo se il riconoscimento sul dispositivo non basta, e per la lettura di giustificativi, polizze e convocazioni): ${who.it}${training.it}`,
+    `AI text recognition (for the registration only if recognition on the device is not enough, and for reading receipts, policies and inspection notices): ${who.en}${training.en}`,
+  );
+}
+
+export const privacyDoc = (): LegalDoc => ({
   title: L("Datenschutzerklärung", "Déclaration de protection des données", "Informativa sulla protezione dei dati", "Privacy policy"),
-  updated: "2026-12-18",
+  updated: "2026-12-29",
   sections: [
     {
       heading: L("1. Verantwortliche Stelle", "1. Responsable du traitement", "1. Titolare del trattamento", "1. Controller"),
@@ -173,19 +224,19 @@ export const PRIVACY: LegalDoc = {
           "Hosting web: Vercel, regione server Francoforte (UE).",
           "Web hosting: Vercel, server region Frankfurt (EU).",
         ),
-        L(
-          "KI-Texterkennung (beim Ausweis nur, wenn die Erkennung auf dem Gerät nicht reicht, und beim Auslesen von Belegen, Policen und MFK-Aufgeboten): [Name und Standort des KI-Anbieters]. Daten werden nicht für das Training verwendet [vertraglich bestätigen].",
-          "Reconnaissance du texte par IA (pour le permis uniquement si la reconnaissance sur l'appareil ne suffit pas, et pour la lecture de justificatifs, polices et convocations) : [nom et lieu du fournisseur d'IA]. Les données ne sont pas utilisées pour l'entraînement [à confirmer contractuellement].",
-          "Riconoscimento del testo con IA (per la licenza solo se il riconoscimento sul dispositivo non basta, e per la lettura di giustificativi, polizze e convocazioni): [nome e sede del fornitore di IA]. I dati non vengono utilizzati per l'addestramento [da confermare contrattualmente].",
-          "AI text recognition (for the registration only if recognition on the device is not enough, and for reading receipts, policies and inspection notices): [name and location of the AI provider]. Data is not used for training [to be confirmed by contract].",
-        ),
-        L("E-Mail-Versand: [Name und Standort des E-Mail-Dienstes].", "Envoi d'e-mails : [nom et lieu du service e-mail].", "Invio di e-mail: [nome e sede del servizio e-mail].", "Email sending: [name and location of the email service]."),
-        L(
-          "Zahlungen: Stripe (inkl. TWINT); Stripe ist für Zahlungsdaten eigenständig verantwortlich.",
-          "Paiements : Stripe (y c. TWINT) ; Stripe est responsable de manière indépendante des données de paiement.",
-          "Pagamenti: Stripe (incl. TWINT); Stripe è responsabile in modo autonomo dei dati di pagamento.",
-          "Payments: Stripe (incl. TWINT); Stripe is independently responsible for payment data.",
-        ),
+        aiProcessor(),
+        emailProcessor(),
+        // No payments during the beta
+        ...(isBeta()
+          ? []
+          : [
+              L(
+                "Zahlungen: Stripe (inkl. TWINT); Stripe ist für Zahlungsdaten eigenständig verantwortlich.",
+                "Paiements : Stripe (y c. TWINT) ; Stripe est responsable de manière indépendante des données de paiement.",
+                "Pagamenti: Stripe (incl. TWINT); Stripe è responsabile in modo autonomo dei dati di pagamento.",
+                "Payments: Stripe (incl. TWINT); Stripe is independently responsible for payment data.",
+              ),
+            ]),
       ],
     },
     {
@@ -278,11 +329,11 @@ export const PRIVACY: LegalDoc = {
       ],
     },
   ],
-};
+});
 
-export const TERMS: LegalDoc = {
+export const termsDoc = (): LegalDoc => ({
   title: L("Allgemeine Geschäftsbedingungen", "Conditions générales", "Condizioni generali", "Terms and conditions"),
-  updated: "2026-12-18",
+  updated: "2026-12-29",
   sections: [
     {
       heading: L("1. Geltungsbereich", "1. Champ d'application", "1. Campo d'applicazione", "1. Scope"),
@@ -320,11 +371,21 @@ export const TERMS: LegalDoc = {
     {
       heading: L("4. Pläne, Preise und Zahlung", "4. Plans, prix et paiement", "4. Piani, prezzi e pagamento", "4. Plans, prices and payment"),
       paragraphs: [
+        ...(isBeta()
+          ? [
+              L(
+                "Während der Beta sind alle Funktionen des Plans Plus für alle Konten kostenlos, und es gibt keine kostenpflichtigen Abos. Das Ende der Beta kündigen wir mindestens 30 Tage im Voraus per E-Mail an. Danach gilt der Gratis-Plan, ausser du schliesst selbst ein Abo ab. Die folgenden Bestimmungen zu Preisen und Abos gelten erst ab dann.",
+                "Pendant la bêta, toutes les fonctions du plan Plus sont gratuites pour tous les comptes et il n'y a pas d'abonnement payant. Nous annonçons la fin de la bêta au moins 30 jours à l'avance par e-mail. Le plan gratuit s'applique ensuite, sauf si vous souscrivez vous-même un abonnement. Les dispositions suivantes sur les prix et les abonnements ne s'appliquent qu'à partir de ce moment.",
+                "Durante la beta tutte le funzioni del piano Plus sono gratuite per tutti gli account e non ci sono abbonamenti a pagamento. Annunciamo la fine della beta almeno 30 giorni prima via e-mail. In seguito si applica il piano gratuito, salvo che tu sottoscriva un abbonamento. Le disposizioni seguenti su prezzi e abbonamenti valgono solo da quel momento.",
+                "During the beta, all features of the Plus plan are free for every account and there are no paid subscriptions. We announce the end of the beta by email at least 30 days in advance. After that, the free plan applies unless you take out a subscription yourself. The following provisions on prices and subscriptions only apply from then on.",
+              ),
+            ]
+          : []),
         L(
-          "Der Gratis-Plan ist kostenlos. Die Preise der kostenpflichtigen Pläne sind auf der Preisseite in CHF angegeben; es sind Endpreise. [falls MWST-pflichtig: «inklusive MWST» ergänzen] Abos werden im Voraus monatlich oder jährlich belastet und verlängern sich automatisch um die gewählte Periode, bis sie gekündigt werden.",
-          "Le plan gratuit est sans frais. Les prix des plans payants figurent sur la page des prix en CHF ; il s'agit de prix finaux [si assujetti à la TVA : ajouter « TVA incluse »]. Les abonnements sont débités à l'avance mensuellement ou annuellement et se renouvellent automatiquement pour la période choisie jusqu'à leur résiliation.",
-          "Il piano gratuito non ha costi. I prezzi dei piani a pagamento sono indicati nella pagina dei prezzi in CHF; si tratta di prezzi finali [se assoggettati all'IVA: aggiungere «IVA inclusa»]. Gli abbonamenti vengono addebitati in anticipo mensilmente o annualmente e si rinnovano automaticamente per il periodo scelto fino alla disdetta.",
-          "The free plan costs nothing. The prices of the paid plans are shown in CHF on the pricing page; they are final prices. [if subject to VAT: add «including VAT»] Subscriptions are charged in advance monthly or yearly and renew automatically for the chosen period until they are cancelled.",
+          "Der Gratis-Plan ist kostenlos. Die Preise der kostenpflichtigen Pläne sind auf der Preisseite in CHF angegeben; es sind Endpreise. Abos werden im Voraus monatlich oder jährlich belastet und verlängern sich automatisch um die gewählte Periode, bis sie gekündigt werden.",
+          "Le plan gratuit est sans frais. Les prix des plans payants figurent sur la page des prix en CHF ; il s'agit de prix finaux. Les abonnements sont débités à l'avance mensuellement ou annuellement et se renouvellent automatiquement pour la période choisie jusqu'à leur résiliation.",
+          "Il piano gratuito non ha costi. I prezzi dei piani a pagamento sono indicati nella pagina dei prezzi in CHF; si tratta di prezzi finali. Gli abbonamenti vengono addebitati in anticipo mensilmente o annualmente e si rinnovano automaticamente per il periodo scelto fino alla disdetta.",
+          "The free plan costs nothing. The prices of the paid plans are shown in CHF on the pricing page; they are final prices. Subscriptions are charged in advance monthly or yearly and renew automatically for the chosen period until they are cancelled.",
         ),
         L(
           "Preisänderungen kündigen wir mindestens 30 Tage im Voraus an; sie gelten ab der nächsten Verlängerung.",
@@ -418,4 +479,4 @@ export const TERMS: LegalDoc = {
       ],
     },
   ],
-};
+});

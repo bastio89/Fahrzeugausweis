@@ -1,14 +1,13 @@
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { BillingInterval, PlanId } from "@/lib/plans";
+import { billingMode } from "./mode";
 
 export type PaidPlan = Exclude<PlanId, "free">;
 export const PAID_PLANS: PaidPlan[] = ["plus", "pro"];
 export type SubscriptionRow = typeof schema.subscription.$inferSelect;
 
-export function billingMode(): "mock" | "stripe" {
-  return process.env.BILLING_MODE === "stripe" ? "stripe" : "mock";
-}
+export { billingMode, isBeta, type BillingMode } from "./mode";
 
 const PRICE_ENV: Record<PaidPlan, Record<BillingInterval, string>> = {
   plus: { month: "STRIPE_PRICE_PLUS_MONTHLY", year: "STRIPE_PRICE_PLUS_YEARLY" },

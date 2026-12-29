@@ -35,6 +35,7 @@ export async function startCheckout(user: BillingUser, plan: PaidPlan, interval:
     await audit({ userId: user.id, action: "billing.subscription", meta: { plan, status: "active", interval, mode: "mock" } });
     return settingsPath(locale, "checkout=success");
   }
+  if (billingMode() === "beta") throw new BillingError("No plans for sale during the beta");
   if (!isStripeConfigured()) throw new BillingError("Stripe is not configured");
   const price = priceIdFor(plan, interval)!;
   const s = stripe();

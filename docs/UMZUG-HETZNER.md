@@ -1,6 +1,6 @@
 # Umzug auf Hetzner: Plan
 
-> Stand: 17.12.2026 · Status: **geplant, noch nicht begonnen.** Start, sobald die App fertig ist.
+> Stand: 29.12.2026 · Status: **geplant, noch nicht begonnen.** Zuerst läuft die Beta auf Vercel ([DEPLOYMENT.md](DEPLOYMENT.md), Abschnitt 0). Sind bis zum Umzug echte Konten entstanden, gilt der Neustart ohne Datenübernahme (Abschnitt 4) nicht mehr: Datenbank, Dateien und die Schlüssel `BETTER_AUTH_SECRET` und `DATA_ENCRYPTION_KEY` müssen dann mit umziehen. Auf dem Server `APP_ENV=production` setzen.
 
 **Ziel:** Veholio läuft auf dem eigenen Hetzner-Server, auf dem schon fascis.eu läuft, aber unabhängig davon. Danach liegt nichts mehr bei Vercel oder Supabase. GitHub bleibt: Code, CI und die fertigen App-Images. Es entstehen keine Mehrkosten, weil Server und Storage Box (für Backups) schon bezahlt sind. Dazu kommt nur die Domain.
 

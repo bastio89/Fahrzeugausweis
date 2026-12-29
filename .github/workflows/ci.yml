@@ -66,6 +66,11 @@ jobs:
             APP_URL=http://localhost:3001 AUTH_RATE_LIMIT=off npx next start -p 3001 > stripe-server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3001/api/health > /dev/null && break; sleep 1; done
           STRIPE_E2E_URL=http://localhost:3001 npx playwright test billing-stripe --trace off
+      - name: E2E beta mode
+        run: |
+          BILLING_MODE=beta APP_URL=http://localhost:3002 AUTH_RATE_LIMIT=off npx next start -p 3002 > beta-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3002/api/health > /dev/null && break; sleep 1; done
+          BETA_E2E_URL=http://localhost:3002 npx playwright test billing-beta --trace off
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

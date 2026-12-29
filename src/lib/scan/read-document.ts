@@ -2,7 +2,7 @@ import { db, schema } from "@/lib/db";
 import { normalizeImage } from "@/lib/images";
 import { getLimits, scansThisMonth } from "@/lib/limits";
 import { rateLimit } from "@/lib/rate-limit";
-import { aiMode } from "./index";
+import { aiMode } from "./ai-mode";
 import { openAiConfigFromEnv } from "./openai-provider";
 import { ExtractionError } from "./provider";
 import { scanCostUsd } from "./cost";

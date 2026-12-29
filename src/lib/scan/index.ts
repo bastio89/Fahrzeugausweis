@@ -7,6 +7,7 @@ import { normalizeImage } from "@/lib/images";
 import { getLimits, scansThisMonth } from "@/lib/limits";
 import { rateLimit } from "@/lib/rate-limit";
 import { storage, userPrefix } from "@/lib/storage";
+import { aiMode } from "./ai-mode";
 import { MockProvider } from "./mock-provider";
 import { OpenAiCompatibleProvider, openAiConfigFromEnv } from "./openai-provider";
 import { ExtractionError, type ExtractionProvider, type ReceiptProvider } from "./provider";
@@ -16,17 +17,10 @@ import { scanCostUsd } from "./cost";
 
 export { ExtractionError } from "./provider";
 export { scanCostUsd } from "./cost";
+export { aiMode, type AiMode } from "./ai-mode";
 
 type Provider = ExtractionProvider & ReceiptProvider;
 let provider: Provider | null | undefined;
-
-export type AiMode = "openai" | "mock" | "none";
-
-/** AI_PROVIDER = openai | mock | none. "none": nur Texterkennung im Browser, keine KI. */
-export function aiMode(): AiMode {
-  const v = process.env.AI_PROVIDER;
-  return v === "openai" ? "openai" : v === "none" ? "none" : "mock";
-}
 
 /** The configured extraction provider, or null without AI (AI_PROVIDER=none). */
 export function scanProvider(): Provider | null {

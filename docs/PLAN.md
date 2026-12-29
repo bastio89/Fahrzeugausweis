@@ -490,6 +490,12 @@ Das alles baue ich so, dass du es per Umgebungsvariable aktivierst.
 | Domain | **veholio.ch** (am 17.12.2026 frei, veholio.com ebenfalls). Noch zu registrieren, vorher Markenprüfung auf Swissreg. |
 | Hosting | **Umzug auf den eigenen Hetzner-Server** neben fascis.eu, danach nichts mehr bei Vercel oder Supabase; GitHub bleibt. Daten dann in Deutschland statt Zürich. Plan: [UMZUG-HETZNER.md](UMZUG-HETZNER.md). Ersetzt den Hosting-Entscheid vom 16.12.2026, sobald umgesetzt. |
 
+### Entschieden am 29.12.2026
+
+| Thema | Entscheid |
+|---|---|
+| Start | **Zuerst eine Beta auf Vercel und Supabase**, der Umzug auf Hetzner folgt danach. In der Beta hat jedes Konto Plus gratis, ohne Stripe (`BILLING_MODE=beta`). Ablauf: [DEPLOYMENT.md](DEPLOYMENT.md), Abschnitt 0. |
+
 ### Noch offen (blockiert den Start nicht, muss aber vor dem Launch geklärt sein)
 
 1. **KI-Anbieter im Detail:** Name, Modell, Serverstandort, Datenaufbewahrung und Training. Das braucht es für Datenschutzerklärung und Auftragsbearbeitungsvertrag.

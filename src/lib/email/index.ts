@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { db, schema } from "@/lib/db";
 import { brand } from "@/config/brand";
+import { isLiveDeployment } from "@/lib/deployment";
 
 export type EmailMessage = { to: string; subject: string; html: string; text: string; replyTo?: string };
 
@@ -19,10 +20,21 @@ function smtp() {
 }
 
 /**
+ * Whether emails reach their recipients. Locally and in tests the console driver is
+ * enough; on the live deployment it would swallow confirmation links and reminders.
+ */
+export function emailReady(): boolean {
+  if (process.env.EMAIL_DRIVER === "smtp") return !!process.env.SMTP_HOST;
+  return !isLiveDeployment();
+}
+
+/**
  * Sends an email. Driver "console" (default) stores the message in the
  * email_outbox table and logs the subject – used locally and in E2E tests.
+ * Throws on the live deployment without SMTP, so nothing counts as sent that was not.
  */
 export async function sendEmail(msg: EmailMessage): Promise<void> {
+  if (!emailReady()) throw new Error("email is not configured: set EMAIL_DRIVER=smtp and SMTP_*");
   const driver = process.env.EMAIL_DRIVER ?? "console";
   if (driver === "smtp") {
     await smtp().sendMail({

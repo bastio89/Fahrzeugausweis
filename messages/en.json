@@ -223,7 +223,10 @@
     "switchToMonthly": "Switch to monthly",
     "household": "Share vehicles with up to {count} people in your household",
     "scansWithReceipts": "{count} scans per month (registration and receipts)",
-    "receiptScan": "Scan receipts: fuel receipts and invoices"
+    "receiptScan": "Scan receipts: fuel receipts and invoices",
+    "betaNote": "Veholio is in beta: every account has Plus for free, without payment details. The prices only apply after the beta. You then decide yourself whether you want a subscription.",
+    "ctaBeta": "Free during the beta",
+    "afterBeta": "After the beta"
   },
   "guide": {
     "title": "The registration document explained: what's where?",
@@ -290,7 +293,8 @@
   },
   "legal": {
     "templateNote": "Template – to be reviewed by a lawyer before launch.",
-    "lastUpdated": "Last updated: {date}"
+    "lastUpdated": "Last updated: {date}",
+    "betaNote": "Beta version: these texts may still change before the official launch."
   },
   "auth": {
     "loginTitle": "Log in",
@@ -340,7 +344,8 @@
     "errorRateLimit": "Too many attempts. Please wait a moment.",
     "panelTitle": "Your garage. Always with you.",
     "panelText": "MFK inspection, vignette, insurance and costs at a glance – on your phone and laptop.",
-    "offersEmailConsent": "Yes, I would like to receive emails about partner offers, e.g. a premium comparison before my notice period. Optional and you can unsubscribe at any time. <more>How we make money</more>"
+    "offersEmailConsent": "Yes, I would like to receive emails about partner offers, e.g. a premium comparison before my notice period. Optional and you can unsubscribe at any time. <more>How we make money</more>",
+    "registerClosed": "New accounts are not possible at the moment. Please try again later."
   },
   "app": {
     "welcome": "Hello {name}",
@@ -358,7 +363,8 @@
     "vehiclesUsed": "{used} of {max} vehicles",
     "storageUsed": "{used} of {max} storage",
     "costsHint": "All vehicles, including the fuel log.",
-    "offerFor": "Insurance {vehicle}"
+    "offerFor": "Insurance {vehicle}",
+    "betaNote": "Veholio is in beta, and you are using Plus for free. Is something not working or missing? <contact>Write to us</contact>"
   },
   "vehicle": {
     "listTitle": "Vehicles",
@@ -820,7 +826,8 @@
     "supportText": "Questions or a problem? The FAQ answers common questions; otherwise write to us.",
     "supportPriority": "Pro includes priority support: write to us through the contact form while signed in and your request is handled first.",
     "supportContact": "Contact us",
-    "supportFaq": "Frequently asked questions"
+    "supportFaq": "Frequently asked questions",
+    "betaPlan": "Free during the beta. After that, the free plan applies unless you take out a subscription yourself. Your data is kept."
   },
   "admin": {
     "title": "Admin",
@@ -938,7 +945,9 @@
       "quantity": "Quantity",
       "unit": "Unit",
       "category": "Category"
-    }
+    },
+    "beta": "Beta (Plus free for everyone)",
+    "aiUnnamed": "missing in the privacy policy"
   },
   "email": {
     "greeting": "Hello {name}",

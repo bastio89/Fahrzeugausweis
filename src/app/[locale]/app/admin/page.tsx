@@ -284,17 +284,17 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/app/adm
           <CardContent>
             <ul data-testid="admin-system">
               <Flag
-                ok={sys.ai !== "mock"}
+                ok={sys.ai !== "mock" && sys.aiNamed}
                 label={t("sys_ai")}
-                value={sys.ai === "mock" ? t("mock") : sys.ai === "none" ? t("aiNone") : sys.ai}
+                value={sys.ai === "mock" ? t("mock") : sys.ai === "none" ? t("aiNone") : sys.aiNamed ? sys.ai : `${sys.ai} · ${t("aiUnnamed")}`}
               />
               <Flag ok={sys.aiPriced} label={t("sys_aiPriced")} value={sys.aiPriced ? t("active") : t("notSet")} />
               <Flag ok={sys.storage === "s3"} label={t("sys_storage")} value={sys.storage === "s3" ? "S3" : t("local")} />
               <Flag ok={sys.email === "smtp"} label={t("sys_email")} value={sys.email === "smtp" ? "SMTP" : t("console")} />
               <Flag
-                ok={sys.billing === "stripe" && sys.stripeReady}
+                ok={sys.billing === "beta" || (sys.billing === "stripe" && sys.stripeReady)}
                 label={t("sys_billing")}
-                value={sys.billing === "mock" ? t("mock") : sys.stripeReady ? "Stripe" : t("incomplete")}
+                value={sys.billing === "mock" ? t("mock") : sys.billing === "beta" ? t("beta") : sys.stripeReady ? "Stripe" : t("incomplete")}
               />
               <Flag ok={sys.push} label={t("sys_push")} value={sys.push ? t("active") : t("notSet")} />
               <Flag ok={sys.cron} label={t("sys_cron")} value={sys.cron ? t("active") : t("notSet")} />

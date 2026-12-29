@@ -1,3 +1,5 @@
+type AiProcessor = { name: string; country: Record<"de" | "fr" | "it" | "en", string>; noTraining: boolean };
+
 /**
  * Zentrale Marken- und Firmenangaben. Name, Kontakt und Impressum werden hier
  * gepflegt und überall in der App verwendet. Vor dem Launch ausfüllen.
@@ -21,5 +23,21 @@ export const brand = {
     uid: null as string | null,
     representative: "Sebastian Oczachowski",
     privacyContact: "Sebastian Oczachowski",
+  },
+  /**
+   * Dienstleister, die von der Konfiguration abhängen und in der Datenschutzerklärung stehen
+   * (src/content/legal.ts). Bei einem Wechsel hier anpassen.
+   */
+  processors: {
+    /** Anbieter hinter SMTP_HOST */
+    email: {
+      name: "ALL-INKL.COM – Neue Medien Münnich",
+      country: { de: "Deutschland", fr: "Allemagne", it: "Germania", en: "Germany" },
+    },
+    /**
+     * Anbieter hinter AI_BASE_URL, nötig bei AI_PROVIDER=openai. `noTraining` erst auf true
+     * setzen, wenn der Vertrag das Training mit unseren Daten ausschliesst.
+     */
+    ai: null as AiProcessor | null,
   },
 } as const;

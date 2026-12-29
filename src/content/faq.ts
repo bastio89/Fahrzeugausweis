@@ -1,6 +1,7 @@
+import { isBeta } from "@/lib/billing/mode";
 import type { Localized } from "@/lib/registration/fields";
 
-export type FaqItem = { id: string; category: "app" | "document" | "privacy" | "billing"; q: Localized; a: Localized };
+export type FaqItem = { id: string; category: "app" | "document" | "privacy" | "billing"; q: Localized; a: Localized; /** Only during the beta, or only once plans are for sale */ only?: "beta" | "sale" };
 
 export const FAQ_CATEGORIES: Record<FaqItem["category"], Localized> = {
   app: { de: "Die App", fr: "L'app", it: "L'app", en: "The app" },
@@ -9,7 +10,7 @@ export const FAQ_CATEGORIES: Record<FaqItem["category"], Localized> = {
   billing: { de: "Abo und Zahlung", fr: "Abonnement et paiement", it: "Abbonamento e pagamento", en: "Subscription and payment" },
 };
 
-export const FAQ: FaqItem[] = [
+const ITEMS: FaqItem[] = [
   {
     id: "what",
     category: "app",
@@ -209,8 +210,26 @@ export const FAQ: FaqItem[] = [
     },
   },
   {
+    id: "beta",
+    category: "billing",
+    only: "beta",
+    q: {
+      de: "Was heisst Beta, und was kostet sie?",
+      fr: "Que signifie bêta, et combien cela coûte-t-il ?",
+      it: "Cosa significa beta, e quanto costa?",
+      en: "What does beta mean, and what does it cost?",
+    },
+    a: {
+      de: "Wir testen die App mit den ersten Nutzerinnen und Nutzern. In dieser Zeit hat jedes Konto alle Funktionen von Plus gratis, ohne Zahlungsangaben. Nach der Beta gilt der Gratis-Plan, ausser du entscheidest dich selbst für ein Abo. Deine Daten bleiben erhalten.",
+      fr: "Nous testons l'app avec les premiers utilisateurs. Pendant cette période, chaque compte dispose gratuitement de toutes les fonctions de Plus, sans données de paiement. Après la bêta, le plan gratuit s'applique, sauf si vous choisissez vous-même un abonnement. Vos données sont conservées.",
+      it: "Stiamo testando l'app con i primi utenti. In questo periodo ogni account ha gratis tutte le funzioni di Plus, senza dati di pagamento. Dopo la beta si applica il piano gratuito, salvo che tu scelga un abbonamento. I tuoi dati restano conservati.",
+      en: "We are testing the app with its first users. During this time, every account has all Plus features for free, without payment details. After the beta, the free plan applies unless you choose a subscription yourself. Your data is kept.",
+    },
+  },
+  {
     id: "cancel",
     category: "billing",
+    only: "sale",
     q: {
       de: "Wie kann ich bezahlen und kündigen?",
       fr: "Comment payer et résilier ?",
@@ -241,3 +260,9 @@ export const FAQ: FaqItem[] = [
     },
   },
 ];
+
+/** The questions that apply right now (beta or plans for sale). */
+export function faqItems(): FaqItem[] {
+  const now = isBeta() ? "beta" : "sale";
+  return ITEMS.filter((f) => !f.only || f.only === now);
+}

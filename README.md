@@ -32,7 +32,7 @@ Ohne Konfiguration läuft alles im Testmodus:
 | Texterkennung | Zuerst immer im Browser (Tesseract, ohne KI). Reicht das nicht: `AI_PROVIDER=mock` liefert die Werte von Muster «a» | `openai` + `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (eigener OpenAI-kompatibler Anbieter) oder `none` (ganz ohne KI) |
 | Dateien | `STORAGE_DRIVER=local` (`.data/storage`) | `s3` (Supabase Storage Zürich, MinIO, AWS) |
 | E-Mail | `EMAIL_DRIVER=console`: Tabelle `email_outbox` und Log | `smtp` |
-| Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `stripe` (siehe `npm run stripe:setup`) |
+| Abo | `BILLING_MODE=mock`: Plan wechselt ohne Zahlung | `beta` (alle haben Plus gratis, kein Verkauf) oder `stripe` (siehe `npm run stripe:setup`) |
 | Web-Push | aus | `npm run vapid:generate` |
 | Typendaten | `TYPE_DATA_SOURCE=astra` (Standard) ruft die Open-Data-Datei zur Typengenehmigung beim ASTRA ab. Ohne Internet: `mock` (Testdaten, so laufen die E2E-Tests) oder `off` | `astra` |
 | Partnerangebote | aus (`OFFERS_ENABLED=false`). Zum Ausprobieren `OFFERS_ENABLED=true` und `OFFERS_CAR_INSURANCE_PARTNER=mock` | erst mit Partnervertrag, siehe [docs/AFFILIATE.md](docs/AFFILIATE.md) |
@@ -117,4 +117,4 @@ Die CI (`.github/workflows/ci.yml`) führt Lint, Typecheck, Unit-Tests, Build, a
 
 ## Rechtliches
 
-Datenschutzerklärung, AGB und Impressum (`src/content/legal.ts`, `src/config/brand.ts`) sind **Vorlagen** mit Platzhaltern in eckigen Klammern. Sie müssen vor dem Launch ergänzt und fachlich geprüft werden. Die Übersetzungen FR und IT brauchen ein Gegenlesen durch Muttersprachler.
+Datenschutzerklärung, AGB und Impressum (`src/content/legal.ts`, `src/config/brand.ts`) sind **Vorlagen**. Sie müssen vor dem Launch fachlich geprüft werden. E-Mail-Dienst und KI-Anbieter stehen in `brand.processors`. Die Übersetzungen FR und IT brauchen ein Gegenlesen durch Muttersprachler.

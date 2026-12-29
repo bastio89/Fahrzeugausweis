@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
-import { PLANS, PLAN_IDS, type BillingInterval, type PlanId } from "@/lib/plans";
+import { BETA_PLAN, PLANS, PLAN_IDS, type BillingInterval, type PlanId } from "@/lib/plans";
 import { cn, formatBytes, formatChf } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -15,6 +15,7 @@ export function PricingTable({
   initialInterval = "year",
   highlight,
   compact = false,
+  beta = false,
 }: {
   currentPlan?: PlanId;
   /** Billing interval of the running subscription; the same plan with the other interval can be switched to. */
@@ -26,6 +27,8 @@ export function PricingTable({
   highlight?: PlanId;
   /** In the app: server action that starts checkout (receives plan + interval). */
   checkoutAction?: (formData: FormData) => void | Promise<void>;
+  /** Beta: nothing is for sale yet, prices are only a preview. */
+  beta?: boolean;
 }) {
   const t = useTranslations("pricing");
   const locale = useLocale();
@@ -125,6 +128,14 @@ export function PricingTable({
                       </Button>
                     </form>
                   )
+                ) : beta && id !== "free" ? (
+                  id === BETA_PLAN ? (
+                    <Link href="/register" className={buttonClasses("primary", "md", "w-full")}>
+                      {t("ctaBeta")}
+                    </Link>
+                  ) : (
+                    <span className={buttonClasses("secondary", "md", "w-full cursor-default")}>{t("afterBeta")}</span>
+                  )
                 ) : (
                   <Link
                     href={id === "free" ? "/register" : `/register?plan=${id}&interval=${interval}`}
@@ -138,7 +149,7 @@ export function PricingTable({
           );
         })}
       </div>
-      <p className={cn("text-center text-sm text-ink-500", compact ? "mt-4" : "mt-6")}>{t("paymentMethods")}</p>
+      {!beta && <p className={cn("text-center text-sm text-ink-500", compact ? "mt-4" : "mt-6")}>{t("paymentMethods")}</p>}
     </div>
   );
 }

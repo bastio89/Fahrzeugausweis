@@ -18,6 +18,39 @@ Diese Anleitung beschreibt den Weg vom Repo zum produktiven Betrieb. Grundlage s
 
 ---
 
+## 0. Beta auf Vercel (entschieden am 29.12.2026)
+
+Zuerst läuft eine Beta auf dem bestehenden Vercel- und Supabase-Projekt, der Umzug auf Hetzner folgt später. In der Beta hat jedes Konto Plus gratis, verkauft wird nichts (`BILLING_MODE=beta`). Stripe braucht es dafür nicht.
+
+**Umgebungsvariablen für *Production*:**
+
+| Variable | Wert |
+|---|---|
+| `APP_URL` | `https://veholio.ch` |
+| `BILLING_MODE` | `beta` |
+| `EMAIL_DRIVER` | `smtp` |
+| `EMAIL_FROM` | `Veholio <hallo@veholio.ch>` (das Postfach muss es geben) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Zugang des Postfachs, Port `587`, `SMTP_SECURE=false` |
+| `AI_PROVIDER` | `none`, oder `openai` mit Anbieterdaten. Dann den Anbieter in `brand.processors.ai` eintragen, damit ihn die Datenschutzerklärung nennt. |
+| `OFFERS_ENABLED` | `false` |
+| `ADMIN_EMAILS` | eigene Adresse, für den Systemstatus unter `/de/app/admin` |
+
+**Reihenfolge:**
+
+1. Variablen setzen.
+2. `veholio.ch` und `www.veholio.ch` im Vercel-Projekt hinzufügen und bei all-inkl die DNS-Einträge setzen, die Vercel anzeigt. Die MX- und SPF-Einträge für die E-Mails nicht verändern.
+3. Den aktuellen Stand von `main` als *Production* deployen. Ein Push auf `main` ergab zuletzt nur eine Vorschau: unter *Settings → Environments → Production* prüfen, welcher Branch eingestellt ist.
+4. Im Admin-Bereich den Systemstatus prüfen: E-Mail «SMTP», Abrechnung «Beta», Dateispeicher «S3», Cron und Verschlüsselung aktiv.
+5. Selbst durchspielen: Registrierung mit E-Mail, Scan auf iPhone und Android, Dokument über 4 MB, Erinnerung per E-Mail.
+
+**Schutz im Live-Betrieb:** Auf der Production-Umgebung ersetzt die App fehlende Einstellungen nie durch Testwerte (`src/lib/deployment.ts`). Ohne SMTP nimmt sie keine Registrierungen an, statt den Bestätigungslink nirgends zuzustellen. Statt der Test-KI gilt «keine KI», statt Abos ohne Zahlung gilt die Beta.
+
+**Vercel-Plan:** Der Hobby-Plan erlaubt nur nicht-kommerzielle Nutzung. Spätestens vor dem ersten Verkauf oder Partnerangebot auf Pro wechseln oder umziehen.
+
+**Ende der Beta:** Die AGB versprechen, das Ende 30 Tage im Voraus per E-Mail anzukündigen. Danach `BILLING_MODE=stripe` setzen und neu deployen: Alle Konten ohne Abo wechseln in den Gratis-Plan, ihre Daten bleiben.
+
+---
+
 ## 1. Überblick
 
 | Teil | Dienst | Hinweis |
@@ -109,7 +142,7 @@ Täglich laufen drei Cron-Jobs (`vercel.json`), alle mit `Authorization: Bearer 
    Das Signing-Secret kommt in `STRIPE_WEBHOOK_SECRET`.
 5. **MWST:**
    - Die Preise sind als Endpreise in CHF angelegt.
-   - Ob und wie die MWST ausgewiesen wird (Pflicht ab CHF 100 000 Umsatz), mit der Treuhand klären und dann die AGB anpassen. Dort steht ein Platzhalter.
+   - Ob und wie die MWST ausgewiesen wird (Pflicht ab CHF 100 000 Umsatz), mit der Treuhand klären und dann die AGB anpassen (Abschnitt 4 in `src/content/legal.ts`).
 6. Erst nach einem vollständigen Testkauf mit TWINT und Karte im Testmodus auf Live umstellen (`BILLING_MODE=stripe`, Live-Schlüssel).
 
 ---
@@ -159,7 +192,7 @@ Vollständige Liste mit Kommentaren: [`.env.example`](../.env.example). Für die
 | `AI_PROVIDER`, `AI_*` | `openai` + Anbieterdaten, oder `none` (nur Texterkennung im Browser) | |
 | `STORAGE_DRIVER`, `S3_*` | `s3`, Supabase-Endpunkt, `S3_REGION` = Region des Supabase-Projekts, `S3_FORCE_PATH_STYLE=true` (bei Supabase-Endpunkten ohnehin aktiv) | Beim Build gesetzt (CSP) |
 | `EMAIL_DRIVER`, `EMAIL_FROM`, `SMTP_*` | `smtp` | |
-| `BILLING_MODE`, `STRIPE_*` | `stripe` | `STRIPE_API_BASE` **leer** lassen (nur für Tests; wird bei Live-Schlüsseln ignoriert) |
+| `BILLING_MODE`, `STRIPE_*` | `beta` ([Abschnitt 0](#0-beta-auf-vercel-entschieden-am-29122026)), später `stripe` | `STRIPE_API_BASE` **leer** lassen (nur für Tests; wird bei Live-Schlüsseln ignoriert) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_*` | aus `npm run vapid:generate` | Public-Key wird beim Build gesetzt |
 | `CRON_SECRET` | lange Zufallszeichenkette | |
 | `ADMIN_EMAILS` | eigene Adresse(n) | |
@@ -197,9 +230,9 @@ Deshalb zusätzlich:
 ## 8. Checkliste vor dem Launch
 
 **Recht und Inhalte**
-- [ ] Rechtstexte (`src/content/legal.ts`) von einer Fachperson prüfen lassen. Sie sind Vorlagen mit Platzhaltern in eckigen Klammern.
-- [ ] Impressum und Firmendaten in `src/config/brand.ts` eintragen (`[Firmenname]` usw.).
-- [ ] KI-Anbieter in der Datenschutzerklärung nennen: Standort, Aufbewahrung, kein Training. Auftragsbearbeitungsvertrag abschliessen.
+- [ ] Rechtstexte (`src/content/legal.ts`) von einer Fachperson prüfen lassen. Bei MWST-Pflicht in den AGB, Abschnitt 4, «inklusive MWST» ergänzen.
+- [x] Impressum und Firmendaten in `src/config/brand.ts` eintragen.
+- [ ] KI-Anbieter und E-Mail-Dienst in `brand.processors` eintragen, daraus entsteht die Liste in der Datenschutzerklärung. `noTraining` nur, wenn der Vertrag es zusichert. Auftragsbearbeitungsvertrag abschliessen.
 - [ ] Französisch und Italienisch von Muttersprachlern gegenlesen lassen.
 - [ ] Finaler Name, Domain und Markenprüfung (z. B. Swissreg). Name, Logo und Farben werden zentral in `src/config/brand.ts` geändert, die Icons mit `npm run icons:generate`.
 

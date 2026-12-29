@@ -15,6 +15,8 @@ import { ReminderItem } from "@/components/reminders/reminder-item";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { OffersConsentPrompt } from "@/components/offers/consent-prompt";
+import { Alert } from "@/components/ui/alert";
+import { isBeta } from "@/lib/billing/mode";
 import { offersEnabled } from "@/lib/offers/config";
 import { loadOfferContext, windowOffers } from "@/lib/offers/service";
 import { OfferBox } from "@/components/offers/offer-box";
@@ -84,6 +86,17 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
   return (
     <div className="max-w-6xl">
       <PageTitle title={t("welcome", { name: user.name })} subtitle={t("dashboardSubtitle")} actions={vehicles.length ? actions : undefined} />
+      {isBeta() && (
+        <Alert className="mb-6" data-testid="beta-note">
+          {t.rich("betaNote", {
+            contact: (chunks) => (
+              <Link href="/contact" className="font-semibold underline">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </Alert>
+      )}
       {offersEnabled() && !user.offersEmailAskedAt && <OffersConsentPrompt />}
       {vehicles.length === 0 && shared.length === 0 ? (
         <EmptyState title={t("noVehicles")} text={t("noVehiclesText")} testId="dashboard-empty">

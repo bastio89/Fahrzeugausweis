@@ -1,8 +1,11 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { PLANS, type BillingInterval, type PlanId } from "@/lib/plans";
+import { PLANS, isPlanId, type BillingInterval, type PlanId } from "@/lib/plans";
+import { brand } from "@/config/brand";
 import { billingMode, isStripeConfigured } from "@/lib/billing";
+import { withBetaPlan } from "@/lib/billing/mode";
 import { isPushConfigured } from "@/lib/push";
+import { aiMode } from "@/lib/scan/ai-mode";
 import { offersEnabled } from "@/lib/offers/config";
 import { activePartner } from "@/lib/offers/partners";
 
@@ -179,7 +182,7 @@ export async function latestUsers(limit = 20): Promise<AdminUserRow[]> {
     email: r.email,
     createdAt: new Date(r.created_at),
     emailVerified: r.email_verified,
-    plan: r.plan ?? "free",
+    plan: withBetaPlan(isPlanId(r.plan) ? r.plan : "free"),
     vehicles: Number(r.vehicles),
   }));
 }
@@ -194,15 +197,13 @@ export async function latestContactMessages(limit = 10) {
 export function systemStatus() {
   const cron = process.env.CRON_SECRET;
   const partner = activePartner();
+  const ai = aiMode();
   return {
     /** off | no_partner | mock | <partner id> */
     offers: !offersEnabled() ? "off" : !partner ? "no_partner" : partner.network === "mock" ? "mock" : partner.id,
-    ai:
-      process.env.AI_PROVIDER === "openai"
-        ? `openai-kompatibel · ${process.env.AI_MODEL || "?"}`
-        : process.env.AI_PROVIDER === "none"
-          ? "none"
-          : "mock",
+    ai: ai === "openai" ? `openai-kompatibel · ${process.env.AI_MODEL || "?"}` : ai,
+    /** The privacy policy names the AI provider (brand.processors.ai); not needed without AI. */
+    aiNamed: ai !== "openai" || !!brand.processors.ai,
     aiPriced: !!(Number(process.env.AI_PRICE_INPUT_PER_1M) || Number(process.env.AI_PRICE_OUTPUT_PER_1M)),
     storage: process.env.STORAGE_DRIVER === "s3" ? "s3" : "local",
     email: process.env.EMAIL_DRIVER === "smtp" ? "smtp" : "console",

@@ -1,6 +1,8 @@
 export const PLAN_IDS = ["free", "plus", "pro"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
 export type BillingInterval = "month" | "year";
+/** What every account gets for free during the beta (BILLING_MODE=beta). */
+export const BETA_PLAN: PlanId = "plus";
 
 export type PlanLimits = {
   vehicles: number;

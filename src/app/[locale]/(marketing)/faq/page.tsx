@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, PageHeader } from "@/components/site/section";
 import { FaqList } from "@/components/marketing/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
-import { FAQ, FAQ_CATEGORIES } from "@/content/faq";
+import { FAQ_CATEGORIES, faqItems } from "@/content/faq";
 import { localized } from "@/lib/registration/fields";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ.map((f) => ({
+    mainEntity: faqItems().map((f) => ({
       "@type": "Question",
       name: localized(f.q, locale),
       acceptedAnswer: { "@type": "Answer", text: localized(f.a, locale) },
@@ -34,7 +34,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
         {(Object.keys(FAQ_CATEGORIES) as (keyof typeof FAQ_CATEGORIES)[]).map((cat) => (
           <section key={cat}>
             <h2 className="mb-4 text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-950">{localized(FAQ_CATEGORIES[cat], locale)}</h2>
-            <FaqList items={FAQ.filter((f) => f.category === cat)} locale={locale} />
+            <FaqList items={faqItems().filter((f) => f.category === cat)} locale={locale} />
           </section>
         ))}
       </Container>

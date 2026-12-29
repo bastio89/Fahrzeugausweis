@@ -80,7 +80,8 @@ export async function BillingSection({ userId, locale, params }: { userId: strin
   ]);
   const limits = PLANS[sub.plan].limits;
   const mode = billingMode();
-  const paid = sub.plan !== "free";
+  const beta = mode === "beta";
+  const paid = !beta && sub.plan !== "free";
   const interval = sub.interval === "month" || sub.interval === "year" ? sub.interval : null;
   const ending = paid && (sub.cancelAtPeriodEnd || sub.status === "canceled");
   const overVehicles = vehicles > limits.vehicles;
@@ -126,6 +127,7 @@ export async function BillingSection({ userId, locale, params }: { userId: strin
                 )}
               </p>
             )}
+            {beta && <p className="mt-1 text-sm text-ink-600">{t("betaPlan")}</p>}
             {ending && <p className="mt-2 text-sm text-ink-600">{t("endingHint", { plan: p("free") })}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               {mode === "stripe" && sub.stripeCustomerId && (
@@ -189,18 +191,20 @@ export async function BillingSection({ userId, locale, params }: { userId: strin
         {mode === "mock" && <Alert tone="info">{t("mockBilling")}</Alert>}
         {mode === "stripe" && !isStripeConfigured() && <Alert tone="danger">{t("billingUnavailable")}</Alert>}
 
-        <div className="border-t border-ink-100 pt-6">
-          <h3 className="text-sm font-semibold text-ink-900">{paid ? t("changePlan") : t("upgradeTitle")}</h3>
-          <PricingTable
-            compact
-            currentPlan={sub.plan}
-            currentInterval={interval}
-            initialInterval={requested ?? interval ?? "year"}
-            highlight={highlight}
-            checkoutAction={checkoutAction}
-          />
-          {paid && mode === "stripe" && <p className="mt-3 text-center text-xs text-ink-500">{t("prorationHint")}</p>}
-        </div>
+        {!beta && (
+          <div className="border-t border-ink-100 pt-6">
+            <h3 className="text-sm font-semibold text-ink-900">{paid ? t("changePlan") : t("upgradeTitle")}</h3>
+            <PricingTable
+              compact
+              currentPlan={sub.plan}
+              currentInterval={interval}
+              initialInterval={requested ?? interval ?? "year"}
+              highlight={highlight}
+              checkoutAction={checkoutAction}
+            />
+            {paid && mode === "stripe" && <p className="mt-3 text-center text-xs text-ink-500">{t("prorationHint")}</p>}
+          </div>
+        )}
       </CardContent>
     </Card>
   );

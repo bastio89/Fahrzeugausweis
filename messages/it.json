@@ -223,7 +223,10 @@
     "switchToMonthly": "Passa al mensile",
     "household": "Condividere i veicoli con fino a {count} persone dell'economia domestica",
     "scansWithReceipts": "{count} scansioni al mese (licenza e ricevute)",
-    "receiptScan": "Scansione ricevute: scontrini di rifornimento e fatture"
+    "receiptScan": "Scansione ricevute: scontrini di rifornimento e fatture",
+    "betaNote": "Veholio è in beta: ogni account ha Plus gratis, senza dati di pagamento. I prezzi valgono solo dopo la beta. Allora deciderai tu se vuoi un abbonamento.",
+    "ctaBeta": "Gratis durante la beta",
+    "afterBeta": "Dopo la beta"
   },
   "guide": {
     "title": "La licenza di circolazione spiegata: cosa si trova dove?",
@@ -290,7 +293,8 @@
   },
   "legal": {
     "templateNote": "Modello – da far verificare legalmente prima del lancio.",
-    "lastUpdated": "Stato: {date}"
+    "lastUpdated": "Stato: {date}",
+    "betaNote": "Versione beta: questi testi possono ancora cambiare fino al lancio ufficiale."
   },
   "auth": {
     "loginTitle": "Accedi",
@@ -340,7 +344,8 @@
     "errorRateLimit": "Troppi tentativi. Attendi un momento.",
     "panelTitle": "Il tuo garage. Sempre con te.",
     "panelText": "Collaudo, vignetta, assicurazione e costi sotto controllo – su smartphone e computer.",
-    "offersEmailConsent": "Sì, desidero ricevere per e-mail offerte di partner, p. es. un confronto dei premi prima del mio termine di disdetta. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>"
+    "offersEmailConsent": "Sì, desidero ricevere per e-mail offerte di partner, p. es. un confronto dei premi prima del mio termine di disdetta. Facoltativo e revocabile in qualsiasi momento. <more>Come ci finanziamo</more>",
+    "registerClosed": "Al momento non è possibile creare nuovi account. Riprova più tardi."
   },
   "app": {
     "welcome": "Ciao {name}",
@@ -358,7 +363,8 @@
     "vehiclesUsed": "{used} di {max} veicoli",
     "storageUsed": "{used} di {max} di spazio",
     "costsHint": "Tutti i veicoli, registro carburante incluso.",
-    "offerFor": "Assicurazione {vehicle}"
+    "offerFor": "Assicurazione {vehicle}",
+    "betaNote": "Veholio è in beta, usi Plus gratis. Qualcosa non funziona o ti manca? <contact>Scrivici</contact>"
   },
   "vehicle": {
     "listTitle": "Veicoli",
@@ -820,7 +826,8 @@
     "supportText": "Domande o un problema? Consulta le FAQ o scrivici.",
     "supportPriority": "Con Pro hai il supporto prioritario: scrivici dal modulo di contatto dopo aver effettuato l’accesso e la tua richiesta verrà trattata con priorità.",
     "supportContact": "Contattaci",
-    "supportFaq": "Domande frequenti"
+    "supportFaq": "Domande frequenti",
+    "betaPlan": "Gratis durante la beta. In seguito si applica il piano gratuito, salvo che tu sottoscriva un abbonamento. I tuoi dati restano conservati."
   },
   "admin": {
     "title": "Admin",
@@ -938,7 +945,9 @@
       "quantity": "Quantità",
       "unit": "Unità",
       "category": "Categoria"
-    }
+    },
+    "beta": "Beta (Plus gratis per tutti)",
+    "aiUnnamed": "manca nell'informativa sulla protezione dei dati"
   },
   "email": {
     "greeting": "Ciao {name}",

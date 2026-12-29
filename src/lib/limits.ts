@@ -1,5 +1,6 @@
 import { and, count, eq, gte, inArray, sum } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import { withBetaPlan } from "@/lib/billing/mode";
 import { PLANS, isPlanId, type PlanId, type PlanLimits } from "@/lib/plans";
 
 export type SubscriptionInfo = {
@@ -25,7 +26,7 @@ export function effectivePlan(row: { plan: string; status: string; currentPeriod
 export async function getSubscription(userId: string): Promise<SubscriptionInfo> {
   const [row] = await db.select().from(schema.subscription).where(eq(schema.subscription.userId, userId)).limit(1);
   return {
-    plan: effectivePlan(row),
+    plan: withBetaPlan(effectivePlan(row)),
     status: row?.status ?? "active",
     interval: row?.interval ?? null,
     currentPeriodEnd: row?.currentPeriodEnd ?? null,

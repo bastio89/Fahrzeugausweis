@@ -223,7 +223,10 @@
     "switchToMonthly": "Auf monatlich wechseln",
     "household": "Fahrzeuge mit bis zu {count} Personen im Haushalt teilen",
     "scansWithReceipts": "{count} Scans pro Monat (Ausweis und Belege)",
-    "receiptScan": "Belege scannen: Tankquittungen und Rechnungen"
+    "receiptScan": "Belege scannen: Tankquittungen und Rechnungen",
+    "betaNote": "Veholio ist in der Beta: Jedes Konto hat Plus gratis, ohne Zahlungsangaben. Die Preise gelten erst nach der Beta. Dann entscheidest du selbst, ob du ein Abo möchtest.",
+    "ctaBeta": "In der Beta gratis",
+    "afterBeta": "Nach der Beta"
   },
   "guide": {
     "title": "Fahrzeugausweis erklärt: Was steht wo?",
@@ -290,7 +293,8 @@
   },
   "legal": {
     "templateNote": "Vorlage – vor dem Launch rechtlich prüfen lassen.",
-    "lastUpdated": "Stand: {date}"
+    "lastUpdated": "Stand: {date}",
+    "betaNote": "Beta-Version: Diese Texte können sich bis zum offiziellen Start noch ändern."
   },
   "auth": {
     "loginTitle": "Anmelden",
@@ -340,7 +344,8 @@
     "errorRateLimit": "Zu viele Versuche. Bitte warte einen Moment.",
     "panelTitle": "Deine Garage. Immer dabei.",
     "panelText": "MFK, Vignette, Versicherung und Kosten im Blick – auf dem Handy und am Laptop.",
-    "offersEmailConsent": "Ja, ich möchte per E-Mail Hinweise auf Partnerangebote erhalten, z. B. einen Prämienvergleich vor meiner Kündigungsfrist. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>"
+    "offersEmailConsent": "Ja, ich möchte per E-Mail Hinweise auf Partnerangebote erhalten, z. B. einen Prämienvergleich vor meiner Kündigungsfrist. Freiwillig und jederzeit abbestellbar. <more>So finanzieren wir uns</more>",
+    "registerClosed": "Neue Konten sind im Moment nicht möglich. Bitte versuche es später noch einmal."
   },
   "app": {
     "welcome": "Hallo {name}",
@@ -358,7 +363,8 @@
     "vehiclesUsed": "{used} von {max} Fahrzeugen",
     "storageUsed": "{used} von {max} Speicher",
     "costsHint": "Alle Fahrzeuge, inklusive Tankbuch.",
-    "offerFor": "Versicherung {vehicle}"
+    "offerFor": "Versicherung {vehicle}",
+    "betaNote": "Veholio ist in der Beta, du nutzt Plus gratis. Klappt etwas nicht oder fehlt dir etwas? <contact>Schreib uns</contact>"
   },
   "vehicle": {
     "listTitle": "Fahrzeuge",
@@ -820,7 +826,8 @@
     "supportText": "Fragen oder ein Problem? Antworten auf häufige Fragen findest du im FAQ, sonst schreib uns.",
     "supportPriority": "Mit Pro hast du priorisierten Support: Schreib uns angemeldet über das Kontaktformular, dann wird deine Anfrage bevorzugt bearbeitet.",
     "supportContact": "Kontakt aufnehmen",
-    "supportFaq": "Häufige Fragen"
+    "supportFaq": "Häufige Fragen",
+    "betaPlan": "Gratis während der Beta. Danach gilt der Gratis-Plan, ausser du schliesst selbst ein Abo ab. Deine Daten bleiben erhalten."
   },
   "admin": {
     "title": "Admin",
@@ -938,7 +945,9 @@
       "quantity": "Menge",
       "unit": "Einheit",
       "category": "Kategorie"
-    }
+    },
+    "beta": "Beta (Plus für alle gratis)",
+    "aiUnnamed": "fehlt in der Datenschutzerklärung"
   },
   "email": {
     "greeting": "Hallo {name}",

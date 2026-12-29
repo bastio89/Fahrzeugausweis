@@ -223,7 +223,10 @@
     "switchToMonthly": "Passer au mensuel",
     "household": "Partager les véhicules avec jusqu'à {count} personnes du ménage",
     "scansWithReceipts": "{count} scans par mois (permis et justificatifs)",
-    "receiptScan": "Scan des justificatifs : tickets de carburant et factures"
+    "receiptScan": "Scan des justificatifs : tickets de carburant et factures",
+    "betaNote": "Veholio est en bêta : chaque compte dispose gratuitement de Plus, sans données de paiement. Les prix ne s'appliquent qu'après la bêta. Vous déciderez alors vous-même si vous souhaitez un abonnement.",
+    "ctaBeta": "Gratuit pendant la bêta",
+    "afterBeta": "Après la bêta"
   },
   "guide": {
     "title": "Le permis de circulation expliqué : où trouver quoi ?",
@@ -290,7 +293,8 @@
   },
   "legal": {
     "templateNote": "Modèle – à faire vérifier juridiquement avant le lancement.",
-    "lastUpdated": "État : {date}"
+    "lastUpdated": "État : {date}",
+    "betaNote": "Version bêta : ces textes peuvent encore changer jusqu'au lancement officiel."
   },
   "auth": {
     "loginTitle": "Se connecter",
@@ -340,7 +344,8 @@
     "errorRateLimit": "Trop de tentatives. Veuillez patienter un instant.",
     "panelTitle": "Votre garage. Toujours sur vous.",
     "panelText": "Expertise, vignette, assurance et coûts en un coup d'œil – sur mobile comme sur ordinateur.",
-    "offersEmailConsent": "Oui, je souhaite recevoir par e-mail des offres de partenaires, p. ex. une comparaison de primes avant mon délai de résiliation. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>"
+    "offersEmailConsent": "Oui, je souhaite recevoir par e-mail des offres de partenaires, p. ex. une comparaison de primes avant mon délai de résiliation. Facultatif et révocable à tout moment. <more>Comment nous nous finançons</more>",
+    "registerClosed": "La création de nouveaux comptes n'est pas possible pour le moment. Veuillez réessayer plus tard."
   },
   "app": {
     "welcome": "Bonjour {name}",
@@ -358,7 +363,8 @@
     "vehiclesUsed": "{used} sur {max} véhicules",
     "storageUsed": "{used} sur {max} d'espace",
     "costsHint": "Tous les véhicules, carnet de carburant compris.",
-    "offerFor": "Assurance {vehicle}"
+    "offerFor": "Assurance {vehicle}",
+    "betaNote": "Veholio est en bêta, vous utilisez Plus gratuitement. Quelque chose ne fonctionne pas ou vous manque ? <contact>Écrivez-nous</contact>"
   },
   "vehicle": {
     "listTitle": "Véhicules",
@@ -820,7 +826,8 @@
     "supportText": "Une question ou un problème ? Consultez la FAQ ou écrivez-nous.",
     "supportPriority": "Avec Pro, vous bénéficiez du support prioritaire : écrivez-nous via le formulaire de contact en étant connecté à votre compte, votre demande sera traitée en priorité.",
     "supportContact": "Nous contacter",
-    "supportFaq": "Questions fréquentes"
+    "supportFaq": "Questions fréquentes",
+    "betaPlan": "Gratuit pendant la bêta. Ensuite, le plan gratuit s'applique, sauf si vous souscrivez vous-même un abonnement. Vos données sont conservées."
   },
   "admin": {
     "title": "Admin",
@@ -938,7 +945,9 @@
       "quantity": "Quantité",
       "unit": "Unité",
       "category": "Catégorie"
-    }
+    },
+    "beta": "Bêta (Plus gratuit pour tous)",
+    "aiUnnamed": "manque dans la déclaration de protection des données"
   },
   "email": {
     "greeting": "Bonjour {name}",
